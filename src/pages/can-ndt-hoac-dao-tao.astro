@@ -1,12 +1,47 @@
 ---
 import Base from '../layouts/Base.astro';
+import ds from '../../data/partners.json';
+const coThongTin = ds.don_vi.filter((d) => d.website);
+const dichVu = coThongTin.filter((d) => d.dich_vu);
+const daoTao = coThongTin.filter((d) => d.dao_tao);
+const thieu = ds.don_vi.filter((d) => !d.website).map((d) => d.ten);
 ---
-<Base title="Cần dịch vụ NDT hoặc đào tạo NDT?" description="Gợi ý đơn vị dịch vụ kiểm tra không phá huỷ và đơn vị đào tạo NDT tại Việt Nam, ví dụ PHATECO, PNIC.">
+<Base title="Cần dịch vụ NDT hoặc đào tạo NDT?" description="Gợi ý đơn vị dịch vụ kiểm tra không phá huỷ và đơn vị đào tạo NDT tại Việt Nam, ví dụ PHATECO, PNIC. Danh sách mang tính ví dụ, không xếp hạng.">
   <h1>Cần dịch vụ NDT hoặc đào tạo NDT?</h1>
-  <p class="hop">Trang đang hoàn thiện. Thông tin các đơn vị sẽ lấy từ website chính thức và được kiểm duyệt trước khi đăng.</p>
+  <p class="mo-ta">Danh sách dưới đây chỉ là <strong>ví dụ</strong> một số đơn vị tại Việt Nam, không phải xếp hạng hay khuyến nghị duy nhất. Thông tin lấy từ website chính thức của từng đơn vị; bạn nên liên hệ trực tiếp để xác nhận năng lực, phạm vi chứng nhận và báo giá.</p>
+  <p class="hop"><strong>Minh bạch:</strong> chủ dự án ndtvn.com hiện đại diện cho PHATECO. Các đơn vị khác muốn được giới thiệu có thể liên hệ để bổ sung.</p>
+
   <h2 id="dich-vu">Dịch vụ kiểm tra NDT</h2>
-  <p>Ví dụ: PHATECO. Thông tin chi tiết đang được cập nhật.</p>
+  <div class="the">{dichVu.map((d) => (
+    <div class="the-dv">
+      <strong>{d.ten}</strong>
+      <p>{d.ten_day_du}</p><p>{d.mo_ta}</p>
+      <p>{d.dia_chi}</p>
+      <p>Điện thoại: <a href={`tel:${d.dien_thoai.replace(/\s/g, '')}`}>{d.dien_thoai}</a> · Email: <a href={`mailto:${d.email}`}>{d.email}</a></p>
+      <p><a href={d.website} rel="noopener" target="_blank">Website chính thức</a></p>
+    </div>))}
+  </div>
+
   <h2 id="dao-tao">Đào tạo và chứng chỉ NDT</h2>
-  <p>Ví dụ: PHATECO, PNIC. Thông tin chi tiết đang được cập nhật.</p>
-  <p class="nguon">Danh sách chỉ mang tính ví dụ, không phải xếp hạng. Chủ dự án hiện đại diện cho PHATECO.</p>
+  <div class="the">{daoTao.map((d) => (
+    <div class="the-dv">
+      <strong>{d.ten}</strong>
+      <p>{d.ten_day_du}</p><p>{d.mo_ta}</p>
+      <p><a href={d.website} rel="noopener" target="_blank">Website chính thức</a></p>
+    </div>))}
+  </div>
+  {thieu.length > 0 && <p>Đang cập nhật thông tin: {thieu.join(', ')}.</p>}
+
+  <h2>Chọn đơn vị thế nào?</h2>
+  <ul>
+    <li>Hỏi phạm vi phương pháp và cấp độ nhân sự (ISO 9712 hoặc theo quy trình của chủ sử dụng lao động dựa trên ASNT SNT-TC-1A).</li>
+    <li>Với chụp ảnh bức xạ: đơn vị cần giấy phép và nhân sự có chứng chỉ an toàn bức xạ theo quy định.</li>
+    <li>Với đào tạo: hỏi tổ chức cấp chứng chỉ, nội dung thực hành và thời hạn chứng chỉ.</li>
+  </ul>
+  <p>Xem thêm: <a href="/nghe-ndt/chung-chi-va-lo-trinh/">Nghề NDT: chứng chỉ, cấp độ và lộ trình</a>.</p>
 </Base>
+<style>
+  .the-dv { border: 1px solid var(--vien); border-radius: 12px; padding: 1rem; background: var(--nen-2); }
+  .the-dv strong { color: var(--xanh); font-size: 1.1rem; }
+  .the-dv p { margin: .3rem 0; font-size: .95rem; }
+</style>

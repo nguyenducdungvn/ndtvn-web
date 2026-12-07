@@ -1,0 +1,457 @@
+[
+ {
+  "vi": "A-scan",
+  "en": "A-scan",
+  "viet_tat": "",
+  "dinh_nghia": "Kiểu hiển thị siêu âm cơ bản, biểu diễn biên độ tín hiệu theo thời gian (tương ứng độ sâu).",
+  "lien_ket": "/phuong-phap/sieu-am-ut/"
+ },
+ {
+  "vi": "B-scan",
+  "en": "B-scan",
+  "viet_tat": "",
+  "dinh_nghia": "Kiểu hiển thị siêu âm dạng mặt cắt, cho thấy vị trí và độ sâu phản xạ theo đường quét.",
+  "lien_ket": "/phuong-phap/sieu-am-ut/"
+ },
+ {
+  "vi": "Bất liên tục",
+  "en": "Discontinuity",
+  "viet_tat": "",
+  "dinh_nghia": "Sự gián đoạn về cấu trúc hoặc hình học trong vật liệu. Bất liên tục chỉ trở thành khuyết tật (defect) khi vượt giới hạn của tiêu chuẩn chấp nhận áp dụng.",
+  "lien_ket": ""
+ },
+ {
+  "vi": "C-scan",
+  "en": "C-scan",
+  "viet_tat": "",
+  "dinh_nghia": "Kiểu hiển thị siêu âm dạng hình chiếu bằng, nhìn từ phía đầu dò xuống chi tiết.",
+  "lien_ket": "/phuong-phap/sieu-am-ut/"
+ },
+ {
+  "vi": "Cấp 1, 2, 3",
+  "en": "Level 1, 2, 3",
+  "viet_tat": "",
+  "dinh_nghia": "Ba cấp năng lực nhân sự NDT. Chi tiết yêu cầu từng cấp do hệ thống chứng nhận quy định.",
+  "lien_ket": "/nghe-ndt/chung-chi-va-lo-trinh/"
+ },
+ {
+  "vi": "Chất hiện",
+  "en": "Developer",
+  "viet_tat": "",
+  "dinh_nghia": "Lớp bột mịn phủ lên bề mặt trong PT, hút chất thẩm thấu từ khuyết tật trở lại bề mặt và làm nó loang rộng thành chỉ thị.",
+  "lien_ket": "/phuong-phap/tham-thau-pt/"
+ },
+ {
+  "vi": "Chất tiếp âm",
+  "en": "Couplant",
+  "viet_tat": "",
+  "dinh_nghia": "Lớp chất như gel, dầu hoặc nước đặt giữa đầu dò và bề mặt để truyền sóng siêu âm vào vật liệu.",
+  "lien_ket": "/phuong-phap/sieu-am-ut/"
+ },
+ {
+  "vi": "Chỉ thị",
+  "en": "Indication",
+  "viet_tat": "",
+  "dinh_nghia": "Dấu hiệu quan sát được từ phép kiểm tra, ví dụ xung trên màn hình siêu âm, vệt tối trên phim hoặc vạch hạt từ. Chỉ thị cần được đánh giá mới biết có phải khuyết tật hay không.",
+  "lien_ket": ""
+ },
+ {
+  "vi": "Chỉ thị chất lượng ảnh",
+  "en": "Image Quality Indicator",
+  "viet_tat": "IQI",
+  "dinh_nghia": "Dụng cụ loại dây hoặc bậc – lỗ đặt trên chi tiết khi chụp, để chứng minh ảnh đủ độ nhạy phát hiện chi tiết nhỏ.",
+  "lien_ket": "/phuong-phap/chup-anh-buc-xa-rt/"
+ },
+ {
+  "vi": "Chỉ thị giả",
+  "en": "Non-relevant indication",
+  "viet_tat": "",
+  "dinh_nghia": "Chỉ thị không do khuyết tật gây ra mà do hình dạng chi tiết, bề mặt bẩn hoặc thô, hay điều kiện kiểm tra; cần nhận biết để không loại bỏ chi tiết nhầm.",
+  "lien_ket": "/phuong-phap/hat-tu-mt/"
+ },
+ {
+  "vi": "Chờ thấm",
+  "en": "Dwell time",
+  "viet_tat": "",
+  "dinh_nghia": "Thời gian để chất thẩm thấu vào khuyết tật. Giá trị cụ thể theo quy trình và nhà sản xuất vật tư.",
+  "lien_ket": "/phuong-phap/tham-thau-pt/"
+ },
+ {
+  "vi": "Chụp ảnh bức xạ",
+  "en": "Radiographic Testing",
+  "viet_tat": "RT",
+  "dinh_nghia": "Phương pháp NDT dùng tia X hoặc tia gamma xuyên qua chi tiết và ghi cường độ tia truyền qua lên phim hoặc cảm biến số để nhận biết khuyết tật bên trong.",
+  "lien_ket": "/phuong-phap/chup-anh-buc-xa-rt/"
+ },
+ {
+  "vi": "Chụp ảnh bức xạ máy tính",
+  "en": "Computed Radiography",
+  "viet_tat": "CR",
+  "dinh_nghia": "Kỹ thuật chụp bức xạ số dùng tấm ghi ảnh thay phim; tấm được quét để đọc thành ảnh số.",
+  "lien_ket": "/phuong-phap/chup-anh-buc-xa-rt/"
+ },
+ {
+  "vi": "Chụp ảnh bức xạ số",
+  "en": "Digital Radiography",
+  "viet_tat": "DR",
+  "dinh_nghia": "Kỹ thuật chụp bức xạ dùng cảm biến phẳng cho ảnh số gần như tức thì, dễ lưu trữ và xử lý.",
+  "lien_ket": "/phuong-phap/chup-anh-buc-xa-rt/"
+ },
+ {
+  "vi": "Chụp cắt lớp vi tính công nghiệp",
+  "en": "Industrial Computed Tomography",
+  "viet_tat": "CT",
+  "dinh_nghia": "Kỹ thuật dùng nhiều ảnh bức xạ chụp từ các hướng khác nhau để dựng lại hình ảnh mặt cắt hoặc mô hình ba chiều bên trong chi tiết.",
+  "lien_ket": ""
+ },
+ {
+  "vi": "Coban-60",
+  "en": "Cobalt-60",
+  "viet_tat": "Co-60",
+  "dinh_nghia": "Đồng vị phóng xạ dùng làm nguồn tia gamma; thường dành cho chi tiết dày hơn.",
+  "lien_ket": "/phuong-phap/chup-anh-buc-xa-rt/"
+ },
+ {
+  "vi": "Đánh giá không phá huỷ",
+  "en": "Nondestructive Evaluation",
+  "viet_tat": "NDE",
+  "dinh_nghia": "Thuật ngữ nhấn vào việc đánh giá ý nghĩa của chỉ thị đối với khả năng làm việc của chi tiết, đôi khi kèm đo định lượng. Ranh giới với NDT tuỳ ngành và tài liệu.",
+  "lien_ket": "/tong-quan/ndt-la-gi/"
+ },
+ {
+  "vi": "Đầu dò",
+  "en": "Transducer / Probe",
+  "viet_tat": "",
+  "dinh_nghia": "Bộ phận phát và thu tín hiệu. Trong siêu âm, đầu dò chứa phần tử áp điện biến xung điện thành dao động cơ học và ngược lại; trong dòng xoáy, đầu dò chứa cuộn dây.",
+  "lien_ket": "/phuong-phap/sieu-am-ut/"
+ },
+ {
+  "vi": "Độ nhạy",
+  "en": "Sensitivity",
+  "viet_tat": "",
+  "dinh_nghia": "Khả năng của hệ thống kiểm tra phát hiện được chỉ thị hoặc khuyết tật nhỏ. Mức độ nhạy cần dùng được quy định trong quy trình.",
+  "lien_ket": ""
+ },
+ {
+  "vi": "Độ phân giải",
+  "en": "Resolution",
+  "viet_tat": "",
+  "dinh_nghia": "Khả năng phân biệt hai chỉ thị hoặc chi tiết ở gần nhau. Trong siêu âm, tần số cao cho xung hẹp và phân giải tốt hơn.",
+  "lien_ket": "/phuong-phap/sieu-am-ut/"
+ },
+ {
+  "vi": "Độ sâu thấm chuẩn",
+  "en": "Standard depth of penetration",
+  "viet_tat": "",
+  "dinh_nghia": "Độ sâu trong vật dẫn tại đó mật độ dòng xoáy còn khoảng 37 % giá trị bề mặt; giảm khi tần số, độ dẫn điện hoặc độ từ thẩm tăng.",
+  "lien_ket": "/phuong-phap/dong-xoay-et/"
+ },
+ {
+  "vi": "Giám định không phá huỷ",
+  "en": "Nondestructive Inspection",
+  "viet_tat": "NDI",
+  "dinh_nghia": "Thuật ngữ nhấn vào việc tìm và ghi nhận chỉ thị, thường dùng trong hàng không. Ranh giới với NDT tuỳ ngành và tài liệu.",
+  "lien_ket": "/tong-quan/ndt-la-gi/"
+ },
+ {
+  "vi": "Gông từ",
+  "en": "Yoke",
+  "viet_tat": "",
+  "dinh_nghia": "Nam châm điện có hai chân đặt lên bề mặt, tạo từ trường giữa hai chân; gọn, di động, phổ biến khi kiểm tra mối hàn tại hiện trường.",
+  "lien_ket": "/phuong-phap/hat-tu-mt/"
+ },
+ {
+  "vi": "Hiệu chuẩn",
+  "en": "Calibration",
+  "viet_tat": "",
+  "dinh_nghia": "Việc chỉnh và kiểm tra thiết bị trên mẫu chuẩn để thang đo và độ nhạy đúng yêu cầu của quy trình trước khi kiểm tra.",
+  "lien_ket": "/phuong-phap/sieu-am-ut/"
+ },
+ {
+  "vi": "Iridi-192",
+  "en": "Iridium-192",
+  "viet_tat": "Ir-192",
+  "dinh_nghia": "Đồng vị phóng xạ dùng làm nguồn tia gamma trong chụp bức xạ công nghiệp.",
+  "lien_ket": "/phuong-phap/chup-anh-buc-xa-rt/"
+ },
+ {
+  "vi": "Khử từ",
+  "en": "Demagnetization",
+  "viet_tat": "",
+  "dinh_nghia": "Công đoạn loại bỏ từ dư của chi tiết sau kiểm tra hạt từ, khi yêu cầu.",
+  "lien_ket": "/phuong-phap/hat-tu-mt/"
+ },
+ {
+  "vi": "Khuyết tật",
+  "en": "Defect",
+  "viet_tat": "",
+  "dinh_nghia": "Bất liên tục có kích thước, hình dạng hoặc vị trí vượt mức cho phép của tiêu chuẩn chấp nhận, nên chi tiết bị loại hoặc phải sửa. Khác với bất liên tục nói chung.",
+  "lien_ket": ""
+ },
+ {
+  "vi": "Kiểm tra bằng mắt",
+  "en": "Visual Testing",
+  "viet_tat": "VT",
+  "dinh_nghia": "Phương pháp NDT dựa trên quan sát bề mặt, trực tiếp bằng mắt hoặc qua dụng cụ hỗ trợ; thường được thực hiện trước các phương pháp khác.",
+  "lien_ket": "/phuong-phap/kiem-tra-bang-mat-vt/"
+ },
+ {
+  "vi": "Kiểm tra dòng xoáy",
+  "en": "Eddy Current Testing",
+  "viet_tat": "ET",
+  "dinh_nghia": "Phương pháp NDT dựa trên cảm ứng điện từ, chỉ áp dụng cho vật liệu dẫn điện, dùng tìm nứt bề mặt và gần bề mặt, đo lớp phủ, kiểm tra ống trao đổi nhiệt.",
+  "lien_ket": "/phuong-phap/dong-xoay-et/"
+ },
+ {
+  "vi": "Kiểm tra hạt từ",
+  "en": "Magnetic Particle Testing",
+  "viet_tat": "MT",
+  "dinh_nghia": "Phương pháp NDT dùng từ trường và hạt sắt từ mịn để phát hiện khuyết tật hở bề mặt và gần bề mặt trên vật liệu sắt từ.",
+  "lien_ket": "/phuong-phap/hat-tu-mt/"
+ },
+ {
+  "vi": "Kiểm tra không phá huỷ",
+  "en": "Nondestructive Testing",
+  "viet_tat": "NDT",
+  "dinh_nghia": "Nhóm kỹ thuật phát hiện, xác định vị trí và đánh giá khuyết tật hoặc thay đổi tính chất vật liệu mà không làm thay đổi khả năng sử dụng của chi tiết.",
+  "lien_ket": "/tong-quan/ndt-la-gi/"
+ },
+ {
+  "vi": "Kiểm tra rò rỉ",
+  "en": "Leak Testing",
+  "viet_tat": "LT",
+  "dinh_nghia": "Nhóm phương pháp NDT phát hiện, định vị và đo lượng chất lưu lọt qua thành bình, ống, mối hàn hoặc gioăng; trả lời câu hỏi thiết bị có kín hay không.",
+  "lien_ket": "/phuong-phap/ro-ri-lt/"
+ },
+ {
+  "vi": "Kiểm tra rò từ thông",
+  "en": "Magnetic Flux Leakage",
+  "viet_tat": "MFL",
+  "dinh_nghia": "Hiện tượng từ thông bị đẩy ra ngoài bề mặt quanh khuyết tật; cũng là tên một kỹ thuật dùng cảm biến đo từ thông rò, thường dùng cho đáy bồn và đường ống thép.",
+  "lien_ket": "/phuong-phap/hat-tu-mt/"
+ },
+ {
+  "vi": "Kiểm tra siêu âm",
+  "en": "Ultrasonic Testing",
+  "viet_tat": "UT",
+  "dinh_nghia": "Phương pháp NDT dùng sóng âm tần số trên 20 kHz truyền vào vật liệu để phát hiện khuyết tật bên trong, đo chiều dày và đánh giá tính chất vật liệu.",
+  "lien_ket": "/phuong-phap/sieu-am-ut/"
+ },
+ {
+  "vi": "Kiểm tra thẩm thấu",
+  "en": "Penetrant Testing",
+  "viet_tat": "PT",
+  "dinh_nghia": "Phương pháp NDT dùng chất lỏng thấm ướt tốt, hút vào khe hở ra bề mặt rồi được chất hiện kéo ngược lên, để phát hiện khuyết tật hở bề mặt trên vật liệu không xốp.",
+  "lien_ket": "/phuong-phap/tham-thau-pt/"
+ },
+ {
+  "vi": "Lẹm chân mối hàn",
+  "en": "Undercut",
+  "viet_tat": "",
+  "dinh_nghia": "Rãnh lõm ở mép mối hàn trên kim loại cơ bản, do kim loại bị nóng chảy và không được lấp đầy.",
+  "lien_ket": "/phuong-phap/kiem-tra-bang-mat-vt/"
+ },
+ {
+  "vi": "Mảng dòng xoáy",
+  "en": "Eddy Current Array",
+  "viet_tat": "ECA",
+  "dinh_nghia": "Kỹ thuật dòng xoáy dùng nhiều cuộn dây xếp thành dãy, phủ vùng rộng hơn trong một lượt quét và cho hình ảnh quét.",
+  "lien_ket": "/phuong-phap/dong-xoay-et/"
+ },
+ {
+  "vi": "Mật độ phim",
+  "en": "Film density",
+  "viet_tat": "",
+  "dinh_nghia": "Độ đen quang học của phim sau khi xử lý; được kiểm tra khi đánh giá ảnh theo yêu cầu của tiêu chuẩn.",
+  "lien_ket": "/phuong-phap/chup-anh-buc-xa-rt/"
+ },
+ {
+  "vi": "Mặt phẳng trở kháng",
+  "en": "Impedance plane",
+  "viet_tat": "",
+  "dinh_nghia": "Đồ thị biểu diễn trở kháng cuộn dây theo thành phần điện trở và cảm kháng, dùng để đọc tín hiệu dòng xoáy.",
+  "lien_ket": "/phuong-phap/dong-xoay-et/"
+ },
+ {
+  "vi": "Mẫu chuẩn",
+  "en": "Calibration block / Reference standard",
+  "viet_tat": "",
+  "dinh_nghia": "Mẫu có vật liệu và đặc điểm biết trước, như lỗ hoặc rãnh nhân tạo, dùng để hiệu chuẩn thiết bị kiểm tra.",
+  "lien_ket": "/phuong-phap/sieu-am-ut/"
+ },
+ {
+  "vi": "Ngậm xỉ",
+  "en": "Slag inclusion",
+  "viet_tat": "",
+  "dinh_nghia": "Khuyết tật do xỉ hoặc tạp chất phi kim bị giữ lại trong mối hàn.",
+  "lien_ket": "/phuong-phap/chup-anh-buc-xa-rt/"
+ },
+ {
+  "vi": "Nhấc đầu dò",
+  "en": "Lift-off",
+  "viet_tat": "",
+  "dinh_nghia": "Khoảng cách giữa cuộn dây và bề mặt trong kiểm tra dòng xoáy; thay đổi khoảng này làm đổi tín hiệu theo hướng khác tín hiệu nứt.",
+  "lien_ket": "/phuong-phap/dong-xoay-et/"
+ },
+ {
+  "vi": "Nhiệt hồng ngoại",
+  "en": "Infrared Thermography",
+  "viet_tat": "IRT",
+  "dinh_nghia": "Phương pháp ghi hình phân bố nhiệt độ bề mặt bằng camera hồng ngoại để nhận biết vùng bất thường.",
+  "lien_ket": ""
+ },
+ {
+  "vi": "Nhiễu xạ thời gian bay",
+  "en": "Time of Flight Diffraction",
+  "viet_tat": "TOFD",
+  "dinh_nghia": "Kỹ thuật siêu âm dùng hai đầu dò đặt đối diện qua mối hàn, thu sóng nhiễu xạ từ đầu mút khuyết tật để định vị và đo chiều cao khuyết tật.",
+  "lien_ket": ""
+ },
+ {
+  "vi": "Nửa bước nhảy",
+  "en": "Half skip",
+  "viet_tat": "",
+  "dinh_nghia": "Đoạn đường chùm sóng ngang đi từ mặt quét tới mặt đối diện của chi tiết, trước khi phản xạ trở lại.",
+  "lien_ket": "/phuong-phap/sieu-am-ut/"
+ },
+ {
+  "vi": "Nứt",
+  "en": "Crack",
+  "viet_tat": "",
+  "dinh_nghia": "Khuyết tật dạng phẳng, hẹp, thường nguy hiểm nhất với chi tiết chịu tải; phát hiện bằng nhiều phương pháp tuỳ vị trí và độ sâu.",
+  "lien_ket": "/phuong-phap/hat-tu-mt/"
+ },
+ {
+  "vi": "Phát xạ âm",
+  "en": "Acoustic Emission",
+  "viet_tat": "AE",
+  "dinh_nghia": "Phương pháp ghi nhận sóng âm do chính vật liệu phát ra khi có biến đổi bên trong, ví dụ vết nứt phát triển, bằng các cảm biến gắn trên bề mặt.",
+  "lien_ket": ""
+ },
+ {
+  "vi": "Phim bức xạ",
+  "en": "Radiographic film",
+  "viet_tat": "",
+  "dinh_nghia": "Phim hoá học ghi cường độ tia truyền qua chi tiết; vùng nhận nhiều tia hơn thì đen hơn sau khi xử lý.",
+  "lien_ket": "/phuong-phap/chup-anh-buc-xa-rt/"
+ },
+ {
+  "vi": "Quy trình kỹ thuật",
+  "en": "Procedure",
+  "viet_tat": "",
+  "dinh_nghia": "Văn bản mô tả cách thực hiện một phép kiểm tra cụ thể: phương pháp, thiết bị, thông số, các bước và cách đánh giá.",
+  "lien_ket": ""
+ },
+ {
+  "vi": "Rỗ khí",
+  "en": "Porosity",
+  "viet_tat": "",
+  "dinh_nghia": "Khuyết tật dạng khối do bọt khí bị kẹt trong kim loại mối hàn khi đông đặc.",
+  "lien_ket": "/phuong-phap/chup-anh-buc-xa-rt/"
+ },
+ {
+  "vi": "S-scan",
+  "en": "Sector scan",
+  "viet_tat": "",
+  "dinh_nghia": "Kiểu hiển thị của siêu âm mảng pha, hình quạt, thể hiện kết quả quét chùm tia qua một dải góc.",
+  "lien_ket": ""
+ },
+ {
+  "vi": "Siêu âm mảng pha",
+  "en": "Phased Array Ultrasonic Testing",
+  "viet_tat": "PAUT",
+  "dinh_nghia": "Kỹ thuật siêu âm dùng đầu dò nhiều phần tử, điều khiển điện tử thời điểm phát của từng phần tử để thay đổi góc và tiêu điểm chùm tia, cho hình ảnh quét dạng S-scan hoặc B-scan.",
+  "lien_ket": ""
+ },
+ {
+  "vi": "Sóng dẫn hướng",
+  "en": "Guided Wave Testing",
+  "viet_tat": "GWT",
+  "dinh_nghia": "Kỹ thuật siêu âm dùng sóng lan truyền dọc theo thành ống hoặc tấm, cho phép sàng lọc một đoạn dài từ một vị trí đặt đầu dò.",
+  "lien_ket": ""
+ },
+ {
+  "vi": "Sóng dọc",
+  "en": "Longitudinal wave",
+  "viet_tat": "",
+  "dinh_nghia": "Sóng siêu âm có phương dao động trùng phương lan truyền; trong thép cacbon có vận tốc xấp xỉ 5.900 m/s.",
+  "lien_ket": "/phuong-phap/sieu-am-ut/"
+ },
+ {
+  "vi": "Sóng ngang",
+  "en": "Shear wave",
+  "viet_tat": "",
+  "dinh_nghia": "Sóng siêu âm có phương dao động vuông góc phương lan truyền; chậm hơn sóng dọc, trong thép cacbon xấp xỉ 3.200 m/s, dùng với đầu dò góc để kiểm tra mối hàn.",
+  "lien_ket": "/phuong-phap/sieu-am-ut/"
+ },
+ {
+  "vi": "Suy giảm",
+  "en": "Attenuation",
+  "viet_tat": "",
+  "dinh_nghia": "Sự giảm năng lượng của sóng hoặc tia khi đi qua vật liệu, do hấp thụ và tán xạ. Trong siêu âm, tần số cao suy giảm mạnh hơn.",
+  "lien_ket": "/phuong-phap/sieu-am-ut/"
+ },
+ {
+  "vi": "Tách lớp",
+  "en": "Lamination",
+  "viet_tat": "",
+  "dinh_nghia": "Khuyết tật dạng phẳng nằm song song bề mặt trong tấm hoặc thép cán; đầu dò thẳng phát hiện tốt.",
+  "lien_ket": "/phuong-phap/sieu-am-ut/"
+ },
+ {
+  "vi": "Thiếu ngấu",
+  "en": "Lack of fusion",
+  "viet_tat": "",
+  "dinh_nghia": "Khuyết tật mối hàn do kim loại hàn không nóng chảy liên kết hoàn toàn với kim loại cơ bản hoặc giữa các lớp hàn; thường là khuyết tật dạng phẳng.",
+  "lien_ket": "/phuong-phap/sieu-am-ut/"
+ },
+ {
+  "vi": "Thiếu thấu",
+  "en": "Incomplete penetration",
+  "viet_tat": "",
+  "dinh_nghia": "Khuyết tật mối hàn do kim loại hàn không ngấu hết chiều dày mối nối tại chân mối hàn.",
+  "lien_ket": "/phuong-phap/sieu-am-ut/"
+ },
+ {
+  "vi": "Tiêu chuẩn chấp nhận",
+  "en": "Acceptance criteria",
+  "viet_tat": "",
+  "dinh_nghia": "Các giới hạn quy định chỉ thị hoặc bất liên tục nào được chấp nhận, loại nào phải sửa hoặc loại bỏ; do tiêu chuẩn, quy phạm hoặc hợp đồng đặt ra.",
+  "lien_ket": ""
+ },
+ {
+  "vi": "Tiêu chuẩn ISO 9712",
+  "en": "ISO 9712",
+  "viet_tat": "ISO 9712",
+  "dinh_nghia": "Tiêu chuẩn quốc tế về chứng nhận nhân sự NDT, phân cấp 1, 2 và 3.",
+  "lien_ket": "/nghe-ndt/chung-chi-va-lo-trinh/"
+ },
+ {
+  "vi": "Tiêu chuẩn SNT-TC-1A",
+  "en": "SNT-TC-1A",
+  "viet_tat": "SNT-TC-1A",
+  "dinh_nghia": "Hướng dẫn thực hành khuyến nghị của Hiệp hội ASNT cho việc xác nhận năng lực nhân sự NDT do nơi sử dụng lao động tự tổ chức.",
+  "lien_ket": "/nghe-ndt/chung-chi-va-lo-trinh/"
+ },
+ {
+  "vi": "Trở kháng âm",
+  "en": "Acoustic impedance",
+  "viet_tat": "",
+  "dinh_nghia": "Đại lượng đặc trưng vật liệu đối với sự truyền âm. Tại mặt phân cách có trở kháng âm khác nhau, một phần năng lượng sóng bị phản xạ.",
+  "lien_ket": "/phuong-phap/sieu-am-ut/"
+ },
+ {
+  "vi": "Từ thông rò",
+  "en": "Magnetic flux leakage",
+  "viet_tat": "",
+  "dinh_nghia": "Phần từ thông bị đẩy ra ngoài bề mặt và đi vòng qua khuyết tật như vết nứt; hạt từ tụ lại đó tạo chỉ thị.",
+  "lien_ket": "/phuong-phap/hat-tu-mt/"
+ },
+ {
+  "vi": "Vùng chết",
+  "en": "Dead zone",
+  "viet_tat": "",
+  "dinh_nghia": "Vùng sát bề mặt mà đầu dò tiếp xúc không phân biệt được chỉ thị, vì xung phát còn che tín hiệu phản xạ.",
+  "lien_ket": "/phuong-phap/sieu-am-ut/"
+ }
+]

@@ -1,7 +1,31 @@
 {
-  "ghi_chu": "Chỉ điền thông tin chính thức hoặc do chủ dự án cung cấp. Không tự bịa.",
+  "ghi_chu": "Chỉ điền thông tin chính thức (website của đơn vị) hoặc do chủ dự án cung cấp. Không tự bịa. trang_thai: da_duyet | cho_duyet | thieu_thong_tin.",
   "don_vi": [
-    {"ten": "PHATECO", "website": "https://phateco.com", "dich_vu": ["NDT"], "dao_tao": true, "mo_ta": "[điền]", "lien_he": "[điền]"},
-    {"ten": "PNIC", "website": "[điền]", "dich_vu": [], "dao_tao": true, "mo_ta": "[điền]", "lien_he": "[điền]"}
+    {
+      "ten": "PHATECO",
+      "ten_day_du": "Công ty Cổ phần Dịch vụ Kỹ thuật Phateco",
+      "website": "https://phateco.com/",
+      "dich_vu": true,
+      "dao_tao": true,
+      "mo_ta": "Dịch vụ kiểm tra không phá huỷ; đào tạo, chứng nhận NDT và kiểm định công nghiệp; công nghệ hàn và đào tạo.",
+      "dia_chi": "5A/613 Đường Thiên Lôi, Phường An Biên, TP. Hải Phòng (trụ sở chính); văn phòng tại Hà Nội, TP. Hồ Chí Minh, Vũng Tàu",
+      "dien_thoai": "+84 225 3 870 870",
+      "email": "admin@phateco.com",
+      "nguon": "https://phateco.com/ (xem 07/12/2026)",
+      "trang_thai": "cho_duyet"
+    },
+    {
+      "ten": "PNIC",
+      "ten_day_du": "",
+      "website": "",
+      "dich_vu": false,
+      "dao_tao": false,
+      "mo_ta": "",
+      "dia_chi": "",
+      "dien_thoai": "",
+      "email": "",
+      "nguon": "",
+      "trang_thai": "thieu_thong_tin"
+    }
   ]
 }

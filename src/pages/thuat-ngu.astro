@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import ds from '../../data/thuat-ngu.json';
+
+const bo = (s: string) => s.normalize('NFD').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[̀-ͯ]/g, '');
+const slug = (s: string) => bo(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const nhomCua = (s: string) => (s.trim()[0] ?? '').toUpperCase() === 'Đ' ? 'Đ' : bo(s.trim()[0] ?? '').toUpperCase();
+
+const da = new Set<string>();
+const muc = ds.map((m) => {
+  let id = slug(m.vi) || 'muc';
+  while (da.has(id)) id += '-2';
+  da.add(id);
+  return { ...m, id, nhom: nhomCua(m.vi) };
+});
+const thuTu = 'ABCDĐEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const nhoms = thuTu
+  .map((c) => ({ chu: c, ds: muc.filter((m) => m.nhom === c) }))
+  .filter((n) => n.ds.length > 0);
+
+const title = 'Thuật ngữ NDT A–Z song ngữ Việt – Anh';
+const description = 'Bảng thuật ngữ kiểm tra không phá huỷ (NDT) song ngữ Việt – Anh: phương pháp, khuyết tật mối hàn, siêu âm, bức xạ, hạt từ, chứng nhận nhân sự.';
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  name: title,
+  inLanguage: 'vi',
+  url: new URL('/thuat-ngu/', Astro.site).href,
+  hasDefinedTerm: muc.map((m) => ({
+    '@type': 'DefinedTerm',
+    name: m.vi,
+    alternateName: [m.en, m.viet_tat].filter(Boolean),
+    description: m.dinh_nghia,
+    url: new URL(`/thuat-ngu/#${m.id}`, Astro.site).href,
+  })),
+}];
+---
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <nav class="duong-dan" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › Thuật ngữ</nav>
+  <h1>Thuật ngữ kiểm tra không phá huỷ (NDT) A–Z, song ngữ Việt – Anh</h1>
+  <p class="mo-ta">Bảng tra nhanh các thuật ngữ thường gặp trong NDT, sắp theo vần tiếng Việt, kèm tên tiếng Anh, viết tắt và định nghĩa ngắn. Mục nào có bài chi tiết sẽ có liên kết kèm theo.</p>
+
+  <div class="tn-loc">
+    <label for="tn-o-loc">Lọc theo tên Việt, tên Anh hoặc viết tắt</label>
+    <input id="tn-o-loc" type="search" placeholder="Ví dụ: siêu âm, UT, couplant" autocomplete="off" />
+    <p id="tn-dem" class="ghi-chu-tn" role="status" aria-live="polite">{muc.length} thuật ngữ</p>
+  </div>
+
+  <nav class="tn-chu-cai" aria-label="Nhảy tới nhóm chữ cái">
+    {nhoms.map((n) => <a href={`#nhom-${slug(n.chu)}`} data-nhom={n.chu}>{n.chu}</a>)}
+  </nav>
+
+  {nhoms.map((n) => (
+    <section class="tn-nhom" data-nhom={n.chu} aria-labelledby={`nhom-${slug(n.chu)}`}>
+      <h2 id={`nhom-${slug(n.chu)}`}>{n.chu}</h2>
+      <dl>
+        {n.ds.map((m) => (
+          <div class="tn-muc" id={m.id} data-tim={bo(`${m.vi} ${m.en} ${m.viet_tat}`).toLowerCase()}>
+            <dt>
+              <strong>{m.vi}</strong>
+              {m.viet_tat && <span class="tn-tat"> ({m.viet_tat})</span>}
+              <span class="tn-en"> – <i lang="en">{m.en}</i></span>
+            </dt>
+            <dd>
+              {m.dinh_nghia}
+              {m.lien_ket && <> <a href={m.lien_ket}>Xem thêm</a></>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  ))}
+  <p id="tn-khong" hidden>Không tìm thấy thuật ngữ phù hợp.</p>
+</Base>
+
+<style>
+  .tn-loc { margin: 1.5rem 0 .5rem; }
+  .tn-loc label { display: block; font-weight: 600; margin-bottom: .3rem; }
+  .tn-loc input { width: 100%; min-height: 44px; font: inherit; padding: .4rem .8rem; border: 1px solid var(--vien); border-radius: 8px; color: var(--chu); background: var(--nen); box-sizing: border-box; }
+  .ghi-chu-tn { font-size: .85rem; color: var(--chu-phu); margin: .3rem 0 0; }
+  .tn-chu-cai { display: flex; flex-wrap: wrap; gap: .3rem; margin: 1rem 0; }
+  .tn-chu-cai a { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--vien); border-radius: 8px; text-decoration: none; font-weight: 600; background: var(--nen-2); }
+  .tn-chu-cai a:hover { border-color: var(--xanh); }
+  .tn-nhom h2 { border-bottom: 2px solid var(--vien); padding-bottom: .2rem; color: var(--xanh-dam); }
+  .tn-nhom dl { margin: 0; }
+  .tn-muc { padding: .6rem 0; border-bottom: 1px solid var(--vien); scroll-margin-top: 4.5rem; }
+  .tn-muc dt { color: var(--chu); }
+  .tn-tat { font-weight: 600; }
+  .tn-en { color: var(--chu-phu); }
+  .tn-muc dd { margin: .2rem 0 0; }
+  .tn-muc:target { background: var(--nen-2); }
+.tn-chu-cai a[hidden] { display: none; }
+</style>
+
+<script is:inline>
+  (function () {
+    var o = document.getElementById('tn-o-loc');
+    if (!o) return;
+    var muc = [].slice.call(document.querySelectorAll('.tn-muc'));
+    var nhom = [].slice.call(document.querySelectorAll('.tn-nhom'));
+    var chu = [].slice.call(document.querySelectorAll('.tn-chu-cai a'));
+    var dem = document.getElementById('tn-dem');
+    var khong = document.getElementById('tn-khong');
+    var bo = function (s) {
+      return s.normalize('NFD').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+    };
+    o.addEventListener('input', function () {
+      var q = bo(o.value), n = 0;
+      muc.forEach(function (m) {
+        var ok = !q || m.getAttribute('data-tim').indexOf(q) !== -1;
+        m.hidden = !ok;
+        if (ok) n++;
+      });
+      nhom.forEach(function (g) {
+        var thay = g.querySelector('.tn-muc:not([hidden])') !== null;
+        g.hidden = !thay;
+        chu.forEach(function (c) { if (c.getAttribute('data-nhom') === g.getAttribute('data-nhom')) c.hidden = !thay; });
+      });
+      dem.textContent = n + ' thuật ngữ';
+      khong.hidden = n !== 0;
+    });
+  })();
+</script>

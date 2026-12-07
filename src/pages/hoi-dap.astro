@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+
+const cau = [
+  { h: 'Kiểm tra không phá huỷ khác kiểm tra phá huỷ ở điểm nào?', t: 'Kiểm tra không phá huỷ (NDT) không làm thay đổi khả năng sử dụng của chi tiết, nên sau khi kiểm tra vật vẫn dùng tiếp được. Kiểm tra phá huỷ, như thử kéo hay thử uốn, làm hỏng hoặc biến dạng vĩnh viễn mẫu thử để đo tính chất vật liệu.', l: '/tong-quan/ndt-la-gi/', lt: 'NDT là gì' },
+  { h: 'NDT, NDE và NDI có phải là một?', t: 'Ba thuật ngữ thường dùng thay cho nhau. Khi cần phân biệt, NDT nhấn vào việc thực hiện phép kiểm tra, NDI nhấn vào việc tìm và ghi nhận chỉ thị, NDE nhấn vào việc đánh giá ý nghĩa của chỉ thị. Ranh giới tuỳ ngành và tuỳ tài liệu.', l: '/tong-quan/ndt-la-gi/', lt: 'NDT, NDE, NDI khác gì nhau' },
+  { h: 'Bất liên tục và khuyết tật có giống nhau không?', t: 'Không hẳn. Bất liên tục là sự gián đoạn về cấu trúc hoặc hình học trong vật liệu. Nó chỉ được coi là khuyết tật khi vượt giới hạn của tiêu chuẩn chấp nhận áp dụng cho chi tiết đó.', l: '/thuat-ngu/#bat-lien-tuc', lt: 'Thuật ngữ: bất liên tục' },
+  { h: 'Muốn tìm vết nứt hở bề mặt thì nên nghĩ tới phương pháp nào?', t: 'Thường cân nhắc kiểm tra thẩm thấu (PT), hạt từ (MT) hoặc dòng xoáy (ET). MT chỉ dùng cho vật liệu sắt từ, PT dùng được cho hầu hết vật liệu không xốp, ET chỉ dùng cho vật liệu dẫn điện. Việc chọn cụ thể còn tuỳ yêu cầu của quy trình.', l: '/phuong-phap/', lt: 'Các phương pháp NDT' },
+  { h: 'Khuyết tật nằm sâu bên trong mối hàn thì kiểm tra bằng gì?', t: 'Các phương pháp thể tích như siêu âm (UT) và chụp ảnh bức xạ (RT) tìm được khuyết tật bên trong. Mỗi phương pháp có điểm mạnh và hạn chế riêng; ví dụ UT nhạy với khuyết tật dạng phẳng, còn RT thể hiện tốt rỗ khí và ngậm xỉ.', l: '/phuong-phap/sieu-am-ut/', lt: 'Kiểm tra siêu âm' },
+  { h: 'Vì sao thường kiểm tra bằng mắt trước các phương pháp khác?', t: 'Khuyết tật lớn hoặc bề mặt chưa đạt có thể được phát hiện sớm bằng mắt, trước khi bỏ công cho những phương pháp phức tạp hơn. Tuy nhiên kết quả VT đạt chưa bảo đảm bên trong không có khuyết tật.', l: '/phuong-phap/kiem-tra-bang-mat-vt/', lt: 'Kiểm tra bằng mắt' },
+  { h: 'Chụp ảnh bức xạ có nguy hiểm không?', t: 'Tia X và tia gamma là bức xạ ion hoá nên RT đòi hỏi quản lý chặt: giảm thời gian, tăng khoảng cách, dùng che chắn, khoanh vùng cảnh báo, người vận hành được đào tạo và mang thiết bị đo liều. Mức giới hạn và thủ tục cấp phép do pháp luật từng nước quy định.', l: '/phuong-phap/chup-anh-buc-xa-rt/', lt: 'Chụp ảnh bức xạ' },
+  { h: 'Kiểm tra dòng xoáy dùng được cho vật liệu nào?', t: 'Chỉ vật liệu dẫn điện. Độ sâu kiểm tra bị giới hạn bởi độ sâu thấm chuẩn, nên khuyết tật nằm sâu không phát hiện được. Vật liệu sắt từ khó kiểm tra hơn vì độ từ thẩm cao làm độ sâu thấm rất nhỏ.', l: '/phuong-phap/dong-xoay-et/', lt: 'Kiểm tra dòng xoáy' },
+  { h: 'Thử rò rỉ có thay thế được thử bền áp lực không?', t: 'Không. Thử rò kiểm tra độ kín của thiết bị, còn thử bền áp lực kiểm tra khả năng chịu áp suất thử. Hai việc có mục đích khác nhau nên không thay thế cho nhau.', l: '/phuong-phap/ro-ri-lt/', lt: 'Kiểm tra rò rỉ' },
+  { h: 'Chỉ thị có luôn là khuyết tật không?', t: 'Không. Chỉ thị là dấu hiệu quan sát được, có thể do khuyết tật hoặc do hình dạng chi tiết, bề mặt bẩn, thô. Vì vậy cần đánh giá chỉ thị theo tiêu chuẩn chấp nhận trước khi kết luận.', l: '/phuong-phap/hat-tu-mt/', lt: 'Kiểm tra hạt từ' },
+  { h: 'Người làm NDT được phân cấp thế nào?', t: 'Nhân sự NDT thường được chứng nhận theo ba cấp 1, 2 và 3; ISO 9712 là tiêu chuẩn quốc tế về chứng nhận này. Yêu cầu chi tiết của từng cấp do hệ thống chứng nhận quy định.', l: '/nghe-ndt/chung-chi-va-lo-trinh/', lt: 'Chứng chỉ và lộ trình' },
+];
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: cau.map((c) => ({
+    '@type': 'Question',
+    name: c.h,
+    acceptedAnswer: { '@type': 'Answer', text: c.t },
+  })),
+}];
+---
+<Base title="Hỏi đáp về kiểm tra không phá huỷ (NDT)" description="Giải đáp ngắn các câu hỏi thường gặp về kiểm tra không phá huỷ: NDT khác kiểm tra phá huỷ, chọn phương pháp, khuyết tật, an toàn bức xạ, chứng nhận." jsonLd={jsonLd}>
+  <nav class="duong-dan" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › Hỏi đáp</nav>
+  <h1>Hỏi đáp về kiểm tra không phá huỷ (NDT)</h1>
+  <p class="mo-ta">Những câu hỏi chung hay gặp, trả lời ngắn và dẫn tới bài chi tiết. Thuật ngữ lạ có thể tra ở <a href="/thuat-ngu/">bảng thuật ngữ</a>.</p>
+  <section class="hoi-dap" aria-label="Các câu hỏi thường gặp">
+    {cau.map((c) => (
+      <details>
+        <summary>{c.h}</summary>
+        <p>{c.t}</p>
+        <p>Xem thêm: <a href={c.l}>{c.lt}</a></p>
+      </details>
+    ))}
+  </section>
+</Base>

@@ -8,3 +8,6 @@
 | ASNT | https://www.asnt.org/ | — | Nghề NDT, chứng chỉ | Như trên |
 
 Kiến thức phổ quát dùng trong bài UT (không cần nguồn riêng): vận tốc sóng dọc trong thép ≈ 5.900 m/s, sóng ngang ≈ 3.200 m/s; d = v·t/2; góc đầu dò 45°/60°/70°.
+| PHATECO – website chính thức | https://phateco.com/ | 07/12/2026 | Trang gợi ý | Tên đầy đủ, dịch vụ NDT, đào tạo chứng nhận NDT, địa chỉ Hải Phòng, ĐT +84 225 3 870 870, admin@phateco.com |
+| TCVN 5868:2018 (thuvienphapluat.vn) | https://thuvienphapluat.vn/TCVN/Cong-nghiep/TCVN-5868-2018-ISO-9712-2012-Thu-khong-pha-huy-Cap-chung-chi-ca-nhan-918143.aspx | 07/12/2026 | Nghề NDT | TCVN 5868:2018 tương đương ISO 9712:2012 |
+| PNIC | — | — | Trang gợi ý | Tìm kiếm không ra website chính thức; chờ anh Dũng cung cấp |

@@ -14,3 +14,8 @@
 | G07+M06 (LT + bọt khí) | 1 | ĐẠT | 0/1/5 | Sửa: đồng hồ áp suất đè chữ trên di động; dừng hoạt ảnh khi hết áp; câu Dân dã |
 | G08 (Tổng quan NDT) | 1 | ĐẠT có điều kiện | 0/2/1 | Sửa: ký tự lạ "XX", thiếu đoạn lịch sử ở bản Chuẩn mực; câu/đoạn Dân dã quá dài; thêm Nobel 1901 |
 | M07+M08 (3D đầu dò góc, PAUT) | 1 | ĐẠT | 0/1/3 | Sửa: giới hạn khoảng cách đầu dò ≤ 85 mm; ảnh dự phòng; bỏ aria-live đọc dồn. Chunk three ≈ 185 KB gzip, tải động |
+| G09 (NDT và y tế) | 1 | ĐẠT | 0/0/3 | Bổ sung tiếng Anh CT/MRI ở Dân dã; bỏ nhận định y khoa không nguồn |
+| G10 (Nghề NDT) | 1 | KHÔNG ĐẠT | 0/1/3 | Diễn đạt sai ASNT NDT Level III / ACCP; câu dài; thêm TCVN 5868:2018 ≡ ISO 9712:2012 |
+| G10 | 2 | ĐẠT | 0/0/0 | Agent chủ sửa theo danh sách |
+| G11 (Thuật ngữ 65 mục + Hỏi đáp) | 1 | ĐẠT | 0/0/3 | Sửa ẩn chữ cái rỗng khi lọc; "Chờ thấm" khớp bài PT; "Giám định không phá huỷ (NDI)" thay "Thanh tra" |
+| G12 (Trang PHATECO/PNIC) | 1 | ĐẠT | 0/0/3 | PHATECO lấy từ phateco.com, chờ chủ dự án duyệt; PNIC chưa có nguồn nên không hiển thị chi tiết |

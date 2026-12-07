@@ -1,0 +1,154 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: NDT và chẩn đoán hình ảnh y tế - giống và khác nhau
+description: Siêu âm, X-quang, CT, MRI, nội soi, ảnh nhiệt trong y tế có tương đương gì trong NDT công nghiệp? So sánh nguyên lý, mục tiêu và khác biệt về an toàn.
+nhom: NDT và y tế
+nhom_url: /y-te/ndt-va-chan-doan-hinh-anh/
+ngay: 2026-12-07
+cap_nhat: 2026-12-07
+faq:
+  - q: Máy siêu âm bệnh viện và máy siêu âm NDT có giống nhau không?
+    a: Cùng nguyên lý xung dội (pulse-echo) và cùng dải tần MHz, nhưng khác thiết kế, phần mềm và mục tiêu. Máy y tế tạo ảnh mô mềm để bác sĩ đọc; máy công nghiệp tìm khuyết tật và đo chiều dày kim loại, hợp kim hoặc vật liệu kỹ thuật khác.
+  - q: Vì sao CT công nghiệp dùng được năng lượng cao hơn CT y tế?
+    a: Vì vật được chụp là chi tiết máy, không phải cơ thể người. CT y tế phải giữ mức phơi nhiễm của người bệnh ở mức thấp nhất hợp lý, còn CT công nghiệp chỉ phải bảo đảm an toàn cho người vận hành bằng che chắn và khoanh vùng.
+  - q: MRI có dùng được trong NDT công nghiệp không?
+    a: Không phổ biến. MRI dựa vào tín hiệu từ hạt nhân hydro nên hợp với mô giàu nước, trong khi phần lớn đối tượng NDT là kim loại. Cộng hưởng từ hạt nhân chỉ xuất hiện ở một số ứng dụng nghiên cứu hoặc chuyên biệt.
+  - q: Bài này có dùng để tự chẩn đoán được không?
+    a: Không. Bài chỉ so sánh nguyên lý ở mức giáo dục. Mọi vấn đề sức khoẻ cần được bác sĩ thăm khám và tư vấn.
+lien_quan:
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Chụp ảnh bức xạ (RT)
+    href: /phuong-phap/chup-anh-buc-xa-rt/
+  - ten: Kiểm tra bằng mắt (VT)
+    href: /phuong-phap/kiem-tra-bang-mat-vt/
+  - ten: NDT là gì
+    href: /tong-quan/ndt-la-gi/
+nguon:
+  - ten: WHO - Tổ chức Y tế Thế giới (thông tin chung về chẩn đoán hình ảnh và bức xạ)
+    url: https://www.who.int/
+  - ten: NDE-ED (nde-ed.org) - tài liệu giáo dục NDT
+    url: https://www.nde-ed.org/
+  - ten: ASNT - Hiệp hội Kiểm tra không phá huỷ Hoa Kỳ
+    url: https://www.asnt.org/
+  - ten: Nobel Prize - Wilhelm Conrad Röntgen, giải Nobel Vật lý 1901
+    url: https://www.nobelprize.org/prizes/physics/1901/rontgen/facts/
+---
+import Giong from '../../components/Giong.astro';
+
+<p class="hop"><strong>Lưu ý:</strong> Nội dung chỉ nhằm mục đích giáo dục, không thay thế chẩn đoán hay tư vấn của bác sĩ.</p>
+
+<Giong kieu="chuan-muc">
+
+Chẩn đoán hình ảnh y tế (medical imaging) và kiểm tra không phá huỷ (Nondestructive Testing – NDT) cùng một mục tiêu cốt lõi: nhìn vào bên trong một vật thể mà không phải mổ xẻ hay phá nó. Hai lĩnh vực dùng chung nhiều nguyên lý vật lý, nhưng khác nhau về đối tượng, ràng buộc an toàn và cách diễn giải kết quả.
+
+## Điểm chung giữa NDT và chẩn đoán hình ảnh
+
+Cả hai đều đưa một dạng năng lượng (sóng âm, tia X, từ trường, ánh sáng, nhiệt) vào vật thể, đo phần năng lượng bị phản xạ, hấp thụ hoặc phát ra, rồi chuyển thành ảnh hoặc tín hiệu để người có chuyên môn đọc. Cả hai đều cần hiệu chuẩn thiết bị, quy trình thống nhất và người đọc kết quả được đào tạo. Cả hai cũng có lịch sử gắn với nhau: tia X được đưa vào y tế rất sớm sau khi Wilhelm Röntgen công bố phát hiện năm 1895, và chính kỹ thuật chụp ảnh bức xạ (Radiographic Testing – RT) công nghiệp phát triển từ nền tảng đó.
+
+## Siêu âm y tế và siêu âm công nghiệp
+
+Hai bên cùng dùng nguyên lý xung dội (pulse-echo): đầu dò (transducer) chứa phần tử áp điện phát xung siêu âm, thu lại phần phản xạ ở các mặt phân cách có trở kháng âm (acoustic impedance) khác nhau, rồi dựng hình theo thời gian truyền. Cả hai cần chất tiếp âm (couplant) dạng gel để đuổi không khí khỏi khe hở giữa đầu dò và bề mặt. Siêu âm y tế dùng tần số cỡ vài MHz đến khoảng hơn chục MHz; siêu âm NDT dò khuyết tật phần lớn trong khoảng 0,5–10 MHz. Dải tần chồng nhau, nhưng môi trường rất khác: mô mềm truyền âm chậm hơn và suy giảm khác thép, nên thiết kế đầu dò và cách hiển thị khác nhau. Siêu âm y tế thường tạo ảnh cắt lớp thời gian thực; siêu âm NDT thường hiển thị dạng A-scan (biên độ theo thời gian), B-scan (mặt cắt), C-scan (hình chiếu bằng) để định vị và đo kích thước khuyết tật.
+
+## X-quang, CT và chụp ảnh bức xạ công nghiệp
+
+X-quang (radiography) y tế và RT công nghiệp cùng dựa trên sự suy giảm (attenuation) của tia X hoặc tia gamma khi xuyên qua vật: vùng đặc hơn hoặc dày hơn hấp thụ nhiều hơn, tạo độ tương phản trên phim hoặc cảm biến số. Chụp cắt lớp vi tính (Computed Tomography – CT) chụp nhiều hướng rồi tái dựng lát cắt; CT công nghiệp áp dụng cùng ý tưởng cho chi tiết đúc, chi tiết in 3D, linh kiện điện tử. Khác biệt đáng kể: CT công nghiệp có thể dùng năng lượng và mức phơi nhiễm cao hơn nhiều vì không chiếu lên người, còn CT y tế phải cân nhắc kỹ an toàn của người bệnh. Ở NDT, an toàn đạt được bằng che chắn, khoanh vùng và kiểm soát người vận hành.
+
+## MRI (không có tương đương phổ biến trong NDT công nghiệp)
+
+Cộng hưởng từ (Magnetic Resonance Imaging – MRI) dùng từ trường mạnh và sóng vô tuyến để thu tín hiệu từ hạt nhân nguyên tử, chủ yếu hydro, nên cho hình ảnh mô mềm rất rõ và không dùng bức xạ ion hoá. Trong NDT công nghiệp thường quy, không có phương pháp nào tương đương phổ biến: đa số đối tượng là kim loại, ít hydro và có thể bị từ trường tác động. Cộng hưởng từ hạt nhân có xuất hiện trong một số nghiên cứu vật liệu như đá, polyme, thực phẩm, nhưng ở mức chuyên biệt. Vì vậy cần thận trọng khi đặt MRI cạnh các phương pháp NDT quen thuộc.
+
+## Nội soi và kiểm tra bằng mắt gián tiếp (borescope)
+
+Nội soi (endoscopy) đưa ống mang camera và nguồn sáng vào trong cơ thể. Trong NDT, ống nội soi công nghiệp (borescope) làm việc tương tự để quan sát bên trong ống, buồng đốt, xi lanh, cánh tuabin, bồn kín. Đó là dạng kiểm tra bằng mắt (Visual Testing – VT) gián tiếp. Cả hai chỉ thấy bề mặt tiếp cận được, không thấy cấu trúc nằm sâu bên dưới, và kết quả phụ thuộc ánh sáng, độ phân giải cũng như kinh nghiệm người quan sát.
+
+## Ảnh nhiệt hồng ngoại
+
+Camera hồng ngoại ghi bức xạ nhiệt phát ra từ bề mặt và hiển thị thành bản đồ nhiệt độ tương đối. Trong NDT, nhiệt học hồng ngoại (infrared thermography) được dùng để tìm điểm nóng ở tủ điện, mối nối, kiểm tra cách nhiệt hoặc lớp lót chịu lửa. Trong y tế, kỹ thuật này chỉ cho thông tin nhiệt độ bề mặt; thường được dùng như thông tin bổ trợ. Điểm chung là cả hai chỉ đọc được phân bố nhiệt ở bề mặt và cần điều kiện đo ổn định.
+
+## Khác nhau ở đâu
+
+- **Đối tượng:** y tế khảo sát mô sống, cấu trúc mềm, biến đổi theo nhịp tim, hô hấp, chuyển động; NDT khảo sát vật liệu kỹ thuật như thép, hợp kim, mối hàn, vật đúc.
+- **An toàn liều cho người:** y tế luôn cân nhắc phơi nhiễm của người được chụp; NDT bảo vệ người vận hành và người xung quanh bằng che chắn, khoảng cách và thời gian. Bài này không nêu liều cụ thể.
+- **Tần số và năng lượng:** siêu âm hai bên có dải MHz gần nhau; riêng tia X và CT, NDT có thể dùng năng lượng cao hơn nhiều vì vật không phải là người.
+- **Mục tiêu:** y tế tìm dấu hiệu bất thường của mô và chức năng; NDT tìm khuyết tật như nứt, rỗ khí, thiếu ngấu, ăn mòn và xác định chi tiết còn dùng được hay không.
+- **Tiêu chuẩn và người thực hiện:** y tế do bác sĩ chẩn đoán hình ảnh, kỹ thuật viên y tế thực hiện theo quy định ngành y; NDT do kỹ thuật viên cấp 1, 2, 3 chứng nhận theo ISO 9712 hoặc chương trình của chủ sử dụng lao động, đánh giá theo tiêu chuẩn chấp nhận của dự án.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Mình hay nghĩ kiểm tra không phá huỷ (Nondestructive Testing – NDT) như "bác sĩ cho máy móc". Cả hai đều muốn nhìn vào bên trong mà không mổ ra. Nhưng bệnh nhân của hai bên khác nhau hoàn toàn.
+
+## Điểm chung giữa NDT và chẩn đoán hình ảnh
+
+Cả hai gửi một thứ gì đó vào vật cần xem. Có thể là sóng âm, tia X hay ánh sáng. Rồi họ đo thứ quay về hoặc đi xuyên qua.
+
+Từ đó máy dựng thành ảnh hoặc tín hiệu. Người được đào tạo sẽ đọc và kết luận. Máy chỉ đưa số liệu, còn người mới hiểu nó nói gì.
+
+Chuyện này cũng có gốc chung. Röntgen tìm ra tia X năm 1895. Y tế dùng nó rất sớm sau đó. Chụp ảnh bức xạ (Radiographic Testing – RT) công nghiệp đi theo sau.
+
+## Siêu âm y tế và siêu âm công nghiệp
+
+Hai loại máy cùng "hét" một tiếng rất cao rồi nghe tiếng vọng. Đây là kiểu xung dội (pulse-echo). Đầu dò (transducer) vừa phát vừa nghe.
+
+Cả hai đều bôi gel. Gel đuổi không khí ra khỏi khe hở, để sóng đi vào được. Không có gel, sóng gần như dội hết ở bề mặt.
+
+Tần số cũng gần nhau, cỡ vài MHz. Siêu âm y tế còn lên tới hơn chục MHz. Siêu âm NDT dò khuyết tật thường từ 0,5 đến 10 MHz.
+
+Điểm khác là thứ bị "hét" vào. Mô mềm và thép truyền âm rất khác nhau. Nên đầu dò và cách hiện hình cũng khác.
+
+## X-quang, CT và chụp ảnh bức xạ công nghiệp
+
+X-quang giống chụp bóng đổ bằng đèn pin. Chỗ nào đặc, tia bị chặn nhiều và ảnh sáng tối khác nhau. Khác đèn pin ở chỗ tia X xuyên qua được vật mà ánh sáng thường không xuyên.
+
+Chụp cắt lớp vi tính (Computed Tomography – CT) là chụp nhiều góc rồi máy ghép lại thành các lát cắt. Hình dung như thái ổ bánh mì ra xem, nhưng ổ bánh vẫn nguyên.
+
+CT công nghiệp chụp chi tiết đúc hoặc linh kiện. Vì không chiếu lên người, nó có thể dùng năng lượng cao hơn nhiều. Bù lại, người vận hành phải đứng sau che chắn.
+
+## MRI (không có tương đương phổ biến trong NDT công nghiệp)
+
+Cộng hưởng từ (Magnetic Resonance Imaging – MRI) dùng từ trường mạnh và sóng vô tuyến. Nó nghe tín hiệu từ hạt nhân hydro trong cơ thể. Cơ thể nhiều nước nên hình mô mềm rất rõ. Máy không dùng tia X.
+
+Trong NDT công nghiệp, mình chưa thấy nó phổ biến. Phần lớn vật cần kiểm là kim loại, ít hydro. Có vài nghiên cứu dùng cộng hưởng từ hạt nhân cho đá hay polyme. Đó là chuyện chuyên biệt.
+
+## Nội soi và kiểm tra bằng mắt gián tiếp (borescope)
+
+Nội soi (endoscopy) là đưa một ống nhỏ có đèn và camera vào bên trong. Bên NDT có ống tương tự, gọi là borescope. Nó soi vào ống dẫn, buồng đốt hay bồn kín.
+
+Đó là kiểm tra bằng mắt (Visual Testing – VT) gián tiếp. Mắt người không vào được, nên camera vào thay.
+
+Cả hai đều chỉ thấy bề mặt. Cái nằm sâu dưới lớp ngoài thì không thấy.
+
+## Ảnh nhiệt hồng ngoại
+
+Camera hồng ngoại không nhìn ánh sáng. Nó nhìn nhiệt toả ra từ bề mặt. Máy tô màu nóng và lạnh thành bản đồ.
+
+Bên NDT, ảnh nhiệt (infrared thermography) giúp tìm mối nối điện bị nóng bất thường. Nó cũng giúp xem lớp cách nhiệt có chỗ hỏng không.
+
+Bên y tế, nó chỉ cho biết nhiệt độ ngoài da. Nó chỉ là thông tin bổ trợ. Cả hai đều chỉ đọc nhiệt ở bề mặt.
+
+## Khác nhau ở đâu
+
+Đây là năm điểm khác lớn nhất.
+
+- **Đối tượng:** y tế khám cơ thể sống, luôn chuyển động. NDT khám thép, mối hàn, vật đúc.
+- **An toàn cho người:** y tế lo cho người được chụp. NDT lo cho người vận hành, bằng che chắn và khoảng cách. Bài này không nói liều cụ thể.
+- **Tần số, năng lượng:** siêu âm hai bên gần nhau. Với tia X và CT, NDT có thể dùng năng lượng cao hơn vì vật không phải người.
+- **Mục tiêu:** y tế tìm dấu hiệu bất thường của cơ thể. NDT tìm nứt, rỗ khí, ăn mòn để quyết định chi tiết còn dùng được không.
+- **Tiêu chuẩn, người làm:** y tế do bác sĩ và kỹ thuật viên y tế làm. NDT do kỹ thuật viên cấp 1, 2, 3 làm, thường theo ISO 9712.
+
+</Giong>
+
+## So sánh nhanh
+
+| Kỹ thuật y tế | Tương đương NDT | Giống | Khác |
+|---|---|---|---|
+| Siêu âm | [Siêu âm (UT)](/phuong-phap/sieu-am-ut/) | Xung dội, đầu dò áp điện, chất tiếp âm, dải MHz gần nhau | Mô mềm sống so với vật liệu kỹ thuật; mục tiêu tạo ảnh so với tìm khuyết tật và đo chiều dày |
+| X-quang | [Chụp ảnh bức xạ (RT)](/phuong-phap/chup-anh-buc-xa-rt/) | Dựa trên suy giảm tia khi xuyên qua vật | Y tế cân nhắc phơi nhiễm của người bệnh; RT bảo vệ người vận hành bằng che chắn, khoảng cách |
+| CT | CT công nghiệp | Chụp nhiều hướng, tái dựng lát cắt | CT công nghiệp có thể dùng năng lượng cao hơn nhiều vì không chiếu lên người |
+| MRI | Không có tương đương phổ biến | Cùng tạo ảnh bên trong không phá huỷ | MRI nhắm vào hạt nhân hydro của mô mềm; hiếm gặp trong NDT thường quy |
+| Nội soi | [Kiểm tra bằng mắt gián tiếp (VT)](/phuong-phap/kiem-tra-bang-mat-vt/) với borescope | Ống mang camera và đèn đưa vào trong | Môi trường cơ thể so với ống, buồng đốt, bồn kín; cả hai chỉ thấy bề mặt |
+| Ảnh nhiệt hồng ngoại | Nhiệt học hồng ngoại | Đọc bức xạ nhiệt bề mặt thành bản đồ nhiệt | NDT dùng tìm điểm nóng, kiểm tra cách nhiệt; y tế chỉ cho nhiệt độ bề mặt |
+
+<p class="hop"><strong>Lưu ý:</strong> Nội dung chỉ nhằm mục đích giáo dục, không thay thế chẩn đoán hay tư vấn của bác sĩ.</p>
