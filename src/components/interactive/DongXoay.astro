@@ -1,134 +1,372 @@
 ---
-// Minh hoạ M05: dòng xoáy dưới cuộn dây, độ sâu thấm chuẩn và mặt phẳng trở kháng khi quét qua vết nứt.
+// Minh hoạ M05 (bản 2): dòng xoáy theo 3 thẻ
+// 1. Nguyên lý: hoạt hình từng bước (dòng xoay chiều, từ trường sơ cấp, dòng xoáy, từ trường thứ cấp, vết nứt).
+// 2. Mặt phẳng trở kháng: đường cong chuẩn hoá theo mô hình Förster (cuộn dây bao quanh thanh trụ), nhấc đầu dò, mật độ dòng theo độ sâu.
+// 3. Quét mẫu chuẩn: kéo đầu dò qua 3 rãnh, vẽ tín hiệu trên mặt phẳng trở kháng và dải thời gian; đầu dò tuyệt đối hoặc vi sai.
 ---
-<figure class="minh-hoa" data-dongxoay data-pagefind-ignore>
-  <h3>Thử nghiệm: dòng xoáy và mặt phẳng trở kháng</h3>
-  <p>Kéo vị trí đầu dò qua vết nứt, đổi tần số, vật liệu, độ sâu nứt và khoảng nhấc đầu dò. Quan sát các vòng dòng xoáy, đường đứt nét độ sâu thấm chuẩn δ và quỹ đạo của điểm tín hiệu.</p>
-  <canvas width="680" height="380" class="cv-dx" role="img" aria-label="Mặt cắt cuộn dây trên tấm kim loại và mặt phẳng trở kháng"></canvas>
-  <p class="mo-ta-dx" aria-live="polite"></p>
-  <label>Vị trí đầu dò: <output data-o="pos"></output>
-    <input type="range" data-i="pos" min="0" max="100" step="1" value="20" aria-valuetext="cách vết nứt 8 mm" /></label>
-  <label>Tần số: <output data-o="f"></output> kHz
-    <input type="range" data-i="f" min="0" max="3" step="1" value="1" aria-valuetext="10 kHz" /></label>
-  <label>Vật liệu: <output data-o="mat"></output>
-    <input type="range" data-i="mat" min="0" max="2" step="1" value="0" aria-valuetext="Nhôm" /></label>
-  <label>Độ sâu vết nứt: <output data-o="sau"></output> mm
-    <input type="range" data-i="sau" min="0.5" max="5" step="0.5" value="2" /></label>
-  <label>Nhấc đầu dò (lift-off): <output data-o="lo"></output> mm
-    <input type="range" data-i="lo" min="0" max="2" step="0.1" value="0" /></label>
-  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: tần số càng cao và vật liệu càng dẫn điện tốt thì dòng xoáy càng tập trung gần bề mặt; vết nứt làm điểm tín hiệu vẽ một vòng lệch khỏi gốc, còn nhấc đầu dò làm tín hiệu đi theo hướng khác.</p></noscript>
-  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Độ dẫn điện lấy gần đúng và biên độ tín hiệu là thang tương đối.</p>
+<figure class="minh-hoa dx2" data-dongxoay data-pagefind-ignore>
+  <h3>Thử nghiệm: dòng xoáy từ nguyên lý đến tín hiệu</h3>
+  <p>Ba thẻ đi từ dễ đến khó: xem dòng xoáy sinh ra thế nào, xem điểm làm việc trên mặt phẳng trở kháng thay đổi theo tần số và vật liệu, rồi tự quét đầu dò qua mẫu chuẩn có rãnh.</p>
+  <div class="the-dx" role="tablist" aria-label="Chọn phần minh hoạ">
+    <button role="tab" aria-selected="true" data-tab="0">1. Nguyên lý</button>
+    <button role="tab" aria-selected="false" data-tab="1">2. Mặt phẳng trở kháng</button>
+    <button role="tab" aria-selected="false" data-tab="2">3. Quét mẫu chuẩn</button>
+  </div>
+
+  <div class="pn" data-pn="0">
+    <canvas class="cv-dx" data-cv="0" role="img" aria-label="Hoạt hình cuộn dây, từ trường và dòng xoáy"></canvas>
+    <p class="buoc-dx" aria-live="polite"></p>
+    <div class="nut-dx">
+      <button data-b="truoc">◀ Bước trước</button>
+      <button data-b="chay" aria-pressed="true">⏸ Dừng</button>
+      <button data-b="sau">Bước sau ▶</button>
+    </div>
+  </div>
+
+  <div class="pn" data-pn="1" hidden>
+    <canvas class="cv-dx" data-cv="1" role="img" aria-label="Mặt phẳng trở kháng chuẩn hoá"></canvas>
+    <p class="mt-dx" data-mt="1" aria-live="polite"></p>
+    <label>Vật liệu: <select data-i="vl1"></select></label>
+    <label>Tần số: <output data-o="f1"></output>
+      <input type="range" data-i="f1" min="0" max="100" step="1" value="17" /></label>
+    <label>Nhấc đầu dò (lift-off): <output data-o="lo1"></output> mm
+      <input type="range" data-i="lo1" min="0" max="3" step="0.1" value="0" /></label>
+    <div class="nut-dx"><button data-b="xoa1">Xoá vết đã vẽ</button></div>
+  </div>
+
+  <div class="pn" data-pn="2" hidden>
+    <canvas class="cv-dx cv-quet" data-cv="2" role="img" aria-label="Mẫu chuẩn có ba rãnh và tín hiệu dòng xoáy"></canvas>
+    <p class="mt-dx" data-mt="2" aria-live="polite"></p>
+    <label>Vị trí đầu dò (hoặc kéo trực tiếp trên hình): <output data-o="x2"></output>
+      <input type="range" data-i="x2" min="0" max="1000" step="1" value="40" /></label>
+    <label>Vật liệu: <select data-i="vl2"></select></label>
+    <label>Tần số: <select data-i="f2"><option value="50">50 kHz</option><option value="100" selected>100 kHz</option><option value="300">300 kHz</option><option value="1000">1 MHz</option></select></label>
+    <label>Kiểu đầu dò: <select data-i="kd2"><option value="tuyet-doi">Tuyệt đối (absolute)</option><option value="vi-sai">Vi sai (differential)</option></select></label>
+    <div class="nut-dx"><button data-b="rung">Lắc đầu dò (nhấc lên rồi đặt xuống)</button><button data-b="xoa2">Xoá tín hiệu</button></div>
+  </div>
+
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: dòng xoay chiều trong cuộn dây tạo từ trường biến thiên, từ trường này sinh dòng xoáy trong kim loại; dòng xoáy tạo từ trường ngược lại. Vết nứt cản đường đi của dòng xoáy nên trở kháng cuộn dây thay đổi và hiện thành tín hiệu trên mặt phẳng trở kháng.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Thẻ 2 dùng dạng đường cong của mô hình Förster cho cuộn dây bao quanh thanh trụ; độ dẫn điện lấy gần đúng; biên độ và góc tín hiệu ở thẻ 3 là thang tương đối.</p>
 </figure>
+
 <style>
-  .cv-dx { aspect-ratio: 1 / 1.4; background: #F5F7FA; border-radius: 6px; }
-  @media (min-width: 560px) { .cv-dx { aspect-ratio: 1 / .56; } }
+  .dx2 .the-dx { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .dx2 button { font: inherit; font-size: .9rem; min-height: 44px; padding: .4rem .8rem; border: 1px solid var(--xanh); background: #fff; color: var(--xanh); border-radius: 8px; cursor: pointer; }
+  .dx2 [role=tab][aria-selected=true] { background: var(--xanh); color: #fff; }
+  .dx2 .nut-dx { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+  .dx2 select { font: inherit; min-height: 44px; margin-left: .3rem; }
+  .dx2 .cv-dx { aspect-ratio: 1 / 1; background: #F5F7FA; border-radius: 6px; touch-action: pan-y; }
+  .dx2 .cv-quet { cursor: ew-resize; }
+  .dx2 [data-cv="1"] { aspect-ratio: 1 / 1.5; }
+  .dx2 .buoc-dx { min-height: 4.5em; margin: .5rem 0 0; }
+  @media (min-width: 560px) { .dx2 .cv-dx, .dx2 [data-cv="1"] { aspect-ratio: 1 / .55; } }
 </style>
+
 <script>
-  const TS = [1, 10, 100, 500]; // kHz
-  const VL = [['Nhôm', 35], ['Đồng', 58], ['Thép không gỉ austenit', 1.4]]; // độ dẫn gần đúng, MS/m
-  const xanh = '#1E4E8C', cam = '#E8772E', chu = '#1A1F2B', nhan = '#7A3A0C', phu = '#4A5468';
+  type C = [number, number];
+  const xanh = '#1E4E8C', cam = '#E8772E', chu = '#1A1F2B', phu = '#4A5468', nau = '#7A3A0C', luoi = '#DCE2EA';
   const so = (x: number, n = 1) => x.toFixed(n).replace('.', ',');
-  const DAY = 12, RONG = 40, XC = 20, NUA = 3; // mm: bề dày vẽ, bề rộng vẽ, vị trí nứt, nửa bề rộng cuộn dây
-  const dc = [Math.cos(1.22), Math.sin(1.22)], pc = [-dc[1], dc[0]], dl = [Math.cos(-0.35), Math.sin(-0.35)];
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Độ dẫn điện gần đúng (MS/m), μr = 1
+  const VL: [string, number][] = [['Đồng', 58], ['Nhôm', 35], ['Đồng thau', 15], ['Thép không gỉ austenit', 1.4]];
+  const delta = (fHz: number, sg: number) => 1000 / Math.sqrt(Math.PI * fHz * 4e-7 * Math.PI * sg * 1e6); // mm
 
-  function khoiTao(goc: HTMLElement) {
-    const cv = goc.querySelector('canvas')!;
-    const ctx = cv.getContext('2d')!;
-    const vao = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
-    const ra = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
-    const moTa = goc.querySelector('.mo-ta-dx')!;
+  // ---- số phức và hàm Bessel J0, J1 (chuỗi luỹ thừa) ----
+  const nhan = (a: C, b: C): C => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+  const chia = (a: C, b: C): C => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };
+  function besselJ(n: 0 | 1, z: C): C {
+    const z2 = nhan(z, z), q: C = [-z2[0] / 4, -z2[1] / 4];
+    let t: C = n === 0 ? [1, 0] : [z[0] / 2, z[1] / 2], s: C = [...t] as C;
+    for (let m = 1; m < 120; m++) { t = nhan(t, q); t = [t[0] / (m * (m + n)), t[1] / (m * (m + n))]; s = [s[0] + t[0], s[1] + t[1]]; if (Math.abs(t[0]) + Math.abs(t[1]) < 1e-15 * (Math.abs(s[0]) + Math.abs(s[1]))) break; }
+    return s;
+  }
+  // μ hiệu dụng của thanh trụ (Förster): μeff = 2/(k a) · J1(k a)/J0(k a), k a = √(-j)·x, x = √2·a/δ
+  function muEff(x: number): C {
+    if (x < 1e-6) return [1, 0];
+    const kj: C = [x * Math.SQRT1_2, -x * Math.SQRT1_2];
+    return chia(nhan([2, 0], besselJ(1, kj)), nhan(kj, besselJ(0, kj)));
+  }
+  // Trở kháng chuẩn hoá: R/ωL0 = η·μi, X/ωL0 = 1 − η + η·μr ; μeff = μr − j·μi
+  const traKhang = (x: number, eta: number): C => { const m = muEff(x); return [eta * -m[1], 1 - eta + eta * m[0]]; };
 
-    function ve() {
-      const pos = +vao('pos').value, fi = +vao('f').value, mi = +vao('mat').value;
-      const sau = +vao('sau').value, lo = +vao('lo').value;
-      const f = TS[fi], [tenVL, sg] = VL[mi];
-      const xp = 6 + (pos / 100) * 28; // mm, tâm cuộn dây
-      const kc = Math.abs(xp - XC);
-      const delta = 1000 / Math.sqrt(Math.PI * f * 1e3 * 4e-7 * Math.PI * sg * 1e6); // mm, δ = 1/√(π f μ σ), μr = 1
-      const vt = kc < 0.5 ? 'đúng trên vết nứt' : `cách vết nứt ${so(kc, 0)} mm`;
-      vao('pos').setAttribute('aria-valuetext', vt); vao('f').setAttribute('aria-valuetext', f + ' kHz'); vao('mat').setAttribute('aria-valuetext', tenVL);
-      ra('pos').value = vt; ra('f').value = String(f); ra('mat').value = tenVL; ra('sau').value = so(sau); ra('lo').value = so(lo);
-
-      const dpr = window.devicePixelRatio || 1;
-      const W = cv.clientWidth || 680, doc = !matchMedia('(min-width: 560px)').matches, H = Math.round(doc ? W * 1.4 : W * 0.56);
-      cv.width = W * dpr; cv.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`;
-
-      // --- Mặt cắt (trái / trên) ---
-      const sx0 = 10, sw = doc ? W - 20 : W * 0.54, sh = doc ? H * 0.5 : H;
-      const pY = 76, pH = sh - pY - 26, sy = pH / DAY, sx = sw / RONG;
-      ctx.fillStyle = '#E4E9F0'; ctx.fillRect(sx0, pY, sw, pH);
-      ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(sx0, pY, sw, pH);
-      // vết nứt mở ra bề mặt
-      const cxp = sx0 + XC * sx, cw = Math.max(3, 0.3 * sx);
-      ctx.fillStyle = cam; ctx.fillRect(cxp - cw / 2, pY, cw, sau * sy);
-      // vòng dòng xoáy: mật độ giảm theo e^(-z/δ)
-      let bi = 0;
-      for (let k = 0; k < 8; k++) {
-        const z = 0.15 + 1.5 * k, rx = (2.4 + 0.45 * k) * sx, ry = Math.max(3, 0.4 * sy);
-        const cat = kc < (2.4 + 0.45 * k) && z < sau;
-        if (cat) bi++;
-        const a = Math.max(0.07, Math.exp(-z / delta)) * (1 - 0.12 * lo);
-        ctx.strokeStyle = cat ? `rgba(122,58,12,${Math.max(a, 0.35)})` : `rgba(30,78,140,${a})`;
-        ctx.lineWidth = 1 + 2.2 * a; ctx.setLineDash(cat ? [4, 4] : []);
-        ctx.beginPath(); ctx.ellipse(sx0 + xp * sx, pY + z * sy, cat ? rx * 0.6 : rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
-      }
-      ctx.setLineDash([]); ctx.lineWidth = 1;
-      // đường độ sâu thấm chuẩn δ
-      const zd = Math.min(delta, DAY - 0.2);
-      ctx.strokeStyle = chu; ctx.setLineDash([6, 4]); ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(sx0, pY + zd * sy); ctx.lineTo(sx0 + sw, pY + zd * sy); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = chu; ctx.textAlign = 'left';
-      const nd = `δ ≈ ${so(delta, delta < 1 ? 2 : 1)} mm` + (delta > DAY - 0.2 ? ' (sâu hơn vùng vẽ)' : '');
-      ctx.fillText(nd, sx0 + 6, Math.min(pY + zd * sy + 16, pY + pH - 6));
-      // cuộn dây
-      const cl = Math.max(0, lo) * Math.min(sy, 10), cx = sx0 + xp * sx, cwid = 2 * NUA * sx;
-      ctx.fillStyle = xanh; ctx.fillRect(cx - cwid / 2, pY - cl - 14, cwid, 14);
-      ctx.fillStyle = chu; ctx.textAlign = 'center';
-      ctx.fillText('Cuộn dây', Math.min(Math.max(cx, sx0 + 34), sx0 + sw - 34), pY - cl - 20);
-      ctx.fillStyle = nhan; ctx.textAlign = 'left';
-      ctx.fillText(`Vết nứt sâu ${so(sau)} mm`, Math.min(cxp + 8, sx0 + sw - 120), pY + pH + 18);
-      ctx.fillStyle = chu; ctx.fillText(`${tenVL} · ${f} kHz`, sx0 + 2, 16);
-
-      // --- Mặt phẳng trở kháng (phải / dưới) ---
-      const ix = doc ? 10 : sw + 24, iy = doc ? sh + 6 : 0, iw = W - ix - 10, ih = (doc ? H : sh) - iy;
-      ctx.fillStyle = '#fff'; ctx.fillRect(ix, iy + 24, iw, ih - 30); ctx.strokeStyle = '#C5CEDB'; ctx.strokeRect(ix, iy + 24, iw, ih - 30);
-      const ox = ix + iw / 2, oy = iy + 24 + (ih - 30) / 2, R = Math.min(iw, ih - 30) / 2 - 22;
-      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('Mặt phẳng trở kháng', ix + 2, iy + 16);
-      ctx.strokeStyle = phu; ctx.beginPath(); ctx.moveTo(ix + 4, oy); ctx.lineTo(ix + iw - 4, oy); ctx.moveTo(ox, iy + 28); ctx.lineTo(ox, iy + ih - 6); ctx.stroke();
-      ctx.fillStyle = chu; ctx.textAlign = 'right'; ctx.fillText('Điện trở', ix + iw - 6, oy - 6);
-      ctx.textAlign = 'left'; ctx.fillText('Cảm kháng', ox + 6, iy + 42);
-      const A = 0.9 * (1 - Math.exp(-sau / delta)), L = 0.35 * lo;
-      const P = (x: number) => {
-        const u = (x - XC) / 2.5, s = Math.exp(-u * u), t = 1.4 * u * s;
-        return [ox + R * (A * (s * dc[0] + t * pc[0]) + L * dl[0]), oy - R * (A * (s * dc[1] + t * pc[1]) + L * dl[1])];
-      };
-      ctx.strokeStyle = xanh; ctx.lineWidth = 2; ctx.beginPath();
-      for (let x = 4; x <= 36; x += 0.25) { const [a, b] = P(x); x === 4 ? ctx.moveTo(a, b) : ctx.lineTo(a, b); }
-      ctx.stroke();
-      // hướng nhấc đầu dò
-      ctx.strokeStyle = nhan; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]);
-      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + R * 0.75 * dl[0], oy - R * 0.75 * dl[1]); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = nhan; ctx.textAlign = 'right';
-      ctx.fillText('Hướng nhấc đầu dò', ox + R * 0.78 * dl[0] - 2, oy - R * 0.78 * dl[1] + 16);
-      ctx.fillStyle = chu; ctx.beginPath(); ctx.arc(ox, oy, 3.5, 0, 7); ctx.fill();
-      const [px, py] = P(xp);
-      ctx.fillStyle = cam; ctx.strokeStyle = chu; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(px, py, 6, 0, 7); ctx.fill(); ctx.stroke();
-
-      const txt = `Tần số ${f} kHz, ${tenVL.toLowerCase()}: độ sâu thấm chuẩn δ khoảng ${so(delta, delta < 1 ? 2 : 1)} mm. ` +
-        (bi > 0 ? 'Cuộn dây đang ở trên vết nứt: các vòng dòng xoáy gần mặt bị cắt hoặc đi vòng, điểm tín hiệu lệch khỏi gốc. ' : 'Cuộn dây ở xa vết nứt: dòng xoáy không bị cản, điểm tín hiệu gần gốc. ') +
-        `Vết nứt sâu ${so(sau)} mm cho tín hiệu ${A < 0.3 ? 'yếu' : A < 0.6 ? 'vừa' : 'mạnh'} so với δ. ` +
-        (lo > 0 ? `Nhấc đầu dò ${so(lo)} mm làm điểm tín hiệu dịch theo hướng riêng, khác hướng tín hiệu nứt.` : 'Không nhấc đầu dò.');
-      moTa.textContent = txt; cv.setAttribute('aria-label', 'Mặt cắt và mặt phẳng trở kháng. ' + txt);
-    }
-    goc.querySelectorAll('input').forEach((i) => i.addEventListener('input', ve));
-    window.addEventListener('resize', ve);
-    ve();
+  function khung(cv: HTMLCanvasElement) {
+    const ctx = cv.getContext('2d')!, dpr = window.devicePixelRatio || 1;
+    const W = cv.clientWidth || 680, H = cv.clientHeight || Math.round(W * 0.55);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`; ctx.lineCap = 'round';
+    return { ctx, W, H, doc: W < 560 };
+  }
+  function muiTen(ctx: CanvasRenderingContext2D, x: number, y: number, goc: number, k = 7) {
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - k * Math.cos(goc - 0.45), y - k * Math.sin(goc - 0.45));
+    ctx.lineTo(x - k * Math.cos(goc + 0.45), y - k * Math.sin(goc + 0.45)); ctx.closePath(); ctx.fill();
   }
 
-  const io = new IntersectionObserver((ds) => ds.forEach((d) => {
-    if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); }
-  }), { rootMargin: '200px' });
+  // ================= THẺ 1: NGUYÊN LÝ =================
+  const BUOC = [
+    'Bước 1. Đầu dò dòng xoáy có một cuộn dây dẫn điện bên trong. Ở đây cuộn dây được vẽ theo mặt cắt, đặt ngay trên một tấm kim loại dẫn điện.',
+    'Bước 2. Máy cho dòng điện xoay chiều chạy qua cuộn dây ở tần số do kỹ thuật viên chọn. Dấu ⊙ là dòng đi ra phía người xem, ⊗ là dòng đi vào; chiều đảo liên tục theo đồng hồ pha ở góc trên.',
+    'Bước 3. Dòng xoay chiều tạo từ trường sơ cấp (màu xanh) quanh cuộn dây. Từ trường này lớn lên, nhỏ đi rồi đổi chiều theo cùng nhịp với dòng điện.',
+    'Bước 4. Từ trường biến thiên đi vào kim loại và cảm ứng ra các vòng dòng xoáy (màu cam). Dòng xoáy mạnh nhất sát bề mặt và yếu dần theo độ sâu; chiều của chúng ngược với dòng trong cuộn dây.',
+    'Bước 5. Dòng xoáy sinh từ trường thứ cấp (màu cam, nét đứt) chống lại từ trường sơ cấp. Máy đo sự thay đổi trở kháng của cuộn dây do tác động ngược này. Quá trình lặp lại hàng nghìn đến hàng triệu lần mỗi giây tuỳ tần số.',
+    'Bước 6. Khi có vết nứt, dòng xoáy không chạy xuyên qua khe nứt được mà phải vòng qua đáy hoặc hai đầu vết nứt. Từ trường thứ cấp yếu đi và lệch, trở kháng cuộn dây đổi: đó là tín hiệu báo khuyết tật.',
+  ];
+  function the1(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="0"]')!, chu1 = goc.querySelector('.buoc-dx')!;
+    const bChay = goc.querySelector<HTMLButtonElement>('[data-b="chay"]')!;
+    let buoc = 0, chay = !giam, t0 = performance.now(), pha = Math.PI / 2, idRaf = 0;
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv);
+      const i = Math.sin(pha); // dòng trong cuộn dây (chuẩn hoá)
+      const cx = doc ? W / 2 : W * 0.36, beMat = H * (doc ? 0.46 : 0.5), sc = Math.min(W * (doc ? 0.9 : 0.62), H * 1.4) / 300;
+      const rong = 90 * sc, cao = 46 * sc, dayT = H - beMat - 18;
+      // tấm kim loại
+      ctx.fillStyle = '#C9D2DE'; ctx.fillRect(10, beMat, W * (doc ? 1 : 0.72) - 20, dayT);
+      ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(10, beMat, W * (doc ? 1 : 0.72) - 20, dayT);
+      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('Tấm kim loại dẫn điện (mặt cắt)', 16, beMat + dayT - 8);
+      const nut = buoc >= 5, xNut = cx + rong * 0.18, sauNut = dayT * 0.42;
+      if (nut) { ctx.fillStyle = '#fff'; ctx.fillRect(xNut - 3, beMat, 6, sauNut); ctx.strokeStyle = nau; ctx.strokeRect(xNut - 3, beMat, 6, sauNut);
+        ctx.fillStyle = nau; ctx.fillText('Vết nứt', xNut + 8, beMat + sauNut + 14); }
+      // từ trường sơ cấp
+      if (buoc >= 2) {
+        const a = Math.abs(i);
+        for (let k = 1; k <= 4; k++) {
+          const rx = rong * (0.35 + 0.22 * k), ry = Math.min(beMat - 34, cao * (0.8 + 0.55 * k)) * (0.35 + 0.65 * a);
+          ctx.strokeStyle = `rgba(30,78,140,${0.15 + 0.6 * a})`; ctx.lineWidth = 1.6;
+          ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, beMat + (buoc >= 3 ? dayT * 0.35 : 0)); ctx.clip();
+          ctx.beginPath(); ctx.ellipse(cx, beMat - cao / 2, rx, ry, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+          ctx.fillStyle = `rgba(30,78,140,${0.2 + 0.7 * a})`;
+          muiTen(ctx, cx - rx, beMat - cao / 2 - 4, i >= 0 ? Math.PI / 2 : -Math.PI / 2);
+          muiTen(ctx, cx + rx, beMat - cao / 2 + 4, i >= 0 ? -Math.PI / 2 : Math.PI / 2);
+        }
+        ctx.fillStyle = xanh; ctx.textAlign = 'left'; ctx.fillText('Từ trường sơ cấp (xanh)', 16, 22);
+      }
+      // dòng xoáy trong tấm (mặt cắt: ⊙ ⊗ ngược chiều cuộn dây), độ lớn giảm theo độ sâu
+      if (buoc >= 3) {
+        const ie = -Math.cos(pha); // trễ pha 90° so với dòng cuộn dây (cảm ứng theo dΦ/dt), đổi dấu theo Lenz
+        for (let lop = 0; lop < 4; lop++) {
+          const z = beMat + 8 + lop * dayT * 0.13, mdo = Math.exp(-lop * 0.7) * Math.abs(ie);
+          for (const s of [-1, 1]) {
+            for (const r of [0.45, 0.8]) {
+              const x = cx + s * rong * r;
+              const bi = nut && s > 0 && r > 0.3 && z < beMat + sauNut; // bị vết nứt cắt
+              const x2 = bi ? xNut + (x > xNut ? 1 : -1) * 0 : x;
+              if (bi && r < 0.5) continue;
+              const ban = 3 + 5 * mdo;
+              ctx.strokeStyle = cam; ctx.fillStyle = `rgba(232,119,46,${0.15 + 0.8 * mdo})`; ctx.lineWidth = 1.5;
+              ctx.beginPath(); ctx.arc(x2, z, ban, 0, 7); ctx.fill(); ctx.stroke();
+              const raNgoai = s * ie > 0; ctx.fillStyle = chu;
+              if (mdo > 0.12) { if (raNgoai) { ctx.beginPath(); ctx.arc(x2, z, 1.6, 0, 7); ctx.fill(); } else { ctx.strokeStyle = chu; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x2 - ban * 0.6, z - ban * 0.6); ctx.lineTo(x2 + ban * 0.6, z + ban * 0.6); ctx.moveTo(x2 + ban * 0.6, z - ban * 0.6); ctx.lineTo(x2 - ban * 0.6, z + ban * 0.6); ctx.stroke(); } }
+            }
+          }
+        }
+        if (nut) { // đường dòng phải vòng xuống dưới đáy vết nứt
+          ctx.strokeStyle = cam; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.lineDashOffset = -pha * 8;
+          ctx.beginPath(); ctx.moveTo(xNut - 22, beMat + 10); ctx.quadraticCurveTo(xNut, beMat + sauNut + 26, xNut + 22, beMat + 10); ctx.stroke(); ctx.setLineDash([]);
+        }
+        ctx.fillStyle = nau; ctx.textAlign = 'left'; ctx.fillText('Dòng xoáy: mạnh ở mặt, yếu dần khi xuống sâu', 16, beMat + 18 + dayT * 0.55);
+      }
+      // từ trường thứ cấp
+      if (buoc >= 4) {
+        const ie = Math.abs(Math.cos(pha)) * (nut ? 0.6 : 1);
+        ctx.strokeStyle = `rgba(232,119,46,${0.2 + 0.7 * ie})`; ctx.lineWidth = 1.6; ctx.setLineDash([6, 5]);
+        for (let k = 1; k <= 2; k++) { ctx.beginPath(); ctx.ellipse(cx + (nut ? 8 : 0), beMat + 6, rong * (0.45 + 0.25 * k), Math.min(beMat - 40, cao * (0.7 + 0.5 * k)) * (0.4 + 0.6 * ie), 0, Math.PI, 2 * Math.PI); ctx.stroke(); }
+        ctx.setLineDash([]); ctx.fillStyle = nau; ctx.textAlign = 'left'; ctx.fillText('Từ trường thứ cấp (cam, nét đứt, ngược chiều)', 16, 40);
+      }
+      // cuộn dây (mặt cắt các vòng dây)
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = xanh; ctx.lineWidth = 2;
+      ctx.fillRect(cx - rong / 2 - 14, beMat - cao - 6, rong + 28, cao + 2); ctx.strokeRect(cx - rong / 2 - 14, beMat - cao - 6, rong + 28, cao + 2);
+      for (const s of [-1, 1]) for (let h = 0; h < 3; h++) {
+        const x = cx + s * rong / 2, y = beMat - cao + 6 + h * (cao - 14) / 2, ban = 6;
+        ctx.fillStyle = buoc >= 1 ? `rgba(30,78,140,${0.2 + 0.7 * Math.abs(i)})` : '#E4E9F0'; ctx.beginPath(); ctx.arc(x, y, ban, 0, 7); ctx.fill(); ctx.strokeStyle = xanh; ctx.stroke();
+        if (buoc >= 1 && Math.abs(i) > 0.12) { const ra = s * i < 0; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
+          if (ra) { ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 7); ctx.fill(); } else { ctx.beginPath(); ctx.moveTo(x - 3.5, y - 3.5); ctx.lineTo(x + 3.5, y + 3.5); ctx.moveTo(x + 3.5, y - 3.5); ctx.lineTo(x - 3.5, y + 3.5); ctx.stroke(); } ctx.lineWidth = 2; }
+      }
+      ctx.fillStyle = chu; ctx.textAlign = 'center'; ctx.fillText('Cuộn dây đầu dò', cx, beMat - cao - 14);
+      // đồng hồ pha + sóng dòng điện
+      if (buoc >= 1) {
+        const ox = doc ? W - 70 : W - 120, oy = 46, r = 26;
+        ctx.strokeStyle = luoi; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(ox, oy, r, 0, 7); ctx.stroke();
+        ctx.strokeStyle = xanh; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + r * Math.cos(pha), oy - r * Math.sin(pha)); ctx.stroke();
+        ctx.fillStyle = chu; ctx.textAlign = 'center'; ctx.fillText('Pha dòng điện', ox, oy + r + 16);
+        if (!doc) { ctx.strokeStyle = xanh; ctx.beginPath(); for (let k = 0; k <= 60; k++) { const x = W - 230 + k, y = 46 - 18 * Math.sin(pha - (60 - k) * 0.1); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
+      }
+      if (!doc && buoc >= 3) { // nhìn từ trên xuống: vòng dòng xoáy
+        const ox = W * 0.86, oy = H * 0.66, r = Math.min(W * 0.11, H * 0.22);
+        ctx.fillStyle = '#C9D2DE'; ctx.fillRect(ox - r * 1.4, oy - r * 1.4, r * 2.8, r * 2.8);
+        ctx.fillStyle = chu; ctx.textAlign = 'center'; ctx.fillText('Nhìn từ trên xuống', ox, oy - r * 1.4 - 8);
+        const ie = -Math.cos(pha);
+        ctx.strokeStyle = cam; ctx.lineWidth = 2;
+        for (const rr of [0.5, 0.8, 1.1]) { ctx.setLineDash([8, 6]); ctx.lineDashOffset = (ie > 0 ? -1 : 1) * performance.now() / 40 * Math.abs(ie);
+          ctx.globalAlpha = 0.3 + 0.7 * Math.abs(ie); ctx.beginPath();
+          if (nut && rr > 0.6) { ctx.ellipse(ox - r * 0.15, oy, r * rr * 0.75, r * rr, 0, 0, 7); } else ctx.arc(ox, oy, r * rr, 0, 7);
+          ctx.stroke(); }
+        ctx.setLineDash([]); ctx.globalAlpha = 1;
+        if (nut) { ctx.strokeStyle = nau; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ox + r * 0.62, oy - r * 1.2); ctx.lineTo(ox + r * 0.62, oy + r * 1.2); ctx.stroke(); }
+      }
+      chu1.textContent = BUOC[buoc];
+      cv.setAttribute('aria-label', BUOC[buoc]);
+    }
+    function vong(t: number) { if (chay) { pha = Math.PI / 2 + (t - t0) / 700; ve(); idRaf = requestAnimationFrame(vong); } }
+    function batTat(b: boolean) { chay = b; bChay.textContent = b ? '⏸ Dừng' : '▶ Chạy'; bChay.setAttribute('aria-pressed', String(b)); cancelAnimationFrame(idRaf); if (b) { t0 = performance.now() - (pha - Math.PI / 2) * 700; idRaf = requestAnimationFrame(vong); } else ve(); }
+    goc.querySelector('[data-b="truoc"]')!.addEventListener('click', () => { buoc = Math.max(0, buoc - 1); ve(); });
+    goc.querySelector('[data-b="sau"]')!.addEventListener('click', () => { buoc = Math.min(BUOC.length - 1, buoc + 1); ve(); });
+    bChay.addEventListener('click', () => batTat(!chay));
+    batTat(chay);
+    return { ve, dung: () => { cancelAnimationFrame(idRaf); }, tiep: () => { if (chay) batTat(true); else ve(); } };
+  }
+
+  // ================= THẺ 2: MẶT PHẲNG TRỞ KHÁNG =================
+  const BAN_KINH = 10; // mm, bán kính thanh trụ trong mô hình
+  function the2(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="1"]')!, mt = goc.querySelector('[data-mt="1"]')!;
+    const sl = goc.querySelector<HTMLSelectElement>('[data-i="vl1"]')!, fI = goc.querySelector<HTMLInputElement>('[data-i="f1"]')!, loI = goc.querySelector<HTMLInputElement>('[data-i="lo1"]')!;
+    VL.forEach(([t, s], k) => sl.add(new Option(`${t} (≈ ${so(s, s < 10 ? 1 : 0)} MS/m)`, String(k))));
+    sl.value = '1';
+    const vet: { p: C; mau: string }[] = [];
+    const fHz = () => 10 ** (2 + 4 * (+fI.value / 100)); // 100 Hz → 1 MHz
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv);
+      const [ten, sg] = VL[+sl.value], f = fHz(), lo = +loI.value, d = delta(f, sg);
+      const x = Math.SQRT2 * BAN_KINH / d, eta = (BAN_KINH / (BAN_KINH + lo)) ** 2 * 0.95;
+      const p = traKhang(x, eta);
+      goc.querySelector<HTMLOutputElement>('[data-o="f1"]')!.value = f >= 1000 ? `${so(f / 1000, f < 1e4 ? 1 : 0)} kHz` : `${so(f, 0)} Hz`;
+      goc.querySelector<HTMLOutputElement>('[data-o="lo1"]')!.value = so(lo);
+      // khung đồ thị trở kháng
+      const gx = 46, gw = doc ? W - 60 : W * 0.6 - 50, gy = 24, gh = doc ? H * 0.58 : H - 70;
+      const sx = gw / 0.6, sy = gh / 1.05, P = (q: C): C => [gx + q[0] * sx, gy + gh - q[1] * sy];
+      ctx.strokeStyle = luoi; ctx.lineWidth = 1;
+      for (let k = 0; k <= 6; k++) { ctx.beginPath(); ctx.moveTo(gx + k * 0.1 * sx, gy); ctx.lineTo(gx + k * 0.1 * sx, gy + gh); ctx.stroke(); }
+      for (let k = 0; k <= 10; k++) { ctx.beginPath(); ctx.moveTo(gx, gy + gh - k * 0.1 * sy); ctx.lineTo(gx + gw, gy + gh - k * 0.1 * sy); ctx.stroke(); }
+      ctx.strokeStyle = phu; ctx.strokeRect(gx, gy, gw, gh);
+      ctx.fillStyle = chu; ctx.textAlign = 'center'; ctx.fillText('Điện trở chuẩn hoá R/ωL₀', gx + gw / 2, gy + gh + 30);
+      ctx.save(); ctx.translate(14, gy + gh / 2); ctx.rotate(-Math.PI / 2); ctx.fillText('Cảm kháng chuẩn hoá ωL/ωL₀', 0, 0); ctx.restore();
+      ctx.textAlign = 'right'; ctx.fillStyle = phu;
+      for (const v of [0, 0.5, 1]) ctx.fillText(so(v, 1), gx - 4, gy + gh - v * sy + 4);
+      ctx.textAlign = 'center'; for (const v of [0, 0.2, 0.4, 0.6]) ctx.fillText(so(v, 1), gx + v * sx, gy + gh + 14);
+      // họ đường cong theo tần số với nhiều mức nhấc đầu dò
+      for (const l of [0, 1, 2, 3]) {
+        const e = (BAN_KINH / (BAN_KINH + l)) ** 2 * 0.95; ctx.strokeStyle = l === 0 ? xanh : 'rgba(30,78,140,.3)'; ctx.lineWidth = l === 0 ? 2 : 1;
+        ctx.beginPath(); for (let k = 0; k <= 160; k++) { const xx = 10 ** (-1 + k / 40); const [a, b] = P(traKhang(xx, e)); k ? ctx.lineTo(a, b) : ctx.moveTo(a, b); } ctx.stroke();
+      }
+      // các điểm vật liệu ở cùng tần số (đường dẫn điện)
+      ctx.fillStyle = chu; ctx.textAlign = 'left';
+      VL.forEach(([t, s]) => { const q = P(traKhang(Math.SQRT2 * BAN_KINH / delta(f, s), 0.95)); ctx.fillStyle = phu; ctx.beginPath(); ctx.arc(q[0], q[1], 3, 0, 7); ctx.fill(); if (!doc) ctx.fillText(t, q[0] + 6, q[1] + 4); });
+      // đường nhấc đầu dò: từ điểm làm việc về điểm (0;1)
+      const p0 = P(traKhang(x, 0.95)), pa = P([0, 1]);
+      ctx.strokeStyle = nau; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(pa[0], pa[1]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = nau; ctx.textAlign = 'left'; ctx.fillText('Cuộn dây trong không khí', pa[0] + 6, pa[1] - 8);
+      // vết đã vẽ + điểm hiện tại
+      const q = P(p); const kq = vet[vet.length - 1];
+      if (!kq || Math.hypot(kq.p[0] - p[0], kq.p[1] - p[1]) > 0.004) { vet.push({ p, mau: VL[+sl.value][0] }); if (vet.length > 400) vet.shift(); }
+      ctx.fillStyle = 'rgba(232,119,46,.35)'; vet.forEach((v) => { const r = P(v.p); ctx.beginPath(); ctx.arc(r[0], r[1], 2.5, 0, 7); ctx.fill(); });
+      ctx.fillStyle = cam; ctx.strokeStyle = chu; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(q[0], q[1], 7, 0, 7); ctx.fill(); ctx.stroke();
+      // ghi chú tần số trên đường cong
+      ctx.fillStyle = phu; ctx.textAlign = 'left';
+      const nhanTS = (xx: number, txt: string) => { const r = P(traKhang(xx, 0.95)); ctx.fillText(txt, r[0] + 6, r[1]); };
+      nhanTS(1.6, '← tần số × độ dẫn điện thấp'); nhanTS(60, '← cao');
+      // đồ thị mật độ dòng theo độ sâu
+      const bx = doc ? 46 : W * 0.66, bw = doc ? W - 60 : W * 0.32, by = doc ? gy + gh + 48 : 40, bh = doc ? H - by - 26 : H * 0.62;
+      ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(bx, by, bw, bh);
+      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('Mật độ dòng xoáy theo độ sâu', bx, by - 8);
+      const zMax = Math.max(4 * d, 0.05), sz = bh / zMax;
+      ctx.fillStyle = 'rgba(232,119,46,.25)'; ctx.strokeStyle = cam; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(bx, by);
+      for (let k = 0; k <= 60; k++) { const z = zMax * k / 60; ctx.lineTo(bx + bw * Math.exp(-z / d), by + z * sz); } ctx.lineTo(bx, by + bh); ctx.closePath(); ctx.fill(); ctx.stroke();
+      for (const [m, t] of [[1, 'δ: còn 37 %'], [3, '3δ: còn 5 %']] as [number, string][]) { const y = by + m * d * sz; ctx.strokeStyle = chu; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(bx, y); ctx.lineTo(bx + bw, y); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = chu; ctx.fillText(`${t} (${so(m * d, m * d < 1 ? 2 : 1)} mm)`, bx + 6, y - 4); }
+      ctx.fillStyle = phu; ctx.fillText('mặt', bx - 30, by + 10); ctx.fillText('sâu', bx - 30, by + bh);
+      const txt = `${ten}, tần số ${goc.querySelector<HTMLOutputElement>('[data-o="f1"]')!.value}: độ sâu thấm chuẩn δ ≈ ${so(d, d < 1 ? 2 : 1)} mm. ` +
+        (x < 1.5 ? 'Tần số hoặc độ dẫn điện thấp nên điểm làm việc gần đỉnh đường cong, kim loại tác động ít. ' : x > 15 ? 'Tần số hoặc độ dẫn điện cao nên dòng xoáy dồn sát bề mặt, điểm làm việc đi xuống phía dưới đường cong. ' : 'Điểm làm việc ở đoạn giữa đường cong, nhạy với thay đổi độ dẫn điện. ') +
+        (lo > 0 ? `Nhấc đầu dò ${so(lo)} mm kéo điểm làm việc về phía điểm "không có kim loại".` : '');
+      mt.textContent = txt; cv.setAttribute('aria-label', 'Mặt phẳng trở kháng. ' + txt);
+    }
+    [sl, fI, loI].forEach((e) => e.addEventListener('input', ve));
+    goc.querySelector('[data-b="xoa1"]')!.addEventListener('click', () => { vet.length = 0; ve(); });
+    return { ve };
+  }
+
+  // ================= THẺ 3: QUÉT MẪU CHUẨN =================
+  const RANH = [0.2, 0.5, 1.0]; // mm, độ sâu rãnh ví dụ
+  const XR = [0.25, 0.5, 0.75]; // vị trí rãnh trên mẫu (tỉ lệ)
+  function the3(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="2"]')!, mt = goc.querySelector('[data-mt="2"]')!;
+    const xI = goc.querySelector<HTMLInputElement>('[data-i="x2"]')!, sl = goc.querySelector<HTMLSelectElement>('[data-i="vl2"]')!;
+    const fS = goc.querySelector<HTMLSelectElement>('[data-i="f2"]')!, kd = goc.querySelector<HTMLSelectElement>('[data-i="kd2"]')!;
+    VL.forEach(([t], k) => sl.add(new Option(t, String(k)))); sl.value = '1';
+    let vet: C[] = [], dai: number[] = [], nhac = 0, idNhac = 0;
+    const tinHieu = (u: number): C => { // u: vị trí 0..1
+      const [, sg] = VL[+sl.value], d = delta(+fS.value * 1000, sg), rong = 0.035;
+      let re = 0, im = 0;
+      const mot = (v: number) => { let a = 0, b = 0;
+        RANH.forEach((h, k) => { const g = Math.exp(-(((v - XR[k]) / rong) ** 2)), bien = 1 - Math.exp(-h / d), th = (25 + 40 * Math.min(h / d, 3)) * Math.PI / 180;
+          a += g * bien * Math.cos(th); b += g * bien * Math.sin(th); }); return [a, b] as C; };
+      if (kd.value === 'vi-sai') { const p1 = mot(u - rong * 0.7), p2 = mot(u + rong * 0.7); re = p1[0] - p2[0]; im = p1[1] - p2[1]; } else { [re, im] = mot(u); }
+      return [re - nhac * 1.1, im]; // nhấc đầu dò: dọc trục ngang (đã xoay pha cho đường nhấc nằm ngang)
+    };
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv);
+      const u = +xI.value / 1000, [ten, sg] = VL[+sl.value], f = +fS.value, d = delta(f * 1000, sg);
+      // mẫu chuẩn
+      const mx = 16, mw = W - 32, my = doc ? 70 : 70, mh = doc ? 34 : 40;
+      ctx.fillStyle = '#C9D2DE'; ctx.fillRect(mx, my, mw, mh); ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(mx, my, mw, mh);
+      RANH.forEach((h, k) => { const x = mx + XR[k] * mw, hh = Math.max(6, h * mh * 0.75); ctx.fillStyle = '#fff'; ctx.fillRect(x - 2, my, 4, hh); ctx.fillStyle = chu; ctx.textAlign = 'center'; ctx.fillText(doc ? `${so(h)} mm` : `rãnh ${so(h)} mm`, x, my + mh + 16); });
+      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText(`Mẫu chuẩn ${ten.toLowerCase()} · ${f >= 1000 ? '1 MHz' : f + ' kHz'} · δ ≈ ${so(d, d < 1 ? 2 : 1)} mm`, mx, 18);
+      // đầu dò
+      const px = mx + u * mw, nh = nhac * 14;
+      ctx.fillStyle = xanh; ctx.fillRect(px - 9, my - 34 - nh, 18, 30); ctx.fillRect(px - 3, my - 50 - nh, 6, 16);
+      if (kd.value === 'vi-sai') { ctx.fillStyle = '#fff'; ctx.fillRect(px - 7, my - 12 - nh, 5, 6); ctx.fillRect(px + 2, my - 12 - nh, 5, 6); }
+      ctx.fillStyle = cam; ctx.beginPath(); ctx.moveTo(px, my - 2 - nh); ctx.lineTo(px - 5, my - 8 - nh); ctx.lineTo(px + 5, my - 8 - nh); ctx.fill();
+      // mặt phẳng trở kháng (màn hình máy)
+      const sy0 = my + mh + 30, sh = H - sy0 - 10, sw = doc ? W - 32 : Math.min(sh, W * 0.42), sx0 = 16;
+      ctx.fillStyle = '#0F2740'; ctx.fillRect(sx0, sy0, sw, sh);
+      ctx.strokeStyle = 'rgba(255,255,255,.12)'; for (let k = 1; k < 8; k++) { ctx.beginPath(); ctx.moveTo(sx0 + k * sw / 8, sy0); ctx.lineTo(sx0 + k * sw / 8, sy0 + sh); ctx.moveTo(sx0, sy0 + k * sh / 8); ctx.lineTo(sx0 + sw, sy0 + k * sh / 8); ctx.stroke(); }
+      const ox = sx0 + sw / 2, oy = sy0 + sh / 2, k2 = Math.min(sw, sh) * 0.42;
+      ctx.strokeStyle = '#FFCD00'; ctx.lineWidth = 2; ctx.beginPath(); vet.forEach((p, k) => { const a = ox + p[0] * k2, b = oy - p[1] * k2; k ? ctx.lineTo(a, b) : ctx.moveTo(a, b); }); ctx.stroke();
+      const s = tinHieu(u); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ox + s[0] * k2, oy - s[1] * k2, 4, 0, 7); ctx.fill();
+      ctx.fillStyle = '#C9D6E8'; ctx.textAlign = 'left'; ctx.fillText('Màn hình mặt phẳng trở kháng', sx0 + 6, sy0 + 16);
+      ctx.fillText('← nhấc đầu dò', sx0 + 6, oy - 6);
+      // dải thời gian (thành phần dọc)
+      if (!doc) {
+        const tx = sx0 + sw + 16, tw = W - tx - 16; ctx.fillStyle = '#0F2740'; ctx.fillRect(tx, sy0, tw, sh);
+        ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.moveTo(tx, sy0 + sh / 2); ctx.lineTo(tx + tw, sy0 + sh / 2); ctx.stroke();
+        ctx.strokeStyle = '#7FD1FF'; ctx.lineWidth = 2; ctx.beginPath();
+        for (let k = 0; k <= 200; k++) { const v = tinHieu(k / 200)[1] + 0; const a = tx + k / 200 * tw, b = sy0 + sh / 2 - v * sh * 0.4; k ? ctx.lineTo(a, b) : ctx.moveTo(a, b); } ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.fillRect(tx + u * tw - 1, sy0, 2, sh);
+        ctx.fillStyle = '#C9D6E8'; ctx.fillText('Thành phần dọc theo vị trí quét', tx + 6, sy0 + 16);
+      }
+      goc.querySelector<HTMLOutputElement>('[data-o="x2"]')!.value = `${so(u * 100, 0)} mm`;
+      const gan = RANH.map((h, k) => [Math.abs(u - XR[k]), h] as [number, number]).sort((a, b) => a[0] - b[0])[0];
+      const txt = (gan[0] < 0.05 ? `Đầu dò đang qua rãnh ${so(gan[1])} mm: tín hiệu bật ra khỏi điểm cân bằng. ` : 'Đầu dò trên vùng lành: điểm tín hiệu nằm ở tâm màn hình. ') +
+        `Với δ ≈ ${so(d, d < 1 ? 2 : 1)} mm, rãnh sâu hơn cho tín hiệu lớn hơn và nghiêng góc lớn hơn so với đường nhấc đầu dò nằm ngang; đây là cách phân biệt vết nứt với dao động của đầu dò. ` +
+        (kd.value === 'vi-sai' ? 'Đầu dò vi sai có hai cuộn dây so với nhau nên mỗi rãnh vẽ ra hình số 8, còn thay đổi chậm đều thì gần như bị triệt tiêu.' : '');
+      mt.textContent = txt; cv.setAttribute('aria-label', 'Quét mẫu chuẩn. ' + txt);
+    }
+    const ghi = () => { vet.push(tinHieu(+xI.value / 1000)); if (vet.length > 1500) vet.shift(); ve(); };
+    xI.addEventListener('input', ghi);
+    [sl, fS, kd].forEach((e) => e.addEventListener('input', () => { vet = []; ve(); }));
+    goc.querySelector('[data-b="xoa2"]')!.addEventListener('click', () => { vet = []; ve(); });
+    goc.querySelector('[data-b="rung"]')!.addEventListener('click', () => {
+      cancelAnimationFrame(idNhac); const t0 = performance.now();
+      const b = (t: number) => { const k = (t - t0) / 900; nhac = k < 1 ? Math.sin(Math.PI * k) * 0.6 : 0; vet.push(tinHieu(+xI.value / 1000)); ve(); if (k < 1) idNhac = requestAnimationFrame(b); };
+      if (giam) { nhac = 0.6; vet.push(tinHieu(+xI.value / 1000)); nhac = 0; vet.push(tinHieu(+xI.value / 1000)); ve(); } else idNhac = requestAnimationFrame(b);
+    });
+    let keo = false;
+    const dat = (e: PointerEvent) => { const r = cv.getBoundingClientRect(); const u = Math.min(1, Math.max(0, (e.clientX - r.left - 16) / (r.width - 32))); xI.value = String(Math.round(u * 1000)); ghi(); };
+    cv.addEventListener('pointerdown', (e) => { keo = true; cv.setPointerCapture(e.pointerId); dat(e); });
+    cv.addEventListener('pointermove', (e) => { if (keo) dat(e); });
+    cv.addEventListener('pointerup', () => { keo = false; });
+    return { ve };
+  }
+
+  function khoiTao(goc: HTMLElement) {
+    const t1 = the1(goc), t2 = the2(goc), t3 = the3(goc), ves = [t1.ve, t2.ve, t3.ve];
+    const tabs = [...goc.querySelectorAll<HTMLButtonElement>('[role=tab]')], pns = [...goc.querySelectorAll<HTMLElement>('.pn')];
+    let hien = 0;
+    tabs.forEach((b, k) => b.addEventListener('click', () => {
+      hien = k; tabs.forEach((x, j) => x.setAttribute('aria-selected', String(j === k))); pns.forEach((p, j) => (p.hidden = j !== k));
+      if (k === 0) t1.tiep(); else t1.dung(); ves[k]();
+    }));
+    window.addEventListener('resize', () => ves[hien]());
+  }
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => { if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); } }), { rootMargin: '200px' });
   document.querySelectorAll<HTMLElement>('[data-dongxoay]').forEach((el) => io.observe(el));
 </script>
