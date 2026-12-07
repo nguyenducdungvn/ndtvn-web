@@ -1,0 +1,169 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Kiểm tra dòng xoáy (ET) là gì? Nguyên lý, thiết bị và ứng dụng
+description: Kiểm tra dòng xoáy (ET) dùng cuộn dây xoay chiều để tìm nứt bề mặt, đo lớp phủ và kiểm tra ống trao đổi nhiệt trên vật liệu dẫn điện. Có minh hoạ.
+nhom: Phương pháp NDT cơ bản
+nhom_url: /phuong-phap/
+ngay: 2026-12-07
+cap_nhat: 2026-12-07
+faq:
+  - q: Kiểm tra dòng xoáy dùng được cho vật liệu nào?
+    a: Chỉ cho vật liệu dẫn điện như nhôm, đồng, titan, thép không gỉ và thép cacbon. Nhựa, gốm, composite sợi thuỷ tinh không dẫn điện không sinh dòng xoáy nên không kiểm tra được bằng phương pháp này.
+  - q: Vì sao tần số thấp lại kiểm tra được sâu hơn?
+    a: Độ sâu thấm chuẩn giảm khi tần số tăng. Tần số thấp cho dòng xoáy đi sâu hơn vào vật liệu nhưng nhạy kém hơn với khuyết tật rất nhỏ ở sát bề mặt; tần số cao thì ngược lại.
+  - q: Nhấc đầu dò (lift-off) là gì và có gây phiền không?
+    a: Đó là khoảng cách giữa cuộn dây và bề mặt kiểm tra. Khoảng cách này thay đổi làm tín hiệu đổi, có thể che hoặc giả khuyết tật. Ngược lại, người ta cũng tận dụng nó để đo bề dày lớp phủ không dẫn điện trên nền kim loại.
+  - q: Kiểm tra dòng xoáy có thay thế được hạt từ hoặc thẩm thấu không?
+    a: Không hoàn toàn. Cả ba đều tìm nứt bề mặt. Dòng xoáy không cần làm sạch kỹ như thẩm thấu, chạy nhanh và tự động hoá tốt, nhưng cần mẫu chuẩn và người đọc tín hiệu có kinh nghiệm. Việc chọn phương pháp tuỳ vật liệu, hình dạng và yêu cầu hợp đồng.
+lien_quan:
+  - ten: Hạt từ (MT)
+    href: /phuong-phap/hat-tu-mt/
+  - ten: Thẩm thấu (PT)
+    href: /phuong-phap/tham-thau-pt/
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Mảng dòng xoáy (ECA)
+nguon:
+  - ten: NDE-ED (ndt-ed.org) – tài liệu giáo dục NDT, phần Eddy Current Testing
+    url: https://www.nde-ed.org/
+  - ten: ASNT – Hiệp hội Kiểm tra không phá huỷ Hoa Kỳ
+    url: https://www.asnt.org/
+  - ten: ISO 15549 – Kiểm tra dòng xoáy, nguyên tắc chung (tra cứu trên iso.org)
+    url: https://www.iso.org/search.html?q=ISO%2015549
+  - ten: ISO 17643 – Kiểm tra dòng xoáy mối hàn (tra cứu trên iso.org)
+    url: https://www.iso.org/search.html?q=ISO%2017643
+  - ten: ISO 9712 – Chứng nhận nhân sự NDT (tra cứu trên iso.org)
+    url: https://www.iso.org/search.html?q=ISO%209712
+  - ten: ASME – Boiler and Pressure Vessel Code (BPVC) Section V
+    url: https://www.asme.org/codes-standards/find-codes-standards/bpvc-v-bpvc-section-v-nondestructive-examination
+---
+import Giong from '../../components/Giong.astro';
+import DongXoay from '../../components/interactive/DongXoay.astro';
+
+<Giong kieu="chuan-muc">
+
+Kiểm tra dòng xoáy (Eddy Current Testing – ET) là phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) dựa trên cảm ứng điện từ. Phương pháp chỉ áp dụng cho vật liệu dẫn điện, dùng để phát hiện nứt bề mặt và gần bề mặt, đo bề dày lớp phủ không dẫn điện, phân loại vật liệu theo độ dẫn điện và kiểm tra ống trao đổi nhiệt.
+
+## Nguyên lý
+
+Cuộn dây mang dòng điện xoay chiều tạo ra từ trường biến thiên. Khi đặt cuộn dây gần vật dẫn điện, từ trường này cảm ứng trong vật những dòng điện khép kín, gọi là dòng xoáy (eddy current). Đến lượt mình, dòng xoáy sinh từ trường ngược chiều, làm thay đổi trở kháng (impedance) của cuộn dây.
+
+Khuyết tật như vết nứt cắt ngang đường đi của dòng xoáy buộc dòng phải đi vòng hoặc yếu đi. Trở kháng cuộn dây vì thế đổi theo. Thiết bị biểu diễn sự thay đổi này trên mặt phẳng trở kháng (impedance plane), với một trục là thành phần điện trở và trục kia là thành phần cảm kháng. Khi đầu dò quét qua vết nứt, điểm tín hiệu vẽ một quỹ đạo lệch khỏi điểm cân bằng; hình dạng và hướng quỹ đạo cho biết loại chỉ thị.
+
+### Độ sâu thấm chuẩn
+
+Dòng xoáy mạnh nhất ở bề mặt và yếu dần theo độ sâu. Độ sâu thấm chuẩn (standard depth of penetration) δ là độ sâu tại đó mật độ dòng xoáy còn khoảng 37 % giá trị bề mặt (tức 1/e), tính gần đúng bằng δ = 1 / √(π · f · μ · σ), trong đó f là tần số, μ là độ từ thẩm (magnetic permeability) và σ là độ dẫn điện (electrical conductivity). δ giảm khi tần số, độ dẫn điện hoặc độ từ thẩm tăng. Do đó muốn kiểm tra sâu hơn thì hạ tần số; muốn nhạy với khuyết tật nông thì nâng tần số.
+
+### Hiệu ứng nhấc đầu dò
+
+Nhấc đầu dò (lift-off) là khoảng cách giữa cuộn dây và bề mặt. Khoảng cách tăng thì từ trường tới vật yếu đi, trở kháng đổi theo một hướng riêng trên mặt phẳng trở kháng, khác hướng của tín hiệu nứt. Nhờ khác hướng, người vận hành có thể phân biệt hai loại tín hiệu. Cũng nhờ hiệu ứng này, ET đo được bề dày lớp phủ không dẫn điện trên nền kim loại.
+
+## Thiết bị
+
+- **Máy dò dòng xoáy (eddy current instrument):** cấp dòng xoay chiều cho cuộn dây, đo trở kháng và hiển thị trên mặt phẳng trở kháng.
+- **Đầu dò (probe):** loại đặt trên bề mặt dùng cho tấm, mối hàn, chi tiết cơ khí; loại bobbin (bobbin probe) luồn trong ống để kiểm tra ống trao đổi nhiệt.
+- **Mẫu chuẩn (reference standard):** cùng vật liệu, có rãnh hoặc lỗ nhân tạo kích thước biết trước, dùng để chỉnh máy.
+- **Mảng dòng xoáy (Eddy Current Array – ECA):** kỹ thuật nâng cao dùng nhiều cuộn dây xếp thành dãy, phủ vùng rộng hơn trong một lượt quét và cho hình ảnh quét.
+
+## Quy trình cơ bản
+
+1. Xem quy trình kỹ thuật và tiêu chuẩn chấp nhận áp dụng.
+2. Chọn đầu dò, tần số phù hợp vật liệu và độ sâu cần kiểm tra.
+3. Hiệu chuẩn trên mẫu chuẩn cùng vật liệu; đặt điểm cân bằng và hướng tín hiệu.
+4. Quét đầu dò theo sơ đồ, giữ khoảng nhấc ổn định và tốc độ đều.
+5. Ghi nhận chỉ thị: vị trí, biên độ, pha (hướng trên mặt phẳng trở kháng).
+6. Đánh giá theo tiêu chuẩn chấp nhận và lập báo cáo.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Phát hiện tốt:** nứt hở bề mặt và nứt gần bề mặt, kể cả dưới lớp sơn mỏng; ăn mòn, mòn thành ống trao đổi nhiệt; đo bề dày lớp phủ không dẫn điện; phân loại vật liệu hoặc kiểm tra xử lý nhiệt thông qua độ dẫn điện.
+
+**Hạn chế:** độ sâu kiểm tra bị giới hạn bởi δ nên khuyết tật nằm sâu không phát hiện được; vật liệu sắt từ (ferromagnetic) khó hơn vì độ từ thẩm cao làm δ rất nhỏ và tín hiệu nhiễu; cần mẫu chuẩn; tín hiệu chịu ảnh hưởng của nhiều yếu tố như nhấc đầu dò, độ dẫn điện, hình dạng và nhiệt độ nên cần người đọc có kinh nghiệm; không dùng được cho vật liệu không dẫn điện.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Bạn từng thấy dòng nước đi vòng quanh một tảng đá giữa suối chưa? Kiểm tra dòng xoáy (Eddy Current Testing – ET) có hơi giống vậy. Mình tạo ra những "dòng chảy" điện trong kim loại. Rồi xem chúng có bị cản đường hay không.
+
+Nhưng nhớ một điều: chỉ kim loại, tức vật liệu dẫn điện, mới chơi được trò này.
+
+## Nguyên lý
+
+Cuộn dây được cấp dòng điện xoay chiều. Nó tạo ra từ trường luôn đổi chiều. Đặt cuộn dây sát miếng kim loại, từ trường sẽ "kéo" trong kim loại những vòng điện khép kín. Đó là dòng xoáy (eddy current).
+
+Dòng xoáy lại sinh từ trường riêng, ngược với từ trường của cuộn dây. Vì vậy trở kháng (impedance) của cuộn dây thay đổi. Trở kháng là sự "cản trở" dòng xoay chiều của cuộn dây.
+
+Giả sử có vết nứt. Dòng xoáy gặp nứt phải đi vòng, giống nước gặp tảng đá, nên trở kháng đổi theo. Máy vẽ sự đổi này trên mặt phẳng trở kháng (impedance plane). Quét qua vết nứt, điểm tín hiệu vẽ một đường lệch khỏi gốc.
+
+### Độ sâu thấm chuẩn
+
+Dòng xoáy mạnh nhất ở mặt và yếu dần khi xuống sâu. Giống ánh đèn chiếu xuống nước đục: càng sâu càng tối. Ví von này chỉ đúng một phần. Dòng xoáy yếu đi vì từ trường bị chính nó che chắn, không phải vì nước hấp thụ ánh sáng.
+
+Độ sâu thấm chuẩn (standard depth of penetration) δ là độ sâu dòng xoáy còn khoảng 37 % so với ở mặt. Công thức gần đúng: δ = 1 / √(π · f · μ · σ). Ở đây f là tần số, μ là độ từ thẩm (magnetic permeability), σ là độ dẫn điện (electrical conductivity).
+
+Tần số, độ dẫn điện hay độ từ thẩm tăng thì δ giảm. Muốn soi sâu thì hạ tần số. Muốn bắt vết nông thì nâng tần số.
+
+### Hiệu ứng nhấc đầu dò
+
+Nhấc đầu dò (lift-off) là khe hở giữa cuộn dây và mặt kim loại. Khe càng rộng, từ trường tới kim loại càng yếu. Tín hiệu đổi theo một hướng riêng trên mặt phẳng trở kháng.
+
+Hướng này khác hướng của vết nứt. Nhờ vậy mình phân biệt được hai thứ. Cũng nhờ nó, máy đo được lớp sơn hay lớp phủ dày bao nhiêu trên nền kim loại.
+
+## Thiết bị
+
+Bộ đồ nghề gồm:
+
+- **Máy dò dòng xoáy:** cấp điện cho cuộn dây và vẽ tín hiệu lên màn hình.
+- **Đầu dò:** loại đặt lên mặt cho tấm, mối hàn, chi tiết cơ khí. Loại bobbin (bobbin probe) luồn bên trong ống trao đổi nhiệt.
+- **Mẫu chuẩn (reference standard):** mẩu cùng vật liệu, có rãnh hay lỗ nhân tạo đã biết cỡ, để chỉnh máy.
+- **Mảng dòng xoáy (Eddy Current Array – ECA):** kỹ thuật nâng cao, xếp nhiều cuộn dây thành hàng. Một lượt quét phủ được vùng rộng và cho ra hình ảnh.
+
+## Quy trình cơ bản
+
+1. Đọc quy trình kỹ thuật và tiêu chuẩn chấp nhận của việc đó.
+2. Chọn đầu dò và tần số hợp với vật liệu, độ sâu cần soi.
+3. Chỉnh máy trên mẫu chuẩn cùng vật liệu; đặt điểm cân bằng, xác định hướng tín hiệu.
+4. Rà đầu dò theo đường đã vạch, giữ khe hở ổn định, tốc độ đều tay.
+5. Thấy tín hiệu lạ thì ghi lại: ở đâu, mạnh cỡ nào, nằm hướng nào trên màn hình.
+6. So với tiêu chuẩn để kết luận đạt hay không, rồi viết báo cáo.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Bắt bệnh giỏi:** vết nứt hở mặt và gần mặt, kể cả dưới lớp sơn mỏng. Thành ống trao đổi nhiệt bị ăn mòn, mòn mỏng. Bề dày lớp phủ không dẫn điện. Phân loại vật liệu hay kiểm tra xử lý nhiệt qua độ dẫn điện.
+
+**Chỗ còn yếu:** phương pháp chỉ soi được tới độ sâu cỡ δ, nên lỗi nằm sâu thì bó tay. Vật liệu sắt từ (ferromagnetic) khó hơn, vì độ từ thẩm cao làm δ rất nhỏ và tín hiệu nhiễu. Máy luôn cần mẫu chuẩn.
+
+Tín hiệu còn bị nhiều thứ chen vào: khe hở đầu dò, độ dẫn điện, hình dạng chi tiết, nhiệt độ. Vì vậy người đọc tín hiệu cần có kinh nghiệm. Vật liệu không dẫn điện thì không dùng được.
+
+</Giong>
+
+## Ưu điểm và nhược điểm
+
+| Ưu điểm | Nhược điểm |
+|---|---|
+| Không cần chất tiếp xúc, không cần làm sạch kỹ như thẩm thấu; có thể kiểm tra qua lớp phủ mỏng không dẫn điện | Chỉ dùng cho vật liệu dẫn điện |
+| Nhạy với nứt bề mặt và gần bề mặt | Độ sâu kiểm tra hạn chế bởi độ sâu thấm chuẩn δ |
+| Quét nhanh, dễ tự động hoá (ống trao đổi nhiệt, ECA) | Vật liệu sắt từ khó kiểm tra hơn |
+| Không dùng bức xạ ion hoá, thiết bị gọn | Cần mẫu chuẩn cùng vật liệu để hiệu chuẩn |
+| Đo được lớp phủ không dẫn điện và phân loại vật liệu | Nhiều yếu tố ảnh hưởng tín hiệu; cần người đọc có kinh nghiệm |
+
+## Tiêu chuẩn tham chiếu
+
+- **ISO 15549:** kiểm tra dòng xoáy, nguyên tắc chung.
+- **ISO 17643:** kiểm tra dòng xoáy mối hàn.
+- **ASME BPVC Section V:** các phương pháp NDT, gồm phần kiểm tra dòng xoáy, dùng cho bình chịu áp lực và nồi hơi.
+- **ISO 9712:** chứng nhận nhân sự NDT (cấp 1, 2, 3).
+
+Tiêu chuẩn áp dụng cụ thể do hợp đồng, quy phạm của dự án hoặc khách hàng quy định.
+
+## Ứng dụng
+
+- **Dầu khí:** kiểm tra ống trao đổi nhiệt, bộ làm mát; tìm nứt bề mặt ở chi tiết kim loại dẫn điện khi bảo dưỡng.
+- **Nhiệt điện:** kiểm tra ống bình ngưng và bộ trao đổi nhiệt bằng đầu dò bobbin để tìm mòn thành, ăn mòn.
+- **Cơ khí chế tạo:** tìm nứt bề mặt chi tiết, phân loại vật liệu, đo lớp phủ.
+- **Hàng không:** tìm nứt bề mặt và gần bề mặt ở các chi tiết kim loại, như quanh lỗ bắt chặt trên kết cấu nhôm.
+
+## Minh hoạ tương tác
+
+<DongXoay />

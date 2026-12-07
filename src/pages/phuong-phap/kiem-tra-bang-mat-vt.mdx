@@ -1,0 +1,179 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Kiểm tra bằng mắt (VT) là gì? Nguyên lý, dụng cụ và ứng dụng
+description: Kiểm tra bằng mắt (VT) là phương pháp NDT đầu tiên và cơ bản, quan sát bề mặt trực tiếp hoặc từ xa để tìm khuyết tật nhìn thấy được. Dụng cụ, quy trình, ví dụ mối hàn.
+nhom: Phương pháp NDT cơ bản
+nhom_url: /phuong-phap/
+ngay: 2026-12-07
+cap_nhat: 2026-12-07
+faq:
+  - q: Vì sao kiểm tra bằng mắt thường được làm trước các phương pháp khác?
+    a: VT nhanh, rẻ và cho biết ngay tình trạng bề mặt. Khuyết tật lớn, bề mặt bẩn hoặc mối hàn sai kích thước được phát hiện sớm, tránh tốn công thẩm thấu, hạt từ hay siêu âm trên chi tiết vốn đã không đạt.
+  - q: Kiểm tra bằng mắt có thấy được vết nứt nằm bên trong không?
+    a: Không. VT chỉ đánh giá được những gì nhìn thấy trên bề mặt tiếp cận được. Khuyết tật nằm kín bên trong cần phương pháp khác như siêu âm (UT) hoặc chụp ảnh bức xạ (RT).
+  - q: Ánh sáng và khoảng cách quan sát cần bao nhiêu?
+    a: Giá trị cụ thể về độ rọi, khoảng cách và góc nhìn do tiêu chuẩn áp dụng và quy trình kỹ thuật của dự án quy định. Không có một con số chung cho mọi trường hợp.
+  - q: Kỹ thuật viên VT có cần kiểm tra thị lực không?
+    a: Có. Thị lực của người kiểm tra được thử định kỳ theo quy định của hệ thống chứng nhận hoặc của chủ sử dụng lao động, vì chất lượng kiểm tra phụ thuộc trực tiếp vào khả năng quan sát.
+lien_quan:
+  - ten: Thẩm thấu (PT)
+    href: /phuong-phap/tham-thau-pt/
+  - ten: Hạt từ (MT)
+    href: /phuong-phap/hat-tu-mt/
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+nguon:
+  - ten: NDE-ED (ndt-ed.org) – tài liệu giáo dục NDT, phần Visual Inspection
+    url: https://www.nde-ed.org/
+  - ten: ASNT – Hiệp hội Kiểm tra không phá huỷ Hoa Kỳ
+    url: https://www.asnt.org/
+  - ten: ISO 17637 – Kiểm tra bằng mắt mối hàn nóng chảy (tra cứu trên iso.org)
+    url: https://www.iso.org/search.html?q=ISO%2017637
+  - ten: ISO 5817 – Mức chất lượng khuyết tật mối hàn thép (tra cứu trên iso.org)
+    url: https://www.iso.org/search.html?q=ISO%205817
+  - ten: ASME – Boiler and Pressure Vessel Code (BPVC) Section V
+    url: https://www.asme.org/codes-standards/find-codes-standards/bpvc-v-bpvc-section-v-nondestructive-examination
+---
+import Giong from '../../components/Giong.astro';
+
+<Giong kieu="chuan-muc">
+
+Kiểm tra bằng mắt (Visual Testing – VT) là phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) dựa trên quan sát bề mặt vật thể, trực tiếp bằng mắt hoặc qua dụng cụ hỗ trợ, nhằm phát hiện và đánh giá các bất thường nhìn thấy được. VT là phương pháp đầu tiên và cơ bản nhất. Thông thường VT được thực hiện trước các phương pháp khác như thẩm thấu (Penetrant Testing – PT), hạt từ (Magnetic Particle Testing – MT) hoặc siêu âm (Ultrasonic Testing – UT), vì khuyết tật lớn hoặc bề mặt chưa đạt cần được phát hiện sớm, trước khi bỏ công cho các phương pháp phức tạp hơn.
+
+## Nguyên lý
+
+Ánh sáng chiếu lên bề mặt và phản xạ vào mắt người kiểm tra. Một bất thường được nhìn thấy khi nó tạo ra độ tương phản (contrast) so với nền, dưới dạng khác biệt về hình dạng, bóng đổ hoặc màu sắc. Vì vậy kết quả phụ thuộc vào bốn yếu tố: chiếu sáng, khoảng cách quan sát, góc nhìn và thị lực của người kiểm tra.
+
+VT có hai hình thức:
+
+- **VT trực tiếp (direct visual testing):** mắt người kiểm tra ở gần bề mặt, có thể dùng thêm kính lúp, thước hoặc dưỡng đo.
+- **VT gián tiếp hay từ xa (remote visual testing):** quan sát qua thiết bị như ống soi hoặc camera, dùng khi không tiếp cận trực tiếp được, ví dụ bên trong ống, bình hoặc ở vị trí trên cao.
+
+Điều kiện chiếu sáng, khoảng cách và góc nhìn tối thiểu được quy định theo tiêu chuẩn áp dụng và quy trình kỹ thuật, nên bài này không nêu con số chung. Thị lực của kỹ thuật viên được kiểm tra định kỳ để bảo đảm khả năng quan sát đạt yêu cầu của hệ thống chứng nhận hoặc chủ sử dụng lao động.
+
+## Thiết bị
+
+- **Đèn chiếu sáng:** đèn cầm tay hoặc đèn gắn đầu, cung cấp ánh sáng đủ theo quy trình.
+- **Kính lúp (magnifier) và gương nhỏ:** quan sát chi tiết nhỏ hoặc góc khuất.
+- **Thước và dưỡng đo mối hàn (weld gauge):** đo chiều cao phần đắp, chiều dài cạnh mối hàn, độ lẹm.
+- **Ống soi công nghiệp (borescope, videoscope):** quan sát bên trong ống, bình, khoang hẹp.
+- **Camera và drone:** kiểm tra từ xa kết cấu cao, bồn bể lớn hoặc vùng nguy hiểm, kèm khả năng lưu hình ảnh.
+
+Với VT từ xa, ảnh hoặc video thu được có thể đưa vào hồ sơ để đánh giá lại và đối chiếu giữa các lần kiểm tra.
+
+## Quy trình cơ bản
+
+1. Xem quy trình kỹ thuật và tiêu chuẩn chấp nhận áp dụng.
+2. Kiểm tra thiết bị, dụng cụ đo và điều kiện chiếu sáng; xác nhận thị lực của kỹ thuật viên còn hiệu lực.
+3. Chuẩn bị bề mặt: loại bỏ dầu mỡ, gỉ, sơn bong, xỉ hàn và bắn toé để bề mặt đủ sạch cho quan sát.
+4. Quan sát toàn bộ vùng kiểm tra từ khoảng cách và góc nhìn theo quy trình; dùng kính lúp hoặc ống soi khi cần.
+5. Đo các thông số cần thiết, ví dụ kích thước mối hàn, độ lẹm, độ biến dạng.
+6. Ghi nhận vị trí, loại và kích thước chỉ thị, kèm ảnh nếu có thể.
+7. Đánh giá theo tiêu chuẩn chấp nhận và lập báo cáo.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Phát hiện tốt:** các khuyết tật và bất thường nhìn thấy được trên bề mặt: nứt hở lớn, cháy thủng (burn-through), rỗ bề mặt (surface porosity), lẹm (undercut), chảy tràn (overlap), sai kích thước mối hàn, ăn mòn (corrosion) và biến dạng (distortion). VT cũng đánh giá hình dạng, độ đồng đều và độ sạch của bề mặt.
+
+**Hạn chế:**
+
+- Không phát hiện khuyết tật nằm bên trong vật liệu.
+- Kết quả phụ thuộc người kiểm tra: thị lực, kinh nghiệm, mức tập trung.
+- Bề mặt phải tiếp cận được và đủ sạch; sơn dày, gỉ hoặc lớp bám có thể che khuyết tật.
+- Vết nứt rất nhỏ khó thấy bằng mắt; cần PT hoặc MT bổ sung.
+- Kết quả VT đạt chưa bảo đảm bên trong không có khuyết tật; khi cần phải bổ sung phương pháp kiểm tra thể tích như UT hoặc chụp ảnh bức xạ (Radiographic Testing – RT).
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Trước khi mua xe cũ, bạn làm gì đầu tiên? Chắc chắn là đi quanh xe, nhìn xem có móp, gỉ hay vết sơn lạ không. Kiểm tra bằng mắt (Visual Testing – VT) cũng giống vậy. Nó là phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) đầu tiên và cơ bản nhất.
+
+Thường mình làm VT trước các phương pháp khác. Đó là thẩm thấu (Penetrant Testing – PT), hạt từ (Magnetic Particle Testing – MT) và siêu âm (Ultrasonic Testing – UT). Lỗi lớn mà thấy sớm thì đỡ tốn công làm tiếp.
+
+## Nguyên lý
+
+Ánh sáng chiếu lên bề mặt rồi phản xạ vào mắt. Mình thấy lỗi khi nó khác nền về hình dạng, bóng đổ hoặc màu. Sự khác biệt đó gọi là độ tương phản (contrast).
+
+Nên kết quả phụ thuộc bốn việc: ánh sáng, khoảng cách, góc nhìn và đôi mắt của người kiểm tra.
+
+Có hai cách làm:
+
+- **VT trực tiếp (direct visual testing):** mắt ở gần bề mặt. Có thể thêm kính lúp, thước hoặc dưỡng đo.
+- **VT gián tiếp hay từ xa (remote visual testing):** nhìn qua ống soi hoặc camera. Dùng khi không với tới, như trong lòng ống, trong bình hay chỗ trên cao.
+
+Ánh sáng, khoảng cách và góc nhìn cụ thể phải theo tiêu chuẩn áp dụng và quy trình kỹ thuật. Mình không tự đoán con số. Mắt kỹ thuật viên cũng được thử thị lực định kỳ, như bác tài phải khám mắt khi đổi bằng.
+
+## Thiết bị
+
+Bộ đồ nghề gồm:
+
+- **Đèn chiếu sáng:** đèn cầm tay hoặc đèn đội đầu, đủ sáng theo quy trình.
+- **Kính lúp (magnifier) và gương nhỏ:** soi chi tiết nhỏ hoặc góc khuất.
+- **Thước và dưỡng đo mối hàn (weld gauge):** đo chiều cao phần đắp, cạnh mối hàn, độ lẹm.
+- **Ống soi công nghiệp (borescope, videoscope):** đưa vào trong ống, bình, khoang hẹp để nhìn.
+- **Camera và drone:** nhìn kết cấu cao, bồn lớn hoặc chỗ nguy hiểm, lại lưu được hình ảnh.
+
+Với VT từ xa, ảnh hoặc video thu được có thể đưa vào hồ sơ. Nhờ vậy mình xem lại và so sánh giữa các lần kiểm tra.
+
+## Quy trình cơ bản
+
+1. Đọc quy trình kỹ thuật và tiêu chuẩn chấp nhận của việc đó.
+2. Kiểm tra đèn, dụng cụ đo, và chắc chắn thị lực của người làm còn hiệu lực.
+3. Làm sạch bề mặt: bỏ dầu mỡ, gỉ, sơn bong, xỉ hàn, bắn toé. Bẩn thì lỗi dễ bị che.
+4. Nhìn toàn bộ vùng kiểm tra, đúng khoảng cách và góc nhìn quy định. Cần thì dùng kính lúp hay ống soi.
+5. Đo những thông số cần, như kích thước mối hàn, độ lẹm, độ biến dạng.
+6. Ghi lại vị trí, loại và kích thước chỉ thị. Chụp ảnh nếu được.
+7. So với tiêu chuẩn chấp nhận để kết luận, rồi viết báo cáo.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Bắt bệnh giỏi:** mọi thứ nhìn thấy được trên bề mặt. Đó là nứt hở lớn, cháy thủng (burn-through), rỗ bề mặt (surface porosity) và lẹm (undercut). Còn có chảy tràn (overlap), mối hàn sai kích thước, ăn mòn (corrosion) và biến dạng (distortion). VT còn cho biết hình dạng, độ đều và độ sạch của bề mặt.
+
+**Chỗ còn yếu:**
+
+- Không thấy lỗi nằm bên trong vật liệu. Mắt không nhìn xuyên được thép.
+- Phụ thuộc người làm: thị lực, kinh nghiệm, độ tập trung.
+- Bề mặt phải với tới được và đủ sạch. Sơn dày, gỉ hay lớp bám có thể che lỗi.
+- Vết nứt rất nhỏ khó thấy bằng mắt. Cần thêm PT hoặc MT.
+- VT đạt chưa chắc bên trong không có lỗi. Khi cần, phải thêm UT hoặc chụp ảnh bức xạ (Radiographic Testing – RT).
+
+</Giong>
+
+## Ưu điểm và nhược điểm
+
+| Ưu điểm | Nhược điểm |
+|---|---|
+| Nhanh, chi phí thấp, làm được ngay tại hiện trường | Không phát hiện khuyết tật nằm bên trong |
+| Thiết bị đơn giản, không dùng bức xạ hay hoá chất | Kết quả phụ thuộc thị lực, kinh nghiệm và sự tập trung của người kiểm tra |
+| Cho biết ngay tình trạng bề mặt, hình dạng và kích thước mối hàn | Bề mặt phải tiếp cận được và đủ sạch |
+| Làm trước các phương pháp khác, loại sớm chi tiết không đạt | Vết nứt rất nhỏ khó thấy, cần PT hoặc MT bổ sung |
+| Kiểm tra từ xa được bằng ống soi, camera, drone | Điều kiện chiếu sáng, khoảng cách, góc nhìn phải kiểm soát theo quy trình |
+
+## Tiêu chuẩn tham chiếu
+
+- **ISO 17637:** kiểm tra bằng mắt mối hàn nóng chảy.
+- **ISO 5817:** mức chất lượng theo khuyết tật của mối hàn nóng chảy trong thép.
+- **ISO 9712:** chứng nhận nhân sự NDT (cấp 1, 2, 3).
+- **ASME BPVC Section V:** các phương pháp NDT, gồm kiểm tra bằng mắt, dùng cho bình chịu áp lực và nồi hơi.
+
+Tiêu chuẩn áp dụng cụ thể do hợp đồng, quy phạm của dự án hoặc khách hàng quy định.
+
+## Ứng dụng
+
+- **Dầu khí:** kiểm tra mối hàn đường ống, bồn bể, bình áp lực; quan sát ăn mòn bên ngoài; dùng ống soi hoặc drone cho vị trí khó tiếp cận.
+- **Nhiệt điện:** kiểm tra mối hàn ống lò hơi và đường ống; quan sát bên trong ống, buồng đốt bằng ống soi khi bảo dưỡng.
+- **Cơ khí chế tạo:** kiểm tra kích thước và hình dạng mối hàn kết cấu thép; kiểm tra bề mặt chi tiết gia công, đúc, rèn; phát hiện biến dạng sau hàn.
+
+## Ví dụ khuyết tật nhìn thấy được trên mối hàn
+
+| Khuyết tật | Tiếng Anh | Mô tả ngắn |
+|---|---|---|
+| Nứt hở lớn | Surface crack | Vết nứt hở ra bề mặt, đủ lớn để thấy bằng mắt hoặc kính lúp |
+| Cháy thủng | Burn-through | Kim loại hàn chảy xuyên qua chân mối hàn, tạo lỗ thủng hoặc chỗ lõm sâu |
+| Rỗ bề mặt | Surface porosity | Các lỗ khí nhỏ hở trên bề mặt mối hàn |
+| Lẹm | Undercut | Rãnh lõm dọc mép mối hàn, làm mỏng kim loại cơ bản |
+| Chảy tràn | Overlap | Kim loại hàn tràn lên bề mặt kim loại cơ bản mà không ngấu |
+| Sai kích thước mối hàn | Incorrect weld size | Chiều cao phần đắp hoặc kích thước mối hàn không đúng yêu cầu |
+| Ăn mòn | Corrosion | Bề mặt bị gỉ hoặc mỏng dần do tác dụng của môi trường |
+| Biến dạng | Distortion | Chi tiết bị cong vênh, lệch so với hình dạng thiết kế |

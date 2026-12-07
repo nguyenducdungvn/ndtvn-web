@@ -9,3 +9,6 @@
 | G04+M04 (PT + mao dẫn) | 1 | KHÔNG ĐẠT | 1/2/5 | Dân dã thiếu ý "rò rỉ xuyên thành"; "ba nhóm" nhưng liệt kê 4; khung nhìn từ trên tràn trên di động |
 | G04+M04 | 2 | ĐẠT | 0/0/3 | Agent chủ sửa 3 lỗi chặn + nguồn ASTM; chụp lại di động 390 px ổn |
 | Chung | — | — | — | Sửa cả 4 minh hoạ: bố cục dọc theo matchMedia(min-width: 560px) cho khớp CSS |
+| G05 (VT) | 1 | ĐẠT | 0/0/3 | Sửa "cháy chân" → "cháy thủng (burn-through)", "rỉ" → "gỉ", rút description |
+| G06+M05 (ET + dòng xoáy) | 1 | ĐẠT | 0/2/5 | Sửa: cuộn dây bị cắt khi nhấc đầu dò lớn; "composite sợi thuỷ tinh"; vòng dòng xoáy sát mặt ở tần số cao |
+| G07+M06 (LT + bọt khí) | 1 | ĐẠT | 0/1/5 | Sửa: đồng hồ áp suất đè chữ trên di động; dừng hoạt ảnh khi hết áp; câu Dân dã |

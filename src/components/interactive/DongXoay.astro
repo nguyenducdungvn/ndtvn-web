@@ -1,0 +1,134 @@
+---
+// Minh hoạ M05: dòng xoáy dưới cuộn dây, độ sâu thấm chuẩn và mặt phẳng trở kháng khi quét qua vết nứt.
+---
+<figure class="minh-hoa" data-dongxoay data-pagefind-ignore>
+  <h3>Thử nghiệm: dòng xoáy và mặt phẳng trở kháng</h3>
+  <p>Kéo vị trí đầu dò qua vết nứt, đổi tần số, vật liệu, độ sâu nứt và khoảng nhấc đầu dò. Quan sát các vòng dòng xoáy, đường đứt nét độ sâu thấm chuẩn δ và quỹ đạo của điểm tín hiệu.</p>
+  <canvas width="680" height="380" class="cv-dx" role="img" aria-label="Mặt cắt cuộn dây trên tấm kim loại và mặt phẳng trở kháng"></canvas>
+  <p class="mo-ta-dx" aria-live="polite"></p>
+  <label>Vị trí đầu dò: <output data-o="pos"></output>
+    <input type="range" data-i="pos" min="0" max="100" step="1" value="20" aria-valuetext="cách vết nứt 8 mm" /></label>
+  <label>Tần số: <output data-o="f"></output> kHz
+    <input type="range" data-i="f" min="0" max="3" step="1" value="1" aria-valuetext="10 kHz" /></label>
+  <label>Vật liệu: <output data-o="mat"></output>
+    <input type="range" data-i="mat" min="0" max="2" step="1" value="0" aria-valuetext="Nhôm" /></label>
+  <label>Độ sâu vết nứt: <output data-o="sau"></output> mm
+    <input type="range" data-i="sau" min="0.5" max="5" step="0.5" value="2" /></label>
+  <label>Nhấc đầu dò (lift-off): <output data-o="lo"></output> mm
+    <input type="range" data-i="lo" min="0" max="2" step="0.1" value="0" /></label>
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: tần số càng cao và vật liệu càng dẫn điện tốt thì dòng xoáy càng tập trung gần bề mặt; vết nứt làm điểm tín hiệu vẽ một vòng lệch khỏi gốc, còn nhấc đầu dò làm tín hiệu đi theo hướng khác.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Độ dẫn điện lấy gần đúng và biên độ tín hiệu là thang tương đối.</p>
+</figure>
+<style>
+  .cv-dx { aspect-ratio: 1 / 1.4; background: #F5F7FA; border-radius: 6px; }
+  @media (min-width: 560px) { .cv-dx { aspect-ratio: 1 / .56; } }
+</style>
+<script>
+  const TS = [1, 10, 100, 500]; // kHz
+  const VL = [['Nhôm', 35], ['Đồng', 58], ['Thép không gỉ austenit', 1.4]]; // độ dẫn gần đúng, MS/m
+  const xanh = '#1E4E8C', cam = '#E8772E', chu = '#1A1F2B', nhan = '#7A3A0C', phu = '#4A5468';
+  const so = (x: number, n = 1) => x.toFixed(n).replace('.', ',');
+  const DAY = 12, RONG = 40, XC = 20, NUA = 3; // mm: bề dày vẽ, bề rộng vẽ, vị trí nứt, nửa bề rộng cuộn dây
+  const dc = [Math.cos(1.22), Math.sin(1.22)], pc = [-dc[1], dc[0]], dl = [Math.cos(-0.35), Math.sin(-0.35)];
+
+  function khoiTao(goc: HTMLElement) {
+    const cv = goc.querySelector('canvas')!;
+    const ctx = cv.getContext('2d')!;
+    const vao = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+    const ra = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
+    const moTa = goc.querySelector('.mo-ta-dx')!;
+
+    function ve() {
+      const pos = +vao('pos').value, fi = +vao('f').value, mi = +vao('mat').value;
+      const sau = +vao('sau').value, lo = +vao('lo').value;
+      const f = TS[fi], [tenVL, sg] = VL[mi];
+      const xp = 6 + (pos / 100) * 28; // mm, tâm cuộn dây
+      const kc = Math.abs(xp - XC);
+      const delta = 1000 / Math.sqrt(Math.PI * f * 1e3 * 4e-7 * Math.PI * sg * 1e6); // mm, δ = 1/√(π f μ σ), μr = 1
+      const vt = kc < 0.5 ? 'đúng trên vết nứt' : `cách vết nứt ${so(kc, 0)} mm`;
+      vao('pos').setAttribute('aria-valuetext', vt); vao('f').setAttribute('aria-valuetext', f + ' kHz'); vao('mat').setAttribute('aria-valuetext', tenVL);
+      ra('pos').value = vt; ra('f').value = String(f); ra('mat').value = tenVL; ra('sau').value = so(sau); ra('lo').value = so(lo);
+
+      const dpr = window.devicePixelRatio || 1;
+      const W = cv.clientWidth || 680, doc = !matchMedia('(min-width: 560px)').matches, H = Math.round(doc ? W * 1.4 : W * 0.56);
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`;
+
+      // --- Mặt cắt (trái / trên) ---
+      const sx0 = 10, sw = doc ? W - 20 : W * 0.54, sh = doc ? H * 0.5 : H;
+      const pY = 76, pH = sh - pY - 26, sy = pH / DAY, sx = sw / RONG;
+      ctx.fillStyle = '#E4E9F0'; ctx.fillRect(sx0, pY, sw, pH);
+      ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(sx0, pY, sw, pH);
+      // vết nứt mở ra bề mặt
+      const cxp = sx0 + XC * sx, cw = Math.max(3, 0.3 * sx);
+      ctx.fillStyle = cam; ctx.fillRect(cxp - cw / 2, pY, cw, sau * sy);
+      // vòng dòng xoáy: mật độ giảm theo e^(-z/δ)
+      let bi = 0;
+      for (let k = 0; k < 8; k++) {
+        const z = 0.15 + 1.5 * k, rx = (2.4 + 0.45 * k) * sx, ry = Math.max(3, 0.4 * sy);
+        const cat = kc < (2.4 + 0.45 * k) && z < sau;
+        if (cat) bi++;
+        const a = Math.max(0.07, Math.exp(-z / delta)) * (1 - 0.12 * lo);
+        ctx.strokeStyle = cat ? `rgba(122,58,12,${Math.max(a, 0.35)})` : `rgba(30,78,140,${a})`;
+        ctx.lineWidth = 1 + 2.2 * a; ctx.setLineDash(cat ? [4, 4] : []);
+        ctx.beginPath(); ctx.ellipse(sx0 + xp * sx, pY + z * sy, cat ? rx * 0.6 : rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.setLineDash([]); ctx.lineWidth = 1;
+      // đường độ sâu thấm chuẩn δ
+      const zd = Math.min(delta, DAY - 0.2);
+      ctx.strokeStyle = chu; ctx.setLineDash([6, 4]); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(sx0, pY + zd * sy); ctx.lineTo(sx0 + sw, pY + zd * sy); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = chu; ctx.textAlign = 'left';
+      const nd = `δ ≈ ${so(delta, delta < 1 ? 2 : 1)} mm` + (delta > DAY - 0.2 ? ' (sâu hơn vùng vẽ)' : '');
+      ctx.fillText(nd, sx0 + 6, Math.min(pY + zd * sy + 16, pY + pH - 6));
+      // cuộn dây
+      const cl = Math.max(0, lo) * Math.min(sy, 10), cx = sx0 + xp * sx, cwid = 2 * NUA * sx;
+      ctx.fillStyle = xanh; ctx.fillRect(cx - cwid / 2, pY - cl - 14, cwid, 14);
+      ctx.fillStyle = chu; ctx.textAlign = 'center';
+      ctx.fillText('Cuộn dây', Math.min(Math.max(cx, sx0 + 34), sx0 + sw - 34), pY - cl - 20);
+      ctx.fillStyle = nhan; ctx.textAlign = 'left';
+      ctx.fillText(`Vết nứt sâu ${so(sau)} mm`, Math.min(cxp + 8, sx0 + sw - 120), pY + pH + 18);
+      ctx.fillStyle = chu; ctx.fillText(`${tenVL} · ${f} kHz`, sx0 + 2, 16);
+
+      // --- Mặt phẳng trở kháng (phải / dưới) ---
+      const ix = doc ? 10 : sw + 24, iy = doc ? sh + 6 : 0, iw = W - ix - 10, ih = (doc ? H : sh) - iy;
+      ctx.fillStyle = '#fff'; ctx.fillRect(ix, iy + 24, iw, ih - 30); ctx.strokeStyle = '#C5CEDB'; ctx.strokeRect(ix, iy + 24, iw, ih - 30);
+      const ox = ix + iw / 2, oy = iy + 24 + (ih - 30) / 2, R = Math.min(iw, ih - 30) / 2 - 22;
+      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('Mặt phẳng trở kháng', ix + 2, iy + 16);
+      ctx.strokeStyle = phu; ctx.beginPath(); ctx.moveTo(ix + 4, oy); ctx.lineTo(ix + iw - 4, oy); ctx.moveTo(ox, iy + 28); ctx.lineTo(ox, iy + ih - 6); ctx.stroke();
+      ctx.fillStyle = chu; ctx.textAlign = 'right'; ctx.fillText('Điện trở', ix + iw - 6, oy - 6);
+      ctx.textAlign = 'left'; ctx.fillText('Cảm kháng', ox + 6, iy + 42);
+      const A = 0.9 * (1 - Math.exp(-sau / delta)), L = 0.35 * lo;
+      const P = (x: number) => {
+        const u = (x - XC) / 2.5, s = Math.exp(-u * u), t = 1.4 * u * s;
+        return [ox + R * (A * (s * dc[0] + t * pc[0]) + L * dl[0]), oy - R * (A * (s * dc[1] + t * pc[1]) + L * dl[1])];
+      };
+      ctx.strokeStyle = xanh; ctx.lineWidth = 2; ctx.beginPath();
+      for (let x = 4; x <= 36; x += 0.25) { const [a, b] = P(x); x === 4 ? ctx.moveTo(a, b) : ctx.lineTo(a, b); }
+      ctx.stroke();
+      // hướng nhấc đầu dò
+      ctx.strokeStyle = nhan; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + R * 0.75 * dl[0], oy - R * 0.75 * dl[1]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = nhan; ctx.textAlign = 'right';
+      ctx.fillText('Hướng nhấc đầu dò', ox + R * 0.78 * dl[0] - 2, oy - R * 0.78 * dl[1] + 16);
+      ctx.fillStyle = chu; ctx.beginPath(); ctx.arc(ox, oy, 3.5, 0, 7); ctx.fill();
+      const [px, py] = P(xp);
+      ctx.fillStyle = cam; ctx.strokeStyle = chu; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(px, py, 6, 0, 7); ctx.fill(); ctx.stroke();
+
+      const txt = `Tần số ${f} kHz, ${tenVL.toLowerCase()}: độ sâu thấm chuẩn δ khoảng ${so(delta, delta < 1 ? 2 : 1)} mm. ` +
+        (bi > 0 ? 'Cuộn dây đang ở trên vết nứt: các vòng dòng xoáy gần mặt bị cắt hoặc đi vòng, điểm tín hiệu lệch khỏi gốc. ' : 'Cuộn dây ở xa vết nứt: dòng xoáy không bị cản, điểm tín hiệu gần gốc. ') +
+        `Vết nứt sâu ${so(sau)} mm cho tín hiệu ${A < 0.3 ? 'yếu' : A < 0.6 ? 'vừa' : 'mạnh'} so với δ. ` +
+        (lo > 0 ? `Nhấc đầu dò ${so(lo)} mm làm điểm tín hiệu dịch theo hướng riêng, khác hướng tín hiệu nứt.` : 'Không nhấc đầu dò.');
+      moTa.textContent = txt; cv.setAttribute('aria-label', 'Mặt cắt và mặt phẳng trở kháng. ' + txt);
+    }
+    goc.querySelectorAll('input').forEach((i) => i.addEventListener('input', ve));
+    window.addEventListener('resize', ve);
+    ve();
+  }
+
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => {
+    if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); }
+  }), { rootMargin: '200px' });
+  document.querySelectorAll<HTMLElement>('[data-dongxoay]').forEach((el) => io.observe(el));
+</script>

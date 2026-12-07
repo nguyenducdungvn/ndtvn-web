@@ -1,10 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-const coBan = [
-  { ten: 'Siêu âm (UT)', href: '/phuong-phap/sieu-am-ut/', mo: 'Dùng tiếng vọng siêu âm tìm khuyết tật bên trong, đo chiều dày.' },
-  { ten: 'Chụp ảnh bức xạ (RT)' }, { ten: 'Hạt từ (MT)' }, { ten: 'Thẩm thấu (PT)' },
-  { ten: 'Kiểm tra bằng mắt (VT)' }, { ten: 'Dòng xoáy (ET)' }, { ten: 'Rò rỉ (LT)' },
-];
+import { coBan } from '../data/phuong-phap';
+
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'NDTVN – Kiến thức NDT', url: 'https://ndtvn.com/', inLanguage: 'vi',
   potentialAction: { '@type': 'SearchAction', target: 'https://ndtvn.com/tim-kiem/?q={q}', 'query-input': 'required name=q' } }];
 ---

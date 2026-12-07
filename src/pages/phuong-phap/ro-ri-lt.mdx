@@ -1,0 +1,183 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Kiểm tra rò rỉ (LT) là gì? Nguyên lý, kỹ thuật và ứng dụng
+description: Kiểm tra rò rỉ (LT) phát hiện, định vị và đo lượng chất lưu lọt qua thành bình, ống, mối hàn, gioăng. Kỹ thuật bọt khí, giảm áp, khí heli; minh hoạ bọt khí.
+nhom: Phương pháp NDT cơ bản
+nhom_url: /phuong-phap/
+ngay: 2026-12-07
+cap_nhat: 2026-12-07
+faq:
+  - q: Thử rò rỉ có thay thế được thử bền áp lực không?
+    a: Không. Thử rò kiểm tra thiết bị có kín hay không, thường ở áp suất thấp hơn nhiều so với áp suất thử bền. Thử bền áp lực (thường là thử thuỷ lực) kiểm tra thiết bị có chịu được áp suất thử hay không. Hai việc khác mục đích, thường làm riêng.
+  - q: Vì sao thử bằng khí nén nguy hiểm hơn thử bằng nước?
+    a: Khí bị nén tích trữ năng lượng rất lớn. Nếu thiết bị vỡ, năng lượng này giải phóng đột ngột, mảnh vỡ văng xa. Nước gần như không nén được nên năng lượng tích trữ nhỏ hơn nhiều. Vì vậy thử bằng khí cần quy trình, khoảng cách an toàn và áp suất do người có thẩm quyền phê duyệt.
+  - q: Vì sao dùng heli làm khí đánh dấu?
+    a: Heli là khí trơ, không độc, phân tử rất nhỏ nên lọt qua được khe rất hẹp, và hàm lượng trong không khí rất thấp nên dễ nhận ra khi có rò. Máy khối phổ heli tách đúng heli khỏi các khí khác, nên đây là kỹ thuật nhạy nhất trong các kỹ thuật nêu ở bài.
+  - q: Giảm áp có cho biết vị trí điểm rò không?
+    a: Không. Giảm áp chỉ cho biết tổng thể tích kín có rò hay không, và rò nhiều hay ít. Muốn tìm vị trí cần phối hợp bọt khí, khí đánh dấu hoặc siêu âm nghe tiếng rò.
+lien_quan:
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Kiểm tra bằng mắt (VT)
+    href: /phuong-phap/kiem-tra-bang-mat-vt/
+  - ten: Thẩm thấu (PT)
+    href: /phuong-phap/tham-thau-pt/
+nguon:
+  - ten: NDE-ED (nde-ed.org) – tài liệu giáo dục NDT, phần Leak Testing
+    url: https://www.nde-ed.org/
+  - ten: ASNT – Hiệp hội Kiểm tra không phá huỷ Hoa Kỳ
+    url: https://www.asnt.org/
+  - ten: ISO 20484 – Thử rò rỉ, thuật ngữ (tra cứu trên iso.org)
+    url: https://www.iso.org/search.html?q=ISO%2020484
+  - ten: ISO 20485 – Thử rò rỉ, phương pháp khí đánh dấu (tra cứu trên iso.org)
+    url: https://www.iso.org/search.html?q=ISO%2020485
+  - ten: ISO 20486 – Thử rò rỉ, hiệu chuẩn rò chuẩn (tra cứu trên iso.org)
+    url: https://www.iso.org/search.html?q=ISO%2020486
+  - ten: EN 1779 – Thử rò rỉ, tiêu chí chọn phương pháp (tra cứu tại cơ quan tiêu chuẩn CEN)
+    url: https://www.cencenelec.eu/
+  - ten: ASME – Boiler and Pressure Vessel Code (BPVC) Section V
+    url: https://www.asme.org/codes-standards/find-codes-standards/bpvc-v-bpvc-section-v-nondestructive-examination
+---
+import Giong from '../../components/Giong.astro';
+import BotKhiRoRi from '../../components/interactive/BotKhiRoRi.astro';
+
+<Giong kieu="chuan-muc">
+
+Kiểm tra rò rỉ (Leak Testing – LT) là nhóm phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) nhằm phát hiện, định vị và đo lượng chất lưu (khí hoặc lỏng) lọt qua thành bình, đường ống, mối hàn hoặc gioăng. Khác với siêu âm hay chụp ảnh bức xạ, LT không tìm khuyết tật bên trong kim loại, mà trả lời câu hỏi: thiết bị có kín trong điều kiện làm việc hay không.
+
+## Nguyên lý
+
+Chất lưu chỉ lọt qua một lối thông (rò rỉ – leak) khi có chênh áp (pressure difference) giữa hai phía của thành. Chênh áp là động lực của dòng rò: chênh áp càng lớn và lối thông càng rộng thì lượng rò càng nhiều. Vì vậy thử rò luôn bắt đầu bằng việc tạo chênh áp, bằng cách nén khí vào trong hoặc hút chân không một phía.
+
+Mức độ rò được đặc trưng bằng tốc độ rò (leak rate): lượng chất lưu qua lỗ rò trong một đơn vị thời gian, quy về áp suất nhân thể tích trên thời gian. Đơn vị thường dùng là Pa·m³/s và mbar·L/s; 1 mbar·L/s bằng 0,1 Pa·m³/s. Ngưỡng chấp nhận do quy phạm hoặc hợp đồng của từng thiết bị quy định, bài này không nêu số cụ thể.
+
+### Các kỹ thuật chính
+
+Có năm kỹ thuật thường gặp:
+
+- **Thử bọt khí (bubble test):** phủ dung dịch tạo bọt lên mặt thấp áp, hoặc nhúng chi tiết vào nước, rồi quan sát bọt hình thành tại chỗ rò. Với mối hàn đáy bồn chứa, dùng hộp chân không (vacuum box) có nắp trong suốt úp lên mối hàn đã phủ dung dịch; chân không trong hộp kéo khí từ phía bên kia qua chỗ rò, tạo bọt.
+- **Thay đổi áp suất (pressure change, pressure decay):** cô lập một thể tích kín, nén tới áp suất thử rồi đo áp suất giảm theo thời gian. Từ độ giảm áp, thể tích và thời gian có thể ước lượng tốc độ rò. Kỹ thuật này đo tổng rò, không chỉ ra vị trí, và chịu ảnh hưởng của nhiệt độ.
+- **Khí đánh dấu heli (tracer gas, helium) với đầu dò khối phổ (helium mass spectrometer):** heli đi qua chỗ rò được máy tách ra và đếm. Đây là kỹ thuật nhạy nhất trong năm kỹ thuật, vừa định vị vừa đo được tốc độ rò rất nhỏ.
+- **Khí đánh dấu khác:** hydro pha nitơ (hydrogen–nitrogen), dùng đầu dò hydro. Hỗn hợp loãng, không cháy nổ, là lựa chọn kinh tế hơn heli trong nhiều trường hợp.
+- **Siêu âm nghe tiếng rò khí (ultrasonic leak detection):** khí thoát qua lỗ nhỏ tạo dòng xoáy, phát âm có thành phần siêu âm; đầu thu chuyên dụng chuyển thành tiếng nghe được. Dùng nhanh ngoài hiện trường, nhưng chỉ định vị, ít khi đo được tốc độ rò chính xác.
+
+## Thiết bị
+
+- **Dung dịch tạo bọt, cọ hoặc bình xịt; hộp chân không** và bơm hút cho thử bọt khí.
+- **Đồng hồ hoặc cảm biến áp suất, nguồn khí nén** và van cô lập cho thử giảm áp.
+- **Máy dò khối phổ heli, bình heli, đầu hút (sniffer)** hoặc buồng chân không cho kỹ thuật khí đánh dấu.
+- **Rò chuẩn (calibrated leak):** nguồn rò có tốc độ đã biết, dùng để hiệu chuẩn máy dò.
+- **Máy dò siêu âm cầm tay** có tai nghe.
+
+## Quy trình cơ bản
+
+1. Xem quy trình kỹ thuật, tiêu chuẩn chấp nhận và tốc độ rò cho phép.
+2. Cô lập hệ thống, bịt hoặc chặn các cửa nối; làm sạch bề mặt, loại dầu mỡ che lỗ rò.
+3. Hiệu chuẩn thiết bị đo (rò chuẩn, đồng hồ áp suất).
+4. Tạo chênh áp tới giá trị quy định, chờ ổn định.
+5. Quan sát bọt, đọc áp suất, quét đầu dò; ghi nhận vị trí và mức rò.
+6. Đối chiếu tiêu chí chấp nhận, lập báo cáo.
+
+### Thử rò khác thử bền áp lực
+
+Thử rò kiểm tra độ kín. Thử bền áp lực (thường là thử thuỷ lực – hydrostatic test) kiểm tra khả năng chịu áp suất thử. Hai việc khác mục đích nên không thay thế nhau.
+
+Khi thử bằng khí nén, năng lượng tích trữ trong khí bị nén rất lớn, nên nếu thiết bị hỏng thì giải phóng đột ngột và nguy hiểm hơn nhiều so với thử bằng nước. Cần quy trình được duyệt, tăng áp từng cấp, khoanh vùng an toàn và dụng cụ giảm áp.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Phát hiện tốt:** lỗ thủng, vết nứt xuyên thành, rỗ khí thông suốt, mối hàn kém kín, gioăng và mặt bích không kín, van hở. Kỹ thuật heli cho phép phát hiện rò rất nhỏ.
+
+**Hạn chế:** chỉ phát hiện lối thông suốt từ phía này sang phía kia; khuyết tật bên trong thành hoặc vết nứt chưa xuyên không gây rò nên không thấy. Bọt khí kém nhạy với rò rất nhỏ, vì bọt sinh chậm và khó nhìn. Giảm áp không định vị được và nhạy với thay đổi nhiệt độ. Bề mặt dính dầu, bẩn hoặc lớp phủ có thể bịt lỗ rò tạm thời. Heli cần thiết bị đắt và hiện trường ít gió, vì khí đánh dấu có thể tản ra gây nhiễu.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Lốp xe đạp thủng, bạn nhúng vào chậu nước là thấy bọt nổi lên đúng chỗ thủng. Kiểm tra rò rỉ (Leak Testing – LT) cũng làm vậy với bồn, ống, mối hàn và gioăng. Đây là một phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT).
+
+Mục đích là phát hiện, định vị và đo lượng chất lưu (khí hoặc lỏng) lọt qua thành. Mình không tìm vết nứt trong thép, mà hỏi một câu: thiết bị có kín không?
+
+## Nguyên lý
+
+Chất lưu chỉ chui qua được khi có chênh áp (pressure difference) hai bên thành. Giống bóng bay: bên trong căng hơn bên ngoài nên hơi mới xì ra. Chênh áp là động lực. Chênh áp càng lớn, lỗ càng to thì rò càng nhiều.
+
+Vì vậy mình luôn tạo chênh áp trước, bằng cách bơm khí vào trong hoặc hút chân không một phía.
+
+Mức rò gọi là tốc độ rò (leak rate): lượng chất lưu qua lỗ trong mỗi giây. Đơn vị hay gặp là Pa·m³/s và mbar·L/s; 1 mbar·L/s bằng 0,1 Pa·m³/s. Bao nhiêu thì chấp nhận được, do quy phạm hoặc hợp đồng quyết định. Bài này không nêu con số.
+
+### Năm kỹ thuật chính
+
+- **Thử bọt khí (bubble test):** quét dung dịch tạo bọt lên chỗ nghi ngờ, hoặc nhúng chi tiết vào nước. Chỗ nào nổi bọt là chỗ rò. Với mối hàn đáy bồn chứa, mình úp hộp chân không (vacuum box) có nắp trong suốt lên mối hàn đã phủ dung dịch. Hộp hút khí qua chỗ rò nên bọt nổi lên.
+- **Thay đổi áp suất (pressure change, pressure decay):** bịt kín hệ thống, bơm tới áp suất thử rồi canh đồng hồ. Áp tụt càng nhanh thì rò càng nhiều. Cách này cho biết tổng rò, không chỉ chỗ rò. Nhiệt độ đổi cũng làm áp đổi, nên dễ nhầm.
+- **Khí đánh dấu heli (tracer gas, helium) với đầu dò khối phổ (helium mass spectrometer):** heli lọt qua chỗ rò, máy chuyên dụng nhận ra và đếm. Trong năm kỹ thuật, đây là cách nhạy nhất. Máy vừa chỉ chỗ rò, vừa đo được rò rất nhỏ.
+- **Khí đánh dấu khác:** hydro pha nitơ (hydrogen–nitrogen), dùng đầu dò hydro. Hỗn hợp loãng nên không cháy nổ, thường rẻ hơn heli.
+- **Siêu âm nghe tiếng rò khí (ultrasonic leak detection):** khí xì qua lỗ nhỏ tạo tiếng rít, trong đó có thành phần siêu âm tai người không nghe được. Máy chuyển nó thành tiếng nghe được. Cách này chỉ ra chỗ xì nhanh, nhưng ít khi đo chính xác mức rò.
+
+## Thiết bị
+
+Bộ đồ nghề tuỳ cách làm:
+
+- **Dung dịch tạo bọt, cọ hoặc bình xịt, hộp chân không** và bơm hút.
+- **Đồng hồ hoặc cảm biến áp suất, nguồn khí nén** và van để cô lập hệ thống.
+- **Máy dò khối phổ heli, bình heli, đầu hút (sniffer)** hoặc buồng chân không.
+- **Rò chuẩn (calibrated leak):** nguồn rò đã biết mức, như quả cân để chỉnh máy dò.
+- **Máy dò siêu âm cầm tay** có tai nghe.
+
+## Quy trình cơ bản
+
+1. Đọc quy trình, tiêu chuẩn chấp nhận và mức rò cho phép.
+2. Cô lập hệ thống, bịt các cửa nối. Làm sạch bề mặt, lau dầu mỡ có thể che lỗ rò.
+3. Chỉnh thiết bị đo bằng rò chuẩn hoặc đồng hồ chuẩn.
+4. Tạo chênh áp đúng giá trị quy định rồi chờ ổn định.
+5. Quan sát bọt, đọc áp suất, hoặc quét đầu dò. Ghi lại chỗ rò và mức rò.
+6. So với tiêu chí chấp nhận, rồi lập báo cáo.
+
+### Thử rò khác thử bền áp lực
+
+Thử rò hỏi: có kín không? Thử bền áp lực (thường là thử thuỷ lực – hydrostatic test) hỏi: chịu được áp suất thử không? Hai câu hỏi khác nhau nên không thay nhau được.
+
+Thử bằng khí nén cần cẩn thận hơn. Khí bị nén tích trữ rất nhiều năng lượng, giống lò xo ép chặt. Nếu thiết bị vỡ, năng lượng bung ra đột ngột. Nước gần như không bị nén nên tích trữ ít hơn nhiều.
+
+Vì vậy phải có quy trình được duyệt và tăng áp từng cấp. Cần khoanh vùng an toàn và có dụng cụ giảm áp.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Bắt tốt:** lỗ thủng, vết nứt xuyên thành, rỗ khí thông suốt, mối hàn kém kín. Gioăng, mặt bích hở và van không kín cũng thấy. Với heli thì rò rất nhỏ cũng thấy.
+
+**Chỗ còn yếu:** chỉ thấy lối thông suốt từ bên này sang bên kia. Khuyết tật nằm trong thành, hay vết nứt chưa xuyên, không gây rò nên bị bỏ sót.
+
+Rò rất nhỏ thì bọt sinh chậm, khó nhìn. Giảm áp không chỉ ra chỗ rò. Dầu hay bẩn có thể bịt lỗ tạm thời. Heli cần máy đắt và nơi ít gió, vì khí đánh dấu tản đi sẽ gây nhiễu.
+
+</Giong>
+
+## Ưu điểm và nhược điểm
+
+| Ưu điểm | Nhược điểm |
+|---|---|
+| Trả lời trực tiếp câu hỏi thiết bị có kín hay không | Chỉ phát hiện lối thông suốt qua thành, không thấy khuyết tật chưa xuyên |
+| Có kỹ thuật định vị, có kỹ thuật đo tổng mức rò | Giảm áp không định vị và nhạy với nhiệt độ |
+| Bọt khí đơn giản, rẻ, dễ thực hiện tại hiện trường | Bọt khí kém nhạy với rò rất nhỏ |
+| Heli cho độ nhạy cao nhất trong các kỹ thuật nêu ở bài | Heli cần thiết bị đắt, kỹ thuật viên được đào tạo, ít gió |
+| Không dùng bức xạ | Thử bằng khí nén tích trữ nhiều năng lượng, cần biện pháp an toàn nghiêm ngặt |
+
+## Tiêu chuẩn tham chiếu
+
+- **ISO 20484:** thử rò rỉ, thuật ngữ.
+- **ISO 20485:** thử rò rỉ, phương pháp khí đánh dấu.
+- **ISO 20486:** thử rò rỉ, hiệu chuẩn rò chuẩn.
+- **EN 1779:** thử rò rỉ, tiêu chí chọn phương pháp và kỹ thuật.
+- **ASME BPVC Section V, Article 10:** thử rò rỉ trong bộ quy phạm NDT.
+- **ISO 9712:** chứng nhận nhân sự NDT (cấp 1, 2, 3).
+
+Tiêu chuẩn áp dụng cụ thể và tốc độ rò cho phép do hợp đồng, quy phạm của dự án hoặc khách hàng quy định.
+
+## Ứng dụng
+
+- **Dầu khí:** thử độ kín mối hàn đáy bồn chứa bằng hộp chân không; thử rò đường ống và van.
+- **Nhiệt điện:** kiểm tra rò bình ngưng chân không và đường ống.
+- **Cơ khí:** thử kín bình áp lực và hệ thống lạnh.
+
+## Minh hoạ tương tác
+
+<BotKhiRoRi />

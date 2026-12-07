@@ -6,7 +6,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const tieuDe = Astro.url.pathname === '/' ? title : `${title} | NDTVN – Kiến thức NDT`;
 const menu = [
   { href: '/tong-quan/ndt-la-gi/', ten: 'Tổng quan', co: false },
-  { href: '/phuong-phap/sieu-am-ut/', ten: 'Phương pháp', co: true },
+  { href: '/phuong-phap/', ten: 'Phương pháp', co: true },
   { href: '/thuat-ngu/', ten: 'Thuật ngữ', co: false },
   { href: '/can-ndt-hoac-dao-tao/', ten: 'Cần NDT / đào tạo?', co: true },
   { href: '/tim-kiem/', ten: 'Tìm kiếm', co: true },
