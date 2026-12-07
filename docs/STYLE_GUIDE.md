@@ -52,6 +52,11 @@ Phần dùng chung (bảng ưu nhược, minh hoạ, FAQ, nguồn) đặt ngoài
 - Nút chuyển giọng: thanh gạt hai lựa chọn "Chuẩn mực | Dân dã" ở đầu bài, cố định khi cuộn trên di động.
 - Mục lục bài tự sinh từ tiêu đề H2.
 
+## 6a. Thương hiệu (duyệt 07/12/2026)
+- Logo: biểu tượng xung vọng (A-scan) + chữ "NDT" xanh #1E4E8C, "VN" đỏ #C8102E, sao vàng #FFCD00 chồng giữa V và N. File ở `public/thuong-hieu/`; sinh lại bằng công cụ `tao-logo.py` (thư mục dự án `ndtvn/cong-cu/`). Đỏ và vàng chỉ dùng trong logo, không dùng cho giao diện.
+- Khẩu hiệu: "Kiến thức NDT cho người Việt – dễ hiểu, đúng chuẩn."
+- Tầm nhìn, sứ mệnh, giá trị: xem trang `/gioi-thieu/`. Khi chọn đề tài mới, ưu tiên bài phục vụ ít nhất một trong ba nhóm người đọc của sứ mệnh.
+
 ## 7. Minh hoạ tương tác
 - Một tiêu đề, một câu mô tả, 1–3 thanh kéo tham số có nhãn và đơn vị, vùng hiển thị, chú thích.
 - Dòng ghi chú bắt buộc: "Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật."
