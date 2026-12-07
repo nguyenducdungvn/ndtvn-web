@@ -27,3 +27,4 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 - `.minh-hoa label { display:block }` đè thuộc tính `hidden`; thêm `[hidden]{display:none!important}` trong style của minh hoạ.
 - Sửa nhanh có thể sinh lỗi mới (thiếu ngoặc `if`): luôn chụp lại mọi bước sau khi sửa.
 - Thanh trượt thang log cần `aria-valuetext`.
+- Cập nhật bản xem trước local: `unzip -o` trên máy anh lỗi vì không được xoá file cũ; dùng python `zipfile` ghi đè từng file (open 'wb') thì chạy. Cần `device_request_folder_access` cho thư mục NDTvn-Web ở mỗi phiên mới.
