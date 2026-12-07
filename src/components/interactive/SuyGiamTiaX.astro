@@ -1,0 +1,134 @@
+---
+// Minh hoạ M02: suy giảm tia X/gamma qua tấm thép và hình ảnh trên phim.
+---
+<figure class="minh-hoa" data-suygiam data-pagefind-ignore>
+  <h3>Thử nghiệm: tia xuyên tấm thép và vệt tối trên phim</h3>
+  <p>Kéo các thanh trượt để đổi chiều dày tấm, mức năng lượng tia và kích thước rỗ khí bên trong. Chỗ nhiều tia tới hơn thì phim đen hơn.</p>
+  <canvas width="680" height="530" class="cv-suygiam" role="img" aria-label="Nguồn tia, tấm thép có rỗ khí, đường cường độ tia và dải phim"></canvas>
+  <p class="mo-ta-suygiam" aria-live="polite"></p>
+  <label>Chiều dày tấm thép: <output data-o="day"></output> mm
+    <input type="range" data-i="day" min="10" max="100" step="1" value="30" /></label>
+  <label>Mức năng lượng tia: <output data-o="nl"></output> (thấp – trung bình – cao)
+    <input type="range" data-i="nl" min="0" max="2" step="1" value="1" aria-valuetext="Trung bình" /></label>
+  <label>Kích thước rỗ khí (theo chiều chùm tia): <output data-o="lo"></output> mm
+    <input type="range" data-i="lo" min="0" max="10" step="1" value="5" /></label>
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: tấm càng dày hoặc năng lượng càng thấp thì tia tới phim càng ít, phim càng sáng; rỗ khí làm tấm mỏng đi cục bộ nên cho vệt tối trên phim; năng lượng cao xuyên tốt hơn nhưng vệt tối nhạt hơn.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Hệ số suy giảm và độ đen phim chỉ mang tính tương đối.</p>
+</figure>
+<style>
+  .minh-hoa .cv-suygiam { aspect-ratio: 1 / 1.05; background: #F5F7FA; border-radius: 6px; }
+  @media (min-width: 560px) { .minh-hoa .cv-suygiam { aspect-ratio: 1 / .78; } }
+</style>
+<script>
+  // Hệ số suy giảm tương đối (1/mm) theo mức năng lượng: cao hơn thì μ nhỏ hơn. Chỉ mang tính khái niệm.
+  const MU = [0.12, 0.07, 0.045];
+  const TEN = ['Thấp', 'Trung bình', 'Cao'];
+  const G = 8; // độ nhạy phim cố định: độ đen = 1 - exp(-G·I)
+  const xanh = '#1E4E8C', chu = '#1A1F2B', phu = '#4A5468', camDam = '#7A3A0C';
+  const so = (x: number, n = 1) => x.toFixed(n).replace('.', ',');
+  const kep = (x: number) => Math.max(0, Math.min(1, x));
+
+  function khoiTao(goc: HTMLElement) {
+    const cv = goc.querySelector('canvas')!;
+    const ctx = cv.getContext('2d')!;
+    const vao = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+    const ra = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
+    const moTa = goc.querySelector('.mo-ta-suygiam')!;
+
+    function ve() {
+      const day = +vao('day').value;
+      const loVao = vao('lo');
+      loVao.max = String(Math.min(10, day - 2));
+      const lo = Math.min(+loVao.value, day - 2);
+      const nl = +vao('nl').value;
+      const mu = MU[nl];
+      vao('nl').setAttribute('aria-valuetext', TEN[nl]);
+      ra('day').value = String(day); ra('lo').value = String(lo); ra('nl').value = TEN[nl];
+
+      const dpr = window.devicePixelRatio || 1;
+      const W = cv.clientWidth || 680, H = Math.round(!matchMedia('(min-width: 560px)').matches ? W * 1.05 : W * 0.78);
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.font = "12px 'Be Vietnam Pro', sans-serif";
+
+      const x0 = 14, x1 = W - 14, cx = (x0 + x1) / 2, rong = x1 - x0;
+      // Nguồn
+      ctx.fillStyle = xanh; ctx.fillRect(cx - 50, 4, 100, 22);
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('Nguồn tia', cx, 20);
+      // Tấm
+      const pTop = H * 0.14, sc = (H * 0.22) / 100, pDay = day * sc, pBot = pTop + pDay;
+      // chùm tia tới
+      ctx.fillStyle = 'rgba(30,78,140,.18)';
+      ctx.beginPath(); ctx.moveTo(cx - 6, 26); ctx.lineTo(cx + 6, 26); ctx.lineTo(x1, pTop); ctx.lineTo(x0, pTop); ctx.fill();
+      ctx.fillStyle = '#C9D2DF'; ctx.fillRect(x0, pTop, rong, pDay);
+      ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(x0, pTop, rong, pDay);
+      // chùm tia sau tấm: sáng theo cường độ, có vệt khi có rỗ
+      const I = (x: number) => Math.exp(-mu * x);
+      const Inen = I(day), Ilo = I(day - lo);
+      const loW = lo > 0 ? Math.max(14, lo * sc * 3) : 0, loX = cx;
+      const pRay = H * 0.46; // đáy vùng tia
+      const anh = (v: number) => `rgba(30,78,140,${(0.05 + 0.5 * kep(Math.sqrt(v) * 1.6)).toFixed(3)})`;
+      ctx.fillStyle = anh(Inen); ctx.fillRect(x0, pBot, rong, pRay - pBot);
+      if (lo > 0) { ctx.fillStyle = anh(Ilo); ctx.fillRect(loX - loW / 2, pBot, loW, pRay - pBot); }
+      // rỗ khí
+      if (lo > 0) {
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = camDam; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.ellipse(loX, pTop + pDay / 2, loW / 2, Math.max(2, lo * sc / 2), 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = camDam; ctx.textAlign = 'left';
+        ctx.fillText('Rỗ khí', loX + loW / 2 + 6, pTop + pDay / 2 + 4);
+      }
+      ctx.fillStyle = chu; ctx.textAlign = 'left';
+      ctx.fillText(`Tấm thép ${day} mm`, x0 + 4, pTop + 14 > pBot - 4 ? pBot + 14 : pTop + 14);
+
+      // Đồ thị cường độ (thang log, tương đối so với I0)
+      const gY = H * 0.5, gH = H * 0.2, gMin = -5;
+      const yI = (v: number) => gY + gH * (1 - kep(1 + Math.log10(Math.max(v, 1e-9)) / -gMin));
+      ctx.fillStyle = '#fff'; ctx.fillRect(x0, gY, rong, gH);
+      ctx.strokeStyle = 'rgba(26,31,43,.15)'; ctx.lineWidth = 1;
+      ctx.textAlign = 'left';
+      [[1, '1'], [1e-2, '0,01'], [1e-4, '0,0001']].forEach(([v, t]) => {
+        const y = yI(v as number); ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+        ctx.fillStyle = phu; ctx.fillText(String(t), x0 + 3, y - 3 < gY + 11 ? y + 12 : y - 3);
+      });
+      ctx.strokeStyle = xanh; ctx.lineWidth = 2; ctx.beginPath();
+      for (let px = 0; px <= rong; px++) {
+        const x = x0 + px, d = Math.abs(x - loX);
+        const t = lo > 0 ? kep((loW / 2 + 6 - d) / 6) : 0; // mép mềm
+        const v = Inen + (Ilo - Inen) * t;
+        const y = yI(v);
+        px === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(x0, gY, rong, gH);
+      ctx.fillStyle = chu; ctx.textAlign = 'center';
+      ctx.fillText('Cường độ tia sau tấm theo vị trí (I/I0, thang log)', cx, gY - 6);
+
+      // Phim
+      const fY = H * 0.79, fH = H * 0.1;
+      const dd = (v: number) => 1 - Math.exp(-G * v); // độ đen 0..1
+      const mau = (d: number) => { const c = Math.round(245 - d * 235); return `rgb(${c},${c},${c})`; };
+      ctx.fillStyle = mau(dd(Inen)); ctx.fillRect(x0, fY, rong, fH);
+      if (lo > 0) { ctx.fillStyle = mau(dd(Ilo)); ctx.fillRect(loX - loW / 2, fY, loW, fH); }
+      ctx.strokeStyle = phu; ctx.strokeRect(x0, fY, rong, fH);
+      ctx.fillStyle = chu; ctx.textAlign = 'center';
+      ctx.fillText('Phim: càng nhiều tia tới càng đen', cx, fY + fH + 18);
+      ctx.fillText('(sáng = ít tia tới; tối = nhiều tia tới)', cx, fY + fH + 36);
+
+      const tuong = lo > 0 ? Ilo / Inen : 1;
+      const dayTxt = dd(Inen) < 0.12 ? ' Phim rất sáng: tia tới quá ít, ảnh khó đọc.' : '';
+      const txt = (lo > 0
+        ? `Năng lượng ${TEN[nl].toLowerCase()}, tấm ${day} mm: tại chỗ rỗ khí ${lo} mm, tia tới phim nhiều hơn khoảng ${so(tuong)} lần so với nền, nên có vệt tối. Năng lượng càng cao, tỉ lệ này càng gần 1 (tương phản kém hơn).`
+        : `Năng lượng ${TEN[nl].toLowerCase()}, tấm ${day} mm, không có rỗ khí: phim đồng đều, không có vệt.`) + dayTxt;
+      moTa.textContent = txt; cv.setAttribute('aria-label', 'Tia xuyên tấm thép và dải phim. ' + txt);
+    }
+    goc.querySelectorAll('input').forEach((i) => i.addEventListener('input', ve));
+    window.addEventListener('resize', ve);
+    ve();
+  }
+
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => {
+    if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); }
+  }), { rootMargin: '200px' });
+  document.querySelectorAll<HTMLElement>('[data-suygiam]').forEach((el) => io.observe(el));
+</script>

@@ -1,0 +1,167 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Chụp ảnh bức xạ (RT) là gì? Nguyên lý, an toàn và ứng dụng
+description: Chụp ảnh bức xạ (RT) dùng tia X hoặc tia gamma xuyên qua vật liệu để ghi hình khuyết tật bên trong lên phim hoặc cảm biến số. Nguyên lý, an toàn, ưu nhược điểm, minh hoạ suy giảm tia.
+nhom: Phương pháp NDT cơ bản
+nhom_url: /phuong-phap/sieu-am-ut/
+ngay: 2026-12-07
+cap_nhat: 2026-12-07
+faq:
+  - q: Chụp ảnh bức xạ phát hiện được những khuyết tật nào tốt nhất?
+    a: Khuyết tật có thể tích, làm tấm mỏng đi cục bộ theo hướng chùm tia, như rỗ khí, ngậm xỉ và các khuyết tật dạng khối. Vết nứt hoặc thiếu ngấu dạng phẳng chỉ thấy rõ khi mặt phẳng của chúng gần song song với chùm tia.
+  - q: Vì sao phải khoanh vùng khi chụp ảnh bức xạ?
+    a: Tia X và tia gamma là bức xạ ion hoá, có thể gây hại cho người nếu bị chiếu không kiểm soát. Vùng làm việc được rào, treo biển cảnh báo và chỉ người có đào tạo, có thiết bị đo bức xạ mới được vào theo quy định an toàn áp dụng.
+  - q: Chụp phim và chụp số (CR, DR) khác nhau thế nào?
+    a: Chụp phim dùng phim hoá học cần xử lý trong phòng tối. CR (Computed Radiography) dùng tấm ghi ảnh có thể tái sử dụng, được đọc bằng máy quét. DR (Digital Radiography) dùng cảm biến số cho ảnh gần như ngay lập tức. Nguyên lý suy giảm tia vẫn như nhau.
+  - q: Chụp ảnh bức xạ có cho biết khuyết tật nằm sâu bao nhiêu không?
+    a: Một ảnh thông thường không cho biết độ sâu, vì ảnh là hình chiếu của cả chiều dày lên một mặt phẳng. Muốn biết độ sâu phải chụp thêm từ góc khác hoặc kết hợp phương pháp khác như siêu âm.
+lien_quan:
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Hạt từ (MT)
+    href: /phuong-phap/hat-tu-mt/
+  - ten: Thẩm thấu (PT)
+    href: /phuong-phap/tham-thau-pt/
+  - ten: Chụp ảnh số DR/CR
+nguon:
+  - ten: NDE-ED (ndt-ed.org) – tài liệu giáo dục NDT, phần Radiographic Testing
+    url: https://www.nde-ed.org/
+  - ten: ASNT – Hiệp hội Kiểm tra không phá huỷ Hoa Kỳ
+    url: https://www.asnt.org/
+  - ten: ISO 17636-1 – Chụp ảnh bức xạ mối hàn, kỹ thuật dùng phim (trang tra cứu trên iso.org)
+    url: https://www.iso.org/search.html?q=ISO%2017636-1
+  - ten: ISO 17636-2 – Chụp ảnh bức xạ mối hàn, kỹ thuật số (trang tra cứu trên iso.org)
+    url: https://www.iso.org/search.html?q=ISO%2017636-2
+  - ten: ISO 10675-1 – Chụp ảnh bức xạ mối hàn, mức chấp nhận (trang tra cứu trên iso.org)
+    url: https://www.iso.org/search.html?q=ISO%2010675-1
+  - ten: ASME – Boiler and Pressure Vessel Code (BPVC) Section V
+    url: https://www.asme.org/codes-standards/find-codes-standards/bpvc-v-bpvc-section-v-nondestructive-examination
+---
+import Giong from '../../components/Giong.astro';
+import SuyGiamTiaX from '../../components/interactive/SuyGiamTiaX.astro';
+
+<Giong kieu="chuan-muc">
+
+Chụp ảnh bức xạ (Radiographic Testing – RT) là phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) dùng tia X hoặc tia gamma xuyên qua chi tiết và ghi lại cường độ tia truyền qua lên phim hoặc cảm biến số. Từ ảnh thu được, kỹ thuật viên nhận biết khuyết tật bên trong như rỗ khí, ngậm xỉ, thiếu ngấu. RT được dùng rộng rãi để kiểm tra mối hàn, vật đúc và các chi tiết chịu áp.
+
+## Nguyên lý
+
+Tia X và tia gamma là bức xạ điện từ ion hoá, có khả năng xuyên qua vật liệu đặc. Khi đi qua vật liệu, một phần chùm tia bị hấp thụ và tán xạ; cường độ giảm dần theo quãng đường, ở mức khái niệm theo dạng *I = I0·e^(−μx)*, trong đó *I0* là cường độ tới, *x* là chiều dày theo hướng chùm tia và *μ* là hệ số suy giảm (attenuation coefficient). *μ* lớn hơn với vật liệu có mật độ cao (thép lớn hơn nhôm) và thường nhỏ hơn khi năng lượng tia cao hơn.
+
+Hệ quả: vùng nào vật liệu mỏng hơn hoặc nhẹ hơn thì truyền qua nhiều tia hơn. Rỗ khí hay ngậm xỉ làm chiều dày kim loại theo hướng chùm tia giảm cục bộ, nên chỗ đó nhận nhiều tia hơn và cho vệt tối hơn trên phim (phim càng nhiều tia tới càng đen). Năng lượng cao xuyên tốt hơn, cho phép chụp tấm dày, nhưng độ tương phản giảm; năng lượng thấp cho tương phản tốt hơn nhưng chỉ phù hợp chi tiết mỏng.
+
+Có hai loại nguồn:
+
+- **Máy phát tia X:** tạo tia bằng điện, tắt được khi không dùng, điều chỉnh được năng lượng.
+- **Nguồn đồng vị phóng xạ (tia gamma):** thường dùng Ir-192, Co-60 và Se-75. Nguồn luôn phát xạ, được cất trong thiết bị che chắn chuyên dụng; Co-60 thường dành cho chi tiết dày hơn, Se-75 cho chi tiết mỏng hơn.
+
+## Thiết bị
+
+- **Nguồn:** máy phát tia X hoặc thiết bị chứa nguồn gamma kèm bộ điều khiển từ xa.
+- **Bộ thu ảnh:** phim bức xạ hoá học; tấm ghi ảnh dùng trong chụp số CR (Computed Radiography); hoặc cảm biến phẳng dùng trong chụp số DR (Digital Radiography). CR và DR cho ảnh số dễ lưu trữ và xử lý; DR cho ảnh gần như tức thì.
+- **Chỉ thị chất lượng ảnh (Image Quality Indicator – IQI):** loại dây hoặc loại bậc – lỗ, đặt trên chi tiết để chứng minh ảnh đủ độ nhạy phát hiện chi tiết nhỏ.
+- **Ký hiệu chì, thước đo, màn tăng cường, màn chắn tán xạ** và thiết bị đo bức xạ phục vụ an toàn.
+
+## Quy trình cơ bản
+
+1. Xem quy trình kỹ thuật và tiêu chuẩn chấp nhận áp dụng.
+2. Chọn nguồn, năng lượng, khoảng cách nguồn – vật và bộ thu ảnh theo chiều dày, vật liệu.
+3. Chọn kỹ thuật chụp. Một thành một ảnh (single wall single image): nguồn và bộ thu ở hai phía của một thành, ảnh chỉ thể hiện thành gần bộ thu. Hai thành (double wall): chùm tia đi qua cả hai thành ống, dùng cho ống đường kính nhỏ hoặc khi không vào được bên trong.
+4. Đặt IQI, ký hiệu nhận dạng; khoanh vùng và kiểm tra an toàn bức xạ.
+5. Phát tia (hoặc đưa nguồn ra vị trí chụp), thu ảnh, xử lý phim hoặc đọc ảnh số.
+6. Đánh giá ảnh: độ đen hoặc mức xám, IQI nhìn thấy, rồi đối chiếu tiêu chuẩn chấp nhận và lập báo cáo.
+
+### An toàn bức xạ
+
+Do là bức xạ ion hoá, RT đòi hỏi quản lý chặt. Nguyên tắc chung là giảm thời gian, tăng khoảng cách và dùng che chắn. Vùng chụp được khoanh và cảnh báo; người vận hành phải được đào tạo, mang thiết bị đo liều cá nhân và thiết bị đo suất liều. Mức giới hạn và thủ tục cấp phép do quy định pháp luật của từng nước quy định, không nêu ở đây.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Phát hiện tốt:** rỗ khí, ngậm xỉ, khuyết tật dạng khối; lẹo hàn và vùng thiếu kim loại làm thay đổi chiều dày theo hướng chùm tia. Ảnh còn là hồ sơ lưu trữ trực quan.
+
+**Hạn chế:** nứt hoặc thiếu ngấu dạng phẳng mà mặt phẳng song song với chùm tia thì khó thấy; cần tiếp cận cả hai phía chi tiết; ảnh không cho biết độ sâu khuyết tật; chi tiết rất dày cần nguồn năng lượng cao và thời gian chụp dài; bức xạ buộc phải khoanh vùng.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Bạn từng thấy ảnh chụp X-quang bàn tay chưa? Xương hiện trắng, thịt mờ hơn. Chụp ảnh bức xạ (Radiographic Testing – RT) trong công nghiệp cũng vậy. Mình cho tia X hoặc tia gamma xuyên qua chi tiết, rồi xem bóng của khuyết tật trên phim.
+
+Khác một điểm: thay vì xương, mình tìm rỗ khí hay xỉ kẹt trong mối hàn.
+
+## Nguyên lý
+
+Thử nghĩ đến đèn pin chiếu qua bàn tay. Tay mỏng thì sáng hơn, tay dày thì tối hơn. Tia X cũng bị "nuốt" dần khi đi qua vật liệu. Khác chỗ này: tia X vô hình, và thép nuốt tia mạnh hơn nhôm, dù cùng chiều dày.
+
+Càng dày thì tia tới phim càng ít. Có công thức khái niệm *I = I0·e^(−μx)*. *I0* là tia lúc vào, *x* là chiều dày. *μ* là mức "nuốt tia" của vật liệu, gọi là hệ số suy giảm (attenuation coefficient). Tia năng lượng cao thường bị nuốt ít hơn.
+
+Giờ nhìn rỗ khí trong mối hàn. Đó là bọt rỗng, nên chỗ ấy kim loại mỏng đi. Tia lọt qua nhiều hơn. Phim chỗ đó nhận nhiều tia hơn nên tối hơn.
+
+Năng lượng cao như mũi khoan mạnh: xuyên được tấm dày. Nhưng ảnh nhạt tương phản hơn, vệt tối khó nhìn hơn. Năng lượng thấp cho ảnh tương phản tốt hơn, nhưng chỉ hợp chi tiết mỏng.
+
+Nguồn tia có hai loại:
+
+- **Máy phát tia X:** chạy bằng điện, rút phích là tắt.
+- **Nguồn gamma:** chất phóng xạ như Ir-192, Co-60, Se-75. Nó không tắt được, nên luôn nằm trong thùng che chắn. Co-60 hay dùng cho chi tiết dày, Se-75 cho chi tiết mỏng.
+
+## Thiết bị
+
+Bộ đồ nghề gồm:
+
+- **Nguồn tia:** máy X hoặc thùng chứa nguồn gamma, điều khiển từ xa.
+- **Nơi hứng ảnh:** phim hoá học, hoặc tấm ghi ảnh CR (Computed Radiography) rồi đưa vào máy quét. Hoặc cảm biến DR (Digital Radiography) cho ảnh gần như ngay lập tức.
+- **IQI (Image Quality Indicator):** miếng thử đặt cạnh mối hàn. Nó chứa dây mảnh hoặc lỗ nhỏ. Ảnh thấy được chi tiết nhỏ nhất nào thì biết ảnh đủ "tinh" đến đâu.
+- **Ký hiệu chì, thước, máy đo bức xạ.**
+
+## Quy trình cơ bản
+
+1. Đọc quy trình và tiêu chuẩn chấp nhận của việc đó.
+2. Chọn nguồn, năng lượng và khoảng cách theo chiều dày thép.
+3. Chọn cách chụp. Một thành một ảnh: tia xuyên một lớp thành, ảnh chỉ thể hiện thành gần phim. Hai thành: tia xuyên cả hai thành ống, dùng cho ống nhỏ hoặc khi không chui vào trong được.
+4. Đặt IQI, đặt số hiệu, rồi rào khu vực.
+5. Phát tia, thu ảnh, rửa phim hoặc đọc ảnh số.
+6. Xem ảnh: độ đen vừa đủ, IQI thấy rõ, rồi so với tiêu chuẩn để kết luận.
+
+### An toàn bức xạ
+
+Tia X và gamma là bức xạ ion hoá. Chiếu bừa thì có hại cho người. Vì vậy khu vực chụp phải rào, treo biển cảnh báo.
+
+Ba điều cần nhớ: ở ngắn thôi, đứng xa ra, có vật che chắn. Người làm phải được đào tạo và đeo máy đo bức xạ. Mức giới hạn do luật từng nước quy định, bài này không nêu số.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Bắt bệnh giỏi:** rỗ khí, xỉ kẹt, các lỗi dạng khối. Chỗ nào kim loại mỏng đi theo hướng tia thì thấy rõ. Ảnh còn lưu lại làm hồ sơ, ai cũng xem được.
+
+**Chỗ còn yếu:** vết nứt nằm song song với tia thì như tờ giấy mỏng đặt dọc theo ánh sáng. Tia gần như không bị chặn thêm, nên khó thấy. Phải đứng được cả hai phía chi tiết. Một tấm ảnh không cho biết lỗi nằm sâu bao nhiêu. Tấm rất dày thì chụp lâu và cần nguồn mạnh.
+
+</Giong>
+
+## Ưu điểm và nhược điểm
+
+| Ưu điểm | Nhược điểm |
+|---|---|
+| Cho hình ảnh trực quan, lưu trữ làm hồ sơ lâu dài | Dùng bức xạ ion hoá, phải khoanh vùng và kiểm soát an toàn |
+| Phát hiện tốt rỗ khí, ngậm xỉ, khuyết tật dạng khối | Nứt, thiếu ngấu dạng phẳng song song với chùm tia khó thấy |
+| Dùng được cho nhiều loại vật liệu và hình dạng | Cần tiếp cận cả hai phía chi tiết |
+| IQI cho phép chứng minh độ nhạy của ảnh | Ảnh không cho biết độ sâu của khuyết tật |
+| Chụp số (CR, DR) dễ lưu trữ, xử lý và truyền ảnh | Chi tiết dày cần nguồn năng lượng cao, thời gian chụp dài; thiết bị và cấp phép tốn kém |
+
+## Tiêu chuẩn tham chiếu
+
+- **ISO 17636-1:** chụp ảnh bức xạ mối hàn nóng chảy – kỹ thuật dùng phim.
+- **ISO 17636-2:** chụp ảnh bức xạ mối hàn nóng chảy – kỹ thuật dùng bộ thu ảnh số.
+- **ISO 10675-1:** chụp ảnh bức xạ mối hàn – mức chấp nhận.
+- **ASME BPVC Section V:** các phương pháp NDT, gồm phần chụp ảnh bức xạ, dùng cho bình chịu áp lực và nồi hơi.
+- **ISO 9712:** chứng nhận nhân sự NDT (cấp 1, 2, 3).
+
+Tiêu chuẩn áp dụng cụ thể do hợp đồng, quy phạm của dự án hoặc khách hàng quy định. Quy định an toàn bức xạ và cấp phép do cơ quan có thẩm quyền của từng nước ban hành.
+
+## Ứng dụng
+
+- **Dầu khí:** kiểm tra mối hàn đường ống dẫn, đường ống công nghệ, bình và bồn áp lực.
+- **Nhiệt điện:** kiểm tra mối hàn ống lò hơi và đường ống hơi, đường nước cấp.
+- **Cơ khí chế tạo:** kiểm tra mối hàn kết cấu thép, vật đúc, bình chịu áp lực trước khi đưa vào sử dụng.
+
+## Minh hoạ tương tác
+
+<SuyGiamTiaX />

@@ -1,0 +1,178 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Kiểm tra thẩm thấu (PT) là gì? Nguyên lý, quy trình và ứng dụng
+description: Kiểm tra thẩm thấu (PT) tìm khuyết tật hở ra bề mặt nhờ hiện tượng mao dẫn. Nguyên lý, các bước, loại chất thẩm thấu, ưu nhược điểm và minh hoạ tương tác.
+nhom: Phương pháp NDT cơ bản
+nhom_url: /phuong-phap/sieu-am-ut/
+ngay: 2026-12-07
+cap_nhat: 2026-12-07
+faq:
+  - q: Kiểm tra thẩm thấu có phát hiện được vết nứt nằm bên trong vật liệu không?
+    a: Không. Chất thẩm thấu chỉ vào được khuyết tật có miệng hở ra bề mặt. Khuyết tật nằm kín bên trong cần phương pháp khác như siêu âm (UT) hoặc chụp ảnh bức xạ (RT).
+  - q: Vì sao thép không gỉ austenit và nhôm thường kiểm tra bằng thẩm thấu?
+    a: Hai vật liệu này thường không có từ tính đáng kể nên không dùng được kiểm tra hạt từ (MT). Thẩm thấu không phụ thuộc từ tính, miễn là bề mặt không xốp và khuyết tật hở ra ngoài.
+  - q: Vì sao phải làm sạch kỹ trước khi phủ chất thẩm thấu?
+    a: Dầu mỡ, sơn, cặn, nước hoặc lớp vảy có thể bít miệng khuyết tật hoặc chiếm chỗ, khiến chất thẩm thấu không vào được và khuyết tật bị bỏ sót. Các thao tác làm mờ bề mặt kim loại cũng có thể làm kín miệng khuyết tật.
+  - q: Vệt đỏ trên chất hiện rộng hơn vết nứt, vậy có thể đo kích thước vết nứt từ vệt đó không?
+    a: Không nên đo trực tiếp như vậy. Chất hiện hút và làm loang chất thẩm thấu nên chỉ thị lớn hơn khuyết tật thật. Việc đánh giá chỉ thị phải theo quy trình và tiêu chuẩn chấp nhận được áp dụng.
+lien_quan:
+  - ten: Hạt từ (MT)
+    href: /phuong-phap/hat-tu-mt/
+  - ten: Kiểm tra bằng mắt (VT)
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Chụp ảnh bức xạ (RT)
+    href: /phuong-phap/chup-anh-buc-xa-rt/
+nguon:
+  - ten: NDE-ED (ndt-ed.org) – tài liệu giáo dục NDT, phần Liquid Penetrant Testing
+    url: https://www.nde-ed.org/
+  - ten: ASNT – Hiệp hội Kiểm tra không phá huỷ Hoa Kỳ
+    url: https://www.asnt.org/
+  - ten: ISO 3452-1 – Kiểm tra thẩm thấu, nguyên tắc chung (tra cứu trên iso.org)
+    url: https://www.iso.org/search.html?q=ISO%203452-1
+  - ten: ISO 23277 – Kiểm tra thẩm thấu mối hàn, mức chấp nhận (tra cứu trên iso.org)
+    url: https://www.iso.org/search.html?q=ISO%2023277
+  - ten: ASME – Boiler and Pressure Vessel Code (BPVC) Section V
+    url: https://www.asme.org/codes-standards/find-codes-standards/bpvc-v-bpvc-section-v-nondestructive-examination
+  - ten: ASTM International – ASTM E1417, ASTM E165 (tra cứu trên astm.org)
+    url: https://www.astm.org/
+---
+import Giong from '../../components/Giong.astro';
+import MaoDanThamThau from '../../components/interactive/MaoDanThamThau.astro';
+
+<Giong kieu="chuan-muc">
+
+Kiểm tra thẩm thấu (Penetrant Testing – PT) là phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) dùng chất lỏng có khả năng thấm ướt tốt để phát hiện khuyết tật hở ra bề mặt. Phương pháp áp dụng được cho hầu hết vật liệu không xốp, gồm kim loại đen và kim loại màu, gốm và nhựa. Nhờ không phụ thuộc từ tính, PT đặc biệt hữu ích với thép không gỉ austenit (austenitic stainless steel) và nhôm.
+
+## Nguyên lý
+
+Cơ sở của PT là hiện tượng mao dẫn (capillary action). Chất thẩm thấu (penetrant) có sức căng bề mặt thấp và thấm ướt tốt trên kim loại, nên bị hút vào các khe hẹp hở ra bề mặt như vết nứt, rỗ khí hở hoặc nếp gấp. Sau khi lau sạch phần thừa trên mặt, lớp chất hiện (developer) dạng bột mịn được phủ lên. Chất hiện hoạt động như vật liệu hút: nó kéo chất thẩm thấu còn lưu trong khuyết tật trở lại bề mặt và làm chất này loang rộng ra.
+
+Vì chất thẩm thấu loang rộng, chỉ thị nhìn thấy trên bề mặt lớn hơn miệng khuyết tật thật. Đây là điểm có lợi cho việc quan sát, nhưng cũng có nghĩa là kích thước chỉ thị không bằng kích thước khuyết tật.
+
+PT chỉ phát hiện khuyết tật hở ra bề mặt. Khuyết tật nằm kín bên trong, hoặc đã bị bít miệng, không tạo chỉ thị.
+
+## Thiết bị và vật tư
+
+Bộ vật tư PT gồm bốn nhóm chính, thường mua từ một nhà sản xuất để đảm bảo tương thích.
+
+- **Chất làm sạch:** dung môi hoặc dung dịch làm sạch dùng trước khi kiểm tra và sau khi kiểm tra.
+- **Chất thẩm thấu:** có hai loại theo cách quan sát. Loại **nhìn thường** (màu, visible), phổ biến là màu đỏ, quan sát trên nền chất hiện màu trắng dưới ánh sáng trắng. Loại **huỳnh quang** (fluorescent) phát sáng dưới bức xạ cực tím UV-A (dải khoảng 320–400 nm), quan sát trong môi trường tối.
+- **Chất loại bỏ chất thẩm thấu thừa:** nước (loại rửa được bằng nước), dung môi, hoặc chất nhũ hoá (emulsifier) làm chất thẩm thấu rửa được bằng nước.
+- **Chất hiện:** dạng bột khô, huyền phù trong nước hoặc trong dung môi dễ bay hơi.
+
+Với PT huỳnh quang cần thêm đèn UV-A và khu vực kiểm tra đủ tối. Với PT nhìn thường chỉ cần ánh sáng trắng đủ sáng.
+
+## Quy trình cơ bản
+
+1. Làm sạch và làm khô bề mặt: loại bỏ dầu mỡ, sơn, gỉ, vảy, cặn. Các lớp phủ phải được loại bỏ ở vùng kiểm tra. Tránh thao tác làm mờ kim loại có thể bít miệng khuyết tật.
+2. Phủ chất thẩm thấu lên toàn bộ vùng kiểm tra bằng phun, quét hoặc nhúng.
+3. Chờ thấm (dwell time): thời gian để chất thẩm thấu vào khuyết tật. Giá trị cụ thể theo quy trình và nhà sản xuất, phụ thuộc loại vật liệu, loại khuyết tật và nhiệt độ.
+4. Loại bỏ chất thẩm thấu thừa trên bề mặt theo phương pháp phù hợp với vật tư đã chọn (rửa nước, lau dung môi hoặc dùng chất nhũ hoá). Mục tiêu là sạch nền nhưng không rút chất thẩm thấu ra khỏi khuyết tật.
+5. Phủ chất hiện thành lớp mỏng, đều, rồi chờ theo quy trình.
+6. Quan sát và đánh giá chỉ thị dưới điều kiện chiếu sáng quy định (ánh sáng trắng hoặc UV-A), ghi nhận vị trí, hình dạng, kích thước chỉ thị.
+7. Làm sạch sau kiểm tra: loại bỏ chất hiện và dư lượng chất thẩm thấu, nhất là khi chi tiết sắp hàn, sơn hoặc đưa vào vận hành.
+
+Nhiệt độ bề mặt ảnh hưởng đến độ nhớt, tốc độ bay hơi và hiệu quả của vật tư, nên dải nhiệt độ cho phép do quy trình và nhà sản xuất quy định.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Phát hiện tốt:** nứt (nứt mỏi, nứt do ứng suất, nứt nguội, nứt nóng), nếp gấp, rỗ khí hở, thiếu ngấu hở ra mặt, rò rỉ xuyên thành trên một số chi tiết. Phù hợp với chi tiết có hình dạng phức tạp vì chất lỏng tới được mọi chỗ hở.
+
+**Hạn chế:**
+
+- Không phát hiện khuyết tật nằm kín bên trong và không cho biết độ sâu khuyết tật.
+- Bề mặt xốp hoặc quá thô cho nền nhiễu, vì chất thẩm thấu bị giữ lại khắp nơi.
+- Sơn, dầu, vảy, kim loại bị làm mờ che miệng khuyết tật phải được loại bỏ hoặc xử lý trước.
+- Kết quả phụ thuộc kỹ năng thao tác, nhất là khâu loại bỏ phần thừa và thời gian chờ.
+- Nhiệt độ bề mặt quá thấp hoặc quá cao làm giảm hiệu quả của vật tư.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Bạn từng nhỏ giọt mực lên tờ giấy thấm chưa? Mực loang ra, hút vào các thớ giấy.
+
+Kiểm tra thẩm thấu (Penetrant Testing – PT) dùng kiểu "hút" đó để tìm vết nứt trên kim loại. Hiện tượng này gọi là mao dẫn (capillary action).
+
+Ví von chỉ đúng một phần. Giấy hút mực nhờ các thớ sợi li ti. Còn ở PT, chất lỏng được chọn riêng để thấm ướt tốt và chui vào khe hẹp.
+
+PT là một phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT). Mình dùng được cho hầu hết vật liệu không xốp: thép, nhôm, gốm, nhựa.
+
+## Nguyên lý
+
+Tưởng tượng một vết nứt nhỏ như sợi tóc trên mặt thép. Mắt thường khó thấy. Mình phủ lên đó chất thẩm thấu (penetrant). Chất này chảy vào khe hẹp rất tốt.
+
+Sau đó mình lau sạch phần thừa trên mặt. Chất thẩm thấu chỉ còn lại trong vết nứt. Rồi mình phủ một lớp bột mịn gọi là chất hiện (developer).
+
+Lớp bột này giống tờ giấy thấm. Nó hút chất thẩm thấu từ vết nứt ra ngoài. Chất thẩm thấu loang rộng trên bột, nên vệt nhìn thấy to hơn vết nứt thật.
+
+Có hai điều cần nhớ. Một, PT chỉ thấy khuyết tật hở ra bề mặt. Vết nứt nằm kín bên trong thì chất lỏng không vào được. Hai, vệt to hơn khuyết tật nên dễ thấy, nhưng đừng coi kích thước vệt là kích thước vết nứt.
+
+## Thiết bị và vật tư
+
+Bộ đồ nghề thường có bốn nhóm:
+
+- **Chất làm sạch:** dung môi để làm sạch trước và sau kiểm tra.
+- **Chất thẩm thấu:** có hai loại. Loại **nhìn thường** hay màu đỏ, xem dưới ánh sáng trắng trên nền bột trắng. Loại **huỳnh quang** (fluorescent) phát sáng dưới tia cực tím UV-A (khoảng 320–400 nm), phải xem trong chỗ tối.
+- **Chất loại bỏ phần thừa:** rửa bằng nước, lau bằng dung môi, hoặc dùng chất nhũ hoá (emulsifier) để chất thẩm thấu rửa trôi được bằng nước.
+- **Chất hiện:** bột khô, hoặc bột trộn trong nước hay dung môi.
+
+Loại huỳnh quang cần thêm đèn UV-A và nơi đủ tối. Loại nhìn thường chỉ cần đèn trắng sáng.
+
+## Quy trình cơ bản
+
+1. Làm sạch và làm khô. Bỏ dầu mỡ, sơn, gỉ, vảy. Đừng chà làm mờ kim loại, vì có thể bít miệng vết nứt.
+2. Phủ chất thẩm thấu lên cả vùng cần kiểm tra.
+3. Chờ thấm (dwell time). Thời gian cụ thể theo quy trình và nhà sản xuất. Nó phụ thuộc vật liệu, loại khuyết tật và nhiệt độ.
+4. Loại bỏ phần thừa bằng cách phù hợp với vật tư đã chọn. Mặt phải sạch, nhưng đừng rửa quá tay, kẻo hút luôn chất thẩm thấu khỏi vết nứt.
+5. Phủ chất hiện thành lớp mỏng, đều, rồi chờ theo quy trình.
+6. Quan sát dưới ánh sáng quy định (trắng hoặc UV-A). Ghi lại vị trí, hình dạng, kích thước của vệt.
+7. Làm sạch sau kiểm tra. Bỏ bột và chất thẩm thấu còn sót, nhất là khi chi tiết sắp hàn, sơn hay chạy máy.
+
+Nhiệt độ bề mặt cũng quan trọng. Nó ảnh hưởng đến độ nhớt và độ bay hơi của vật tư. Dải nhiệt độ cho phép do quy trình và nhà sản xuất quy định.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Bắt bệnh giỏi:** vết nứt hở mặt (nứt mỏi, nứt do ứng suất, nứt nguội, nứt nóng), nếp gấp, lỗ khí hở, thiếu ngấu hở ra mặt, chỗ rò rỉ xuyên thành trên một số chi tiết. Chi tiết hình dạng rắc rối cũng làm được, vì chất lỏng chảy vào mọi chỗ hở.
+
+**Chỗ còn yếu:**
+
+- Không thấy khuyết tật kín bên trong. Cũng không cho biết khuyết tật sâu bao nhiêu.
+- Bề mặt xốp hoặc quá sần sùi thì nền bị nhiễu. Chất thẩm thấu bị giữ lại khắp nơi, như nước thấm vào miếng bọt biển.
+- Sơn, dầu, vảy, kim loại bị làm mờ che miệng vết nứt. Phải xử lý trước.
+- Kết quả phụ thuộc tay nghề, nhất là khâu lau phần thừa và thời gian chờ.
+- Nhiệt độ bề mặt quá thấp hoặc quá cao làm vật tư kém hiệu quả.
+
+</Giong>
+
+## Ưu điểm và nhược điểm
+
+| Ưu điểm | Nhược điểm |
+|---|---|
+| Dùng được cho hầu hết vật liệu không xốp, kể cả vật liệu không từ tính như thép không gỉ austenit, nhôm | Chỉ phát hiện khuyết tật hở ra bề mặt |
+| Không cần thiết bị phức tạp, làm được tại hiện trường | Không cho biết độ sâu khuyết tật |
+| Phủ được chi tiết có hình dạng phức tạp | Bề mặt xốp hoặc quá thô gây nhiễu nền |
+| Chỉ thị lớn hơn khuyết tật nên dễ quan sát | Phải loại bỏ sơn, dầu, vảy; kết quả phụ thuộc khâu làm sạch |
+| Chi phí vật tư thấp so với nhiều phương pháp khác | Nhiệt độ bề mặt ảnh hưởng đến hiệu quả; cần xử lý hoá chất và làm sạch sau kiểm tra |
+
+## Tiêu chuẩn tham chiếu
+
+- **ISO 3452-1:** kiểm tra thẩm thấu – nguyên tắc chung.
+- **ISO 23277:** kiểm tra thẩm thấu mối hàn – mức chấp nhận.
+- **ASTM E1417:** thực hành tiêu chuẩn kiểm tra thẩm thấu chất lỏng.
+- **ASTM E165:** thực hành kiểm tra thẩm thấu chất lỏng cho công nghiệp nói chung.
+- **ASME BPVC Section V:** các phương pháp NDT, gồm kiểm tra thẩm thấu, dùng cho bình chịu áp lực và nồi hơi.
+- **ISO 9712:** chứng nhận nhân sự NDT (cấp 1, 2, 3).
+
+Tiêu chuẩn áp dụng cụ thể do hợp đồng, quy phạm của dự án hoặc khách hàng quy định.
+
+## Ứng dụng
+
+- **Dầu khí:** kiểm tra mối hàn và chi tiết bằng thép không gỉ, hợp kim không từ tính; tìm nứt hở mặt trên mặt bích, van, bình áp lực.
+- **Nhiệt điện:** kiểm tra mối hàn và chi tiết ống, van; tìm nứt hở mặt trên các chi tiết bảo dưỡng như cánh tua-bin khi kiểm tra định kỳ.
+- **Cơ khí chế tạo:** kiểm tra mối hàn thép không gỉ, chi tiết nhôm, chi tiết đúc và rèn gia công; kiểm tra sau gia công để tìm nứt hở mặt.
+
+## Minh hoạ tương tác
+
+<MaoDanThamThau />

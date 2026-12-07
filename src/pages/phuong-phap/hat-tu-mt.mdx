@@ -1,0 +1,180 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Kiểm tra hạt từ (MT) là gì? Nguyên lý, thiết bị và ứng dụng
+description: Kiểm tra hạt từ (MT) dùng từ trường và hạt từ để tìm khuyết tật hở bề mặt và gần bề mặt trên vật liệu sắt từ. Nguyên lý, quy trình, ưu nhược điểm, minh hoạ từ thông rò.
+nhom: Phương pháp NDT cơ bản
+nhom_url: /phuong-phap/sieu-am-ut/
+ngay: 2026-12-07
+cap_nhat: 2026-12-07
+faq:
+  - q: Kiểm tra hạt từ dùng được cho thép không gỉ không?
+    a: Phụ thuộc loại thép. Thép không gỉ austenit (ví dụ họ 304, 316) không nhiễm từ nên không dùng MT được. Một số thép không gỉ họ ferit hoặc martensit có từ tính thì kiểm tra được. Nhôm và đồng cũng không dùng được.
+  - q: Vì sao phải từ hoá theo hai hướng vuông góc nhau?
+    a: Khuyết tật chỉ cho từ thông rò rõ khi nó cắt ngang đường sức từ, tốt nhất là vuông góc. Khuyết tật nằm dọc theo đường sức gần như không để lại chỉ thị. Vì chưa biết trước khuyết tật nằm hướng nào nên thường từ hoá hai lần theo hai hướng vuông góc nhau.
+  - q: MT có phát hiện được khuyết tật nằm sâu trong chi tiết không?
+    a: Không. MT chỉ phát hiện khuyết tật hở bề mặt và gần bề mặt. Khuyết tật nằm sâu cần phương pháp khác như siêu âm (UT) hoặc chụp ảnh bức xạ (RT).
+  - q: Có cần khử từ sau khi kiểm tra không?
+    a: Tuỳ yêu cầu của chi tiết. Từ dư có thể hút mạt sắt, cản trở gia công, hàn tiếp hoặc ảnh hưởng thiết bị đo, nên nhiều trường hợp phải khử từ. Việc có khử từ hay không do quy trình hoặc yêu cầu khách hàng quy định.
+lien_quan:
+  - ten: Thẩm thấu (PT)
+    href: /phuong-phap/tham-thau-pt/
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Chụp ảnh bức xạ (RT)
+    href: /phuong-phap/chup-anh-buc-xa-rt/
+  - ten: Dòng xoáy (ET)
+nguon:
+  - ten: NDE-ED (ndt-ed.org) – tài liệu giáo dục NDT, phần Magnetic Particle Testing
+    url: https://www.nde-ed.org/
+  - ten: ASNT – Hiệp hội Kiểm tra không phá huỷ Hoa Kỳ
+    url: https://www.asnt.org/
+  - ten: ISO 9934-1 – Kiểm tra hạt từ, nguyên tắc chung (tra cứu trên iso.org)
+    url: https://www.iso.org/search.html?q=ISO%209934-1
+  - ten: ISO 17638 – Kiểm tra hạt từ mối hàn (tra cứu trên iso.org)
+    url: https://www.iso.org/search.html?q=ISO%2017638
+  - ten: ISO 23278 – Kiểm tra hạt từ mối hàn, mức chấp nhận (tra cứu trên iso.org)
+    url: https://www.iso.org/search.html?q=ISO%2023278
+  - ten: ASTM E1444 – Tiêu chuẩn thực hành kiểm tra hạt từ
+    url: https://www.astm.org/
+  - ten: ASME – Boiler and Pressure Vessel Code (BPVC) Section V
+    url: https://www.asme.org/codes-standards/find-codes-standards/bpvc-v-bpvc-section-v-nondestructive-examination
+---
+import Giong from '../../components/Giong.astro';
+import TuThongRo from '../../components/interactive/TuThongRo.astro';
+
+<Giong kieu="chuan-muc">
+
+Kiểm tra hạt từ (Magnetic Particle Testing – MT) là phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) dùng từ trường và các hạt sắt từ mịn để phát hiện khuyết tật hở bề mặt và gần bề mặt trên vật liệu sắt từ. Phương pháp cho kết quả nhanh, trực quan và được dùng rộng rãi để tìm nứt trên mối hàn, chi tiết rèn, đúc và gia công.
+
+## Nguyên lý
+
+Vật liệu sắt từ (ferromagnetic) như thép cacbon và thép hợp kim thấp dẫn từ tốt. Khi bị từ hoá, từ thông (magnetic flux) chạy trong chi tiết theo các đường sức từ. Nếu trên đường đi có khuyết tật như vết nứt, độ từ thẩm tại đó thấp hơn nhiều so với kim loại xung quanh, nên một phần từ thông bị đẩy ra ngoài bề mặt và đi vòng qua khuyết tật. Hiện tượng này gọi là từ thông rò (magnetic flux leakage).
+
+Hạt từ rắc hoặc phun lên bề mặt bị hút vào vùng từ thông rò và tụ lại dọc khuyết tật, tạo thành chỉ thị (indication) nhìn thấy được, rộng hơn nhiều so với bề rộng thật của vết nứt.
+
+Khuyết tật cho từ thông rò rõ nhất khi nằm vuông góc với đường sức. Khi lệch nhiều khỏi hướng vuông góc, chỉ thị yếu đi; khi nằm gần song song với đường sức, hầu như không có chỉ thị. Vì vậy thường phải từ hoá chi tiết theo hai hướng vuông góc nhau để không bỏ sót khuyết tật ở hướng bất kỳ. Cường độ từ hoá đủ lớn và khuyết tật đủ sâu cũng làm chỉ thị rõ hơn; có thể quan sát trong phần minh hoạ bên dưới.
+
+MT không dùng được cho vật liệu không nhiễm từ như thép không gỉ austenit (austenitic stainless steel), nhôm, đồng.
+
+## Thiết bị
+
+**Phương pháp từ hoá:**
+
+- **Gông từ (yoke):** nam châm điện có hai chân đặt lên bề mặt; từ trường chạy giữa hai chân. Gọn, di động, phổ biến khi kiểm tra mối hàn tại hiện trường.
+- **Dòng điện chạy qua chi tiết:** dùng hai đầu tiếp điện (prod) áp lên bề mặt hoặc kẹp hai đầu chi tiết; dòng điện sinh từ trường vòng quanh đường dòng. Cần tiếp xúc điện tốt để tránh cháy xước bề mặt.
+- **Cuộn dây (coil):** chi tiết đặt trong hoặc quấn cuộn dây; từ trường dọc theo trục cuộn.
+
+**Hạt từ:**
+
+- **Hạt khô (dry):** rắc trực tiếp lên bề mặt, hợp với bề mặt thô và kiểm tra tại hiện trường.
+- **Hạt ướt (wet):** hạt lơ lửng trong chất lỏng mang (nước hoặc dầu), cho độ nhạy tốt với khuyết tật mảnh trên bề mặt nhẵn.
+- **Nhìn thường (visible):** hạt có màu, thường quan sát trên lớp nền sơn trắng tương phản (contrast paint).
+- **Huỳnh quang (fluorescent):** hạt phát sáng dưới đèn UV-A trong môi trường tối, độ tương phản và độ nhạy thường cao hơn.
+
+Ngoài ra cần đèn chiếu sáng hoặc đèn UV-A phù hợp, dụng cụ hoặc mẫu kiểm tra để xác nhận hiệu quả từ hoá và hạt từ, và thiết bị khử từ khi cần.
+
+## Quy trình cơ bản
+
+1. Xem quy trình kỹ thuật và tiêu chuẩn chấp nhận áp dụng.
+2. Làm sạch bề mặt: loại bỏ dầu mỡ, gỉ, vảy, sơn bong.
+3. Chọn phương pháp từ hoá, bố trí để đường sức cắt ngang hướng khuyết tật cần tìm.
+4. Từ hoá và phủ hạt từ; quan sát chỉ thị trong khi hoặc ngay sau khi từ hoá, theo quy trình.
+5. Lặp lại với hướng từ hoá thứ hai, vuông góc hướng thứ nhất.
+6. Đánh giá chỉ thị theo tiêu chuẩn chấp nhận, ghi nhận vị trí, kích thước, loại chỉ thị.
+7. Khử từ (demagnetization) nếu yêu cầu, làm sạch chi tiết và lập báo cáo.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Phát hiện tốt:** nứt, thiếu ngấu thành bên và các khuyết tật dạng vết hở bề mặt hoặc nằm sát dưới bề mặt, trên mối hàn, chi tiết rèn, đúc, trục, bu lông. Độ nhạy cao với khuyết tật mảnh, kể cả vết nứt rất hẹp mà mắt thường khó thấy.
+
+**Hạn chế:** không dùng cho vật liệu không nhiễm từ; không phát hiện khuyết tật nằm sâu; khuyết tật gần song song với đường sức dễ bị bỏ sót nếu chỉ từ hoá một hướng; lớp phủ dày làm giảm độ nhạy; bề mặt bẩn hoặc quá thô gây chỉ thị giả (non-relevant indication). Từ dư sau kiểm tra có thể gây phiền toái nên đôi khi phải khử từ. Đánh giá chỉ thị đòi hỏi kỹ thuật viên có kinh nghiệm.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Bạn từng rắc mạt sắt lên tờ giấy đặt trên nam châm chưa? Mạt sắt tự xếp thành các đường cong. Đó chính là hình dạng của từ trường. Kiểm tra hạt từ (Magnetic Particle Testing – MT) dùng đúng mẹo này để tìm vết nứt trên thép.
+
+Nó chỉ hợp với vật liệu hút được nam châm, gọi là vật liệu sắt từ (ferromagnetic).
+
+## Nguyên lý
+
+Hãy hình dung từ trường như dòng nước chảy trong lòng thép. Từ thông (magnetic flux) chạy thành từng "sợi" gọi là đường sức. Gặp vết nứt, đường sức không đi xuyên qua được dễ dàng. Một phần bị đẩy vọt ra ngoài mặt thép rồi vòng qua vết nứt.
+
+Chỗ từ trường "rò" ra ngoài gọi là từ thông rò (magnetic flux leakage). Ví von dòng nước chỉ đúng một phần. Từ trường không hao hụt như nước bị chặn, nó chỉ đổi đường đi.
+
+Hạt sắt mịn rắc lên mặt thép sẽ bị hút vào chỗ từ thông rò. Chúng tụ lại dọc vết nứt thành một đường rõ nét. Đường đó gọi là chỉ thị (indication). Nó rộng hơn nhiều so với vết nứt thật, nên mắt dễ thấy.
+
+Có một điều cần nhớ. Vết nứt phải "cắt ngang" đường sức mới lộ rõ. Nằm vuông góc là tốt nhất. Nằm dọc theo đường sức thì gần như tàng hình.
+
+Hãy nghĩ đến con đập. Đập chắn ngang dòng suối thì nước tràn mạnh. Đập nằm dọc theo dòng thì hầu như không cản gì. Vì chưa biết vết nứt nằm hướng nào, mình từ hoá hai lần, hai hướng vuông góc nhau.
+
+Thép không gỉ austenit, nhôm và đồng không hút nam châm. Với chúng, MT không dùng được.
+
+## Thiết bị
+
+Có ba cách tạo từ trường:
+
+- **Gông từ (yoke):** nam châm điện hai chân, đặt lên mặt thép. Từ trường chạy giữa hai chân. Nhẹ, gọn, mang ra hiện trường dễ.
+- **Dòng điện qua chi tiết:** áp hai đầu tiếp điện (prod) lên mặt thép. Dòng điện chạy qua, quanh nó sinh ra từ trường. Tiếp xúc kém sẽ làm cháy xước bề mặt.
+- **Cuộn dây (coil):** đặt chi tiết trong cuộn dây. Từ trường chạy dọc theo trục cuộn.
+
+Về hạt từ, bạn chọn theo bốn kiểu:
+
+- **Hạt khô:** rắc thẳng lên mặt thép. Hợp bề mặt thô và việc ngoài hiện trường.
+- **Hạt ướt:** hạt trộn trong nước hoặc dầu rồi phun lên. Hợp vết nứt mảnh trên mặt nhẵn.
+- **Nhìn thường:** hạt có màu. Người ta thường sơn nền trắng để hạt nổi bật.
+- **Huỳnh quang:** hạt phát sáng dưới đèn UV-A, trong phòng tối. Chỉ thị nổi như vạch đèn trong đêm, thường nhạy hơn.
+
+Khi cần, còn có máy khử từ để xoá từ dư trong chi tiết.
+
+## Quy trình cơ bản
+
+1. Đọc quy trình kỹ thuật và tiêu chuẩn chấp nhận của việc đó.
+2. Làm sạch mặt thép: dầu mỡ, gỉ, vảy, sơn bong.
+3. Chọn cách từ hoá sao cho đường sức cắt ngang hướng vết nứt cần tìm.
+4. Từ hoá, phủ hạt từ và quan sát chỉ thị.
+5. Làm lại lần hai theo hướng vuông góc với lần đầu.
+6. Đối chiếu chỉ thị với tiêu chuẩn chấp nhận, ghi vị trí và kích thước.
+7. Khử từ (demagnetization) nếu cần, làm sạch và viết báo cáo.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Bắt bệnh giỏi:** vết nứt, thiếu ngấu thành bên, các lỗi hở mặt hoặc nằm ngay dưới mặt. Gặp nhiều ở mối hàn, chi tiết rèn, đúc, trục và bu lông. Vết nứt rất mảnh mà mắt thường khó thấy vẫn lộ ra.
+
+**Chỗ còn yếu:** vật liệu không hút nam châm thì chịu thua. Lỗi nằm sâu thì không thấy. Lỗi nằm dọc đường sức dễ bị sót nếu chỉ từ hoá một hướng. Lớp phủ dày làm giảm độ nhạy. Mặt bẩn hoặc quá thô sinh ra chỉ thị giả (non-relevant indication).
+
+Từ dư sau kiểm tra đôi khi gây phiền, nên có lúc phải khử từ. Và cần người có kinh nghiệm để phân biệt chỉ thị thật với chỉ thị giả.
+
+</Giong>
+
+## Ưu điểm và nhược điểm
+
+| Ưu điểm | Nhược điểm |
+|---|---|
+| Nhanh, rẻ, kết quả nhìn thấy ngay tại chỗ | Chỉ dùng cho vật liệu sắt từ |
+| Nhạy với khuyết tật hở bề mặt và gần bề mặt, kể cả vết nứt rất mảnh | Không phát hiện khuyết tật nằm sâu |
+| Thiết bị gọn, di động (gông từ) dùng được ở hiện trường | Cần từ hoá theo hai hướng vuông góc để không sót khuyết tật |
+| Phát hiện được cả khuyết tật nằm sát dưới bề mặt, điều mà thẩm thấu (PT) không làm được | Lớp phủ dày, bề mặt bẩn hoặc quá thô làm giảm độ nhạy, sinh chỉ thị giả |
+| Không dùng bức xạ ion hoá | Có thể cần khử từ sau kiểm tra; cần kỹ thuật viên có kinh nghiệm |
+
+## Tiêu chuẩn tham chiếu
+
+- **ISO 9712:** chứng nhận nhân sự NDT (cấp 1, 2, 3).
+- **ISO 9934-1:** kiểm tra hạt từ – nguyên tắc chung.
+- **ISO 17638:** kiểm tra hạt từ mối hàn.
+- **ISO 23278:** kiểm tra hạt từ mối hàn – mức chấp nhận.
+- **ASTM E1444:** tiêu chuẩn thực hành kiểm tra hạt từ.
+- **ASME BPVC Section V:** các phương pháp NDT, gồm kiểm tra hạt từ, dùng cho bình chịu áp lực và nồi hơi.
+
+Tiêu chuẩn áp dụng cụ thể do hợp đồng, quy phạm của dự án hoặc khách hàng quy định.
+
+## Ứng dụng
+
+- **Dầu khí:** kiểm tra nứt trên mối hàn đường ống, bồn bể, bình áp lực bằng thép cacbon; kiểm tra ren, mặt bích và chi tiết thiết bị khoan.
+- **Nhiệt điện:** kiểm tra mối hàn kết cấu, giá đỡ, bu lông, trục và chi tiết rèn trong bảo dưỡng định kỳ.
+- **Cơ khí chế tạo:** kiểm tra nứt mỏi, nứt mài, nứt nhiệt luyện trên bánh răng, trục, chi tiết rèn, đúc và mối hàn kết cấu thép.
+
+## Minh hoạ tương tác
+
+<TuThongRo />

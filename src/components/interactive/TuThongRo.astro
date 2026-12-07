@@ -1,0 +1,112 @@
+---
+// Minh hoạ M03: từ thông rò quanh vết nứt khi từ hoá bằng gông từ (nhìn từ trên xuống).
+---
+<figure class="minh-hoa" data-tuthong data-pagefind-ignore>
+  <h3>Thử nghiệm: từ thông rò và hạt từ</h3>
+  <p>Tấm thép được gông từ từ hoá, đường sức chạy giữa hai chân gông. Xoay vết nứt, đổi cường độ từ hoá và độ sâu nứt, rồi xem hạt từ tụ lại ra sao.</p>
+  <div class="tt-nut" role="group" aria-label="Loại hạt từ">
+    <button type="button" data-che="thuong" aria-pressed="true">Hạt thường</button>
+    <button type="button" data-che="uv" aria-pressed="false">Hạt huỳnh quang dưới UV</button>
+  </div>
+  <canvas width="680" height="400" class="cv-tt" role="img" aria-label="Tấm thép giữa hai chân gông từ, đường sức và vết nứt"></canvas>
+  <p class="mo-ta-tt" aria-live="polite"></p>
+  <label>Góc giữa vết nứt và đường sức: <output data-o="goc"></output>°
+    <input type="range" data-i="goc" min="0" max="90" step="1" value="90" /></label>
+  <label>Cường độ từ hoá: <output data-o="cd"></output>
+    <input type="range" data-i="cd" min="0" max="2" step="1" value="1" aria-valuetext="vừa" /></label>
+  <label>Độ sâu vết nứt: <output data-o="sau"></output> mm
+    <input type="range" data-i="sau" min="2" max="30" step="1" value="10" /></label>
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: vết nứt vuông góc với đường sức gây từ thông rò mạnh nhất nên hạt từ tụ nhiều nhất; vết nứt song song với đường sức gần như không có chỉ thị.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Độ sâu nứt chỉ mang tính tương đối.</p>
+</figure>
+<style>
+  .cv-tt { aspect-ratio: 1 / .95; background: #F5F7FA; border-radius: 6px; }
+  @media (min-width: 560px) { .cv-tt { aspect-ratio: 1 / .59; } }
+  .tt-nut { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+  .tt-nut button { min-height: 44px; padding: 0 1rem; border: 1px solid #1E4E8C; border-radius: 8px; background: #fff; color: #1E4E8C; font: inherit; font-weight: 600; cursor: pointer; }
+  .tt-nut button[aria-pressed="true"] { background: #1E4E8C; color: #fff; }
+</style>
+<script>
+  const MUC = ['thấp', 'vừa', 'cao'], HE_SO = [0.35, 0.7, 1.0];
+  const rnd = (i: number) => Math.abs(Math.sin(i * 12.9898 + 4.1) * 43758.5453) % 1;
+  const tp = Array.from({ length: 170 }, (_, i) => ({ t: rnd(i) * 2 - 1, n: rnd(i + 300) + rnd(i + 600) - 1, r: 1.2 + rnd(i + 900) * 1.3 }));
+
+  function khoiTao(goc: HTMLElement) {
+    const cv = goc.querySelector('canvas')!, ctx = cv.getContext('2d')!;
+    const vao = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+    const ra = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
+    const moTa = goc.querySelector('.mo-ta-tt')!;
+    const nut = goc.querySelectorAll<HTMLButtonElement>('[data-che]');
+    let uv = false;
+
+    function ve() {
+      const goc_ = +vao('goc').value, cd = +vao('cd').value, sau = +vao('sau').value / 10;
+      ra('goc').value = String(goc_); ra('cd').value = MUC[cd]; ra('sau').value = sau.toFixed(1).replace('.', ',');
+      vao('cd').setAttribute('aria-valuetext', MUC[cd]);
+      const th = (goc_ * Math.PI) / 180;
+      const x = Math.sin(th) * HE_SO[cd] * (0.4 + 0.6 * (sau / 3));
+      const S = 1 - Math.exp(-2.2 * x); // bão hoà
+      const dpr = window.devicePixelRatio || 1;
+      const W = cv.clientWidth || 680, doc = !matchMedia('(min-width: 560px)').matches, H = Math.round(doc ? W * 0.95 : W * 0.59);
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`;
+      const nen = uv ? '#0B0B1A' : '#FFFFFF', chu = uv ? '#E6E9F2' : '#1A1F2B', duong = uv ? '#8FA8D8' : '#1E4E8C';
+      ctx.fillStyle = nen; ctx.fillRect(0, 0, W, H);
+      // tấm thép
+      const pX = 8, pY = 30, pW = W - 16, pH = H - 44;
+      ctx.strokeStyle = uv ? '#4A5468' : '#8A93A5'; ctx.lineWidth = 1.5; ctx.strokeRect(pX, pY, pW, pH);
+      // hai chân gông
+      const cw = Math.min(46, pW * 0.1), ch = Math.min(70, pH * 0.4), cy = pY + pH / 2, lx = pX + pW * 0.12, rx = pX + pW * 0.88 - cw;
+      ctx.fillStyle = '#1E4E8C'; ctx.fillRect(lx, cy - ch / 2, cw, ch); ctx.fillRect(rx, cy - ch / 2, cw, ch);
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('N', lx + cw / 2, cy + 4); ctx.fillText('S', rx + cw / 2, cy + 4);
+      ctx.fillStyle = chu; ctx.fillText('Chân gông', lx + cw / 2, cy - ch / 2 - 8); ctx.fillText('Chân gông', rx + cw / 2, cy - ch / 2 - 8);
+      // vết nứt
+      const mx = (lx + cw + rx) / 2, my = cy, L = Math.min((rx - lx - cw) * 0.5, pH * 0.4);
+      const dx = Math.cos(th) * L / 2, dy = -Math.sin(th) * L / 2;
+      // đường sức: lệch lên/xuống quanh vết nứt tỉ lệ từ thông rò
+      const so = 9, bd = Math.min(pH * 0.075, 24);
+      ctx.strokeStyle = duong; ctx.lineWidth = 1.4;
+      for (let k = 0; k < so; k++) {
+        const y0 = cy + (k - (so - 1) / 2) * bd;
+        ctx.beginPath();
+        for (let px = lx + cw; px <= rx; px += 3) {
+          const d2 = ((px - mx) ** 2 + (y0 - my) ** 2) / (L * L * 0.35);
+          const up = -S * 0.9 * Math.min(bd * 1.6, L * 0.5) * Math.exp(-d2) * (y0 <= my + 1 ? 1 : -1);
+          const y = y0 + up;
+          px === lx + cw ? ctx.moveTo(px, y) : ctx.lineTo(px, y);
+        }
+        ctx.stroke();
+      }
+      // vết nứt (đường mảnh)
+      ctx.strokeStyle = uv ? '#7C86A0' : '#6B7385'; ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(mx - dx, my - dy); ctx.lineTo(mx + dx, my + dy); ctx.stroke(); ctx.setLineDash([]);
+      // hạt từ
+      const n = Math.round(S * tp.length), rong = 3 + 4 * S;
+      ctx.fillStyle = uv ? '#B6FF3C' : '#1A1F2B';
+      const nx = Math.sin(th), ny = Math.cos(th);
+      for (let i = 0; i < n; i++) {
+        const p = tp[i], px = mx + dx * p.t + nx * p.n * rong, py = my + dy * p.t + ny * p.n * rong;
+        ctx.beginPath(); ctx.arc(px, py, p.r * (W < 480 ? 0.9 : 1.1), 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = chu; ctx.textAlign = 'left';
+      ctx.fillText('Đường sức từ (nhìn từ trên xuống)', pX + 4, pY - 10);
+      ctx.fillText('Vết nứt', Math.min(mx + Math.abs(dx) + 8, W - 64), Math.max(pY + 14, my - Math.abs(dy) - 8));
+      ctx.fillText(uv ? 'Nền tối, đèn UV-A' : 'Nền trắng tương phản', pX + 4, pY + pH - 8);
+
+      const hat = uv ? 'hạt huỳnh quang phát sáng' : 'hạt từ tối màu trên nền trắng';
+      const txt = S < 0.04
+        ? `Vết nứt gần song song với đường sức nên hầu như không cắt ngang từ thông: không có từ thông rò đáng kể, ${hat} gần như không tụ lại, dễ bỏ sót.`
+        : `Vết nứt lệch ${goc_}° so với đường sức, từ hoá ${MUC[cd]}, sâu ${ra('sau').value} mm: từ thông rò ${S > 0.7 ? 'mạnh' : S > 0.35 ? 'vừa' : 'yếu'}, ${hat} tụ ${S > 0.7 ? 'dày' : S > 0.35 ? 'khá rõ' : 'thưa'} dọc vết nứt.${goc_ === 90 ? ' Đây là hướng thuận lợi nhất.' : ''}`;
+      moTa.textContent = txt; cv.setAttribute('aria-label', 'Tấm thép giữa hai chân gông từ. ' + txt);
+    }
+    goc.querySelectorAll('input').forEach((i) => i.addEventListener('input', ve));
+    nut.forEach((b) => b.addEventListener('click', () => { uv = b.dataset.che === 'uv'; nut.forEach((c) => c.setAttribute('aria-pressed', String(c === b))); ve(); }));
+    window.addEventListener('resize', ve);
+    ve();
+  }
+
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => {
+    if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); }
+  }), { rootMargin: '200px' });
+  document.querySelectorAll<HTMLElement>('[data-tuthong]').forEach((el) => io.observe(el));
+</script>

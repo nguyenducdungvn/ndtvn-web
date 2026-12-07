@@ -42,7 +42,7 @@
       vao('f').setAttribute('aria-valuetext', f + ' MHz'); ra('day').value = String(day); ra('sau').value = String(sau); ra('co').value = String(co); ra('f').value = String(f);
 
       const dpr = window.devicePixelRatio || 1;
-      const W = cv.clientWidth || 680, doc = W < 560, H = Math.round(doc ? W * 1.2 : W * 0.53);
+      const W = cv.clientWidth || 680, doc = !matchMedia('(min-width: 560px)').matches, H = Math.round(doc ? W * 1.2 : W * 0.53);
       cv.width = W * dpr; cv.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);

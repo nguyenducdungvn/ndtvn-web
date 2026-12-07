@@ -1,0 +1,209 @@
+---
+// Minh hoạ M04: mao dẫn trong kiểm tra thẩm thấu (PT), mặt cắt ngang vết nứt hở hình nêm.
+---
+<figure class="minh-hoa" data-mdtt data-pagefind-ignore>
+  <h3>Thử nghiệm: chất thẩm thấu đi vào vết nứt</h3>
+  <p>Bấm từng bước hoặc nút "Bước tiếp" để xem chất thẩm thấu vào vết nứt rồi được chất hiện hút ra. Đổi độ rộng miệng nứt, thời gian chờ thấm, hoặc thử bỏ qua làm sạch.</p>
+  <div class="mdtt-buoc" role="group" aria-label="Các bước kiểm tra thẩm thấu">
+    <button type="button" data-b="1">1 Làm sạch</button>
+    <button type="button" data-b="2">2 Phủ chất thẩm thấu</button>
+    <button type="button" data-b="3">3 Chờ thấm</button>
+    <button type="button" data-b="4">4 Lau phần thừa</button>
+    <button type="button" data-b="5">5 Phủ chất hiện</button>
+  </div>
+  <button type="button" class="mdtt-tiep" data-tiep>Bước tiếp</button>
+  <canvas width="680" height="340" class="cv-mdtt" role="img" aria-label="Mặt cắt ngang bề mặt chi tiết có một vết nứt hở"></canvas>
+  <p class="mdtt-mota" aria-live="polite"></p>
+  <label class="mdtt-chon"><input type="checkbox" data-i="bo" /> Bỏ qua làm sạch (bề mặt còn bẩn, dầu hoặc sơn)</label>
+  <label>Độ rộng miệng nứt: <output data-o="rong"></output> (đơn vị tương đối, 1 đến 5)
+    <input type="range" data-i="rong" min="1" max="5" step="1" value="2" /></label>
+  <label>Thời gian chờ thấm: <output data-o="cho"></output> (tương đối: ngắn, vừa, đủ)
+    <input type="range" data-i="cho" min="0" max="2" step="1" value="2" /></label>
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: chất thẩm thấu vào vết nứt hở nhờ mao dẫn; sau khi lau phần thừa, chất hiện hút chất thẩm thấu ra bề mặt thành vệt đỏ rộng hơn miệng nứt thật. Nếu không làm sạch, vết nứt bị bít và không có chỉ thị.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật.</p>
+</figure>
+<style>
+  .minh-hoa .cv-mdtt { aspect-ratio: 1 / 1.3; background: #F5F7FA; border-radius: 6px; }
+  @media (min-width: 560px) { .minh-hoa .cv-mdtt { aspect-ratio: 1 / .5; } }
+  .mdtt-buoc { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+  .mdtt-buoc button, .mdtt-tiep { min-height: 44px; padding: .4rem .8rem; font: inherit; font-size: .9rem; border: 2px solid #1E4E8C; border-radius: 8px; background: #fff; color: #1E4E8C; cursor: pointer; }
+  .mdtt-buoc button[aria-pressed="true"] { background: #1E4E8C; color: #fff; }
+  .mdtt-tiep { background: #1E4E8C; color: #fff; margin-bottom: .6rem; font-weight: 600; }
+  .mdtt-chon { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+  .mdtt-chon input { width: 24px; height: 24px; accent-color: #1E4E8C; }
+  .mdtt-mota { margin: .6rem 0 0; min-height: 4.5em; }
+</style>
+<script>
+  const xanh = '#1E4E8C', chu = '#1A1F2B', phu = '#4A5468', do_ = '#C0282D';
+  const NHAN_CHO = ['ngắn', 'vừa', 'đủ'];
+  const THAM = [0.3, 0.65, 1]; // tỉ lệ độ sâu nứt mà chất thẩm thấu vào tới (tương đối)
+
+  function khoiTao(goc: HTMLElement) {
+    const cv = goc.querySelector('canvas')!;
+    const ctx = cv.getContext('2d')!;
+    const vao = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+    const ra = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
+    const nutBuoc = Array.from(goc.querySelectorAll<HTMLButtonElement>('[data-b]'));
+    const nutTiep = goc.querySelector<HTMLButtonElement>('[data-tiep]')!;
+    const moTa = goc.querySelector('.mdtt-mota')!;
+    const giam = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let buoc = 1;
+    const cur = { fill: 0, surf: 0, dev: 0, bleed: 0, dirt: 0 };
+    let tg = { ...cur };
+    let rafId = 0;
+
+    function dich() {
+      const bo = vao('bo').checked;
+      const p = THAM[+vao('cho').value];
+      tg = {
+        fill: bo ? 0 : [0, 0.12, p, p, p][buoc - 1],
+        surf: buoc === 2 || buoc === 3 ? 1 : 0,
+        dev: buoc === 5 ? 1 : 0,
+        bleed: buoc === 5 && !bo ? 1 : 0,
+        dirt: bo ? 1 : 0,
+      };
+    }
+
+    function chay() {
+      cancelAnimationFrame(rafId);
+      if (giam.matches) { Object.assign(cur, tg); ve(); return; }
+      const buocAnh = () => {
+        let con = false;
+        (Object.keys(cur) as (keyof typeof cur)[]).forEach((k) => {
+          const d = tg[k] - cur[k];
+          if (Math.abs(d) > 0.004) { cur[k] += d * 0.2; con = true; } else cur[k] = tg[k];
+        });
+        ve();
+        if (con) rafId = requestAnimationFrame(buocAnh);
+      };
+      rafId = requestAnimationFrame(buocAnh);
+    }
+
+    function lamMoi() {
+      nutBuoc.forEach((n) => n.setAttribute('aria-pressed', String(+n.dataset.b! === buoc)));
+      nutTiep.textContent = buoc === 5 ? 'Làm lại từ bước 1' : 'Bước tiếp';
+      const bo = vao('bo').checked, ci = +vao('cho').value;
+      ra('rong').value = vao('rong').value;
+      ra('cho').value = NHAN_CHO[ci];
+      vao('cho').setAttribute('aria-valuetext', NHAN_CHO[ci]);
+      let t = '';
+      if (buoc === 1) t = bo ? 'Bước 1 bị bỏ qua: lớp bẩn, dầu hoặc sơn còn bít miệng nứt. Chất thẩm thấu sẽ không vào được.' : 'Bước 1: bề mặt đã được làm sạch và làm khô, miệng nứt để hở.';
+      else if (buoc === 2) t = bo ? 'Bước 2: chất thẩm thấu chỉ nằm trên lớp bẩn, không vào được vết nứt.' : 'Bước 2: chất thẩm thấu phủ lên bề mặt và bắt đầu chảy vào miệng nứt nhờ mao dẫn.';
+      else if (buoc === 3) t = bo ? 'Bước 3: dù chờ lâu, lớp bẩn vẫn chặn chất thẩm thấu ở ngoài.' : `Bước 3: thời gian chờ ${NHAN_CHO[ci]}. ` + (ci === 0 ? 'Chất thẩm thấu mới vào nông, phần sâu của vết nứt còn trống.' : ci === 1 ? 'Chất thẩm thấu vào được khoảng quá nửa độ sâu vết nứt.' : 'Chất thẩm thấu đã vào gần hết độ sâu vết nứt.');
+      else if (buoc === 4) t = bo ? 'Bước 4: lau phần thừa; trong vết nứt không có chất thẩm thấu để lưu lại.' : 'Bước 4: phần thừa trên mặt được lau đi, chất thẩm thấu còn lưu trong vết nứt.';
+      else t = bo ? 'Bước 5: chất hiện không hút được gì ra, không có chỉ thị. Khuyết tật bị bỏ sót.' : 'Bước 5: chất hiện hút chất thẩm thấu ra, tạo vệt đỏ trên nền trắng, rộng hơn miệng nứt thật. Chỉ thị lớn hơn khuyết tật nên dễ nhìn thấy hơn.' + (ci < 2 ? ' Chờ ngắn thì lượng chất thẩm thấu ít, vệt nhạt hơn.' : '');
+      moTa.textContent = t;
+      cv.setAttribute('aria-label', 'Mặt cắt ngang vết nứt hở. ' + t);
+      dich(); chay();
+    }
+
+    function ve() {
+      const dpr = window.devicePixelRatio || 1;
+      const W = cv.clientWidth || 680, doc = !matchMedia('(min-width: 560px)').matches, H = Math.round(doc ? W * 1.3 : W * 0.5);
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`;
+      ctx.lineWidth = 1;
+
+      const sx = 10, y0 = 30, sw = doc ? W - 20 : W * 0.6, sh = doc ? H * 0.56 : H - 42;
+      const dh = Math.min(26, sh * 0.13);
+      const off = 7 * cur.dirt;
+      const sy = y0 + dh + 14;                 // mặt chi tiết
+      const top = sy - off;                      // mặt trên của lớp bẩn (nếu có)
+      const cx = sx + sw / 2;
+      const w = +vao('rong').value;
+      const mw = sw * (0.02 + 0.012 * w);
+      const cd = (y0 + sh - sy) * 0.6;
+      const wd = mw * (1 - cur.fill);
+
+      ctx.fillStyle = chu; ctx.textAlign = 'left';
+      ctx.fillText('Mặt cắt ngang bề mặt chi tiết', sx, 18);
+
+      // chi tiết
+      ctx.fillStyle = '#E4E9F0'; ctx.fillRect(sx, sy, sw, y0 + sh - sy);
+      ctx.strokeStyle = phu; ctx.strokeRect(sx, sy, sw, y0 + sh - sy);
+      // vết nứt (rỗng)
+      ctx.fillStyle = '#6B778C';
+      ctx.beginPath(); ctx.moveTo(cx - mw / 2, sy); ctx.lineTo(cx + mw / 2, sy); ctx.lineTo(cx, sy + cd); ctx.closePath(); ctx.fill();
+      // chất thẩm thấu trong vết nứt
+      if (cur.fill > 0.003) {
+        ctx.fillStyle = do_;
+        const d = cur.fill * cd;
+        ctx.beginPath(); ctx.moveTo(cx - mw / 2, sy); ctx.lineTo(cx + mw / 2, sy); ctx.lineTo(cx + wd / 2, sy + d); ctx.lineTo(cx - wd / 2, sy + d); ctx.closePath(); ctx.fill();
+      }
+      // lớp bẩn
+      if (cur.dirt > 0.01) {
+        ctx.globalAlpha = Math.min(1, cur.dirt);
+        ctx.fillStyle = '#8B6B4A'; ctx.fillRect(sx, sy - off, sw, off + 1);
+        ctx.fillStyle = chu; ctx.fillText('Lớp bẩn, dầu, sơn', sx + 4, sy - off - 6 - (cur.surf > 0.5 ? 0 : 0));
+        ctx.globalAlpha = 1;
+      }
+      // chất thẩm thấu trên mặt
+      if (cur.surf > 0.01) {
+        ctx.fillStyle = `rgba(192,40,45,${0.9 * cur.surf})`;
+        ctx.fillRect(sx, top - 6, sw, 6);
+        ctx.globalAlpha = cur.surf; ctx.fillStyle = chu;
+        ctx.fillText('Chất thẩm thấu', sx + 4, top - 12 - (cur.dirt > 0.5 ? 14 : 0));
+        ctx.globalAlpha = 1;
+      }
+      // chất hiện + chỉ thị
+      const vol = 1 - (1 - Math.min(1, cur.fill)) ** 2;
+      const indW = mw * (1.5 + 1.5 * vol);
+      if (cur.dev > 0.01) {
+        ctx.globalAlpha = cur.dev;
+        ctx.fillStyle = '#fff'; ctx.fillRect(sx, top - dh, sw, dh);
+        ctx.strokeStyle = '#7B8599'; ctx.setLineDash([4, 3]); ctx.strokeRect(sx, top - dh, sw, dh); ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+        if (cur.bleed > 0.01) {
+          ctx.fillStyle = `rgba(192,40,45,${cur.bleed * (0.35 + 0.65 * vol)})`;
+          ctx.beginPath();
+          ctx.moveTo(cx - mw / 2, top);
+          ctx.quadraticCurveTo(cx - mw / 2, top - dh * 0.5, cx - indW / 2, top - dh);
+          ctx.lineTo(cx + indW / 2, top - dh);
+          ctx.quadraticCurveTo(cx + mw / 2, top - dh * 0.5, cx + mw / 2, top);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.globalAlpha = cur.dev; ctx.fillStyle = chu; ctx.textAlign = 'left';
+        ctx.fillText('Chất hiện (trắng)', sx + 4, top - dh - 6);
+        ctx.globalAlpha = 1;
+      }
+      ctx.fillStyle = chu; ctx.textAlign = 'left';
+      ctx.fillText('Vết nứt hở', Math.min(cx + mw / 2 + 10, sx + sw - 80), sy + cd * 0.5 + 4);
+      ctx.fillText('Chi tiết (kim loại)', sx + 4, y0 + sh - 8);
+
+      // nhìn từ trên xuống
+      const pw = doc ? W - 20 : W - (sx + sw + 24) - 10;
+      const px = doc ? 10 : sx + sw + 24;
+      const py = doc ? y0 + sh + 34 : y0 + 4;
+      const ph = doc ? H - py - 44 : sh - 56;
+      ctx.fillStyle = chu; ctx.textAlign = 'left';
+      ctx.fillText('Nhìn từ trên xuống', px, py - 8);
+      ctx.fillStyle = cur.dev > 0.5 ? '#fff' : '#E4E9F0'; ctx.fillRect(px, py, pw, ph);
+      ctx.strokeStyle = phu; ctx.strokeRect(px, py, pw, ph);
+      const pcx = px + pw / 2, sc = Math.min(1, pw / sw);
+      const iw = indW * sc * cur.bleed, rw = mw * sc;
+      if (iw > 0.5) {
+        ctx.fillStyle = `rgba(192,40,45,${cur.bleed * (0.35 + 0.65 * vol)})`;
+        const r = Math.min(iw / 2, (ph - 20) / 2), y1 = py + 10, y2 = py + ph - 10;
+        ctx.beginPath(); ctx.moveTo(pcx - r, y1 + r); ctx.arc(pcx, y1 + r, r, Math.PI, 0); ctx.lineTo(pcx + r, y2 - r); ctx.arc(pcx, y2 - r, r, 0, Math.PI); ctx.closePath(); ctx.fill();
+      }
+      ctx.strokeStyle = chu; ctx.setLineDash([4, 3]);
+      ctx.strokeRect(pcx - rw / 2, py + 10, rw, ph - 20); ctx.setLineDash([]);
+      ctx.fillStyle = chu;
+      ctx.fillText('Nét đứt: miệng nứt thật', px, py + ph + 18);
+      ctx.fillText('Đỏ: chỉ thị trên chất hiện', px, py + ph + 36);
+    }
+
+    nutBuoc.forEach((n) => n.addEventListener('click', () => { buoc = +n.dataset.b!; lamMoi(); }));
+    nutTiep.addEventListener('click', () => { buoc = buoc === 5 ? 1 : buoc + 1; lamMoi(); });
+    goc.querySelectorAll('input').forEach((i) => i.addEventListener('input', lamMoi));
+    window.addEventListener('resize', ve);
+    lamMoi();
+  }
+
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => {
+    if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); }
+  }), { rootMargin: '200px' });
+  document.querySelectorAll<HTMLElement>('[data-mdtt]').forEach((el) => io.observe(el));
+</script>

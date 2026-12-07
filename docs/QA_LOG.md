@@ -4,3 +4,8 @@
 |---|---|---|---|---|
 | G01+M01 (bài mẫu UT + A-scan) | 1 | KHÔNG ĐẠT | 0/5/5 | Dân dã thiếu "sóng dọc/sóng ngang"; rỗ khí, xỉ xếp nhầm vào "phát hiện tốt"; câu Dân dã quá dài, ví von dưa hấu chưa chuẩn; minh hoạ đặt sai thứ tự khuôn; chữ cam trên nền sáng không đạt tương phản; một số lỗi nhẹ về trợ năng, CLS, thuật ngữ, description dài |
 | G01+M01 | 2 | ĐẠT | 0/0/1 | Đã sửa 5 lỗi TB và phần lớn lỗi nhẹ. Còn: độ dài bài ngắn hơn gợi ý cũ → điều chỉnh STYLE_GUIDE (700–1.200 / 600–900 từ), chờ anh Dũng duyệt |
+| G02+M02 (RT + suy giảm tia X) | 1 | ĐẠT | 0/2/4 | Đã sửa: mục An toàn bức xạ hạ xuống H3; nhãn chữ đổi #7A3A0C; thống nhất "tương phản tốt hơn" |
+| G03+M03 (MT + từ thông rò) | 1 | ĐẠT | 0/1/5 | Đã sửa: đường sức tách đối xứng quanh vết nứt; aria-live |
+| G04+M04 (PT + mao dẫn) | 1 | KHÔNG ĐẠT | 1/2/5 | Dân dã thiếu ý "rò rỉ xuyên thành"; "ba nhóm" nhưng liệt kê 4; khung nhìn từ trên tràn trên di động |
+| G04+M04 | 2 | ĐẠT | 0/0/3 | Agent chủ sửa 3 lỗi chặn + nguồn ASTM; chụp lại di động 390 px ổn |
+| Chung | — | — | — | Sửa cả 4 minh hoạ: bố cục dọc theo matchMedia(min-width: 560px) cho khớp CSS |
