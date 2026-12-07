@@ -11,3 +11,4 @@ Lưu ý (anh Dũng 07/12): ngân sách là hạn mức sẵn có của phiên, k
 | 07/12/2026 07:56–08:05 | Đợt 3 (3 bài/trang + thuật ngữ, hỏi đáp, trang gợi ý), QA, Lighthouse, bàn giao | Sonnet + Opus | ~6 (ước tính) | ~28 |
 | 07/12/2026 08:54–09:05 | Phác thảo logo (4 phương án SVG) + slogan, tầm nhìn, sứ mệnh (chờ duyệt, chưa gắn vào site) | Opus | ~1,0 (ước tính) | ~29 |
 | 07/12/2026 09:15–09:35 | Logo vòng 2–4 (chất Việt, màu, sao vàng trên chữ VN), tra Điều 73 SHTT và NĐ 18/2020 | Opus | ~1,5 (ước tính) | ~30,5 |
+| 07/12/2026 09:29–09:36 | Logo vòng 5 + chốt (chuyển chữ thành path, favicon, OG), gắn vào site, cập nhật bản xem trước | Opus | ~1,5 (ước tính) | ~32 |
