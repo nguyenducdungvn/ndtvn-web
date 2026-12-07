@@ -80,3 +80,11 @@ html[data-giong="dan-da"] .giong-chuan-muc { display: none; }
 .minh-hoa canvas { display: block; width: 100%; }
 .minh-hoa .cv-ascan { aspect-ratio: 1 / 1.2; background: #F5F7FA; border-radius: 6px; }
 @media (min-width: 560px) { .minh-hoa .cv-ascan { aspect-ratio: 1 / .53; } }
+/* Dải lịch dương – âm và bộ đếm */
+.dai-lich { background: var(--xanh-dam); color: #fff; font-size: .8rem; line-height: 1.4; }
+.dai-lich .khung { max-width: 1100px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .8rem; min-height: 32px; }
+.lich-nut { font: inherit; color: inherit; background: none; border: 0; padding: .35rem 0; cursor: pointer; display: flex; flex-wrap: wrap; gap: 0 .8rem; text-align: left; min-height: 32px; }
+.lich-nut:hover .lich-am, .lich-nut[aria-expanded="true"] .lich-am { text-decoration: underline; }
+.lich-am { color: #FFE38A; }
+.lich-chi-tiet { opacity: .9; }
+.bo-dem b { color: var(--chu); font-variant-numeric: tabular-nums; }

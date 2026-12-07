@@ -5,6 +5,6 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://ndtvn.com',
   trailingSlash: 'always',
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap({ filter: (u) => !u.includes('/thong-ke/') })],
   build: { inlineStylesheets: 'always' },
 });
