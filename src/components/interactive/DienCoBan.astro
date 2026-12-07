@@ -59,9 +59,9 @@
   .dn select { font: inherit; min-height: 44px; margin-left: .3rem; }
   .dn .cv-dn { aspect-ratio: 1 / 1; background: #F5F7FA; border-radius: 6px; }
   .dn [data-cv="1"], .dn [data-cv="2"] { aspect-ratio: 1 / 1.25; }
-  .dn .buoc-dn { min-height: 4.5em; margin: .5rem 0 0; }
+  .dn .buoc-dn { min-height: 9em; margin: .5rem 0 0; }
   .dn .mt-dn { min-height: 3em; margin: .5rem 0 0; }
-  @media (min-width: 560px) { .dn .cv-dn, .dn [data-cv="1"], .dn [data-cv="2"] { aspect-ratio: 1 / .55; } }
+  @media (min-width: 560px) { .dn .buoc-dn { min-height: 5em; } .dn .cv-dn, .dn [data-cv="1"], .dn [data-cv="2"] { aspect-ratio: 1 / .55; } }
 </style>
 
 <script>
@@ -165,7 +165,7 @@
           if (Math.abs(s) > 0.1) { const d = 70 * s; muiTen(ctx, W / 2 + d / 2, y1 + 34, W / 2 - d / 2, y1 + 34, cam, 2.5); }
           chuGiua(ctx, 'Dòng điện đổi chiều theo nhịp nguồn', W / 2, y1 + 58, camDam);
         }
-        if (buoc === 0) chuGiua(ctx, 'Chưa nối nguồn: electron chạy hỗn loạn, dòng điện trung bình bằng 0', W / 2, y1 + 34, phu);
+        if (buoc === 0) chuGiua(ctx, 'Chưa nối nguồn: electron chạy hỗn loạn,', W / 2, y1 + 30, phu); chuGiua(ctx, 'dòng điện trung bình bằng 0', W / 2, y1 + 48, phu);
       } else {
         // Bước 6: hai cuộn dây và từ trường
         const s = Math.sin(t * 2.2), a = Math.abs(s);
@@ -237,7 +237,7 @@
         const xa = xR - 26, xb = xR + 22;
         ctx.moveTo(xa, my0); ctx.lineTo(xb, my0); ctx.lineTo(xb, yG - dR / 2); ctx.moveTo(xb, yG + dR / 2); ctx.lineTo(xb, my1); ctx.lineTo(xa, my1);
       } else if (s.k === 'nt') {
-        ctx.moveTo(xR, my0); ctx.lineTo(xR, yG - dR - 4); ctx.moveTo(xR, yG - 4 + 0); ctx.lineTo(xR, yG + 4); ctx.moveTo(xR, yG + dR + 4); ctx.lineTo(xR, my1);
+        ctx.moveTo(xR, my0); ctx.lineTo(xR, yG - 0.95 * dR - 4); ctx.moveTo(xR, yG - 0.05 * dR - 4); ctx.lineTo(xR, yG + 0.05 * dR + 4); ctx.moveTo(xR, yG + 0.95 * dR + 4); ctx.lineTo(xR, my1);
       } else { ctx.moveTo(xR, my0); ctx.lineTo(xR, yG - dR / 2); ctx.moveTo(xR, yG + dR / 2); ctx.lineTo(xR, my1); }
       ctx.lineTo(mx0, my1); ctx.lineTo(mx0, yG + 14); ctx.stroke();
       // nguồn
@@ -265,9 +265,9 @@
       }
       // --- đồ thị I–U ---
       const gx0 = doc ? 52 : W * 0.58, gx1 = W - 18, gy0 = doc ? H * 0.58 : 30, gy1 = H - 36;
-      const Imax = [0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.6, 2, 3, 4, 6, 8, 12, 16, 20, 24, 32, 40, 60, 100].find((v) => v >= 24 / s.Rt - 1e-9) ?? 100;
+      const Imax = [0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.6, 2, 2.4, 3.2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 60, 100].find((v) => v >= 24 / s.Rt - 1e-9) ?? 100;
       ctx.strokeStyle = luoi; ctx.lineWidth = 1; ctx.fillStyle = phu; ctx.textAlign = 'right';
-      for (let k = 0; k <= 4; k++) { const y = gy1 - ((gy1 - gy0) * k) / 4; ctx.beginPath(); ctx.moveTo(gx0, y); ctx.lineTo(gx1, y); ctx.stroke(); ctx.fillText(so((Imax * k) / 4, Imax < 2 ? 2 : 1), gx0 - 5, y + 4); }
+      for (let k = 0; k <= 4; k++) { const y = gy1 - ((gy1 - gy0) * k) / 4; ctx.beginPath(); ctx.moveTo(gx0, y); ctx.lineTo(gx1, y); ctx.stroke(); ctx.fillText(so((Imax * k) / 4, Number.isInteger((Imax * k) / 4 * 10) ? 1 : 2), gx0 - 5, y + 4); }
       ctx.textAlign = 'center';
       for (let k = 0; k <= 4; k++) { const x = gx0 + ((gx1 - gx0) * k) / 4; ctx.beginPath(); ctx.moveTo(x, gy0); ctx.lineTo(x, gy1); ctx.stroke(); ctx.fillText(String(6 * k), x, gy1 + 16); }
       ctx.fillStyle = chu; ctx.fillText('Điện áp U (V)', (gx0 + gx1) / 2, gy1 + 32); ctx.textAlign = 'left'; ctx.fillText('Dòng I (A)', gx0, gy0 - 8);
@@ -321,12 +321,14 @@
       ctx.strokeStyle = phu; ctx.setLineDash([4, 4]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xc, sy0); ctx.lineTo(xc, sy1); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = xanh; ctx.beginPath(); ctx.arc(xc, ym - A * songV(u), 5, 0, 6.283); ctx.fill();
       ctx.fillStyle = cam; ctx.beginPath(); ctx.arc(xc, ym - A * songI(u), 5, 0, 6.283); ctx.fill();
+      ctx.save(); ctx.translate(14, ym); ctx.rotate(-Math.PI / 2); chuGiua(ctx, 'u, i (tương đối)', 0, 0, phu); ctx.restore();
       ctx.textAlign = 'left'; ctx.fillStyle = xanh; ctx.fillText('— điện áp u(t)', sx0 + 4, sy0 - 8);
       ctx.fillStyle = camDam; ctx.fillText('— dòng điện i(t)', sx0 + (doc ? 110 : 130), sy0 - 8);
       ctx.fillStyle = phu; ctx.textAlign = 'right'; ctx.fillText(`T = 1/f = ${bac(1 / s.f, 's')}`, sx1, doc ? sy1 + 34 : sy0 - 8);
       // --- tam giác trở kháng (mặt phẳng R–X) ---
       const tx0 = doc ? 46 : W * 0.68, ty1 = H - 40, tx1 = W - 20, ty0 = doc ? H * 0.63 : 40;
-      const sc = Math.min(tx1 - tx0, ty1 - ty0) / Math.max(s.R, s.XL, 1e-9) * 0.92;
+      const sc = doc ? Math.min(((tx1 - tx0) * 0.5) / s.R, (ty1 - ty0 - 10) / Math.max(s.XL, 1e-9)) // điện thoại: tam giác nửa trái, chữ nửa phải
+        : Math.min(((tx1 - tx0) * 0.92) / s.R, (ty1 - ty0 - 60) / Math.max(s.XL, 1e-9)); // máy tính: chừa 60 px phía trên cho chữ
       const pr = tx0 + s.R * sc, px = ty1 - s.XL * sc;
       ctx.strokeStyle = luoi; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(tx0, ty1); ctx.lineTo(tx1, ty1); ctx.moveTo(tx0, ty1); ctx.lineTo(tx0, ty0); ctx.stroke();
       ctx.fillStyle = phu; ctx.textAlign = 'right'; ctx.fillText('R (điện trở) →', tx1, ty1 + 16); ctx.textAlign = 'left'; ctx.fillText('↑ XL (cảm kháng)', tx0 + 4, ty0 - 6);
@@ -341,6 +343,7 @@
     function moTa() {
       const s = tinh();
       out('f').value = bac(s.f, 'Hz'); out('r').value = String(s.R); out('l').value = bac(s.L, 'H');
+      inp('f').setAttribute('aria-valuetext', bac(s.f, 'Hz')); inp('l').setAttribute('aria-valuetext', bac(s.L, 'H'));
       const doLech = (s.phi / (2 * Math.PI)) * 100;
       let nx = s.XL < 0.2 * s.R ? 'Cảm kháng nhỏ so với điện trở: mạch gần như thuần trở, dòng gần cùng pha với điện áp.' : s.XL > 5 * s.R ? 'Cảm kháng lấn át điện trở: dòng trễ pha gần 90° (một phần tư chu kỳ) so với điện áp và nhỏ đi nhiều.' : 'Điện trở và cảm kháng cùng đáng kể: dòng trễ pha một góc trung gian.';
       mt.textContent = `Cảm kháng XL = 2πfL = ${bac(s.XL, 'Ω')}. Trở kháng Z = √(R² + XL²) = ${bac(s.Z, 'Ω')}. Dòng đỉnh = 10 V / Z = ${bac(s.Im, 'A')}. Dòng trễ pha φ = ${so((s.phi * 180) / Math.PI, 0)}° (khoảng ${so(doLech, 0)} % chu kỳ). ${nx}`;
