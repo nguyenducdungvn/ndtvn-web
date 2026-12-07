@@ -41,3 +41,7 @@ Cập nhật: 07/12/2026. Chủ dự án: Nguyễn Đức Dũng (đại diện P
 - Đã gửi 10 câu hỏi mục 12 dạng trắc nghiệm (có phương án đề xuất ★). Đang chờ anh Dũng trả lời.
 - Bước tiếp: lập PLAN/KPI/STYLE_GUIDE/QA_CHECKLIST trình duyệt, rồi chuyển khung thư mục NDTvn/ lên repo.
 - 07/12 ~07:10: anh Dũng chọn hết phương án ★. Đã lập docs/PLAN.md, KPI.md, STYLE_GUIDE.md, QA_CHECKLIST.md, chờ duyệt.
+
+- 07/12 ~07:25: kế hoạch đã duyệt. Đã đẩy lên GitHub (main + dev): khung Astro, nút chuyển giọng, Pagefind, SEO, CI (build + kiểm tra liên kết, đều xanh), bài mẫu UT, minh hoạ A-scan. QA vòng 1 KHÔNG ĐẠT (5 lỗi TB), đã sửa, vòng 2 ĐẠT. Đang chờ anh duyệt phong cách và kết nối Cloudflare Pages.
+- Còn tồn: chưa kết nối Cloudflare Pages/tên miền; trang PHATECO/PNIC còn khung; Lighthouse CI chưa thêm; menu "Tổng quan", "Thuật ngữ" đang ẩn vì chưa có trang.
+- Kinh nghiệm: cú pháp {#id} ở tiêu đề không dùng được trong MDX; mục lục dựng bằng JS theo khối giọng đang hiện để tránh trùng tiêu đề.
