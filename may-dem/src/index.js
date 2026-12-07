@@ -34,7 +34,9 @@ async function soLieu(db, p) {
 async function dem(req, env) {
   let body;
   try { body = await req.json(); } catch { return json(req, { loi: 'du-lieu' }, 400); }
-  const p = String(body.p || '/').slice(0, 200).replace(/[^\w\-\/.]/g, '') || '/';
+  if (!NGUON.includes(req.headers.get('Origin'))) return json(req, { loi: 'nguon' }, 403);
+  let p = String(body.p || '/').toLowerCase().slice(0, 120);
+  if (!/^\/(?!\/)[a-z0-9\-\/]*$/.test(p)) p = '/khac/';
   const s = String(body.s || '').slice(0, 40).replace(/[^\w-]/g, '');
   if (!s) return json(req, { loi: 'phien' }, 400);
   const db = env.DB, nay = Date.now(), ngay = ngayVN();
@@ -46,6 +48,7 @@ async function dem(req, env) {
       db.prepare("INSERT INTO luot_trang (duong_dan, so) VALUES ('*', 1) ON CONFLICT(duong_dan) DO UPDATE SET so = so + 1"),
       db.prepare('INSERT INTO luot_ngay (ngay, so) VALUES (?, 1) ON CONFLICT(ngay) DO UPDATE SET so = so + 1').bind(ngay),
       db.prepare('INSERT OR IGNORE INTO khach_ngay (ngay, phien) VALUES (?, ?)').bind(ngay, s),
+      db.prepare('UPDATE luot_ngay SET khach = (SELECT COUNT(*) FROM khach_ngay WHERE ngay = ?) WHERE ngay = ?').bind(ngay, ngay),
     );
   }
   if (laBot) lenh.shift();
@@ -54,9 +57,6 @@ async function dem(req, env) {
     lenh.push(db.prepare('DELETE FROM khach_ngay WHERE ngay < ?').bind(ngay));
   }
   if (lenh.length) await db.batch(lenh);
-  if (!body.n && !laBot) {
-    await db.prepare('UPDATE luot_ngay SET khach = (SELECT COUNT(*) FROM khach_ngay WHERE ngay = ?) WHERE ngay = ?').bind(ngay, ngay).run();
-  }
   return json(req, await soLieu(db, p));
 }
 

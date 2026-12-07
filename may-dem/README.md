@@ -9,3 +9,6 @@ Cloudflare Worker `ndtvn-dem` + D1 `ndtvn-dem` (tài khoản kỹ thuật), đ�
 
 Thử trên máy: `npx wrangler d1 execute ndtvn-dem --local --file schema.sql && npx wrangler dev`.
 Triển khai: dán `src/index.js` vào Worker trên bảng điều khiển Cloudflare (binding D1 tên `DB`), hoặc `npx wrangler deploy` khi có API token.
+
+Token Cloudflare cần quyền: Account › Workers Scripts: Edit, Account › D1: Edit, Zone ndtvn.com › Workers Routes: Edit (+ DNS: Edit để tạo tên miền con dem.ndtvn.com). Lưu vào GitHub Secrets tên `CLOUDFLARE_API_TOKEN`; workflow `.github/workflows/may-dem.yml` tự tạo D1, tạo bảng, triển khai.
+Giới hạn: chỉ nhận yêu cầu có Origin là ndtvn.com; bot tự khai báo trong User-Agent bị loại, trình duyệt tự động giả mạo vẫn có thể lọt.

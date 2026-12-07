@@ -13,3 +13,4 @@ Lưu ý (anh Dũng 07/12): ngân sách là hạn mức sẵn có của phiên, k
 | 07/12/2026 09:15–09:35 | Logo vòng 2–4 (chất Việt, màu, sao vàng trên chữ VN), tra Điều 73 SHTT và NĐ 18/2020 | Opus | ~1,5 (ước tính) | ~30,5 |
 | 07/12/2026 09:29–09:36 | Logo vòng 5 + chốt (chuyển chữ thành path, favicon, OG), gắn vào site, cập nhật bản xem trước | Opus | ~1,5 (ước tính) | ~32 |
 | 07/12/2026 09:50–10:20 | Trang Giới thiệu, kế hoạch GĐ2, khảo sát nde-ed.org, làm lại minh hoạ ET (3 thẻ), gói xem trước local | Opus | ~5 (ước tính) | ~37 |
+| 07/12/2026 16:58–18:20 | Lịch âm dương, bộ đếm (Worker + D1), trang thống kê, workflow triển khai, 1 lượt QA Sonnet | Opus + Sonnet | ~3 (ước tính, trong hạn mức tài khoản) | ~40 |

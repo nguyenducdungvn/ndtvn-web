@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 ---
 <Base title="Thống kê lượt xem" description="Số liệu lượt xem ndtvn.com: 30 ngày gần nhất và các trang xem nhiều nhất." anChiMuc>
   <h1>Thống kê lượt xem</h1>
-  <p class="mo-ta">Số liệu từ bộ đếm riêng của site (không cookie, không lưu IP, đã lọc bot thông dụng). Bắt đầu đếm từ ngày bộ đếm chạy, ngày tính theo giờ Việt Nam.</p>
+  <p class="mo-ta">Số liệu từ bộ đếm riêng của site (không cookie, không lưu IP, chỉ dùng một mã ngẫu nhiên trên trình duyệt đổi mỗi ngày; đã lọc các bot tự khai báo). Bắt đầu đếm từ ngày bộ đếm chạy, ngày tính theo giờ Việt Nam.</p>
   <div id="tk" aria-live="polite"><p>Đang tải số liệu…</p></div>
   <p class="nguon">"Khách" là số trình duyệt khác nhau trong ngày. Một người dùng hai máy được tính là hai khách.</p>
 </Base>
@@ -13,7 +13,7 @@ import Base from '../layouts/Base.astro';
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   fetch('https://dem.ndtvn.com/thong-ke').then((r) => r.json()).then((d) => {
     const ngay = d.theoNgay.map((x: any) => `<tr><td>${x.ngay.split('-').reverse().join('/')}</td><td>${f.format(x.so)}</td><td>${f.format(x.khach)}</td></tr>`).join('');
-    const trang = d.trangNhieuNhat.map((x: any) => `<tr><td><a href="${esc(x.duong_dan)}">${esc(x.duong_dan)}</a></td><td>${f.format(x.so)}</td></tr>`).join('');
+    const trang = d.trangNhieuNhat.map((x: any) => `<tr><td>${/^\/(?!\/)/.test(x.duong_dan) ? `<a href="${esc(x.duong_dan)}">${esc(x.duong_dan)}</a>` : esc(x.duong_dan)}</td><td>${f.format(x.so)}</td></tr>`).join('');
     o.innerHTML = `<p><strong>Tổng cộng:</strong> ${f.format(d.tong)} lượt xem · <strong>Hôm nay:</strong> ${f.format(d.homNay)} · <strong>Đang xem:</strong> ${f.format(d.dangXem)}</p>
       <h2>30 ngày gần nhất</h2><table><thead><tr><th>Ngày</th><th>Lượt xem</th><th>Khách</th></tr></thead><tbody>${ngay || '<tr><td colspan="3">Chưa có số liệu</td></tr>'}</tbody></table>
       <h2>20 trang xem nhiều nhất</h2><table><thead><tr><th>Trang</th><th>Lượt xem</th></tr></thead><tbody>${trang || '<tr><td colspan="2">Chưa có số liệu</td></tr>'}</tbody></table>`;
