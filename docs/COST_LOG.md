@@ -8,3 +8,4 @@ Ghi chú: số USD là ước tính theo khối lượng đọc/viết, không p
 
 Lưu ý (anh Dũng 07/12): ngân sách là hạn mức sẵn có của phiên, không mua thêm; ưu tiên tiết kiệm hơn tốc độ.
 | 07/12/2026 07:28–07:56 | Đợt 2: 7 bài (RT, MT, PT, VT, ET, LT, Tổng quan) + 5 minh hoạ (3 2D, 2 3D), 3 lượt QA, sửa | Sonnet (triển khai, kiểm tra) + Opus (điều phối, sửa) | ~14 (ước tính) | ~22 |
+| 07/12/2026 07:56–08:05 | Đợt 3 (3 bài/trang + thuật ngữ, hỏi đáp, trang gợi ý), QA, Lighthouse, bàn giao | Sonnet + Opus | ~6 (ước tính) | ~28 |

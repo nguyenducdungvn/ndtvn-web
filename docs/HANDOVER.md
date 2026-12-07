@@ -1,47 +1,61 @@
-# BÀN GIAO DỰ ÁN ndtvn.com (Kiến thức NDT)
+# BÀN GIAO DỰ ÁN ndtvn.com (NDTVN – Kiến thức NDT)
 
-Cập nhật: 07/12/2026. Chủ dự án: Nguyễn Đức Dũng (đại diện Phateco).
+Cập nhật: 07/12/2026, khoảng 08:05 giờ Việt Nam · Agent chủ: Claude Opus 5.5 · Chủ dự án: Nguyễn Đức Dũng (đại diện Phateco)
 
-## Thông tin chính
-- **Tên miền: ndtvn.com (đã mua)**. Tên ban đầu dự kiến KienthucNDTvn.com không còn dùng.
-- Mục tiêu: website phổ biến kiến thức NDT, hai giọng văn (Dân dã, Chuẩn mực), minh hoạ 2D/3D, bố cục dễ tra cứu, tải nhanh.
-- Người xem: khách hàng tìm Google, người biết sơ NDT, người tìm việc NDT.
-- Gợi ý khi người xem quan tâm: công ty NDT (ví dụ PHATECO), đơn vị đào tạo (ví dụ PHATECO, PNIC).
-- Giới hạn: 24 giờ, ngân sách token tiết kiệm nhất, trần 100 USD. Mã nguồn quản lý trên GitHub.
-- Cơ chế 3 agent: Chủ (hỏi, lập kế hoạch, KPI), Triển khai, Kiểm tra (không đạt thì làm lại, tối đa 3 vòng/gói).
+## 1. Thông tin chính
+- Kho mã: https://github.com/nguyenducdungvn/ndtvn-web — nhánh `main` (phát hành) ← `dev` ← `feature/<gói>`.
+- Tên miền: ndtvn.com (Cloudflare, tài khoản kỹ thuật nddzungx@gmail.com). Lưu trữ dự kiến: Cloudflare Pages.
+- Công nghệ: Astro 7 + MDX, Pagefind (tìm kiếm), Three.js (3D, tải động), font Be Vietnam Pro tự lưu. CI GitHub Actions: build + kiểm tra liên kết (lychee).
+- Kế hoạch, KPI, văn phong, checklist: `docs/PLAN.md`, `docs/KPI.md`, `docs/STYLE_GUIDE.md`, `docs/QA_CHECKLIST.md`. Kết quả chấm: `docs/QA_LOG.md`. Nguồn đã tra: `docs/SOURCES.md`. Chi phí: `docs/COST_LOG.md`.
 
-## Việc đã làm
-1. Viết đầu bài đầy đủ: `docs/DAU_BAI_NDTvn.md` (phạm vi, hai giọng văn, minh hoạ, agent, KPI, ngân sách, câu hỏi làm rõ).
-2. Làm trang chủ demo (bản phác thảo giao diện, chưa có chức năng): https://claude.ai/artifact/S6vP3HyCG9L3nHYJ21P4MQ
-3. Tạo khung thư mục dự án (zip) và hướng dẫn tạo dự án Claude + kho GitHub: `HUONG_DAN_TAO_DU_AN.md`.
-4. Cập nhật tên miền sang ndtvn.com trong toàn bộ tài liệu.
+## 2. Việc đã làm
+| Hạng mục | Kết quả |
+|---|---|
+| Giai đoạn 0 | 10 câu mục 12 (anh chọn hết phương án đề xuất), kế hoạch đã duyệt |
+| Khung site | Trang chủ, danh mục phương pháp, nút chuyển giọng Chuẩn mực / Dân dã (nhớ lựa chọn), mục lục tự sinh, hỏi đáp, bài liên quan, khối gợi ý, nguồn, JSON-LD (Article, FAQPage, BreadcrumbList, WebSite, DefinedTermSet), sitemap, robots, 404, tìm kiếm |
+| Bài (đủ hai giọng) | 7 phương pháp cơ bản (UT, RT, MT, PT, VT, ET, LT) + Tổng quan + NDT và y tế + Nghề NDT = 10 bài |
+| Thuật ngữ, hỏi đáp | 65 thuật ngữ song ngữ có ô lọc; trang Hỏi đáp 11 câu |
+| Minh hoạ | 7: 2D A-scan (UT), suy giảm tia X (RT), từ thông rò (MT), mao dẫn thẩm thấu (PT), dòng xoáy + mặt phẳng trở kháng (ET), bọt khí rò rỉ (LT); 3D đầu dò góc trên mối hàn, 3D PAUT quét quạt (cùng trong bài UT) |
+| Trang gợi ý | PHATECO (thông tin từ phateco.com, chờ duyệt), PNIC (chưa có nguồn) |
+| Lighthouse mobile (máy chủ cục bộ) | Trang chủ 100/100/100/100; UT 96/100/100/100; thuật ngữ 98; tổng quan 99 |
+| Trạng thái nhánh | `main` có đợt 1–2; `dev` có thêm đợt 3 + G13, chờ gộp |
 
-## Vấn đề còn tồn tại
-- Chưa trả lời 10 câu làm rõ ở mục 12 của đầu bài, chưa duyệt `docs/PLAN.md`.
-- Tên hiển thị thương hiệu trên trang demo vẫn là "KienthucNDTvn": cần chốt đổi thành "NDTVN" hay giữ "Kiến thức NDT".
-- `data/partners.json` còn `[điền]`: thiếu thông tin chính thức PHATECO, PNIC.
-- Chưa tạo kho GitHub; chưa chọn nơi lưu trữ website (Cloudflare Pages, GitHub Pages, Netlify); chưa trỏ DNS ndtvn.com.
-- Trang demo chưa có nút chuyển giọng văn hoạt động, tìm kiếm, minh hoạ thật.
-- Chưa tra cứu asnt.org, ndt.net, ndt-ed.org; nội dung mới dựa kiến thức sẵn có.
+## 3. KPI so với mục tiêu
+- Bài: đạt (10/10). Thuật ngữ: 65/40. Minh hoạ: 7/8 (6 2D: thiếu 1 — VT được duyệt dùng bảng thay minh hoạ; 3D: 2/2).
+- QA đạt ngay vòng 1: 10/12 gói ≈ 83% (mục tiêu ≥ 60%). Vòng làm lại trung bình ≈ 1,2.
+- Chi phí ước tính ≈ 28 USD (mục tiêu ≤ 60). Lưu ý: anh Dũng dặn chỉ dùng hạn mức sẵn có của phiên.
 
-## Gợi ý phát triển tiếp theo
-1. Chủ dự án trả lời câu hỏi mục 12 và duyệt kế hoạch.
-2. Chốt tên thương hiệu hiển thị; tạo kho GitHub (nhánh main/dev); chọn nơi lưu trữ và trỏ DNS ndtvn.com.
-3. Làm 1 bài mẫu + 1 minh hoạ mẫu (UT) để duyệt phong cách, rồi sản xuất hàng loạt theo gói nhỏ.
-4. Cấu hình SEO cho tên miền mới: sitemap, Google Search Console, thẻ canonical dùng ndtvn.com.
+## 4. Vấn đề còn tồn tại
+1. Chưa kết nối Cloudflare Pages và gắn ndtvn.com — cần anh làm (hướng dẫn mục 6).
+2. Thông tin PHATECO chờ anh duyệt; câu minh bạch "chủ dự án hiện đại diện cho PHATECO" cần anh xác nhận cách diễn đạt. PNIC chưa có website chính thức.
+3. `dev` (đợt 3) chưa gộp vào `main`.
+4. Lighthouse CI chưa đưa vào GitHub Actions (đã chạy tay).
+5. Thiếu 1 minh hoạ 2D so với KPI (có thể làm minh hoạ "chọn phương pháp" hoặc "đường sức gông từ 2 hướng").
+6. Một số nguồn dùng trang tìm kiếm iso.org/trang chủ tổ chức thay cho trang chuẩn cụ thể (máy chủ không truy cập được nde-ed.org, asnt.org).
+7. Chưa bật Cloudflare Web Analytics và Google Search Console (sau khi site chạy).
 
-## Kinh nghiệm rút ra
-- Làm bài mẫu + khuôn dùng lại trước khi viết hàng loạt để tiết kiệm token.
-- Tên miền ngắn dễ nhớ; giữ tên thương hiệu hiển thị tách khỏi tên miền để đổi linh hoạt.
-- Mọi file văn bản lưu UTF-8; dùng font hỗ trợ tiếng Việt (Be Vietnam Pro) và `lang="vi"`.
+## 5. Gợi ý phát triển tiếp
+1. Gộp `dev` → `main`, nối Cloudflare Pages, gắn tên miền, gửi sitemap lên Search Console.
+2. Đợt nâng cao: PAUT, TOFD, DR/CR, CT công nghiệp, ECA, AE, IRT, MFL (dùng lại khuôn bài UT, minh hoạ 3D đã có).
+3. Bài theo từ khoá tìm kiếm tiếng Việt (ví dụ "siêu âm mối hàn", "chứng chỉ NDT cấp 2").
+4. Thêm ảnh OG cho chia sẻ mạng xã hội; thêm Lighthouse CI.
 
-## Cập nhật phiên 07/12/2026 (Agent chủ, Claude Opus 5.5)
-- Đã đọc đầu bài; kho GitHub nguyenducdungvn/ndtvn-web đã có, phiên Claude có quyền push.
-- Tên miền ndtvn.com trên Cloudflare (tài khoản nddzungx@gmail.com); đề xuất lưu trữ bằng Cloudflare Pages.
-- Đã gửi 10 câu hỏi mục 12 dạng trắc nghiệm (có phương án đề xuất ★). Đang chờ anh Dũng trả lời.
-- Bước tiếp: lập PLAN/KPI/STYLE_GUIDE/QA_CHECKLIST trình duyệt, rồi chuyển khung thư mục NDTvn/ lên repo.
-- 07/12 ~07:10: anh Dũng chọn hết phương án ★. Đã lập docs/PLAN.md, KPI.md, STYLE_GUIDE.md, QA_CHECKLIST.md, chờ duyệt.
+## 6. Hướng dẫn
+### Chạy trên máy
+```
+npm ci
+npm run dev     # http://localhost:4321
+npm run build   # build + chỉ mục Pagefind vào dist/
+```
+### Thêm bài mới
+Chép `src/pages/phuong-phap/sieu-am-ut.mdx`, sửa frontmatter, viết hai khối `<Giong>` theo STYLE_GUIDE; thêm vào `src/data/phuong-phap.ts` nếu là phương pháp; mở PR vào `dev`; chấm theo QA_CHECKLIST, ghi QA_LOG.
+### Nối Cloudflare Pages (anh làm, ~5 phút)
+Cloudflare (nddzungx@gmail.com) → Workers & Pages → Create → Pages → Connect to Git → `ndtvn-web` → nhánh `main`, preset Astro, build `npm run build`, output `dist`, biến `NODE_VERSION=22` → Save and Deploy → Custom domains → `ndtvn.com`.
 
-- 07/12 ~07:25: kế hoạch đã duyệt. Đã đẩy lên GitHub (main + dev): khung Astro, nút chuyển giọng, Pagefind, SEO, CI (build + kiểm tra liên kết, đều xanh), bài mẫu UT, minh hoạ A-scan. QA vòng 1 KHÔNG ĐẠT (5 lỗi TB), đã sửa, vòng 2 ĐẠT. Đang chờ anh duyệt phong cách và kết nối Cloudflare Pages.
-- Còn tồn: chưa kết nối Cloudflare Pages/tên miền; trang PHATECO/PNIC còn khung; Lighthouse CI chưa thêm; menu "Tổng quan", "Thuật ngữ" đang ẩn vì chưa có trang.
-- Kinh nghiệm: cú pháp {#id} ở tiêu đề không dùng được trong MDX; mục lục dựng bằng JS theo khối giọng đang hiện để tránh trùng tiêu đề.
+## 7. Kinh nghiệm
+- Làm bài mẫu + minh hoạ mẫu, chấm kỹ trước, rồi giao Agent triển khai (Sonnet) chạy song song 3 gói một lượt: nhanh và rẻ. Gom QA 3 gói vào một lượt kiểm tra.
+- Agent chủ tự sửa lỗi nhỏ bằng thay chuỗi thay vì trả lại Agent triển khai: tiết kiệm nhiều token.
+- Lỗi hay gặp: hai giọng lệch ý (một giọng có, giọng kia không), "N nhóm" đếm sai, câu Dân dã quá dài, chữ cam trên nền sáng, bố cục di động theo chiều rộng canvas thay vì matchMedia.
+- MDX không nhận cú pháp `{#id}` ở tiêu đề; mục lục dựng bằng JS theo khối giọng đang hiện để tránh trùng.
+- `import('three')` kéo cả thư viện (~185 KB gzip) nhưng là chunk riêng, chỉ tải khi cuộn tới.
+- Máy chủ làm việc bị chặn nhiều trang NDT (nde-ed.org, asnt.org, ndt.net); WebFetch/WebSearch dùng được hạn chế.
