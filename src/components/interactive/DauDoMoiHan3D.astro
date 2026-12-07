@@ -11,7 +11,7 @@
         <polygon points="10,60 140,60 160,120 10,120" fill="#D3DAE4" stroke="#4A5468" />
         <polygon points="180,60 310,60 310,120 160,120" fill="#D3DAE4" stroke="#4A5468" />
         <polygon points="140,60 180,60 160,120" fill="#8FA9CC" stroke="#4A5468" />
-        <polygon points="30,60 66,60 66,50 50,34" fill="#93A4BC" stroke="#4A5468" />
+        <polygon points="34,60 70,60 70,44 52,40" fill="#E2C88A" stroke="#7A6232" /><polygon points="52,40 60,42 55,30 47,28" fill="#2B3445" /><line x1="52" y1="40" x2="60" y2="42" stroke="#C9A227" stroke-width="3" />
         <polyline points="66,60 110,120 144.4,73.1" fill="none" stroke="#E8772E" stroke-width="3" />
         <line x1="143" y1="70" x2="149" y2="86" stroke="#7A3A0C" stroke-width="5" stroke-linecap="round" />
         <text x="12" y="30" font-size="13" fill="#1A1F2B">Đầu dò</text>
@@ -36,7 +36,7 @@
   <label>Chiều dày tấm: <output data-o="day"></output> mm
     <input type="range" data-i="day" min="10" max="50" step="1" value="25" /></label>
   <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: khoảng cách nửa bước nhảy bằng chiều dày tấm nhân tan của góc đầu dò. Tia đi xiên xuống đáy, phản xạ một lần rồi đi lên, nhờ vậy quét được toàn bộ chiều dày mối hàn khi dịch đầu dò lại gần hoặc ra xa.</p></noscript>
-  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Mép vát lấy 30° mỗi bên, khuyết tật thiếu ngấu nằm trên thành vát phía đầu dò, tia vẽ một đường đơn.</p>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Mép vát lấy 30° mỗi bên, khuyết tật thiếu ngấu nằm trên thành vát phía đầu dò, tia vẽ một đường đơn. Đầu dò gồm nêm nhựa (màu vàng nhạt, ví dụ Rexolite), tinh thể áp điện (màu vàng đậm) dán trên mặt nghiêng, khối giảm chấn và vỏ (màu tối), đầu nối cáp; vạch nâu trên mặt bên nêm là điểm ra tia. Góc tới trong nêm tính theo định luật Snell với vận tốc gần đúng: nêm 2.330 m/s, sóng ngang trong thép 3.230 m/s.</p>
 </figure>
 <style>
   .khung-3d { position: relative; aspect-ratio: 4 / 3; background: #F5F7FA; border-radius: 6px; overflow: hidden; margin-top: .6rem; }
@@ -52,7 +52,7 @@
   @media (min-width: 560px) { .mo-ta-3d { min-height: 6.5em; } }
 </style>
 <script>
-  import { coWebGL, khoiTaoCanh, taoTamHan, taoNem, huyNhom, ongTia, catTheoX, TAN30, CAM, rad, so } from './three-chung';
+  import { coWebGL, khoiTaoCanh, taoTamHan, taoDauDoGoc, huyNhom, ongTia, catTheoX, TAN30, CAM, rad, deg, gocToi, so } from './three-chung';
   import type { Canh, T3 } from './three-chung';
 
   const GOC = [45, 60, 70];
@@ -83,14 +83,14 @@
     const doc = () => ({ ang: GOC[+vao('goc').value], d: +vao('d').value, T: +vao('day').value });
 
     let canh: Canh | null = null, THREE: T3 | null = null;
-    let nhomTam: any = null, chum: any = null, nem: any = null, matKT: any = null, halo: any = null, tDung = -1;
+    let nhomTam: any = null, chum: any = null, nem: any = null, matKT: any = null, halo: any = null, tDung = -1, angDung = -1;
 
     function capNhatChu() {
       const { ang, d, T } = doc();
       vao('goc').setAttribute('aria-valuetext', ang + '°');
       ra('goc').value = String(ang); ra('d').value = String(d); ra('day').value = String(T);
       const k = tinh(ang, d, T);
-      let txt = `Góc ${ang}°, dày ${T} mm: nửa bước nhảy = ${T} × tan ${ang}° = ${so(k.nua)} mm, một bước nhảy = ${so(2 * k.nua)} mm. `;
+      let txt = `Góc ${ang}°, dày ${T} mm: nửa bước nhảy = ${T} × tan ${ang}° = ${so(k.nua)} mm, một bước nhảy = ${so(2 * k.nua)} mm. Góc tới trong nêm ≈ ${Math.round(deg(gocToi(ang)))}°. `;
       if (k.hit) {
         txt += `Tia chạm khuyết tật ở ${k.vung} mối hàn (${k.chan === 1 ? 'tia đi thẳng, chưa phản xạ' : 'sau khi phản xạ ở đáy tấm'}); khuyết tật đổi sang màu cam sáng.`;
       } else {
@@ -116,6 +116,12 @@
         kt.position.set(-wt * 0.5, -T * 0.5, 0);
         nhomTam.add(kt);
         canh.scene.add(nhomTam);
+      }
+      if (ang !== angDung) {
+        angDung = ang;
+        if (nem) huyNhom(nem);
+        nem = taoDauDoGoc(THREE, ang, 1).nhom;
+        canh.scene.add(nem);
       }
       nem.position.x = -d;
       if (chum) huyNhom(chum);
@@ -149,8 +155,6 @@
         canh = await khoiTaoCanh(cv, { tam: [0, -12, 0], khoangCach: 300, rongNhin: 230, phuongVi: 0.5, nangGoc: 0.45 });
       } catch { canh = null; return duPhong(); }
       THREE = canh.THREE;
-      nem = taoNem(THREE, 1).nhom;
-      canh.scene.add(nem);
       capNhat3D();
     }
 

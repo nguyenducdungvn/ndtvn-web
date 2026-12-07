@@ -5,7 +5,7 @@ export type T3 = typeof import('three');
 
 export const CAM = '#E8772E';
 export const TAN30 = Math.tan(Math.PI / 6); // vát mép 30° mỗi bên (góc vát tổng 60°), minh hoạ khái niệm
-export const NUA_DAI = 110; // nửa chiều dài tấm theo trục x (mm)
+export const NUA_DAI = 125; // nửa chiều dài tấm theo trục x (mm)
 export const rad = (d: number) => (d * Math.PI) / 180;
 export const deg = (r: number) => (r * 180) / Math.PI;
 export const so = (x: number, n = 1) => x.toFixed(n).replace('.', ',');
@@ -183,29 +183,69 @@ export function taoTamHan(THREE: T3, T: number, Z = 70): Group {
   return nhom;
 }
 
-/** Nêm đầu dò: điểm ra tia (index) ở x = 0 trên mặt tấm; n phần tử xếp dọc mặt nghiêng. */
-export function taoNem(THREE: T3, n: number): { nhom: Group; phanTu: Mesh[] } {
+/**
+ * Đầu dò góc thực tế hơn: nêm nhựa (ví dụ Rexolite) + tinh thể áp điện (hoặc mảng phần tử) dán trên mặt nghiêng,
+ * vỏ, đầu nối cáp. Góc tới trong nêm tính theo định luật Snell: sin(i) = (v_nêm / v_ngang_thép) · sin(góc khúc xạ).
+ * Điểm ra tia (index point) ở gốc toạ độ x = 0 trên mặt tấm; tia trong thép đi về phía +x.
+ */
+export const V_NEM = 2330, V_NGANG = 3230; // m/s, giá trị gần đúng dùng cho minh hoạ
+export function gocToi(gocKhucXa: number) { return Math.asin(Math.min(1, (V_NEM / V_NGANG) * Math.sin(rad(gocKhucXa)))); }
+
+export function taoDauDoGoc(THREE: T3, gocKhucXa: number, n = 1): { nhom: Group; phanTu: Mesh[] } {
   const nhom = new THREE.Group();
-  const A = [-24, 0], B = [6, 0], C = [6, 10], D = [-8, 28];
-  const W = 20;
+  const i = gocToi(gocKhucXa);
+  const dx = Math.sin(i), dy = -Math.cos(i); // hướng tia trong nêm (xuống, về phía trước)
+  const ux = Math.cos(i), uy = Math.sin(i); // dọc mặt dán tinh thể
+  const s = n > 1 ? 18 : 15; // quãng đường tia trong nêm từ tâm tinh thể tới điểm ra tia
+  const hw = n > 1 ? 9 : 5.5; // nửa bề rộng tinh thể / mảng
+  const cx = -s * dx, cy = -s * dy;
+  const ftx = cx + (hw + 3) * ux, fty = cy + (hw + 3) * uy;
+  const fbx = cx - (cy / uy) * ux;
+  const Lf = 6, W = 20;
   const sh = new THREE.Shape();
-  [A, B, C, D].forEach(([x, y], i) => (i ? sh.lineTo(x, y) : sh.moveTo(x, y)));
+  [[fbx, 0], [Lf, 0], [Lf, fty], [ftx, fty]].forEach(([x, y], k) => (k ? sh.lineTo(x, y) : sh.moveTo(x, y)));
   sh.closePath();
   const g = new THREE.ExtrudeGeometry(sh, { depth: W, bevelEnabled: false });
   g.translate(0, 0, -W / 2);
-  nhom.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: '#93A4BC' })));
-  nhom.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: '#3E4A5E' })));
-  const ex = A[0] - D[0], ey = A[1] - D[1], len = Math.hypot(ex, ey);
-  const ux = ex / len, uy = ey / len, nx = uy, ny = -ux; // pháp tuyến hướng ra ngoài
-  const buoc = len / n;
+  const nem = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: '#E2C88A', transparent: true, opacity: 0.55, depthWrite: false }));
+  nem.renderOrder = 3;
+  nhom.add(nem);
+  nhom.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: '#7A6232' })));
+  const gocMat = Math.atan2(uy, ux);
+  const tai = (k: number) => [cx - dx * k, cy - dy * k] as const; // điểm lùi ra phía sau mặt dán (pháp tuyến ngoài = -hướng tia)
+  // tinh thể hoặc mảng phần tử
   const phanTu: Mesh[] = [];
-  for (let i = 0; i < n; i++) {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(buoc * 0.78, 1.6, W), new THREE.MeshLambertMaterial({ color: '#163A69' }));
-    m.rotation.z = Math.atan2(uy, ux);
-    const c = (i + 0.5) * buoc;
-    m.position.set(D[0] + ux * c + nx * 0.9, D[1] + uy * c + ny * 0.9, 0);
+  const buoc = (2 * hw) / n;
+  for (let k = 0; k < n; k++) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(n > 1 ? buoc * 0.8 : 2 * hw, 1.2, n > 1 ? 26 : 14),
+      new THREE.MeshLambertMaterial({ color: n > 1 ? '#163A69' : '#C9A227' }));
+    m.rotation.z = gocMat;
+    const t = -hw + (k + 0.5) * buoc;
+    const [px, py] = tai(0.6);
+    m.position.set(px + ux * t, py + uy * t, 0);
     nhom.add(m);
     phanTu.push(m);
+  }
+  // khối giảm chấn + vỏ
+  const voDay = n > 1 ? 14 : 11;
+  const vo = new THREE.Mesh(new THREE.BoxGeometry(2 * hw + 4, voDay, n > 1 ? 22 : 18), new THREE.MeshLambertMaterial({ color: '#2B3445' }));
+  vo.rotation.z = gocMat;
+  const [vx, vy] = tai(1.2 + voDay / 2);
+  vo.position.set(vx, vy, 0);
+  nhom.add(vo);
+  // đầu nối cáp (BNC/Lemo) hoặc cáp mảng
+  const dn = new THREE.Mesh(new THREE.CylinderGeometry(n > 1 ? 4 : 2.6, n > 1 ? 4 : 2.6, 9, 16), new THREE.MeshLambertMaterial({ color: n > 1 ? '#1A1F2B' : '#B8BEC7' }));
+  const [nx, ny] = tai(1.2 + voDay + 4.5);
+  dn.position.set(nx, ny, 0);
+  dn.rotation.z = Math.atan2(-dy, -dx) - Math.PI / 2;
+  nhom.add(dn);
+  // tia trong nêm (sóng dọc) từ tâm tinh thể tới điểm ra tia
+  nhom.add(ongTia(THREE, [cx, cy], [0, 0], 0.45, new THREE.MeshBasicMaterial({ color: CAM, transparent: true, opacity: 0.6 })));
+  // vạch điểm ra tia trên hai mặt bên của nêm
+  for (const z of [W / 2 + 0.2, -W / 2 - 0.2]) {
+    const v = new THREE.Mesh(new THREE.BoxGeometry(0.8, 4, 0.2), new THREE.MeshBasicMaterial({ color: '#7A3A0C' }));
+    v.position.set(0, 2, z);
+    nhom.add(v);
   }
   return { nhom, phanTu };
 }

@@ -49,18 +49,23 @@
       ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`;
 
       // --- Mặt cắt tấm (trái) ---
-      const mcX = 10, mcY = 34, mcW = doc ? W - 20 : W * 0.3, mcH = doc ? H * 0.32 : H - 70;
+      const mcX = 10, mcY = 54, mcW = doc ? W - 20 : W * 0.3, mcH = doc ? H * 0.32 : H - 70;
       const tl = mcH / 100; // px mỗi mm (tối đa 100 mm)
       const dayPx = day * tl;
       ctx.fillStyle = '#E4E9F0'; ctx.fillRect(mcX, mcY, mcW, dayPx);
       ctx.strokeStyle = phu; ctx.strokeRect(mcX, mcY, mcW, dayPx);
       // đầu dò
       const cx = mcX + mcW / 2;
-      ctx.fillStyle = xanh; ctx.fillRect(cx - Math.min(34, mcW / 2), mcY - 26, Math.min(68, mcW), 24);
-      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText("Đầu dò", cx, mcY - 9);
+      // đầu dò thẳng tiếp xúc: đầu nối cáp, vỏ, tinh thể áp điện, tấm bảo vệ, lớp chất tiếp âm
+      ctx.fillStyle = '#B8BEC7'; ctx.fillRect(cx - 6, mcY - 48, 12, 10);
+      ctx.fillStyle = '#2B3445'; ctx.fillRect(cx - 22, mcY - 38, 44, 27);
+      ctx.fillStyle = '#C9A227'; ctx.fillRect(cx - 18, mcY - 11, 36, 5);
+      ctx.fillStyle = '#8A93A3'; ctx.fillRect(cx - 22, mcY - 6, 44, 4);
+      ctx.fillStyle = '#7FB3E6'; ctx.fillRect(cx - 24, mcY - 2, 48, 2);
+      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('Đầu dò thẳng', cx + 28, mcY - 20);
       // chùm tia
       ctx.fillStyle = 'rgba(30,78,140,.15)';
-      ctx.beginPath(); ctx.moveTo(cx - 12, mcY); ctx.lineTo(cx + 12, mcY); ctx.lineTo(cx + 16, mcY + dayPx); ctx.lineTo(cx - 16, mcY + dayPx); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(cx - 13, mcY); ctx.lineTo(cx + 13, mcY); ctx.lineTo(cx + 16, mcY + dayPx); ctx.lineTo(cx - 16, mcY + dayPx); ctx.fill();
       // khuyết tật
       if (co > 0) {
         ctx.fillStyle = cam;

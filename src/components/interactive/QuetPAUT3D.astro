@@ -43,7 +43,7 @@
     <input type="range" data-i="n" min="4" max="16" step="1" value="16" /></label>
   <p class="giai-thich"><strong>Vì sao không cần xoay đầu dò?</strong> Mỗi phần tử của đầu dò mảng pha được kích thích lệch nhau một khoảng thời gian rất ngắn (độ trễ, tiếng Anh là delay law). Các sóng nhỏ cộng lại thành một chùm tia đi theo hướng mong muốn. Đổi bộ độ trễ là đổi góc của tia, nên quét quạt từ 40° đến 70° chỉ bằng điện tử, đầu dò đứng yên. Dùng càng nhiều phần tử, chùm tia càng hẹp và điểm sáng trên ảnh càng nhỏ, nét.</p>
   <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: đầu dò mảng pha lái chùm tia bằng độ trễ giữa các phần tử, quét quạt qua dải góc mà không cần xoay đầu dò. Ảnh S-scan là mặt cắt hình quạt, khuyết tật hiện thành điểm sáng.</p></noscript>
-  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Độ rộng chùm tia và độ sáng điểm khuyết tật vẽ gần đúng; ảnh S-scan hiển thị theo đường truyền âm, phần phía dưới đáy tấm là ảnh gương do phản xạ ở đáy.</p>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Độ rộng chùm tia và độ sáng điểm khuyết tật vẽ gần đúng; ảnh S-scan hiển thị theo đường truyền âm, phần phía dưới đáy tấm là ảnh gương do phản xạ ở đáy. Đầu dò mảng pha gồm 16 phần tử xếp dọc mặt nghiêng của nêm (thiết kế cho góc khúc xạ khoảng 55°), vỏ và cáp nhiều lõi; quạt tia vẽ xuất phát từ một điểm cho đơn giản (thực tế điểm ra tia dịch nhẹ theo góc).</p>
 </figure>
 <style>
   .khung-3d { position: relative; aspect-ratio: 4 / 3; background: #F5F7FA; border-radius: 6px; overflow: hidden; margin-top: .6rem; }
@@ -66,7 +66,7 @@
   .giai-thich { font-size: .95rem; margin: .8rem 0 0; }
 </style>
 <script>
-  import { coWebGL, khoiTaoCanh, taoTamHan, taoNem, huyNhom, ongTia, catTheoX, TAN30, CAM, rad, deg, so } from './three-chung';
+  import { coWebGL, khoiTaoCanh, taoTamHan, taoDauDoGoc, huyNhom, ongTia, catTheoX, TAN30, CAM, rad, deg, so } from './three-chung';
   import type { Canh, T3 } from './three-chung';
 
   type Diem = [number, number];
@@ -269,7 +269,7 @@
       kt.position.set(KT_X, KT_Y, 0);
       nhomTam.add(kt);
       canh.scene.add(nhomTam);
-      const nm = taoNem(THREE, 16);
+      const nm = taoDauDoGoc(THREE, 55, 16);
       nem = nm.nhom; phanTu = nm.phanTu; nem.position.x = X0;
       canh.scene.add(nem);
       capNhat3D();
