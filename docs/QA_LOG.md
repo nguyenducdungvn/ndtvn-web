@@ -18,5 +18,5 @@
 | G10 (Nghề NDT) | 1 | KHÔNG ĐẠT | 0/1/3 | Diễn đạt sai ASNT NDT Level III / ACCP; câu dài; thêm TCVN 5868:2018 ≡ ISO 9712:2012 |
 | G10 | 2 | ĐẠT | 0/0/0 | Agent chủ sửa theo danh sách |
 | G11 (Thuật ngữ 65 mục + Hỏi đáp) | 1 | ĐẠT | 0/0/3 | Sửa ẩn chữ cái rỗng khi lọc; "Chờ thấm" khớp bài PT; "Giám định không phá huỷ (NDI)" thay "Thanh tra" |
-| G12 (Trang PHATECO/PNIC) | 1 | ĐẠT | 0/0/3 | PHATECO lấy từ phateco.com, chờ chủ dự án duyệt; PNIC chưa có nguồn nên không hiển thị chi tiết |
+| G12 (Trang PHATECO/PNIC) | 1 | ĐẠT | 0/0/3 | PHATECO lấy từ phateco.com, anh Dũng đã duyệt 07/12; PNIC chưa có nguồn nên không hiển thị chi tiết |
 | G13 Lighthouse (mobile, máy chủ thử cục bộ) | — | ĐẠT | — | Trang chủ 100/100/100/100; bài UT 96/100/100/100 (LCP 2,0 s, CLS 0,075, TBT 0); thuật ngữ 98/100/100/100; tổng quan 99/100/100/100. Thêm public/_headers cache cho /_astro |

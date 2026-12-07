@@ -27,8 +27,8 @@ Cập nhật: 07/12/2026, khoảng 08:05 giờ Việt Nam · Agent chủ: Claude
 
 ## 4. Vấn đề còn tồn tại
 1. Chưa kết nối Cloudflare Pages và gắn ndtvn.com — cần anh làm (hướng dẫn mục 6).
-2. Thông tin PHATECO chờ anh duyệt; câu minh bạch "chủ dự án hiện đại diện cho PHATECO" cần anh xác nhận cách diễn đạt. PNIC chưa có website chính thức.
-3. `dev` (đợt 3) chưa gộp vào `main`.
+2. Thông tin PHATECO và câu minh bạch đã được anh duyệt (07/12). PNIC chưa có website chính thức.
+3. Đợt 3 đã gộp vào `main` sau khi anh duyệt PHATECO.
 4. Lighthouse CI chưa đưa vào GitHub Actions (đã chạy tay).
 5. Thiếu 1 minh hoạ 2D so với KPI (có thể làm minh hoạ "chọn phương pháp" hoặc "đường sức gông từ 2 hướng").
 6. Một số nguồn dùng trang tìm kiếm iso.org/trang chủ tổ chức thay cho trang chuẩn cụ thể (máy chủ không truy cập được nde-ed.org, asnt.org).
