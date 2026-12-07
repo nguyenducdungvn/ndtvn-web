@@ -25,9 +25,10 @@ jobs:
       - name: Tạo cơ sở dữ liệu D1 nếu chưa có
         if: env.BO_QUA != '1'
         run: |
-          npx -y wrangler@4 d1 info ndtvn-dem --json > /tmp/d1.json 2>/dev/null || npx -y wrangler@4 d1 create ndtvn-dem
-          npx -y wrangler@4 d1 info ndtvn-dem --json > /tmp/d1.json
-          ID=$(node -e "const d=require('/tmp/d1.json');console.log(d.uuid||d.database_id||d.id)")
+          tim() { npx -y wrangler@4 d1 list --json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const d=JSON.parse(s).find(x=>x.name==='ndtvn-dem');console.log(d?d.uuid:'')})"; }
+          ID=$(tim)
+          if [ -z "$ID" ]; then npx -y wrangler@4 d1 create ndtvn-dem >/dev/null; ID=$(tim); fi
+          test -n "$ID"
           echo "Mã D1: $ID"
           sed -i "s/DIEN_SAU_KHI_TAO/$ID/" wrangler.toml
       - name: Tạo bảng (an toàn khi chạy lại)
