@@ -14,3 +14,6 @@ Lưu ý (anh Dũng 07/12): ngân sách là hạn mức sẵn có của phiên, k
 | 07/12/2026 09:29–09:36 | Logo vòng 5 + chốt (chuyển chữ thành path, favicon, OG), gắn vào site, cập nhật bản xem trước | Opus | ~1,5 (ước tính) | ~32 |
 | 07/12/2026 09:50–10:20 | Trang Giới thiệu, kế hoạch GĐ2, khảo sát nde-ed.org, làm lại minh hoạ ET (3 thẻ), gói xem trước local | Opus | ~5 (ước tính) | ~37 |
 | 07/12/2026 16:58–18:20 | Lịch âm dương, bộ đếm (Worker + D1), trang thống kê, workflow triển khai, 1 lượt QA Sonnet | Opus + Sonnet | ~3 (ước tính, trong hạn mức tài khoản) | ~40 |
+| 07/12/2026 23:57–08/12 01:15 (giờ VN) | Kế hoạch mở rộng nội dung; lượt 0 (khung Kiến thức nền, chia 7 nhóm PP) + lượt 1 (bài Điện hai giọng, minh hoạ 3 thẻ), QA 2 vòng Sonnet | Opus + Sonnet | ~6 (ước tính) | ~46 |
+
+Từ 08/12/2026 anh Dũng bỏ giới hạn ngân sách và thời gian: làm mỗi ngày một lượt trong hạn mức có sẵn của tài khoản, không phát sinh chi phí thêm. Sổ này vẫn ghi để theo dõi.

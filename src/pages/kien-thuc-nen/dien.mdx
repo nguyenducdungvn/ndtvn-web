@@ -1,0 +1,236 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: "Điện cơ bản cho người học NDT: định luật Ôm, trở kháng"
+description: "Kiến thức điện cho người học NDT: dòng điện, điện áp, định luật Ôm, xoay chiều, cảm ứng điện từ, trở kháng. Hai giọng văn, có minh hoạ tương tác."
+nhom: Kiến thức nền
+nhom_url: /kien-thuc-nen/
+ngay: 2026-12-07
+cap_nhat: 2026-12-07
+faq:
+  - q: Dòng điện đi nhanh hay chậm?
+    a: Bản thân electron trôi rất chậm trong dây kim loại, thường chỉ cỡ phần nhỏ của một milimét mỗi giây. Nhưng tác động của điện trường lan dọc dây gần với tốc độ ánh sáng, nên mọi electron trong mạch gần như bắt đầu dịch chuyển cùng lúc và đèn sáng ngay khi bật công tắc.
+  - q: Vì sao chiều dòng điện quy ước ngược với chiều chuyển động của electron?
+    a: Chiều dòng điện được quy ước từ trước khi người ta biết hạt mang điện trong kim loại là electron mang điện âm. Quy ước được giữ nguyên, nên dòng điện quy ước đi từ cực dương sang cực âm qua mạch ngoài, còn electron đi theo chiều ngược lại. Mọi công thức vẫn đúng khi dùng nhất quán một quy ước.
+  - q: Trở kháng khác điện trở thế nào?
+    a: Điện trở R cản dòng điện và biến điện năng thành nhiệt; nó có mặt ở cả dòng một chiều và xoay chiều. Trở kháng Z là mức cản tổng cộng với dòng xoay chiều, gồm điện trở R và điện kháng X do cuộn cảm hoặc tụ điện gây ra. Với mạch chỉ có điện trở và cuộn cảm nối tiếp, Z = √(R² + XL²).
+  - q: Kỹ thuật viên dòng xoáy cần nhớ những gì từ bài này?
+    a: Ba điều. Một, dòng xoay chiều trong cuộn dây tạo từ trường biến thiên và cảm ứng ra dòng điện trong vật dẫn. Hai, máy đo sự thay đổi trở kháng của cuộn dây, gồm phần điện trở và phần cảm kháng, nên tín hiệu được vẽ trên mặt phẳng trở kháng. Ba, tần số càng cao thì dòng cảm ứng càng tập trung sát bề mặt.
+lien_quan:
+  - ten: Dòng xoáy (ET)
+    href: /phuong-phap/dong-xoay-et/
+  - ten: Hạt từ (MT)
+    href: /phuong-phap/hat-tu-mt/
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Chụp ảnh bức xạ (RT)
+    href: /phuong-phap/chup-anh-buc-xa-rt/
+  - ten: Từ
+nguon:
+  - ten: NDE-ED (nde-ed.org) – Physics of Nondestructive Evaluation, phần Electricity
+    url: https://www.nde-ed.org/Physics/Electricity/index.xhtml
+  - ten: BIPM – The International System of Units (SI Brochure), định nghĩa ampe và điện tích nguyên tố
+    url: https://www.bipm.org/en/publications/si-brochure
+---
+import Giong from '../../components/Giong.astro';
+import DienCoBan from '../../components/interactive/DienCoBan.astro';
+
+<Giong kieu="chuan-muc">
+
+Điện là nền tảng của nhiều phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT). Kiểm tra dòng xoáy (Eddy Current Testing – ET) dựa hoàn toàn vào dòng điện xoay chiều và cảm ứng điện từ. Kiểm tra hạt từ (Magnetic Particle Testing – MT) dùng dòng điện để từ hoá chi tiết. Trong kiểm tra siêu âm (Ultrasonic Testing – UT), máy kích đầu dò bằng xung điện, còn ống tia X trong chụp ảnh bức xạ (Radiographic Testing – RT) cần điện áp cao. Bài này trình bày các khái niệm điện ở mức kỹ thuật viên cấp 1–2 cần nắm.
+
+## Điện tích và điện trường
+
+Vật chất gồm nguyên tử; mỗi nguyên tử có hạt nhân mang điện dương (proton) và các electron mang điện âm. Điện tích (electric charge), ký hiệu q, đo bằng culông (coulomb, C). Điện tích của một electron có độ lớn bằng điện tích nguyên tố e = 1,602 × 10⁻¹⁹ C; như vậy 1 C tương ứng khoảng 6,24 × 10¹⁸ electron.
+
+Điện tích cùng dấu đẩy nhau, khác dấu hút nhau. Vùng không gian mà một điện tích tác dụng lực lên điện tích khác gọi là điện trường (electric field). Điện trường trong dây dẫn là thứ đẩy các electron chuyển động thành dòng điện.
+
+## Dòng điện
+
+Dòng điện (electric current), ký hiệu I, là lượng điện tích đi qua một tiết diện dây dẫn trong một đơn vị thời gian. Đơn vị là ampe (ampere, A): 1 A = 1 C/s.
+
+Trong kim loại, hạt mang điện là electron tự do. Khi chưa có điện trường, chúng chuyển động nhiệt hỗn loạn nên tổng điện tích đi qua tiết diện bằng không. Khi có điện trường, electron trôi chậm ngược chiều điện trường; tốc độ trôi chỉ cỡ phần nhỏ của một milimét mỗi giây, nhưng tác động của điện trường lan dọc dây gần như tức thì.
+
+Chiều dòng điện quy ước (conventional current) là chiều chuyển động của điện tích dương, tức ngược với chiều trôi của electron. Mọi sơ đồ mạch và quy tắc bàn tay đều dùng chiều quy ước này.
+
+## Điện áp
+
+Điện áp (voltage), còn gọi là hiệu điện thế, ký hiệu U (hoặc V), là năng lượng mà nguồn cung cấp cho mỗi culông điện tích khi đi qua mạch. Đơn vị là vôn (volt, V): 1 V = 1 J/C. Điện áp luôn được đo giữa hai điểm; nguồn như pin, ắc quy, máy phát duy trì điện áp giữa hai cực để dòng điện chạy liên tục.
+
+## Điện trở, vật dẫn và vật cách điện
+
+Điện trở (resistance), ký hiệu R, đơn vị ôm (ohm, Ω), đặc trưng cho mức cản trở dòng điện. Nguyên nhân vi mô là electron va chạm với các ion của mạng tinh thể và tạp chất, mất năng lượng dưới dạng nhiệt.
+
+Điện trở của một đoạn dây phụ thuộc vật liệu và kích thước: R = ρ · L / A, với ρ là điện trở suất (resistivity, Ω·m), L là chiều dài, A là diện tích tiết diện. Nghịch đảo của điện trở suất là độ dẫn điện (electrical conductivity) σ = 1/ρ, đơn vị siemens trên mét (S/m).
+
+- **Vật dẫn (conductor):** kim loại như đồng, nhôm, thép; có nhiều electron tự do.
+- **Vật cách điện (insulator):** nhựa, gốm, thuỷ tinh, cao su; gần như không có hạt mang điện tự do.
+- **Chất bán dẫn (semiconductor):** silic, germani; độ dẫn điện nằm giữa hai loại trên và điều khiển được, là vật liệu của linh kiện điện tử trong máy NDT.
+
+Trong kiểm tra dòng xoáy, độ dẫn điện thường được biểu diễn theo %IACS (International Annealed Copper Standard), trong đó 100 %IACS ứng với đồng ủ chuẩn, khoảng 58 MS/m. Nhôm nguyên chất khoảng 37 MS/m (khoảng 64 %IACS), thép không gỉ austenit chỉ khoảng 1,4 MS/m (khoảng 2,4 %IACS). Điện trở suất của kim loại tăng khi nhiệt độ tăng, nên phép đo độ dẫn điện cần ghi kèm nhiệt độ.
+
+## Định luật Ôm và công suất
+
+Với vật dẫn có điện trở không đổi, dòng điện tỉ lệ thuận với điện áp: **U = I · R** (định luật Ôm, Ohm's law). Đồ thị I theo U là đường thẳng đi qua gốc, độ dốc bằng 1/R.
+
+Công suất điện (power) P = U · I, đơn vị oát (watt, W). Trên điện trở, công suất này toả thành nhiệt: P = I² · R. Đây là lý do cáp từ hoá trong MT và cuộn dây đầu dò nóng lên khi dòng lớn.
+
+- **Mắc nối tiếp (series):** cùng một dòng điện chạy qua mọi phần tử; điện trở tương đương R = R1 + R2 + …; điện áp chia theo tỉ lệ điện trở.
+- **Mắc song song (parallel):** mọi nhánh cùng một điện áp; 1/R = 1/R1 + 1/R2 + …; điện trở tương đương nhỏ hơn điện trở nhỏ nhất, dòng chia ngược tỉ lệ điện trở.
+
+## Dòng một chiều và dòng xoay chiều
+
+Dòng một chiều (Direct Current – DC) có chiều không đổi, ví dụ dòng từ pin hay ắc quy. Dòng xoay chiều (Alternating Current – AC) đổi chiều tuần hoàn, thường theo dạng hình sin: u(t) = U₀ · sin(2πft).
+
+- **Tần số (frequency)** f, đơn vị hertz (Hz): số chu kỳ trong một giây. Lưới điện Việt Nam dùng 50 Hz; máy dòng xoáy thường dùng từ vài trăm hertz tới vài megahertz, tuỳ ứng dụng.
+- **Chu kỳ (period)** T = 1/f.
+- **Giá trị hiệu dụng (Root Mean Square – RMS):** với dạng sin, U_hd = U₀ / √2 ≈ 0,707 · U₀. Đây là giá trị cho cùng công suất nhiệt như dòng một chiều tương đương; đồng hồ đo thông thường hiển thị giá trị này.
+- **Pha (phase):** vị trí trong chu kỳ, đo bằng độ (một chu kỳ = 360°). Hai đại lượng cùng tần số có thể lệch pha nhau.
+
+## Cảm ứng điện từ, cuộn cảm và tụ điện
+
+Dòng điện chạy trong dây tạo ra từ trường xung quanh (điện từ học, electromagnetism). Quấn dây thành cuộn thì từ trường tập trung và mạnh hơn.
+
+Ngược lại, từ thông biến thiên qua một vòng dây cảm ứng ra điện áp trong vòng dây đó (định luật Faraday). Điện áp cảm ứng có chiều sao cho dòng điện nó sinh ra chống lại sự biến thiên đã tạo ra nó (định luật Lenz).
+
+- **Tự cảm (self-inductance):** từ trường biến thiên của chính cuộn dây cảm ứng điện áp ngược trong cuộn, cản sự thay đổi của dòng điện. Đại lượng đặc trưng là độ tự cảm L, đơn vị henry (H).
+- **Cảm kháng (inductive reactance):** với dòng xoay chiều, cuộn cảm cản dòng một lượng XL = 2πfL (đơn vị Ω), tăng theo tần số. Dòng qua cuộn cảm lý tưởng trễ pha 90° so với điện áp.
+- **Hỗ cảm (mutual inductance):** từ trường biến thiên của cuộn này cảm ứng điện áp ở cuộn khác đặt gần. Máy biến áp (transformer) dùng nguyên lý này để tăng hoặc giảm điện áp xoay chiều; đầu dò dòng xoáy và vật kiểm tra cũng ghép với nhau theo cách tương tự.
+- **Tụ điện (capacitor):** hai bản dẫn ngăn cách bởi lớp cách điện, tích điện tích. Điện dung C đo bằng fara (F). Dung kháng XC = 1/(2πfC) giảm khi tần số tăng; dòng qua tụ lý tưởng sớm pha 90° so với điện áp.
+
+## Trở kháng và góc pha
+
+Với dòng xoay chiều, mức cản tổng cộng là trở kháng (impedance) Z, đơn vị Ω. Với mạch R, L, C nối tiếp: Z = √(R² + (XL − XC)²), góc lệch pha giữa điện áp và dòng điện φ = arctan((XL − XC) / R).
+
+Có thể biểu diễn trở kháng như một vectơ trên mặt phẳng có trục ngang là điện trở R và trục dọc là điện kháng X. Đây chính là mặt phẳng trở kháng (impedance plane) hiển thị trên máy dòng xoáy: khi đầu dò đến gần vật dẫn, gặp vết nứt hay thay đổi khoảng nhấc, cả R và XL của cuộn dây đều thay đổi, và điểm tín hiệu dịch chuyển trên mặt phẳng này.
+
+## Hiệu ứng bề mặt và độ sâu thấm
+
+Dòng xoay chiều trong vật dẫn không phân bố đều mà tập trung ở gần bề mặt, gọi là hiệu ứng bề mặt (skin effect). Tần số càng cao, độ dẫn điện và độ từ thẩm càng lớn thì dòng càng dồn sát bề mặt. Độ sâu thấm chuẩn (standard depth of penetration) δ = 1 / √(π · f · μ · σ), với μ là độ từ thẩm (magnetic permeability), được trình bày chi tiết ở bài [Dòng xoáy (ET)](/phuong-phap/dong-xoay-et/).
+
+## Điện trong các phương pháp NDT
+
+- **ET:** cuộn dây mang dòng xoay chiều cảm ứng dòng xoáy trong vật; máy đo thay đổi trở kháng của cuộn dây. Độ dẫn điện (%IACS) còn dùng để phân loại vật liệu.
+- **MT:** dòng điện lớn chạy qua chi tiết hoặc qua cuộn dây quấn quanh chi tiết để từ hoá. Dòng xoay chiều tập trung ở bề mặt do hiệu ứng bề mặt, thuận lợi cho tìm nứt bề mặt; dòng một chiều hoặc dòng chỉnh lưu (rectified current) từ hoá sâu hơn, giúp phát hiện khuyết tật gần bề mặt.
+- **UT:** bộ phát xung (pulser) đặt xung điện áp ngắn lên tinh thể áp điện (piezoelectric) trong đầu dò, tinh thể dao động và phát siêu âm; sóng phản xạ về lại làm tinh thể sinh điện áp để máy khuếch đại và hiển thị.
+- **RT:** trong ống tia X, điện áp cao (đơn vị kV) tăng tốc electron từ catốt tới anốt; điện áp quyết định năng lượng và khả năng xuyên của tia X, còn dòng ống (đơn vị mA) quyết định số electron, tức cường độ chùm tia.
+
+**An toàn điện:** thiết bị từ hoá MT dùng dòng lớn, máy phát tia X dùng điện áp cao. Chỉ người đã được đào tạo mới vận hành, và luôn tuân theo hướng dẫn của nhà sản xuất cùng quy định an toàn của đơn vị.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Nhiều phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) "chạy bằng điện" theo đúng nghĩa đen. Dòng xoáy (Eddy Current Testing – ET) sống nhờ dòng điện xoay chiều. Hạt từ (Magnetic Particle Testing – MT) dùng dòng điện để biến chi tiết thép thành nam châm.
+
+Siêu âm (Ultrasonic Testing – UT) "gõ" đầu dò bằng xung điện. Chụp ảnh bức xạ (Radiographic Testing – RT) cần ống tia X chạy điện áp rất cao.
+
+Bài này viết cho mức kỹ thuật viên cấp 1–2. Nắm chắc mấy khái niệm điện dưới đây, bạn sẽ đọc các bài phương pháp nhẹ nhàng hơn nhiều.
+
+## Điện tích và điện trường
+
+Mọi vật đều làm từ nguyên tử. Nguyên tử có hạt nhân mang điện dương (proton) và các electron mang điện âm chạy quanh. Lượng điện gọi là điện tích (electric charge), đo bằng culông (C).
+
+Một electron mang điện tích rất nhỏ: e = 1,602 × 10⁻¹⁹ C. Muốn đủ 1 C phải gom khoảng 6,24 × 10¹⁸ electron. Tức là cỡ sáu tỉ tỉ hạt.
+
+Cùng dấu thì đẩy nhau, khác dấu thì hút nhau. Vùng mà điện tích "với tay" tác dụng lực gọi là điện trường (electric field). Chính điện trường đẩy electron chạy trong dây.
+
+## Dòng điện
+
+Dòng điện (electric current) I là lượng điện tích chạy qua một mặt cắt dây trong một giây. Đơn vị là ampe (A): 1 A = 1 C/s.
+
+Trong kim loại có sẵn rất nhiều electron tự do. Khi chưa nối nguồn, chúng chạy lung tung như đàn kiến vỡ tổ. Tính chung thì không có dòng nào đi theo một hướng.
+
+Nối nguồn vào, electron bắt đầu trôi ngược chiều điện trường. Trôi rất chậm, chỉ cỡ phần nhỏ của một milimét mỗi giây. Vậy sao bật công tắc đèn sáng ngay?
+
+Vì cú "đẩy" của điện trường lan dọc dây gần như tức thì. Giống ống nước đầy sẵn: mở van ở đầu này, nước ra ở đầu kia ngay.
+
+Một điểm hay gây rối: chiều dòng điện quy ước (conventional current) ngược với chiều electron chạy. Quy ước có từ trước khi người ta biết electron mang điện âm, và được giữ đến nay. Mọi sơ đồ mạch và quy tắc bàn tay đều dùng chiều quy ước này.
+
+## Điện áp
+
+Điện áp (voltage), còn gọi hiệu điện thế, ký hiệu U (hoặc V). Đó là mức năng lượng nguồn "nạp" cho mỗi culông điện tích. Đơn vị là vôn (V): 1 V = 1 J/C.
+
+Cứ hình dung điện áp như độ chênh mực nước giữa hai bồn. Chênh càng nhiều, nước càng muốn chảy. Điện áp luôn đo giữa hai điểm. Pin, ắc quy, máy phát giữ cho hai cực luôn chênh nhau.
+
+## Điện trở, vật dẫn và vật cách điện
+
+Điện trở (resistance) R, đơn vị ôm (Ω), là mức cản dòng điện. Electron trên đường trôi cứ va vào các ion của mạng tinh thể và các nguyên tử tạp chất. Mỗi lần va là mất chút năng lượng, biến thành nhiệt.
+
+Dây càng dài, càng mảnh thì điện trở càng lớn: R = ρ · L / A. Ở đây ρ là điện trở suất (resistivity) của vật liệu, L là chiều dài, A là tiết diện. Lấy nghịch đảo của ρ ta được độ dẫn điện (electrical conductivity) σ = 1/ρ, đơn vị S/m.
+
+- **Vật dẫn (conductor):** đồng, nhôm, thép. Nhiều electron tự do.
+- **Vật cách điện (insulator):** nhựa, gốm, thuỷ tinh, cao su. Gần như không có hạt mang điện tự do.
+- **Chất bán dẫn (semiconductor):** như silic, germani. Dẫn điện "lưng chừng" và điều khiển được, là "ruột" của linh kiện trong máy NDT.
+
+Dân dòng xoáy hay nói độ dẫn điện theo %IACS (International Annealed Copper Standard). Lấy đồng ủ chuẩn làm mốc 100 %IACS, khoảng 58 MS/m. Nhôm nguyên chất khoảng 37 MS/m, tức khoảng 64 %IACS. Thép không gỉ austenit chỉ khoảng 1,4 MS/m, chừng 2,4 %IACS.
+
+Kim loại nóng lên thì điện trở suất tăng. Vì vậy đo độ dẫn điện phải ghi kèm nhiệt độ.
+
+## Định luật Ôm và công suất
+
+Điện trở giữ nguyên thì điện áp tăng bao nhiêu lần, dòng tăng bấy nhiêu lần. Đó là định luật Ôm (Ohm's law): **U = I · R**. Vẽ đồ thị I theo U, bạn được đường thẳng qua gốc, độ dốc 1/R.
+
+Công suất (power) P = U · I, đơn vị oát (W). Trên điện trở, công suất này thành nhiệt: P = I² · R. Bởi vậy cáp từ hoá MT hay cuộn dây đầu dò nóng lên khi chạy dòng lớn.
+
+- **Mắc nối tiếp (series):** xếp hàng một. Cùng một dòng đi qua tất cả. R = R1 + R2 + … Điện áp chia theo tỉ lệ điện trở.
+- **Mắc song song (parallel):** chia nhiều làn đường. Các nhánh cùng một điện áp. 1/R = 1/R1 + 1/R2 + … Điện trở chung còn nhỏ hơn cả nhánh nhỏ nhất. Dòng chia ngược tỉ lệ điện trở.
+
+## Dòng một chiều và dòng xoay chiều
+
+Dòng một chiều (Direct Current – DC) chạy một hướng mãi, như dòng từ pin. Dòng xoay chiều (Alternating Current – AC) đổi chiều đều đặn, thường theo dạng hình sin. Viết thành công thức: u(t) = U₀ · sin(2πft).
+
+- **Tần số (frequency)** f, đơn vị hertz (Hz): mỗi giây đổi chiều bao nhiêu chu kỳ. Điện lưới Việt Nam là 50 Hz. Máy dòng xoáy thường dùng từ vài trăm hertz đến vài megahertz, tuỳ ứng dụng.
+- **Chu kỳ (period)** T = 1/f: thời gian của một vòng lên xuống.
+- **Giá trị hiệu dụng (Root Mean Square – RMS):** với dạng sin, U_hd = U₀ / √2 ≈ 0,707 · U₀. Đó là mức "tương đương một chiều" về sức nóng. Đồng hồ đo thường hiện số này.
+- **Pha (phase):** đang ở đoạn nào của chu kỳ, tính bằng độ (một chu kỳ là 360°). Hai sóng cùng nhịp vẫn có thể lệch pha nhau.
+
+## Cảm ứng điện từ, cuộn cảm và tụ điện
+
+Dòng điện chạy trong dây sinh ra từ trường quanh dây. Quấn dây thành cuộn, từ trường gom lại và mạnh hơn.
+
+Chiều ngược lại cũng đúng. Từ trường đi qua vòng dây mà thay đổi, trong vòng dây xuất hiện điện áp (định luật Faraday). Điện áp đó luôn "chống đối" chính sự thay đổi sinh ra nó (định luật Lenz). Giống người bảo thủ: bạn đẩy, nó cưỡng lại.
+
+- **Tự cảm (self-inductance):** cuộn dây tự cưỡng lại sự thay đổi dòng điện của chính nó. Đo bằng độ tự cảm L, đơn vị henry (H).
+- **Cảm kháng (inductive reactance):** với dòng xoay chiều, cuộn dây cản thêm một lượng XL = 2πfL (Ω). Tần số càng cao, cản càng mạnh. Dòng qua cuộn cảm lý tưởng chậm hơn điện áp 90°, tức một phần tư chu kỳ.
+- **Hỗ cảm (mutual inductance):** từ trường thay đổi của cuộn này "đánh thức" điện áp ở cuộn bên cạnh. Máy biến áp (transformer) chạy nhờ nó để tăng hoặc giảm điện áp xoay chiều. Đầu dò dòng xoáy và tấm kim loại cũng "nói chuyện" với nhau kiểu này.
+- **Tụ điện (capacitor):** hai bản dẫn kẹp lớp cách điện, tích được điện tích. Điện dung C đo bằng fara (F). Dung kháng XC = 1/(2πfC), tần số càng cao càng nhỏ. Dòng qua tụ lý tưởng đi trước điện áp 90°.
+
+## Trở kháng và góc pha
+
+Với dòng xoay chiều, tổng mức cản gọi là trở kháng (impedance) Z, đơn vị Ω. Mạch R, L, C nối tiếp có Z = √(R² + (XL − XC)²). Góc lệch giữa điện áp và dòng điện là φ = arctan((XL − XC) / R).
+
+Mẹo nhớ: vẽ R nằm ngang, X dựng đứng, Z là cạnh huyền của tam giác vuông. Màn hình máy dòng xoáy chính là "tờ giấy" đó, gọi là mặt phẳng trở kháng (impedance plane). Đầu dò lại gần kim loại, gặp vết nứt hay nhấc lên, R và XL đều đổi. Chấm tín hiệu vì thế chạy trên màn hình.
+
+## Hiệu ứng bề mặt và độ sâu thấm
+
+Dòng xoay chiều trong kim loại thích "đi ven", dồn về sát bề mặt, gọi là hiệu ứng bề mặt (skin effect). Tần số, độ dẫn điện, độ từ thẩm (magnetic permeability) μ càng lớn thì dòng càng dồn sát mặt. Độ sâu thấm chuẩn (standard depth of penetration) là δ = 1 / √(π · f · μ · σ). Chi tiết ở bài [Dòng xoáy (ET)](/phuong-phap/dong-xoay-et/).
+
+## Điện trong các phương pháp NDT
+
+- **ET:** cuộn dây chạy điện xoay chiều tạo dòng xoáy trong vật. Máy đo trở kháng cuộn dây thay đổi ra sao. Độ dẫn điện (%IACS) còn giúp phân loại vật liệu.
+- **MT:** cho dòng rất lớn chạy qua chi tiết, hoặc qua cuộn dây quấn quanh chi tiết, để từ hoá. Dòng xoay chiều dồn ở bề mặt nên hợp để tìm nứt bề mặt. Dòng một chiều hoặc dòng chỉnh lưu (rectified current) từ hoá sâu hơn, giúp thấy khuyết tật gần bề mặt.
+- **UT:** bộ phát xung (pulser) "gõ" một xung điện áp ngắn vào tinh thể áp điện (piezoelectric) trong đầu dò. Tinh thể rung, phát siêu âm. Tiếng vọng quay về làm tinh thể sinh điện áp, máy khuếch đại rồi hiện lên màn hình.
+- **RT:** trong ống tia X, điện áp cao (đơn vị kV) bắn electron từ catốt sang anốt. Điện áp quyết định tia X "khoẻ" cỡ nào, xuyên được dày bao nhiêu. Dòng ống (đơn vị mA) quyết định số electron, tức chùm tia mạnh hay yếu.
+
+**An toàn điện:** máy từ hoá MT chạy dòng lớn, máy phát tia X chạy điện áp cao. Chỉ người đã được đào tạo mới vận hành. Luôn làm theo hướng dẫn của nhà sản xuất và quy định an toàn của đơn vị.
+
+</Giong>
+
+## Bảng tóm tắt đại lượng
+
+| Đại lượng | Ký hiệu | Đơn vị | Công thức chính |
+|---|---|---|---|
+| Điện tích | q | culông (C) | e = 1,602 × 10⁻¹⁹ C |
+| Dòng điện | I | ampe (A) | I = q / t |
+| Điện áp | U | vôn (V) | U = I · R |
+| Điện trở | R | ôm (Ω) | R = ρ · L / A |
+| Độ dẫn điện | σ | siemens trên mét (S/m) | σ = 1 / ρ |
+| Công suất | P | oát (W) | P = U · I = I² · R |
+| Tần số, chu kỳ | f, T | hertz (Hz), giây (s) | T = 1 / f |
+| Độ tự cảm | L | henry (H) | XL = 2πfL |
+| Điện dung | C | fara (F) | XC = 1 / (2πfC) |
+| Trở kháng | Z | ôm (Ω) | Z = √(R² + (XL − XC)²) |
+
+## Minh hoạ tương tác
+
+<DienCoBan />

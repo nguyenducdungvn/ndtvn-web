@@ -42,6 +42,14 @@ Trạng thái: chờ duyệt. Agent triển khai đọc file này trước mỗi
 
 Phần dùng chung (bảng ưu nhược, minh hoạ, FAQ, nguồn) đặt ngoài khối giọng để không lặp nội dung.
 
+## 4b. Khuôn bài Kiến thức nền (/kien-thuc-nen/, mẫu: bài Điện, duyệt 07/12/2026)
+1. Mở bài: vì sao người làm NDT cần kiến thức này, phương pháp nào dùng
+2. Các khái niệm theo thứ tự từ dễ đến khó (mỗi khái niệm một mục H2, đủ các mục con như nde-ed.org có)
+3. "<Chủ đề> trong các phương pháp NDT": mỗi phương pháp một gạch đầu dòng
+4. Lưu ý an toàn nếu có
+5. Phần chung ngoài khối giọng: bảng tóm tắt đại lượng (ký hiệu, đơn vị, công thức) → minh hoạ tương tác → hỏi đáp → bài liên quan → gợi ý → nguồn
+Frontmatter: `nhom: Kiến thức nền`, `nhom_url: /kien-thuc-nen/`; bật `co: true` cho mục đó trong `src/data/phuong-phap.ts`. Title có dấu hai chấm phải đặt trong ngoặc kép (YAML). Title ≤ 60 ký tự, description ≤ 160.
+
 ## 5. Bài y tế
 - Mở đầu và cuối bài có miễn trừ trách nhiệm: "Nội dung chỉ nhằm mục đích giáo dục, không thay thế chẩn đoán hay tư vấn của bác sĩ."
 - So sánh nguyên lý với NDT công nghiệp; không đưa lời khuyên chẩn đoán, điều trị, liều bức xạ cụ thể cho cá nhân.
