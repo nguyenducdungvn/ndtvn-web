@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+const site = Astro.site?.href ?? 'https://ndtvn.com/';
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Giới thiệu NDTVN', url: new URL('/gioi-thieu/', site).href, inLanguage: 'vi',
+  about: { '@type': 'Organization', name: 'NDTVN – Kiến thức NDT', url: site, logo: new URL('/thuong-hieu/logo-ndtvn.svg', site).href, slogan: 'Kiến thức NDT cho người Việt – dễ hiểu, đúng chuẩn.' },
+}];
+---
+<Base title="Giới thiệu NDTVN: tầm nhìn, sứ mệnh, giá trị" description="NDTVN là trang phổ biến kiến thức kiểm tra không phá huỷ (NDT) bằng tiếng Việt, với hai giọng văn Chuẩn mực và Dân dã. Tầm nhìn, sứ mệnh, giá trị và cách chúng tôi làm nội dung." jsonLd={jsonLd}>
+  <h1>Giới thiệu NDTVN</h1>
+  <p class="mo-ta"><strong>Kiến thức NDT cho người Việt – dễ hiểu, đúng chuẩn.</strong></p>
+  <p>NDTVN (ndtvn.com) giải thích kiểm tra không phá huỷ (Non-Destructive Testing – NDT) bằng tiếng Việt. Mỗi bài có hai giọng văn cùng một nội dung: <strong>Chuẩn mực</strong> cho người làm nghề và <strong>Dân dã</strong> cho người mới, kèm minh hoạ tương tác để thấy nguyên lý thay vì chỉ đọc.</p>
+
+  <h2>Tầm nhìn</h2>
+  <p>Trở thành điểm khởi đầu tin cậy cho bất kỳ ai muốn hiểu kiểm tra không phá huỷ bằng tiếng Việt.</p>
+
+  <h2>Sứ mệnh</h2>
+  <p>Giải thích NDT bằng tiếng Việt, chính xác và dễ hiểu, với hai giọng văn cho hai nhu cầu đọc:</p>
+  <ul>
+    <li><strong>Với khách hàng:</strong> hiểu mỗi phương pháp làm được gì, không làm được gì, để đặt yêu cầu kiểm tra đúng.</li>
+    <li><strong>Với người đã biết sơ về NDT:</strong> hệ thống lại nguyên lý, thiết bị, quy trình và tiêu chuẩn tham chiếu qua minh hoạ tương tác.</li>
+    <li><strong>Với người tìm việc:</strong> thấy rõ kiến thức nền, cấp chứng chỉ và nơi học, để tự lên lộ trình vào nghề.</li>
+  </ul>
+
+  <h2>Giá trị</h2>
+  <ul>
+    <li><strong>Chính xác:</strong> không bịa số liệu hay tên tiêu chuẩn; điều chưa chắc thì chưa đăng; ghi nguồn tham khảo cuối bài.</li>
+    <li><strong>Dễ hiểu:</strong> ví von đời thường nhưng không sai khoa học; thuật ngữ có tiếng Anh kèm theo.</li>
+    <li><strong>Minh bạch:</strong> ghi rõ quan hệ giữa chủ dự án và các đơn vị được nêu làm ví dụ.</li>
+    <li><strong>Thiết thực:</strong> ví dụ lấy từ dầu khí, nhiệt điện, cơ khí chế tạo.</li>
+  </ul>
+
+  <h2>Cách chúng tôi làm nội dung</h2>
+  <ul>
+    <li>Dựa trên kiến thức phổ quát về NDT, tham khảo các nguồn như asnt.org, ndt.net, nde-ed.org, tự diễn đạt lại, không chép nguyên văn.</li>
+    <li>Minh hoạ chỉ mang tính khái niệm, không phải mô hình tính toán kỹ thuật.</li>
+    <li>Bài liên quan đến y tế chỉ nhằm mục đích giáo dục, không thay thế chẩn đoán hay tư vấn của bác sĩ.</li>
+  </ul>
+
+  <h2>Minh bạch</h2>
+  <p>Chủ dự án hiện đại diện cho Công ty PHATECO; PNIC được thành lập theo quyết định của PHATECO. Hai đơn vị này chỉ được nêu làm ví dụ ở <a href="/can-ndt-hoac-dao-tao/">trang gợi ý</a>; nội dung kiến thức được viết trung lập. Trang không chạy quảng cáo.</p>
+</Base>
