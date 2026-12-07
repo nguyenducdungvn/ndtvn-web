@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { coBan } from '../data/phuong-phap';
+import { coBan, kienThucNen } from '../data/phuong-phap';
 
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'NDTVN – Kiến thức NDT', url: 'https://ndtvn.com/', inLanguage: 'vi',
   potentialAction: { '@type': 'SearchAction', target: 'https://ndtvn.com/tim-kiem/?q={q}', 'query-input': 'required name=q' } }];
@@ -14,6 +14,14 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'N
     {coBan.map((p) => p.href
       ? <a href={p.href}><strong>{p.ten}</strong>{p.mo}</a>
       : <div class="sap-co"><strong>{p.ten}</strong>Sắp có</div>)}
+  </div>
+  <p><a href="/phuong-phap/">Xem tất cả phương pháp theo nhóm</a></p>
+  <h2>Kiến thức nền</h2>
+  <p>Điện, từ, sóng, âm, nguyên tử, vật liệu: phần vật lý đứng sau mỗi phương pháp NDT.</p>
+  <div class="the">
+    {kienThucNen.map((k) => k.co
+      ? <a href={`/kien-thuc-nen/${k.slug}/`}><strong>{k.ten}</strong>{k.mo}</a>
+      : <div class="sap-co"><strong>{k.ten}</strong>Sắp có</div>)}
   </div>
   <h2>Bạn cần dịch vụ hay muốn học NDT?</h2>
   <p>Xem <a href="/can-ndt-hoac-dao-tao/">gợi ý đơn vị dịch vụ và đào tạo NDT tại Việt Nam</a>.</p>

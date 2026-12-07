@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { kienThucNen } from '../../data/phuong-phap';
+---
+<Base title="Kiến thức nền cho người học NDT: điện, từ, sóng, âm, nguyên tử, vật liệu" description="Vật lý nền tảng của kiểm tra không phá huỷ (NDT) bằng tiếng Việt: nguyên tử, điện, từ, sóng, âm, tia X, vật liệu, mao dẫn. Hai giọng văn, có minh hoạ tương tác.">
+  <nav class="duong-dan" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › Kiến thức nền</nav>
+  <h1>Kiến thức nền cho người học NDT</h1>
+  <p class="mo-ta">Mỗi phương pháp kiểm tra không phá huỷ dựa trên một hiện tượng vật lý: dòng xoáy dựa trên cảm ứng điện từ, siêu âm dựa trên sóng âm, chụp ảnh bức xạ dựa trên tương tác của tia X với vật chất. Các bài dưới đây giải thích phần vật lý đó ở mức kỹ thuật viên cấp 1–2, kèm minh hoạ tự tay thao tác.</p>
+  <div class="the">{kienThucNen.map((k) => k.co
+    ? <a href={`/kien-thuc-nen/${k.slug}/`}><strong>{k.ten}</strong>{k.mo}<small>Dùng cho: {k.dungCho}</small></a>
+    : <div class="sap-co"><strong>{k.ten}</strong>{k.mo}<small>Dùng cho: {k.dungCho} · Sắp có</small></div>)}</div>
+</Base>
+<style>
+  .the small { display: block; margin-top: .4rem; color: var(--chu-phu); font-size: .85rem; }
+</style>

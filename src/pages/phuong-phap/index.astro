@@ -1,10 +1,22 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { coBan } from '../../data/phuong-phap';
+import { nhomPP, tenNen } from '../../data/phuong-phap';
 ---
-<Base title="Các phương pháp kiểm tra không phá huỷ (NDT)" description="Danh sách phương pháp NDT cơ bản: siêu âm, chụp ảnh bức xạ, hạt từ, thẩm thấu, kiểm tra bằng mắt, dòng xoáy, rò rỉ. Mỗi bài có hai giọng văn và minh hoạ.">
-  <nav class="duong-dan" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › Phương pháp NDT cơ bản</nav>
-  <h1>Phương pháp kiểm tra không phá huỷ cơ bản</h1>
-  <p class="mo-ta">Bảy phương pháp NDT cơ bản được dùng nhiều nhất trong dầu khí, nhiệt điện và cơ khí chế tạo. Phương pháp nâng cao (PAUT, TOFD, chụp ảnh số…) sẽ bổ sung sau.</p>
-  <div class="the">{coBan.map((p) => <a href={p.href}><strong>{p.ten}</strong>{p.mo}</a>)}</div>
+<Base title="Các phương pháp kiểm tra không phá huỷ (NDT) theo nhóm" description="Phương pháp NDT chia theo nguyên lý vật lý: âm học – siêu âm, phát xạ âm, bức xạ, điện từ, nhiệt, quan sát và mao dẫn, rò rỉ. Mỗi bài có hai giọng văn và minh hoạ.">
+  <nav class="duong-dan" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › Phương pháp NDT</nav>
+  <h1>Phương pháp kiểm tra không phá huỷ theo nhóm</h1>
+  <p class="mo-ta">Các phương pháp NDT được chia theo nguyên lý vật lý mà chúng dùng. Hiểu nhóm thì dễ chọn phương pháp hơn; mỗi nhóm có liên kết tới phần <a href="/kien-thuc-nen/">Kiến thức nền</a> cần biết. Bài đánh dấu "Sắp có" đang được biên soạn.</p>
+  {nhomPP.map((n) => (
+    <section class="nhom-pp" id={n.id}>
+      <h2>{n.ten}</h2>
+      <p>{n.mo} <span class="nen-lq">Kiến thức nền: {n.nen.map((s, i) => { const k = tenNen(s)!; return <>{i > 0 && ', '}{k.co ? <a href={`/kien-thuc-nen/${s}/`}>{k.ten}</a> : <span>{k.ten}</span>}</>; })}</span></p>
+      <div class="the">{n.pp.map((p) => p.href
+        ? <a href={p.href}><strong>{p.ten}</strong>{p.mo}</a>
+        : <div class="sap-co"><strong>{p.ten}</strong>{p.mo} <em>Sắp có</em></div>)}</div>
+    </section>
+  ))}
 </Base>
+<style>
+  .nhom-pp { margin-top: 1.6rem; }
+  .nen-lq { display: block; font-size: .9rem; color: var(--chu-phu); margin-top: .2rem; }
+</style>
