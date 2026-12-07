@@ -1,0 +1,7 @@
+{
+  "ghi_chu": "Chỉ điền thông tin chính thức hoặc do chủ dự án cung cấp. Không tự bịa.",
+  "don_vi": [
+    {"ten": "PHATECO", "website": "https://phateco.com", "dich_vu": ["NDT"], "dao_tao": true, "mo_ta": "[điền]", "lien_he": "[điền]"},
+    {"ten": "PNIC", "website": "[điền]", "dich_vu": [], "dao_tao": true, "mo_ta": "[điền]", "lien_he": "[điền]"}
+  ]
+}

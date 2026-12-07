@@ -1,0 +1,159 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Kiểm tra siêu âm (UT) là gì? Nguyên lý, thiết bị và ứng dụng
+description: Kiểm tra siêu âm (UT) dùng sóng âm tần số cao để tìm khuyết tật bên trong và đo chiều dày vật liệu. Nguyên lý, quy trình, ưu nhược điểm, minh hoạ A-scan.
+nhom: Phương pháp NDT cơ bản
+nhom_url: /phuong-phap/sieu-am-ut/
+ngay: 2026-12-07
+cap_nhat: 2026-12-07
+faq:
+  - q: Siêu âm công nghiệp có nguy hiểm cho người làm không?
+    a: Không. Siêu âm công nghiệp không dùng bức xạ ion hoá, không cần khoanh vùng an toàn bức xạ như chụp ảnh bức xạ (RT). Người làm chỉ cần tuân thủ an toàn lao động thông thường tại hiện trường.
+  - q: Vì sao phải bôi gel hoặc dầu khi siêu âm?
+    a: Không khí cản sóng siêu âm rất mạnh, gần như toàn bộ năng lượng bị phản xạ lại ở mặt tiếp giáp đầu dò – không khí. Chất tiếp âm (gel, dầu, nước) lấp khe hở để sóng truyền được vào vật liệu.
+  - q: Siêu âm có thay thế được chụp ảnh bức xạ không?
+    a: Không hoàn toàn. Hai phương pháp bổ sung cho nhau. Siêu âm nhạy với khuyết tật dạng phẳng như nứt, thiếu ngấu và cho biết độ sâu; chụp ảnh bức xạ thể hiện tốt khuyết tật dạng khối như rỗ khí, ngậm xỉ và cho hình ảnh lưu trữ trực quan.
+  - q: Muốn làm kỹ thuật viên siêu âm cần chứng chỉ gì?
+    a: Phổ biến là chứng chỉ theo ISO 9712 hoặc theo chương trình của chủ sử dụng lao động dựa trên khuyến cáo ASNT SNT-TC-1A, với các cấp độ 1, 2, 3. Yêu cầu cụ thể tuỳ khách hàng và dự án.
+lien_quan:
+  - ten: Chụp ảnh bức xạ (RT)
+  - ten: Siêu âm mảng pha (PAUT)
+  - ten: Nhiễu xạ thời gian bay (TOFD)
+nguon:
+  - ten: Evident – Introduction to Flaw Detection (giới thiệu dò khuyết tật bằng siêu âm)
+    url: https://ims.evidentscientific.com/en/applications/introductory-ultrasonics/introduction-flaw-detection
+  - ten: NDE-ED (ndt-ed.org) – tài liệu giáo dục NDT, phần Ultrasonic Testing
+    url: https://www.nde-ed.org/
+  - ten: ASNT – Hiệp hội Kiểm tra không phá huỷ Hoa Kỳ
+    url: https://www.asnt.org/
+  - ten: ISO 17640 – Siêu âm mối hàn (trang giới thiệu tiêu chuẩn)
+    url: https://www.iso.org/standard/75737.html
+  - ten: ISO 11666 – Siêu âm mối hàn, mức chấp nhận (tra cứu trên iso.org)
+    url: https://www.iso.org/search.html?q=ISO%2011666
+  - ten: ASME – Boiler and Pressure Vessel Code (BPVC) Section V
+    url: https://www.asme.org/codes-standards/find-codes-standards/bpvc-v-bpvc-section-v-nondestructive-examination
+---
+import Giong from '../../components/Giong.astro';
+import AScan from '../../components/interactive/AScan.astro';
+
+<Giong kieu="chuan-muc">
+
+Kiểm tra siêu âm (Ultrasonic Testing – UT) là phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) dùng sóng âm có tần số cao hơn ngưỡng nghe của tai người (trên 20 kHz) để phát hiện khuyết tật bên trong, đo chiều dày và đánh giá tính chất vật liệu. Đây là một trong những phương pháp được dùng rộng rãi nhất trong kiểm tra mối hàn, đường ống, bồn bể và chi tiết cơ khí.
+
+## Nguyên lý
+
+Đầu dò (transducer) chứa phần tử áp điện biến xung điện thành dao động cơ học, phát sóng siêu âm vào vật liệu qua lớp chất tiếp âm (couplant). Sóng lan truyền tới khi gặp một mặt phân cách có trở kháng âm (acoustic impedance) khác biệt, ví dụ vết nứt, rỗ khí hoặc mặt đáy của chi tiết, thì một phần năng lượng phản xạ về đầu dò.
+
+Thiết bị đo thời gian truyền đi và về *t* của xung phản xạ. Khi biết vận tốc âm *v* trong vật liệu, độ sâu của mặt phản xạ được tính bằng *d = v·t/2*. Với sóng dọc trong thép cacbon, *v* xấp xỉ 5.900 m/s; sóng ngang (shear wave) chậm hơn, xấp xỉ 3.200 m/s.
+
+Hai kỹ thuật cơ bản:
+
+- **Xung dội (pulse-echo):** một đầu dò vừa phát vừa thu; phổ biến nhất, chỉ cần tiếp cận một phía.
+- **Xuyên qua (through-transmission):** một đầu dò phát, một đầu dò thu đặt ở phía đối diện; khuyết tật làm giảm tín hiệu nhận được.
+
+## Thiết bị
+
+- **Máy dò khuyết tật siêu âm (flaw detector):** phát xung, khuếch đại và hiển thị tín hiệu.
+- **Đầu dò thẳng (straight beam / 0°):** phát sóng dọc vuông góc bề mặt; dùng đo chiều dày, tìm tách lớp (lamination) trong tấm.
+- **Đầu dò góc (angle beam):** tạo sóng ngang với góc khúc xạ thường dùng 45°, 60°, 70°; dùng kiểm tra mối hàn.
+- **Mẫu chuẩn (calibration block)** để hiệu chuẩn thang thời gian và độ nhạy; **chất tiếp âm** như gel, dầu, nước.
+
+Tần số dùng cho dò khuyết tật phần lớn trong khoảng 0,5–10 MHz. Tần số cao cho xung hẹp, phân giải tốt hơn nhưng suy giảm (attenuation) và tán xạ (scattering) mạnh hơn, nên đi được quãng ngắn hơn trong vật liệu hạt thô.
+
+Các kiểu hiển thị: **A-scan** (biên độ theo thời gian, dạng cơ bản), **B-scan** (mặt cắt), **C-scan** (hình chiếu bằng).
+
+## Quy trình cơ bản
+
+1. Xem quy trình kỹ thuật (procedure) và tiêu chuẩn chấp nhận áp dụng.
+2. Chuẩn bị bề mặt: loại bỏ gỉ, vảy, sơn bong, bắn toé hàn.
+3. Hiệu chuẩn thang thời gian và độ nhạy trên mẫu chuẩn.
+4. Bôi chất tiếp âm, quét đầu dò theo sơ đồ đã định, đủ độ chồng lấn.
+5. Ghi nhận chỉ thị: vị trí, độ sâu, chiều dài, biên độ.
+6. Đánh giá theo tiêu chuẩn chấp nhận và lập báo cáo.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Phát hiện tốt:** nứt, thiếu ngấu, thiếu thấu trong mối hàn; tách lớp trong tấm; khuyết tật trong phôi rèn, đúc; suy giảm chiều dày do ăn mòn. Ngậm xỉ, rỗ khí cũng phát hiện được, nhưng với khuyết tật dạng khối nhỏ thì độ tin cậy thấp hơn khuyết tật dạng phẳng.
+
+**Hạn chế:** khuyết tật nhỏ hơn khoảng một nửa bước sóng khó phát hiện; khuyết tật phẳng song song với chùm tia cho phản xạ yếu; vùng chết (dead zone) sát bề mặt khi dùng đầu dò tiếp xúc; vật liệu hạt thô (mối hàn thép không gỉ austenit – austenitic stainless steel, gang đúc) gây tán xạ và nhiễu; chi tiết quá mỏng, hình dạng phức tạp hoặc bề mặt thô ráp khó kiểm tra.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Bạn từng gõ quả dưa hấu để nghe xem nó chín chưa? Kiểm tra siêu âm (Ultrasonic Testing – UT) cũng dùng âm thanh để "hỏi thăm" bên trong vật liệu. Có hai điểm khác. Âm siêu âm cao tới mức tai người không nghe được (trên 20 kHz). Và máy không nghe độ vang như khi gõ dưa, mà đo thời gian tiếng vọng quay về.
+
+Nhờ vậy, mình nhìn được vào bên trong thanh thép mà không phải cắt nó ra.
+
+## Nguyên lý
+
+Giống như bạn hét vào vách núi rồi chờ tiếng vọng. Đầu dò "hét" một xung siêu âm rất ngắn vào thép. Sóng đi thẳng xuống, gặp đáy tấm thì dội ngược lên.
+
+Nếu giữa đường có một vết nứt hay bọt khí, sóng dội về sớm hơn. Máy đo xem tiếng vọng về sau bao lâu.
+
+Sóng đi thẳng (sóng dọc) chạy trong thép khoảng 5.900 m/s. Sóng đi xiên của đầu dò góc (sóng ngang) chậm hơn, khoảng 3.200 m/s. Máy lấy vận tốc nhân thời gian rồi chia đôi. Chia đôi vì sóng phải đi cả lượt về. Kết quả là độ sâu chỗ dội.
+
+Có hai cách làm. Cách thứ nhất, một đầu dò vừa nói vừa nghe (xung dội – pulse-echo), chỉ cần đứng một phía. Cách thứ hai, một đầu dò nói, một đầu dò nghe ở phía bên kia (xuyên qua – through-transmission). Gặp khuyết tật, tiếng "nghe" yếu hẳn đi.
+
+## Thiết bị
+
+Bộ đồ nghề gồm:
+
+- **Máy dò khuyết tật:** cái hộp có màn hình, hiện các "đỉnh" tín hiệu.
+- **Đầu dò thẳng:** bắn sóng thẳng xuống, hợp để đo dày hay tìm chỗ tấm thép bị tách lớp.
+- **Đầu dò góc:** bắn xiên 45°, 60° hoặc 70°, chuyên soi mối hàn.
+- **Mẫu chuẩn:** như cái thước để chỉnh máy cho đúng.
+- **Gel hoặc dầu:** chất tiếp âm. Không khí chặn siêu âm gần như hoàn toàn, nên phải có lớp này.
+
+Tần số hay dùng từ 0,5 đến 10 MHz. Tần số cao nhìn rõ chi tiết nhỏ hơn. Nhưng sóng "mệt" nhanh (suy giảm – attenuation), không đi xa được trong vật liệu hạt thô. Tần số thấp thì ngược lại.
+
+Màn hình cơ bản gọi là **A-scan**: trục ngang là thời gian (quy ra độ sâu), trục đứng là độ mạnh của tiếng vọng. Ngoài ra còn B-scan (nhìn lát cắt) và C-scan (nhìn từ trên xuống).
+
+## Quy trình cơ bản
+
+1. Đọc quy trình kỹ thuật và tiêu chuẩn chấp nhận của việc đó.
+2. Làm sạch bề mặt: cạo gỉ, sơn bong, xỉ hàn.
+3. Chỉnh máy trên mẫu chuẩn.
+4. Bôi gel, rà đầu dò theo đường đã vạch, các lượt chồng lên nhau.
+5. Thấy đỉnh lạ thì ghi lại: ở đâu, sâu bao nhiêu, dài bao nhiêu, cao bao nhiêu.
+6. So với tiêu chuẩn để kết luận đạt hay không, rồi viết báo cáo.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Bắt bệnh giỏi:** vết nứt, chỗ hàn không ngấu, không thấu; tấm thép bị tách lớp; lỗi trong phôi rèn, đúc; chỗ thành ống bị ăn mòn mỏng đi. Xỉ hay bọt khí kẹt trong mối hàn cũng thấy được, nhưng hạt nhỏ thì dễ sót hơn vết nứt.
+
+**Chỗ còn yếu:** lỗi quá nhỏ (dưới khoảng nửa bước sóng) thì sóng "lướt qua" không thấy. Vết nứt nằm dọc theo hướng sóng thì phản xạ yếu, dễ sót. Sát mặt đầu dò có một vùng "mù" (vùng chết – dead zone).
+
+Thép không gỉ austenit hay gang có hạt to làm sóng tán loạn (tán xạ – scattering), màn hình nhiễu. Chi tiết quá mỏng, hình dạng rắc rối hoặc mặt sần sùi cũng khó soi.
+
+</Giong>
+
+## Ưu điểm và nhược điểm
+
+| Ưu điểm | Nhược điểm |
+|---|---|
+| Không dùng bức xạ ion hoá, an toàn cho người xung quanh | Cần kỹ thuật viên được đào tạo và có kinh nghiệm |
+| Chỉ cần tiếp cận một phía (kỹ thuật xung dội) | Cần chất tiếp âm và bề mặt tương đối sạch, phẳng |
+| Cho biết độ sâu và kích thước tương đối của khuyết tật | Khó với vật liệu hạt thô, chi tiết mỏng, hình dạng phức tạp |
+| Nhạy với khuyết tật dạng phẳng như nứt, thiếu ngấu | Định hướng khuyết tật ảnh hưởng lớn tới khả năng phát hiện |
+| Thiết bị gọn, có kết quả ngay tại hiện trường | A-scan thủ công khó lưu hồ sơ trực quan như phim RT (PAUT, TOFD khắc phục được phần này) |
+
+## Tiêu chuẩn tham chiếu
+
+- **ISO 9712:** chứng nhận nhân sự NDT (cấp 1, 2, 3).
+- **ASNT SNT-TC-1A:** khuyến cáo thực hành để chủ sử dụng lao động tự chứng nhận nhân sự NDT.
+- **ISO 17640:** siêu âm mối hàn – kỹ thuật, mức kiểm tra và đánh giá.
+- **ISO 11666:** siêu âm mối hàn – mức chấp nhận.
+- **ASME BPVC Section V:** các phương pháp NDT, gồm phần siêu âm, dùng cho bình chịu áp lực và nồi hơi.
+
+Tiêu chuẩn áp dụng cụ thể do hợp đồng, quy phạm của dự án hoặc khách hàng quy định.
+
+## Ứng dụng
+
+- **Dầu khí:** đo chiều dày và theo dõi ăn mòn đường ống, bồn bể, bình áp lực; kiểm tra mối hàn đường ống.
+- **Nhiệt điện:** kiểm tra mối hàn ống lò hơi, đường ống hơi chính; kiểm tra trục và đĩa tua-bin khi bảo dưỡng.
+- **Cơ khí chế tạo:** kiểm tra tách lớp trong thép tấm, khuyết tật trong phôi rèn, trục, mối hàn kết cấu thép.
+
+## Minh hoạ tương tác
+
+<AScan />

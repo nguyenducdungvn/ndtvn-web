@@ -1,0 +1,126 @@
+---
+// Minh hoạ mẫu M01: A-scan siêu âm xung dội (pulse-echo), đầu dò thẳng trên tấm thép.
+---
+<figure class="minh-hoa" data-ascan data-pagefind-ignore>
+  <h3>Thử nghiệm: màn hình A-scan</h3>
+  <p>Kéo các thanh trượt để thay đổi chiều dày tấm, độ sâu và kích thước khuyết tật, tần số đầu dò. Quan sát vị trí và chiều cao các xung trên màn hình.</p>
+  <canvas width="680" height="360" class="cv-ascan" role="img" aria-label="Mặt cắt tấm thép và màn hình A-scan"></canvas>
+  <p class="mo-ta-ascan"></p>
+  <label>Chiều dày tấm: <output data-o="day"></output> mm
+    <input type="range" data-i="day" min="20" max="100" step="1" value="60" /></label>
+  <label>Độ sâu khuyết tật: <output data-o="sau"></output> mm
+    <input type="range" data-i="sau" min="5" max="95" step="1" value="25" /></label>
+  <label>Kích thước khuyết tật: <output data-o="co"></output> mm
+    <input type="range" data-i="co" min="0" max="12" step="1" value="4" /></label>
+  <label>Tần số đầu dò: <output data-o="f"></output> MHz
+    <input type="range" data-i="f" min="0" max="3" step="1" value="1" aria-valuetext="2 MHz" /></label>
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: xung khuyết tật xuất hiện giữa xung phát và xung đáy; khuyết tật càng sâu, xung càng ở xa về bên phải.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Vận tốc sóng dọc trong thép lấy gần đúng 5.900 m/s.</p>
+</figure>
+<script>
+  const V = 5.9; // mm/µs, sóng dọc trong thép (gần đúng)
+  const TAN_SO = [1, 2, 5, 10];
+  const xanh = '#1E4E8C', cam = '#E8772E', chu = '#1A1F2B', phu = '#4A5468';
+  const so = (x: number, n = 1) => x.toFixed(n).replace('.', ',');
+
+  function khoiTao(goc: HTMLElement) {
+    const cv = goc.querySelector('canvas')!;
+    const ctx = cv.getContext('2d')!;
+    const vao = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+    const ra = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
+    const moTa = goc.querySelector('.mo-ta-ascan')!;
+    // Nhiễu nền cố định (không nhấp nháy)
+    const nhieu = Array.from({ length: 400 }, (_, i) => Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1);
+
+    function ve() {
+      const day = +vao('day').value;
+      const sauVao = vao('sau');
+      sauVao.max = String(day - 3);
+      const sau = Math.min(+sauVao.value, day - 3);
+      const co = +vao('co').value;
+      const f = TAN_SO[+vao('f').value];
+      vao('f').setAttribute('aria-valuetext', f + ' MHz'); ra('day').value = String(day); ra('sau').value = String(sau); ra('co').value = String(co); ra('f').value = String(f);
+
+      const dpr = window.devicePixelRatio || 1;
+      const W = cv.clientWidth || 680, doc = W < 560, H = Math.round(doc ? W * 1.2 : W * 0.53);
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`;
+
+      // --- Mặt cắt tấm (trái) ---
+      const mcX = 10, mcY = 34, mcW = doc ? W - 20 : W * 0.3, mcH = doc ? H * 0.32 : H - 70;
+      const tl = mcH / 100; // px mỗi mm (tối đa 100 mm)
+      const dayPx = day * tl;
+      ctx.fillStyle = '#E4E9F0'; ctx.fillRect(mcX, mcY, mcW, dayPx);
+      ctx.strokeStyle = phu; ctx.strokeRect(mcX, mcY, mcW, dayPx);
+      // đầu dò
+      const cx = mcX + mcW / 2;
+      ctx.fillStyle = xanh; ctx.fillRect(cx - Math.min(34, mcW / 2), mcY - 26, Math.min(68, mcW), 24);
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText("Đầu dò", cx, mcY - 9);
+      // chùm tia
+      ctx.fillStyle = 'rgba(30,78,140,.15)';
+      ctx.beginPath(); ctx.moveTo(cx - 12, mcY); ctx.lineTo(cx + 12, mcY); ctx.lineTo(cx + 16, mcY + dayPx); ctx.lineTo(cx - 16, mcY + dayPx); ctx.fill();
+      // khuyết tật
+      if (co > 0) {
+        ctx.fillStyle = cam;
+        const r = Math.max(2, (co * tl) / 2 * (doc ? 1 : 1.6));
+        ctx.beginPath(); ctx.ellipse(cx, mcY + sau * tl, r, 3, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = chu; ctx.textAlign = 'left';
+      ctx.fillText(`${day} mm`, mcX + 2, mcY + dayPx + 16);
+      ctx.fillStyle = '#9A4A10'; if (co > 0) ctx.fillText('Khuyết tật', cx + Math.max(2, (co * tl) / 2 * (doc ? 1 : 1.6)) + 6, mcY + sau * tl + 4);
+
+      // --- Màn hình A-scan (phải) ---
+      const aX = doc ? 10 : mcX + mcW + 30, aY = doc ? mcY + mcH + 30 : 20, aW = W - aX - 10, aH = H - aY - 44;
+      ctx.fillStyle = '#0F1B2D'; ctx.fillRect(aX, aY, aW, aH);
+      const tMax = (2 * 110) / V; // µs, dải hiển thị cố định ~110 mm
+      const tx = (t: number) => aX + (t / tMax) * aW;
+      // lưới
+      ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 1;
+      for (let i = 1; i < 10; i++) { const x = aX + (aW * i) / 10; ctx.beginPath(); ctx.moveTo(x, aY); ctx.lineTo(x, aY + aH); ctx.stroke(); }
+      for (let i = 1; i < 5; i++) { const y = aY + (aH * i) / 5; ctx.beginPath(); ctx.moveTo(aX, y); ctx.lineTo(aX + aW, y); ctx.stroke(); }
+
+      // các xung: [thời điểm µs, biên độ 0..1]
+      const tKT = (2 * sau) / V, tDay = (2 * day) / V;
+      const suyGiam = (d: number) => Math.exp(-0.00035 * f * 2 * d); // khái niệm: tần số cao suy giảm mạnh hơn
+      const tiLe = Math.min(1, co / 12); // phần chùm tia bị khuyết tật chắn
+      const xung: [number, number][] = [[0, 1]];
+      if (co > 0) xung.push([tKT, 0.95 * tiLe * suyGiam(sau)]);
+      xung.push([tDay, 0.9 * (1 - 0.85 * tiLe) * suyGiam(day)]);
+      const rong = Math.max(1.6 / f, (2 * tMax) / aW); // µs: tần số cao → xung hẹp → phân giải tốt hơn
+
+      ctx.strokeStyle = '#7CFC9A'; ctx.lineWidth = 1.6; ctx.beginPath();
+      for (let px = 0; px <= aW; px++) {
+        const t = (px / aW) * tMax;
+        let a = 0.025 * nhieu[Math.floor((px / aW) * 399)];
+        for (const [t0, A] of xung) a += A * Math.exp(-((t - t0) ** 2) / (2 * rong * rong));
+        const y = aY + aH - Math.min(a, 1) * (aH - 8);
+        px === 0 ? ctx.moveTo(aX + px, y) : ctx.lineTo(aX + px, y);
+      }
+      ctx.stroke();
+
+      // nhãn trục
+      ctx.fillStyle = chu; ctx.textAlign = 'center';
+      for (let mm = 0; mm <= 100; mm += 20) ctx.fillText(String(mm), tx((2 * mm) / V), aY + aH + 16);
+      ctx.fillText(doc ? 'Độ sâu quy đổi (mm)' : 'Độ sâu quy đổi (mm) = vận tốc × thời gian ÷ 2', aX + aW / 2, aY + aH + 34);
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'left';
+      ctx.fillText('Xung phát', tx(0) + 6, aY + 16);
+      if (co > 0) { ctx.fillStyle = cam; ctx.fillText('Khuyết tật', tx(tKT) + 6, aY + 34); }
+      ctx.fillStyle = '#9CC3FF'; ctx.fillText('Đáy tấm', Math.min(tx(tDay) + 6, aX + aW - 60), aY + 52);
+
+      const txt = co > 0
+        ? `Xung khuyết tật về sau ${so(tKT)} µs (độ sâu ${sau} mm), xung đáy sau ${so(tDay)} µs (${day} mm). Khuyết tật càng lớn, xung khuyết tật càng cao và xung đáy càng thấp.`
+        : `Không có khuyết tật: chỉ thấy xung phát và xung đáy sau ${so(tDay)} µs (${day} mm).`;
+      moTa.textContent = txt; cv.setAttribute('aria-label', 'Màn hình A-scan. ' + txt);
+    }
+    goc.querySelectorAll('input').forEach((i) => i.addEventListener('input', ve));
+    window.addEventListener('resize', ve);
+    ve();
+  }
+
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => {
+    if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); }
+  }), { rootMargin: '200px' });
+  document.querySelectorAll<HTMLElement>('[data-ascan]').forEach((el) => io.observe(el));
+</script>

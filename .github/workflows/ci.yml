@@ -1,0 +1,21 @@
+name: Build
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Kiểm tra liên kết nội bộ
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --root-dir dist --no-progress 'dist/**/*.html'
+          fail: true

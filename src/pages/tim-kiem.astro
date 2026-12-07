@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Tìm kiếm" description="Tìm bài viết, thuật ngữ về kiểm tra không phá huỷ (NDT) trên NDTVN.">
+  <h1>Tìm kiếm</h1>
+  <div id="tim"></div>
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      const ui = new PagefindUI({ element: '#tim', showSubResults: true, translations: { placeholder: 'Nhập từ khoá, ví dụ: siêu âm', zero_results: 'Không tìm thấy kết quả cho [SEARCH_TERM]' } });
+      const q = new URLSearchParams(location.search).get('q'); if (q) ui.triggerSearch(q);
+    });
+  </script>
+</Base>

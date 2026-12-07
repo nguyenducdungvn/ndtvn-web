@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+const coBan = [
+  { ten: 'Siêu âm (UT)', href: '/phuong-phap/sieu-am-ut/', mo: 'Dùng tiếng vọng siêu âm tìm khuyết tật bên trong, đo chiều dày.' },
+  { ten: 'Chụp ảnh bức xạ (RT)' }, { ten: 'Hạt từ (MT)' }, { ten: 'Thẩm thấu (PT)' },
+  { ten: 'Kiểm tra bằng mắt (VT)' }, { ten: 'Dòng xoáy (ET)' }, { ten: 'Rò rỉ (LT)' },
+];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'NDTVN – Kiến thức NDT', url: 'https://ndtvn.com/', inLanguage: 'vi',
+  potentialAction: { '@type': 'SearchAction', target: 'https://ndtvn.com/tim-kiem/?q={q}', 'query-input': 'required name=q' } }];
+---
+<Base title="NDTVN – Kiến thức kiểm tra không phá huỷ (NDT) bằng tiếng Việt" description="Tìm hiểu kiểm tra không phá huỷ (NDT): siêu âm, chụp ảnh bức xạ, hạt từ, thẩm thấu… viết theo hai giọng Chuẩn mực và Dân dã, kèm minh hoạ tương tác." jsonLd={jsonLd}>
+  <h1>Kiểm tra không phá huỷ (NDT), dễ hiểu và đúng chuẩn</h1>
+  <p class="mo-ta">Kiểm tra không phá huỷ (Nondestructive Testing – NDT) là cách "khám sức khoẻ" cho mối hàn, đường ống, bồn bể, máy móc mà không làm hỏng chúng. Mỗi bài có hai giọng văn: <strong>Chuẩn mực</strong> cho người trong nghề và <strong>Dân dã</strong> cho người mới, cùng minh hoạ tương tác.</p>
+  <h2>Phương pháp cơ bản</h2>
+  <div class="the">
+    {coBan.map((p) => p.href
+      ? <a href={p.href}><strong>{p.ten}</strong>{p.mo}</a>
+      : <div class="sap-co"><strong>{p.ten}</strong>Sắp có</div>)}
+  </div>
+  <h2>Bạn cần dịch vụ hay muốn học NDT?</h2>
+  <p>Xem <a href="/can-ndt-hoac-dao-tao/">gợi ý đơn vị dịch vụ và đào tạo NDT tại Việt Nam</a>.</p>
+</Base>

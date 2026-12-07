@@ -1,0 +1,92 @@
+---
+import Base from './Base.astro';
+import GoiY from '../components/GoiY.astro';
+const { frontmatter: f, url } = Astro.props;
+const canonical = new URL(url ?? Astro.url.pathname, Astro.site).href;
+const faq: { q: string; a: string }[] = f.faq ?? [];
+const lienQuan: { ten: string; href?: string }[] = f.lien_quan ?? [];
+const nguon: { ten: string; url: string }[] = f.nguon ?? [];
+const jsonLd: object[] = [
+  {
+    '@context': 'https://schema.org', '@type': 'Article', headline: f.title, description: f.description,
+    inLanguage: 'vi', datePublished: f.ngay, dateModified: f.cap_nhat ?? f.ngay, mainEntityOfPage: canonical,
+    author: { '@type': 'Organization', name: 'NDTVN – Kiến thức NDT', url: 'https://ndtvn.com/' },
+    publisher: { '@type': 'Organization', name: 'NDTVN – Kiến thức NDT', url: 'https://ndtvn.com/' },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: 'https://ndtvn.com/' },
+      { '@type': 'ListItem', position: 2, name: f.nhom, item: new URL(f.nhom_url, Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: f.title, item: canonical },
+    ],
+  },
+];
+if (faq.length) jsonLd.push({
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
+});
+---
+<Base title={f.title} description={f.description} jsonLd={jsonLd} coGiong>
+  <div class="thanh-giong" slot="truoc" data-pagefind-ignore>
+    <div class="khung">
+      <span id="nhan-giong">Giọng văn:</span>
+      <div class="chon-giong" role="group" aria-labelledby="nhan-giong">
+        <button type="button" data-chon="chuan-muc" aria-pressed="true">Chuẩn mực</button>
+        <button type="button" data-chon="dan-da" aria-pressed="false">Dân dã</button>
+      </div>
+    </div>
+  </div>
+  <nav class="duong-dan" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › <a href={f.nhom_url}>{f.nhom}</a> › {f.title}</nav>
+  <article>
+    <h1>{f.title}</h1>
+    <p class="mo-ta">{f.description}</p>
+    <nav class="muc-luc" aria-label="Mục lục" data-pagefind-ignore><strong>Mục lục</strong><ol id="muc-luc"></ol></nav>
+    <slot />
+    {faq.length > 0 && (
+      <section class="hoi-dap">
+        <h2 id="hoi-dap">Hỏi đáp</h2>
+        {faq.map((x) => <details><summary>{x.q}</summary><p>{x.a}</p></details>)}
+      </section>
+    )}
+    {lienQuan.length > 0 && (
+      <section data-pagefind-ignore>
+        <h2 id="lien-quan">Bài liên quan</h2>
+        <ul>{lienQuan.map((x) => <li>{x.href ? <a href={x.href}>{x.ten}</a> : <span>{x.ten} (sắp có)</span>}</li>)}</ul>
+      </section>
+    )}
+    <GoiY />
+    {nguon.length > 0 && (
+      <section class="nguon" data-pagefind-ignore>
+        <h2 id="nguon-tham-khao">Nguồn tham khảo</h2>
+        <p>Nội dung do NDTVN tự biên soạn từ kiến thức NDT phổ quát, có đối chiếu các nguồn sau (không trích nguyên văn):</p>
+        <ul>{nguon.map((x) => <li><a href={x.url} rel="noopener" target="_blank">{x.ten}</a></li>)}</ul>
+        {f.cap_nhat && <p>Cập nhật: {f.cap_nhat}</p>}
+      </section>
+    )}
+  </article>
+</Base>
+<script>
+  const html = document.documentElement;
+  const nut = document.querySelectorAll<HTMLButtonElement>('[data-chon]');
+  function dungMucLuc() {
+    const ol = document.getElementById('muc-luc');
+    if (!ol) return;
+    ol.innerHTML = '';
+    document.querySelectorAll<HTMLHeadingElement>('article h2[id]').forEach((h) => {
+      if (h.offsetParent === null) return;
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = '#' + h.id; a.textContent = h.textContent;
+      li.append(a); ol.append(li);
+    });
+  }
+  function dat(g: string) {
+    if (g === 'dan-da') html.dataset.giong = 'dan-da'; else delete html.dataset.giong;
+    nut.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.chon === g)));
+    try { localStorage.setItem('giong', g); } catch {}
+    dungMucLuc();
+  }
+  nut.forEach((b) => b.addEventListener('click', () => dat(b.dataset.chon!)));
+  dat(html.dataset.giong === 'dan-da' ? 'dan-da' : 'chuan-muc');
+</script>

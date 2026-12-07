@@ -1,0 +1,5 @@
+---
+interface Props { kieu: 'chuan-muc' | 'dan-da'; }
+const { kieu } = Astro.props;
+---
+<div class={`giong-${kieu}`} data-giong-khoi={kieu}><slot /></div>
