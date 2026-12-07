@@ -1,0 +1,32 @@
+---
+// Dải lịch dương + âm trên đầu trang. Tính hoàn toàn trên trình duyệt theo giờ Việt Nam (UTC+7).
+---
+<div class="dai-lich">
+  <div class="khung">
+    <button type="button" class="lich-nut" aria-expanded="false" aria-controls="lich-chi-tiet" title="Bấm để xem can chi ngày, tháng, giờ">
+      <span class="lich-duong">&nbsp;</span><span class="lich-am"></span>
+    </button>
+    <span id="lich-chi-tiet" class="lich-chi-tiet" hidden></span>
+  </div>
+</div>
+<script>
+  import { bayGioVN, duongSangAm, canChiNam, canChiThang, canChiNgay, canChiGio } from '../scripts/am-lich';
+  const THU = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+  const hai = (n: number) => String(n).padStart(2, '0');
+  const nut = document.querySelector<HTMLButtonElement>('.lich-nut')!;
+  const chiTiet = document.getElementById('lich-chi-tiet')!;
+  function ve() {
+    const t = bayGioVN();
+    const a = duongSangAm(t.ngay, t.thang, t.nam);
+    nut.querySelector('.lich-duong')!.textContent = `${THU[t.thu]}, ${hai(t.ngay)}/${hai(t.thang)}/${t.nam} · ${hai(t.gio)}:${hai(t.phut)}`;
+    nut.querySelector('.lich-am')!.textContent = `Âm lịch ${a.ngay}/${a.thang}${a.nhuan ? ' (nhuận)' : ''} năm ${canChiNam(a.nam)}`;
+    chiTiet.textContent = `Ngày ${canChiNgay(a.jd)} · tháng ${canChiThang(a.thang, a.nam)} · giờ ${canChiGio(a.jd, t.gio)} (giờ Việt Nam)`;
+  }
+  ve();
+  setTimeout(() => { ve(); setInterval(ve, 60_000); }, (60 - new Date().getSeconds()) * 1000);
+  nut.addEventListener('click', () => {
+    const mo = nut.getAttribute('aria-expanded') !== 'true';
+    nut.setAttribute('aria-expanded', String(mo));
+    chiTiet.hidden = !mo;
+  });
+</script>

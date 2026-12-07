@@ -1,0 +1,10 @@
+name = "ndtvn-dem"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+routes = [{ pattern = "dem.ndtvn.com", custom_domain = true }]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ndtvn-dem"
+database_id = "DIEN_SAU_KHI_TAO"

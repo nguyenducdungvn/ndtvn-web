@@ -1,0 +1,40 @@
+---
+// Bộ đếm lượt xem ở chân trang. Máy đếm: Cloudflare Worker + D1 (thư mục may-dem/).
+// Không cookie, không lưu IP; mã khách ngẫu nhiên đổi mỗi ngày, chỉ để đếm "đang xem" và khách trong ngày.
+---
+<p class="bo-dem" hidden aria-live="off">
+  Lượt xem trang này: <b data-so="trang">…</b> · Đang xem: <b data-so="dangXem">…</b> · Hôm nay: <b data-so="homNay">…</b> · Tổng cộng: <b data-so="tong">…</b>
+</p>
+<script>
+  const MAY_DEM = 'https://dem.ndtvn.com';
+  const khung = document.querySelector<HTMLElement>('.bo-dem')!;
+  const laSiteThat = /(^|\.)ndtvn\.com$/.test(location.hostname);
+  const ngauNhien = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('');
+  function maKhach() {
+    const ngay = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+    try {
+      const cu = JSON.parse(localStorage.getItem('ndtvn-khach') || '{}');
+      if (cu.ngay === ngay && cu.ma) return cu.ma;
+      const ma = ngauNhien();
+      localStorage.setItem('ndtvn-khach', JSON.stringify({ ngay, ma }));
+      return ma;
+    } catch { return ngauNhien(); }
+  }
+  const dinhDang = new Intl.NumberFormat('vi-VN');
+  async function gui(nhip: boolean) {
+    try {
+      const r = await fetch(MAY_DEM + '/dem', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p: location.pathname, s: maKhach(), n: nhip ? 1 : 0 }),
+      });
+      if (!r.ok) return;
+      const d = await r.json();
+      khung.querySelectorAll<HTMLElement>('[data-so]').forEach((b) => { b.textContent = dinhDang.format(d[b.dataset.so!] ?? 0); });
+      khung.hidden = false;
+    } catch { /* máy đếm lỗi thì ẩn, không ảnh hưởng trang */ }
+  }
+  if (laSiteThat) {
+    gui(false);
+    setInterval(() => { if (document.visibilityState === 'visible') gui(true); }, 60_000);
+  }
+</script>
