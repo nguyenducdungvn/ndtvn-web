@@ -16,16 +16,16 @@
     },
     {
       "ten": "PNIC",
-      "ten_day_du": "",
-      "website": "",
+      "ten_day_du": "Trung tâm Chứng nhận NDT và Kiểm định Công nghiệp (PNIC)",
+      "website": "https://pnic.vn/",
       "dich_vu": false,
-      "dao_tao": false,
-      "mo_ta": "",
+      "dao_tao": true,
+      "mo_ta": "Tổ chức chứng nhận năng lực cá nhân về thử nghiệm không phá huỷ (NDT) và kỹ năng nghề hàn; có đào tạo NDT. Thành lập theo quyết định của Công ty CP Dịch vụ Kỹ thuật PHATECO.",
       "dia_chi": "",
-      "dien_thoai": "",
-      "email": "",
-      "nguon": "",
-      "trang_thai": "thieu_thong_tin"
+      "dien_thoai": "0912 262 085",
+      "email": "admin@pnic.vn",
+      "nguon": "https://pnic.vn/ (xem 07/12/2026)",
+      "trang_thai": "cho_duyet"
     }
   ]
 }

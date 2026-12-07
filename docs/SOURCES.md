@@ -11,3 +11,4 @@ Kiến thức phổ quát dùng trong bài UT (không cần nguồn riêng): v�
 | PHATECO – website chính thức | https://phateco.com/ | 07/12/2026 | Trang gợi ý | Tên đầy đủ, dịch vụ NDT, đào tạo chứng nhận NDT, địa chỉ Hải Phòng, ĐT +84 225 3 870 870, admin@phateco.com |
 | TCVN 5868:2018 (thuvienphapluat.vn) | https://thuvienphapluat.vn/TCVN/Cong-nghiep/TCVN-5868-2018-ISO-9712-2012-Thu-khong-pha-huy-Cap-chung-chi-ca-nhan-918143.aspx | 07/12/2026 | Nghề NDT | TCVN 5868:2018 tương đương ISO 9712:2012 |
 | PNIC | — | — | Trang gợi ý | Tìm kiếm không ra website chính thức; chờ anh Dũng cung cấp |
+| PNIC – website chính thức | https://pnic.vn/ | 07/12/2026 | Trang gợi ý | Trung tâm Chứng nhận NDT và Kiểm định Công nghiệp, thành lập theo quyết định của PHATECO; chứng nhận NDT, nghề hàn, đào tạo NDT; hotline 0912262085, admin@pnic.vn; không ghi địa chỉ |
