@@ -1,0 +1,38 @@
+name: Triển khai máy đếm lượt xem
+
+on:
+  push:
+    branches: [main]
+    paths: ['may-dem/**', '.github/workflows/may-dem.yml']
+  workflow_dispatch:
+
+concurrency: { group: may-dem, cancel-in-progress: false }
+
+jobs:
+  trien-khai:
+    runs-on: ubuntu-latest
+    if: ${{ vars.CO_MAY_DEM != 'khong' }}
+    defaults: { run: { working-directory: may-dem } }
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Kiểm tra token
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::warning::Chưa có secret CLOUDFLARE_API_TOKEN, bỏ qua triển khai."; echo "BO_QUA=1" >> "$GITHUB_ENV"; fi
+      - name: Tạo cơ sở dữ liệu D1 nếu chưa có
+        if: env.BO_QUA != '1'
+        run: |
+          npx -y wrangler@4 d1 info ndtvn-dem --json > /tmp/d1.json 2>/dev/null || npx -y wrangler@4 d1 create ndtvn-dem
+          npx -y wrangler@4 d1 info ndtvn-dem --json > /tmp/d1.json
+          ID=$(node -e "const d=require('/tmp/d1.json');console.log(d.uuid||d.database_id||d.id)")
+          echo "Mã D1: $ID"
+          sed -i "s/DIEN_SAU_KHI_TAO/$ID/" wrangler.toml
+      - name: Tạo bảng (an toàn khi chạy lại)
+        if: env.BO_QUA != '1'
+        run: npx -y wrangler@4 d1 execute ndtvn-dem --remote --file schema.sql
+      - name: Triển khai Worker
+        if: env.BO_QUA != '1'
+        run: npx -y wrangler@4 deploy
