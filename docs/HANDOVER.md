@@ -27,7 +27,7 @@ Cập nhật: 07/12/2026, khoảng 08:05 giờ Việt Nam · Agent chủ: Claude
 
 ## 4. Vấn đề còn tồn tại
 1. Chưa kết nối Cloudflare Pages và gắn ndtvn.com — cần anh làm (hướng dẫn mục 6).
-2. Thông tin PHATECO và câu minh bạch đã được anh duyệt (07/12). PNIC chưa có website chính thức.
+2. Thông tin PHATECO, PNIC (pnic.vn) và câu minh bạch đã được anh duyệt (07/12). PNIC chưa có địa chỉ trên website.
 3. Đợt 3 đã gộp vào `main` sau khi anh duyệt PHATECO.
 4. Lighthouse CI chưa đưa vào GitHub Actions (đã chạy tay).
 5. Thiếu 1 minh hoạ 2D so với KPI (có thể làm minh hoạ "chọn phương pháp" hoặc "đường sức gông từ 2 hướng").
