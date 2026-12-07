@@ -12,3 +12,5 @@
 | G05 (VT) | 1 | ĐẠT | 0/0/3 | Sửa "cháy chân" → "cháy thủng (burn-through)", "rỉ" → "gỉ", rút description |
 | G06+M05 (ET + dòng xoáy) | 1 | ĐẠT | 0/2/5 | Sửa: cuộn dây bị cắt khi nhấc đầu dò lớn; "composite sợi thuỷ tinh"; vòng dòng xoáy sát mặt ở tần số cao |
 | G07+M06 (LT + bọt khí) | 1 | ĐẠT | 0/1/5 | Sửa: đồng hồ áp suất đè chữ trên di động; dừng hoạt ảnh khi hết áp; câu Dân dã |
+| G08 (Tổng quan NDT) | 1 | ĐẠT có điều kiện | 0/2/1 | Sửa: ký tự lạ "XX", thiếu đoạn lịch sử ở bản Chuẩn mực; câu/đoạn Dân dã quá dài; thêm Nobel 1901 |
+| M07+M08 (3D đầu dò góc, PAUT) | 1 | ĐẠT | 0/1/3 | Sửa: giới hạn khoảng cách đầu dò ≤ 85 mm; ảnh dự phòng; bỏ aria-live đọc dồn. Chunk three ≈ 185 KB gzip, tải động |

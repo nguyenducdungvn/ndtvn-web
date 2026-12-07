@@ -1,0 +1,301 @@
+---
+// Minh hoạ M08: siêu âm mảng pha (PAUT), quét quạt S-scan (3D Three.js tải lười + ảnh S-scan 2D).
+---
+<figure class="minh-hoa" data-paut3d data-pagefind-ignore>
+  <h3>Thử nghiệm: quét quạt mảng pha (S-scan) trên mối hàn</h3>
+  <p>Đầu dò mảng pha có 16 phần tử đặt trên nêm. Các tia toả theo dải góc từ một điểm, quét qua mối hàn chữ V. Bấm "Quét" để xem một tia chạy qua dải góc và ảnh S-scan hiện dần; điểm sáng xuất hiện ở nơi có khuyết tật. Kéo ngang để xoay cảnh.</p>
+  <div class="khung-3d">
+    <canvas class="cv-3d" tabindex="0" role="img" aria-label="Cảnh 3D: đầu dò mảng pha trên nêm, chùm tia quét quạt qua mối hàn chữ V"></canvas>
+    <div class="du-phong" hidden>
+      <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="Hình tĩnh: đầu dò mảng pha đặt cạnh mối hàn chữ V, nhiều tia toả hình quạt xuống đáy tấm, phản xạ lên và quét qua mối hàn có khuyết tật.">
+        <polygon points="10,60 140,60 160,120 10,120" fill="#D3DAE4" stroke="#4A5468" />
+        <polygon points="180,60 310,60 310,120 160,120" fill="#D3DAE4" stroke="#4A5468" />
+        <polygon points="140,60 180,60 160,120" fill="#8FA9CC" stroke="#4A5468" />
+        <polygon points="24,60 60,60 60,50 44,34" fill="#93A4BC" stroke="#4A5468" />
+        <g stroke="#E8772E" stroke-width="2" fill="none">
+          <polyline points="60,60 110,120 160,60" />
+          <polyline points="60,60 126,120 192,60 258,120" />
+          <polyline points="60,60 144,120 228,60 290,115" />
+          <polyline points="60,60 160,120 260,60" />
+        </g>
+        <circle cx="146" cy="78" r="5" fill="#7A3A0C" />
+        <text x="12" y="30" font-size="13" fill="#1A1F2B">Đầu dò mảng pha</text>
+        <text x="130" y="145" font-size="13" fill="#1A1F2B">Mối hàn chữ V</text>
+        <text x="190" y="25" font-size="13" fill="#1A1F2B">Khuyết tật</text>
+      </svg>
+      <p>Trình duyệt hoặc thiết bị này không hỗ trợ WebGL nên cảnh 3D không chạy. Hình tĩnh minh hoạ ý chính: nhiều tia toả hình quạt từ một điểm, quét qua mối hàn. Ảnh S-scan bên dưới vẫn hoạt động.</p>
+    </div>
+  </div>
+  <div class="dk-xoay">
+    <button type="button" data-n="quet" class="nut-quet">Quét</button>
+    <button type="button" data-n="trai" aria-label="Xoay cảnh sang trái">Xoay trái</button>
+    <button type="button" data-n="phai" aria-label="Xoay cảnh sang phải">Xoay phải</button>
+    <button type="button" data-n="vao" aria-label="Phóng to cảnh">Phóng to</button>
+    <button type="button" data-n="ra" aria-label="Thu nhỏ cảnh">Thu nhỏ</button>
+  </div>
+  <div class="khung-ss"><canvas class="cv-ss" role="img" aria-label="Ảnh S-scan 2D"></canvas></div>
+  <p class="mo-ta-3d"></p>
+  <label>Góc bắt đầu: <output data-o="bd"></output>°
+    <input type="range" data-i="bd" min="30" max="65" step="1" value="40" /></label>
+  <label>Góc kết thúc: <output data-o="kt"></output>°
+    <input type="range" data-i="kt" min="45" max="75" step="1" value="70" /></label>
+  <label>Số phần tử kích hoạt: <output data-o="n"></output> phần tử
+    <input type="range" data-i="n" min="4" max="16" step="1" value="16" /></label>
+  <p class="giai-thich"><strong>Vì sao không cần xoay đầu dò?</strong> Mỗi phần tử của đầu dò mảng pha được kích thích lệch nhau một khoảng thời gian rất ngắn (độ trễ, tiếng Anh là delay law). Các sóng nhỏ cộng lại thành một chùm tia đi theo hướng mong muốn. Đổi bộ độ trễ là đổi góc của tia, nên quét quạt từ 40° đến 70° chỉ bằng điện tử, đầu dò đứng yên. Dùng càng nhiều phần tử, chùm tia càng hẹp và điểm sáng trên ảnh càng nhỏ, nét.</p>
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: đầu dò mảng pha lái chùm tia bằng độ trễ giữa các phần tử, quét quạt qua dải góc mà không cần xoay đầu dò. Ảnh S-scan là mặt cắt hình quạt, khuyết tật hiện thành điểm sáng.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Độ rộng chùm tia và độ sáng điểm khuyết tật vẽ gần đúng; ảnh S-scan hiển thị theo đường truyền âm, phần phía dưới đáy tấm là ảnh gương do phản xạ ở đáy.</p>
+</figure>
+<style>
+  .khung-3d { position: relative; aspect-ratio: 4 / 3; background: #F5F7FA; border-radius: 6px; overflow: hidden; margin-top: .6rem; }
+  @media (min-width: 560px) { .khung-3d { aspect-ratio: 16 / 9; } }
+  .khung-3d.khong-webgl { aspect-ratio: auto; padding: .6rem; }
+  .khung-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+  .khung-3d canvas:focus-visible { outline: 3px solid #1E4E8C; outline-offset: -3px; }
+  .khung-3d.khong-webgl canvas { display: none; }
+  .dk-xoay { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+  .dk-xoay button { min-height: 44px; min-width: 44px; padding: .4rem .9rem; font: inherit; font-size: .9rem; border: 1px solid #1E4E8C; background: #fff; color: #1E4E8C; border-radius: 8px; cursor: pointer; }
+  .dk-xoay button:hover { background: #EEF3FA; }
+  .dk-xoay .nut-quet { background: #E8772E; border-color: #E8772E; color: #1A1F2B; font-weight: 600; }
+  .dk-xoay .nut-quet:hover { background: #E8772E; filter: brightness(1.06); }
+  .dk-xoay .nut-quet:disabled { opacity: .6; cursor: default; }
+  .khung-ss { position: relative; aspect-ratio: 4 / 3; margin-top: .6rem; background: #0F1B2D; border-radius: 6px; overflow: hidden; }
+  @media (min-width: 560px) { .khung-ss { aspect-ratio: 16 / 9; } }
+  .khung-ss canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mo-ta-3d { min-height: 12em; font-size: .95rem; margin: .6rem 0 0; }
+  @media (min-width: 560px) { .mo-ta-3d { min-height: 7.5em; } }
+  .giai-thich { font-size: .95rem; margin: .8rem 0 0; }
+</style>
+<script>
+  import { coWebGL, khoiTaoCanh, taoTamHan, taoNem, huyNhom, ongTia, catTheoX, TAN30, CAM, rad, deg, so } from './three-chung';
+  import type { Canh, T3 } from './three-chung';
+
+  type Diem = [number, number];
+  const T = 30, X0 = -38; // chiều dày tấm cố định và vị trí điểm ra tia (mm)
+  const WT = T * TAN30;
+  const KT_X = -WT * (1 - 0.45), KT_Y = -0.45 * T; // khuyết tật nhỏ trên thành vát, độ sâu 0,45 T
+  const DX = KT_X - X0, DY = -KT_Y;
+  const TH1 = deg(Math.atan(DX / DY)), R1 = Math.hypot(DX, DY); // tiếng dội trực tiếp
+  const TH2 = deg(Math.atan(DX / (2 * T - DY))), R2 = Math.hypot(DX, 2 * T - DY); // tiếng dội qua đáy (ảnh gương)
+  const sigma = (n: number) => 20 / n + 0.8; // độ rộng góc của điểm sáng (độ): nhiều phần tử → hẹp
+  const GIAM_REDUCE = matchMedia('(prefers-reduced-motion: reduce)');
+  const THOI_GIAN = 4500; // ms cho một lần quét
+
+  function duongTia(theta: number): Diem[] {
+    const tan = Math.tan(rad(theta));
+    return catTheoX([[X0, 0], [X0 + T * tan, -T], [X0 + 2 * T * tan, 0]]);
+  }
+
+  function khoiTao(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('.cv-3d')!;
+    const cvS = goc.querySelector<HTMLCanvasElement>('.cv-ss')!;
+    const ctx = cvS.getContext('2d')!;
+    const vao = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+    const ra = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
+    const moTa = goc.querySelector('.mo-ta-3d')!;
+    const nutQuet = goc.querySelector<HTMLButtonElement>('[data-n="quet"]')!;
+    const doc = () => ({ bd: +vao('bd').value, kt: +vao('kt').value, n: +vao('n').value });
+
+    let canh: Canh | null = null, THREE: T3 | null = null;
+    let nem: any = null, quat: any = null, tia: any = null, nhomTam: any = null, matKT: any = null;
+    let phanTu: any[] = [];
+    // trạng thái quét
+    let dang = false, p = 1, raf = 0, last = 0, hienThi = true;
+
+    const tien = () => { const { bd, kt } = doc(); return bd + (kt - bd) * p; };
+    const daTrong = (th: number, bd: number, kt: number) => th >= bd && th <= kt;
+
+    function capNhatChu() {
+      const { bd, kt, n } = doc();
+      ra('bd').value = String(bd); ra('kt').value = String(kt); ra('n').value = String(n);
+      vao('bd').setAttribute('aria-valuetext', bd + '°'); vao('kt').setAttribute('aria-valuetext', kt + '°'); vao('n').setAttribute('aria-valuetext', n + ' phần tử');
+      let txt = `Quét quạt từ ${bd}° đến ${kt}° với ${n} trên 16 phần tử kích hoạt. `;
+      const truc = daTrong(TH1, bd, kt), guong = daTrong(TH2, bd, kt);
+      if (truc) txt += `Khuyết tật cho điểm sáng ở góc khoảng ${so(TH1, 0)}°, cách điểm ra tia ${so(R1)} mm theo đường truyền (tia đi thẳng, chưa phản xạ). `;
+      if (guong) txt += `Có thêm điểm sáng mờ ở góc khoảng ${so(TH2, 0)}°, cách ${so(R2)} mm: tiếng dội sau khi tia phản xạ ở đáy, vẽ ở vị trí ảnh gương dưới đáy tấm. `;
+      if (!truc && !guong) txt += 'Dải góc này không quét qua khuyết tật nên ảnh S-scan không có điểm sáng. Hãy mở rộng dải góc.';
+      moTa.textContent = txt.trim();
+      const nhan = 'Ảnh S-scan 2D. ' + txt.trim();
+      cvS.setAttribute('aria-label', nhan); cv.setAttribute('aria-label', 'Cảnh 3D đầu dò mảng pha và chùm tia quét quạt. ' + txt.trim());
+    }
+
+    // ---- Ảnh S-scan 2D ----
+    function mau(v: number) {
+      const st: [number, number, number, number][] = [[0, 15, 27, 45], [0.25, 30, 78, 140], [0.6, 232, 119, 46], [1, 255, 233, 180]];
+      v = Math.max(0, Math.min(1, v));
+      for (let i = 1; i < st.length; i++) {
+        if (v <= st[i][0]) {
+          const a = st[i - 1], b = st[i], t = (v - a[0]) / (b[0] - a[0]);
+          return `rgb(${Math.round(a[1] + (b[1] - a[1]) * t)},${Math.round(a[2] + (b[2] - a[2]) * t)},${Math.round(a[3] + (b[3] - a[3]) * t)})`;
+        }
+      }
+      return 'rgb(255,233,180)';
+    }
+
+    function veSScan() {
+      const W = cvS.clientWidth || 340, H = cvS.clientHeight || Math.round(W * 0.6);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (cvS.width !== Math.round(W * dpr) || cvS.height !== Math.round(H * dpr)) { cvS.width = Math.round(W * dpr); cvS.height = Math.round(H * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#0F1B2D'; ctx.fillRect(0, 0, W, H);
+      const { bd, kt, n } = doc();
+      const RM = 90, GMIN = 30, GMAX = 80, DS = 2 * T, mx = 12, my = 28;
+      const sc = Math.min((W - mx - 12) / (RM * Math.sin(rad(GMAX))), (H - my - 14) / DS);
+      const X = (x: number) => mx + x * sc, Y = (y: number) => my + y * sc;
+      ctx.font = `12px 'Be Vietnam Pro', sans-serif`;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(X(0), Y(0), RM * Math.sin(rad(GMAX)) * sc + 2, DS * sc); ctx.clip();
+      ctx.fillStyle = '#16243B'; ctx.beginPath(); ctx.moveTo(X(0), Y(0));
+      for (let a = GMIN; a <= GMAX; a++) ctx.lineTo(X(RM * Math.sin(rad(a))), Y(RM * Math.cos(rad(a))));
+      ctx.closePath(); ctx.fill();
+      const cuoi = Math.min(kt, tien()), sg = sigma(n), cell = Math.max(2.6, sc * 1.15);
+      const A1 = 0.55 + 0.45 * (n / 16), A2 = 0.65 * A1;
+      for (let ia = bd * 2; ia <= cuoi * 2; ia++) {
+        const a = ia / 2, sa = Math.sin(rad(a)), ca = Math.cos(rad(a));
+        const e1 = ((a - TH1) ** 2) / (2 * sg * sg), e2 = ((a - TH2) ** 2) / (2 * sg * sg);
+        for (let r = 1; r <= RM; r++) {
+          const y = r * ca; if (y > DS) break;
+          const nh = (Math.abs(Math.sin(ia * 12.9898 + r * 78.233) * 43758.5453) % 1) * 0.12;
+          const v = nh + A1 * Math.exp(-e1 - ((r - R1) ** 2) / (2 * 1.6 * 1.6)) + A2 * Math.exp(-e2 - ((r - R2) ** 2) / (2 * 1.6 * 1.6));
+          ctx.fillStyle = mau(v);
+          ctx.fillRect(X(r * sa) - cell / 2, Y(y) - cell / 2, cell, cell);
+        }
+      }
+      // đường đáy tấm và ranh giới độ sâu
+      ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.setLineDash([5, 4]); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X(0), Y(T)); ctx.lineTo(W, Y(T)); ctx.stroke();
+      // đường góc bắt đầu, kết thúc
+      ctx.strokeStyle = 'rgba(156,195,255,.8)';
+      for (const a of [bd, kt]) { ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(RM * Math.sin(rad(a))), Y(RM * Math.cos(rad(a)))); ctx.stroke(); }
+      ctx.setLineDash([]);
+      if (dang) {
+        const a = tien();
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(RM * Math.sin(rad(a))), Y(RM * Math.cos(rad(a)))); ctx.stroke();
+      }
+      ctx.restore();
+      ctx.fillStyle = '#C9D6EA'; ctx.textAlign = 'left';
+      ctx.fillText('S-scan: độ sâu theo đường truyền âm', 6, 16);
+      ctx.fillText('Đáy tấm', 6, Y(T) - 4);
+      ctx.fillText('Ảnh gương', 6, Y(2 * T) - 4);
+      ctx.fillStyle = '#9CC3FF'; ctx.fillText(`${bd}°`, X(RM * Math.sin(rad(bd))) - 14, Math.min(Y(RM * Math.cos(rad(bd))) + 14, Y(DS) - 4));
+      ctx.fillText(`${kt}°`, Math.min(X(RM * Math.sin(rad(kt))) - 14, W - 34), Math.min(Y(RM * Math.cos(rad(kt))) + 14, Y(DS) - 4));
+      ctx.fillStyle = '#FFB070';
+      if (daTrong(TH1, bd, kt) && TH1 <= cuoi) ctx.fillText('Khuyết tật', X(R1 * Math.sin(rad(TH1))) + 8, Y(DY) - 6);
+      if (daTrong(TH2, bd, kt) && TH2 <= cuoi) ctx.fillText('Ảnh gương', X(R2 * Math.sin(rad(TH2))) + 8, Y(R2 * Math.cos(rad(TH2))) - 6);
+    }
+
+    // ---- Cảnh 3D ----
+    function capNhat3D() {
+      if (!canh || !THREE) return;
+      const { bd, kt, n } = doc();
+      // phần tử kích hoạt
+      const dau = Math.floor((16 - n) / 2);
+      phanTu.forEach((m, i) => m.material.color.set(i >= dau && i < dau + n ? '#163A69' : '#B4BDCA'));
+      // quạt tĩnh
+      if (quat) huyNhom(quat);
+      if (tia) huyNhom(tia);
+      quat = null; tia = null;
+      const a = tien();
+      const mat = new THREE.MeshBasicMaterial({ color: CAM });
+      let sang = false;
+      if (!dang) {
+        quat = new THREE.Group();
+        const pa = duongTia(bd), pb = duongTia(kt);
+        const tamGiac = new THREE.Shape(); tamGiac.moveTo(X0, 0); tamGiac.lineTo(pa[1][0], pa[1][1]); tamGiac.lineTo(pb[1][0], pb[1][1]); tamGiac.closePath();
+        const mf = () => new THREE.MeshBasicMaterial({ color: CAM, transparent: true, opacity: 0.2, side: THREE.DoubleSide, depthWrite: false });
+        quat.add(new THREE.Mesh(new THREE.ShapeGeometry(tamGiac), mf()));
+        if (pa.length === 3 && pb.length >= 2) {
+          const q = new THREE.Shape(); q.moveTo(pa[1][0], pa[1][1]); q.lineTo(pb[1][0], pb[1][1]);
+          q.lineTo(pb[pb.length - 1][0], pb[pb.length - 1][1]); q.lineTo(pa[2][0], pa[2][1]); q.closePath();
+          quat.add(new THREE.Mesh(new THREE.ShapeGeometry(q), mf()));
+        }
+        const pos: number[] = [];
+        const them = (th: number) => { const p = duongTia(th); for (let i = 1; i < p.length; i++) pos.push(p[i - 1][0], p[i - 1][1], 0, p[i][0], p[i][1], 0); };
+        for (let th = bd; th < kt; th += 2.5) them(th);
+        them(kt);
+        const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        quat.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: CAM })));
+        canh.scene.add(quat);
+        sang = daTrong(TH1, bd, kt) || daTrong(TH2, bd, kt);
+      } else {
+        // một tia đơn đang quét; dừng ở khuyết tật khi tới gần góc dội
+        const tol = sigma(n);
+        let pts: Diem[];
+        if (Math.abs(a - TH1) <= tol) { pts = [[X0, 0], [KT_X, KT_Y]]; sang = true; }
+        else if (Math.abs(a - TH2) <= tol) { const tan = Math.tan(rad(TH2)); pts = [[X0, 0], [X0 + T * tan, -T], [KT_X, KT_Y]]; sang = true; }
+        else pts = duongTia(a);
+        tia = new THREE.Group();
+        for (let i = 1; i < pts.length; i++) tia.add(ongTia(THREE, pts[i - 1], pts[i], 1.1, mat));
+        canh.scene.add(tia);
+      }
+      matKT.color.set(sang ? '#FFB020' : '#5B2A0A'); matKT.emissive.set(sang ? CAM : '#000000'); matKT.emissiveIntensity = sang ? 0.7 : 0;
+      canh.ve();
+    }
+
+    // ---- Hoạt ảnh quét (chỉ chạy khi đang quét và còn trong màn hình) ----
+    function buoc(t: number) {
+      raf = 0;
+      if (!dang || !hienThi || document.hidden) { last = 0; return; }
+      const dt = last ? Math.min(t - last, 100) : 16; last = t;
+      p = Math.min(1, p + dt / THOI_GIAN);
+      if (p >= 1) { dang = false; nutQuet.disabled = false; nutQuet.textContent = 'Quét'; capNhatChu(); }
+      veSScan(); capNhat3D();
+      if (dang) raf = requestAnimationFrame(buoc);
+    }
+    function chayLai() { if (dang && !raf) { last = 0; raf = requestAnimationFrame(buoc); } }
+    new IntersectionObserver((ds) => { hienThi = ds[ds.length - 1].isIntersecting; chayLai(); }, { rootMargin: '50px' }).observe(goc);
+    document.addEventListener('visibilitychange', chayLai);
+
+    function quet() {
+      if (GIAM_REDUCE.matches) { dang = false; p = 1; veSScan(); capNhat3D(); capNhatChu(); return; } // nhảy thẳng tới kết quả
+      dang = true; p = 0; nutQuet.disabled = true; nutQuet.textContent = 'Đang quét…';
+      veSScan(); capNhat3D(); chayLai();
+    }
+
+    function duPhong() {
+      goc.querySelector('.khung-3d')!.classList.add('khong-webgl');
+      goc.querySelector<HTMLElement>('.du-phong')!.hidden = false;
+      goc.querySelectorAll<HTMLElement>('[data-n="trai"],[data-n="phai"],[data-n="vao"],[data-n="ra"]').forEach((b) => (b.hidden = true));
+    }
+
+    async function nap() {
+      if (!coWebGL()) return duPhong();
+      try {
+        canh = await khoiTaoCanh(cv, { tam: [0, -12, 0], khoangCach: 300, rongNhin: 230, phuongVi: 0.5, nangGoc: 0.45 });
+      } catch { canh = null; return duPhong(); }
+      THREE = canh.THREE;
+      nhomTam = taoTamHan(THREE, T);
+      matKT = new THREE.MeshLambertMaterial({ color: '#5B2A0A' });
+      const kt = new THREE.Mesh(new THREE.SphereGeometry(2.4, 16, 12), matKT);
+      kt.position.set(KT_X, KT_Y, 0);
+      nhomTam.add(kt);
+      canh.scene.add(nhomTam);
+      const nm = taoNem(THREE, 16);
+      nem = nm.nhom; phanTu = nm.phanTu; nem.position.x = X0;
+      canh.scene.add(nem);
+      capNhat3D();
+    }
+
+    const nut = (k: string, f: () => void) => goc.querySelector(`[data-n="${k}"]`)!.addEventListener('click', f);
+    nut('quet', quet);
+    nut('trai', () => canh?.xoay(-0.3)); nut('phai', () => canh?.xoay(0.3));
+    nut('vao', () => canh?.thuPhong(0.85)); nut('ra', () => canh?.thuPhong(1.18));
+
+    function doiVao(e: Event) {
+      const t = e.target as HTMLInputElement;
+      const bdI = vao('bd'), ktI = vao('kt');
+      if (t === bdI && +bdI.value > +ktI.value - 5) ktI.value = String(Math.min(75, +bdI.value + 5)), bdI.value = String(Math.min(+bdI.value, +ktI.value - 5));
+      if (t === ktI && +ktI.value < +bdI.value + 5) bdI.value = String(Math.max(30, +ktI.value - 5)), ktI.value = String(Math.max(+ktI.value, +bdI.value + 5));
+      dang = false; p = 1; nutQuet.disabled = false; nutQuet.textContent = 'Quét';
+      capNhatChu(); veSScan(); capNhat3D();
+    }
+    goc.querySelectorAll('input').forEach((i) => i.addEventListener('input', doiVao));
+    new ResizeObserver(() => veSScan()).observe(cvS);
+    capNhatChu(); veSScan();
+    nap();
+  }
+
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => {
+    if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); }
+  }), { rootMargin: '300px' });
+  document.querySelectorAll<HTMLElement>('[data-paut3d]').forEach((el) => io.observe(el));
+</script>

@@ -1,0 +1,169 @@
+---
+// Minh hoạ M07: đầu dò góc quét mối hàn giáp mối chữ V (3D, Three.js tải lười).
+---
+<figure class="minh-hoa" data-dmh3d data-pagefind-ignore>
+  <h3>Thử nghiệm: đầu dò góc quét mối hàn (3D)</h3>
+  <p>Đổi góc đầu dò, khoảng cách tới tâm mối hàn và chiều dày tấm. Quan sát chùm tia (sóng ngang) đi xiên xuống đáy, phản xạ rồi đi lên; khi tia chạm khuyết tật ở thành vát, khuyết tật đổi màu. Kéo ngang để xoay cảnh.</p>
+  <div class="khung-3d">
+    <canvas class="cv-3d" tabindex="0" role="img" aria-label="Cảnh 3D: tấm thép có mối hàn chữ V, đầu dò góc và chùm tia"></canvas>
+    <div class="du-phong" hidden>
+      <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="Hình tĩnh: đầu dò góc đặt cạnh mối hàn chữ V, chùm tia đi xiên xuống đáy, phản xạ lên và chạm khuyết tật ở thành vát.">
+        <polygon points="10,60 140,60 160,120 10,120" fill="#D3DAE4" stroke="#4A5468" />
+        <polygon points="180,60 310,60 310,120 160,120" fill="#D3DAE4" stroke="#4A5468" />
+        <polygon points="140,60 180,60 160,120" fill="#8FA9CC" stroke="#4A5468" />
+        <polygon points="30,60 66,60 66,50 50,34" fill="#93A4BC" stroke="#4A5468" />
+        <polyline points="66,60 110,120 144.4,73.1" fill="none" stroke="#E8772E" stroke-width="3" />
+        <line x1="143" y1="70" x2="149" y2="86" stroke="#7A3A0C" stroke-width="5" stroke-linecap="round" />
+        <text x="12" y="30" font-size="13" fill="#1A1F2B">Đầu dò</text>
+        <text x="130" y="145" font-size="13" fill="#1A1F2B">Mối hàn chữ V</text>
+        <text x="190" y="40" font-size="13" fill="#1A1F2B">Khuyết tật ở thành vát</text>
+      </svg>
+      <p>Trình duyệt hoặc thiết bị này không hỗ trợ WebGL nên cảnh 3D không chạy. Hình tĩnh minh hoạ ý chính: tia đi xiên từ đầu dò, phản xạ ở đáy tấm (một bước nhảy) rồi chạm khuyết tật ở thành vát của mối hàn.</p>
+    </div>
+  </div>
+  <div class="dk-xoay">
+    <button type="button" data-n="trai" aria-label="Xoay cảnh sang trái">Xoay trái</button>
+    <button type="button" data-n="phai" aria-label="Xoay cảnh sang phải">Xoay phải</button>
+    <button type="button" data-n="vao" aria-label="Phóng to cảnh">Phóng to</button>
+    <button type="button" data-n="ra" aria-label="Thu nhỏ cảnh">Thu nhỏ</button>
+    <button type="button" data-n="lai" aria-label="Đặt lại góc nhìn">Đặt lại</button>
+  </div>
+  <p class="mo-ta-3d"></p>
+  <label>Góc đầu dò: <output data-o="goc"></output>°
+    <input type="range" data-i="goc" min="0" max="2" step="1" value="1" aria-valuetext="60°" /></label>
+  <label>Khoảng cách đầu dò tới tâm mối hàn: <output data-o="d"></output> mm
+    <input type="range" data-i="d" min="40" max="85" step="1" value="70" /></label>
+  <label>Chiều dày tấm: <output data-o="day"></output> mm
+    <input type="range" data-i="day" min="10" max="50" step="1" value="25" /></label>
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: khoảng cách nửa bước nhảy bằng chiều dày tấm nhân tan của góc đầu dò. Tia đi xiên xuống đáy, phản xạ một lần rồi đi lên, nhờ vậy quét được toàn bộ chiều dày mối hàn khi dịch đầu dò lại gần hoặc ra xa.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Mép vát lấy 30° mỗi bên, khuyết tật thiếu ngấu nằm trên thành vát phía đầu dò, tia vẽ một đường đơn.</p>
+</figure>
+<style>
+  .khung-3d { position: relative; aspect-ratio: 4 / 3; background: #F5F7FA; border-radius: 6px; overflow: hidden; margin-top: .6rem; }
+  @media (min-width: 560px) { .khung-3d { aspect-ratio: 16 / 9; } }
+  .khung-3d.khong-webgl { aspect-ratio: auto; padding: .6rem; }
+  .khung-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+  .khung-3d canvas:focus-visible { outline: 3px solid #1E4E8C; outline-offset: -3px; }
+  .khung-3d.khong-webgl canvas { display: none; }
+  .dk-xoay { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+  .dk-xoay button { min-height: 44px; min-width: 44px; padding: .4rem .9rem; font: inherit; font-size: .9rem; border: 1px solid #1E4E8C; background: #fff; color: #1E4E8C; border-radius: 8px; cursor: pointer; }
+  .dk-xoay button:hover { background: #EEF3FA; }
+  .mo-ta-3d { min-height: 10.5em; font-size: .95rem; margin: .6rem 0 0; }
+  @media (min-width: 560px) { .mo-ta-3d { min-height: 6.5em; } }
+</style>
+<script>
+  import { coWebGL, khoiTaoCanh, taoTamHan, taoNem, huyNhom, ongTia, catTheoX, TAN30, CAM, rad, so } from './three-chung';
+  import type { Canh, T3 } from './three-chung';
+
+  const GOC = [45, 60, 70];
+  const KT_TU = 0.1, KT_DEN = 0.9; // phạm vi khuyết tật trên thành vát, theo tỉ lệ chiều dày
+
+  type Diem = [number, number];
+  function tinh(ang: number, d: number, T: number) {
+    const tan = Math.tan(rad(ang)), wt = T * TAN30, nua = T * tan;
+    const P0: Diem = [-d, 0], P1: Diem = [-d + nua, -T], P2: Diem = [-d + 2 * nua, 0];
+    let pts: Diem[] = [P0, P1, P2], hit: Diem | null = null, vung = '', chan = 0;
+    const trong = (s: number) => s >= KT_TU * T && s <= KT_DEN * T;
+    const ten = (s: number) => (s < T / 3 ? 'đỉnh' : s < (2 * T) / 3 ? 'giữa' : 'chân');
+    const s1 = (d - wt) / (tan - TAN30); // độ sâu tia cắt thành vát ở chặng 1 (chưa phản xạ)
+    if (s1 <= T) {
+      if (trong(s1)) { hit = [-d + s1 * tan, -s1]; pts = [P0, hit]; vung = ten(s1); chan = 1; }
+    } else {
+      const s2 = (2 * nua - d + wt) / (tan + TAN30); // chặng 2 (sau phản xạ ở đáy)
+      if (s2 >= 0 && s2 <= T && trong(s2)) { hit = [-d + (2 * T - s2) * tan, -s2]; pts = [P0, P1, hit]; vung = ten(s2); chan = 2; }
+    }
+    return { nua, wt, pts: catTheoX(pts), hit, vung, chan };
+  }
+
+  function khoiTao(goc: HTMLElement) {
+    const cv = goc.querySelector('canvas')!;
+    const vao = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+    const ra = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
+    const moTa = goc.querySelector('.mo-ta-3d')!;
+    const doc = () => ({ ang: GOC[+vao('goc').value], d: +vao('d').value, T: +vao('day').value });
+
+    let canh: Canh | null = null, THREE: T3 | null = null;
+    let nhomTam: any = null, chum: any = null, nem: any = null, matKT: any = null, halo: any = null, tDung = -1;
+
+    function capNhatChu() {
+      const { ang, d, T } = doc();
+      vao('goc').setAttribute('aria-valuetext', ang + '°');
+      ra('goc').value = String(ang); ra('d').value = String(d); ra('day').value = String(T);
+      const k = tinh(ang, d, T);
+      let txt = `Góc ${ang}°, dày ${T} mm: nửa bước nhảy = ${T} × tan ${ang}° = ${so(k.nua)} mm, một bước nhảy = ${so(2 * k.nua)} mm. `;
+      if (k.hit) {
+        txt += `Tia chạm khuyết tật ở ${k.vung} mối hàn (${k.chan === 1 ? 'tia đi thẳng, chưa phản xạ' : 'sau khi phản xạ ở đáy tấm'}); khuyết tật đổi sang màu cam sáng.`;
+      } else {
+        txt += 'Tia không chạm khuyết tật. Thử dịch đầu dò lại gần hoặc ra xa mối hàn, hoặc đổi góc.';
+      }
+      moTa.textContent = txt;
+      cv.setAttribute('aria-label', 'Cảnh 3D mối hàn chữ V và chùm tia. ' + txt);
+      return k;
+    }
+
+    function capNhat3D() {
+      if (!canh || !THREE) return;
+      const { ang, d, T } = doc();
+      const k = tinh(ang, d, T);
+      if (T !== tDung) {
+        tDung = T;
+        if (nhomTam) huyNhom(nhomTam);
+        nhomTam = taoTamHan(THREE, T);
+        const wt = T * TAN30;
+        matKT = new THREE.MeshLambertMaterial({ color: '#5B2A0A' });
+        const kt = new THREE.Mesh(new THREE.BoxGeometry(0.8 * Math.hypot(wt, T), 1.4, 26), matKT);
+        kt.rotation.z = Math.atan2(-T, wt);
+        kt.position.set(-wt * 0.5, -T * 0.5, 0);
+        nhomTam.add(kt);
+        canh.scene.add(nhomTam);
+      }
+      nem.position.x = -d;
+      if (chum) huyNhom(chum);
+      chum = new THREE.Group();
+      const mat = new THREE.MeshBasicMaterial({ color: CAM });
+      for (let i = 1; i < k.pts.length; i++) chum.add(ongTia(THREE, k.pts[i - 1], k.pts[i], 0.9, mat));
+      if (k.chan !== 1 && k.pts.length >= 3 && k.pts[1][1] === -T) {
+        const b = new THREE.Mesh(new THREE.SphereGeometry(1.5, 12, 8), mat); b.position.set(k.pts[1][0], -T, 0); chum.add(b);
+      }
+      if (k.hit) {
+        halo = new THREE.Mesh(new THREE.SphereGeometry(5, 16, 12), new THREE.MeshBasicMaterial({ color: CAM, transparent: true, opacity: 0.35, depthWrite: false }));
+        halo.position.set(k.hit[0], k.hit[1], 0);
+        chum.add(halo);
+        matKT.color.set('#FFB020'); matKT.emissive.set(CAM); matKT.emissiveIntensity = 0.7;
+      } else {
+        matKT.color.set('#5B2A0A'); matKT.emissive.set('#000000');
+      }
+      canh.scene.add(chum);
+      canh.ve();
+    }
+
+    function duPhong() {
+      goc.querySelector('.khung-3d')!.classList.add('khong-webgl');
+      goc.querySelector<HTMLElement>('.du-phong')!.hidden = false;
+      goc.querySelector<HTMLElement>('.dk-xoay')!.hidden = true;
+    }
+
+    async function nap() {
+      if (!coWebGL()) return duPhong();
+      try {
+        canh = await khoiTaoCanh(cv, { tam: [0, -12, 0], khoangCach: 300, rongNhin: 230, phuongVi: 0.5, nangGoc: 0.45 });
+      } catch { canh = null; return duPhong(); }
+      THREE = canh.THREE;
+      nem = taoNem(THREE, 1).nhom;
+      canh.scene.add(nem);
+      capNhat3D();
+    }
+
+    const nut = (n: string, f: () => void) => goc.querySelector(`[data-n="${n}"]`)!.addEventListener('click', f);
+    nut('trai', () => canh?.xoay(-0.3)); nut('phai', () => canh?.xoay(0.3));
+    nut('vao', () => canh?.thuPhong(0.85)); nut('ra', () => canh?.thuPhong(1.18)); nut('lai', () => canh?.datLai());
+    goc.querySelectorAll('input').forEach((i) => i.addEventListener('input', () => { capNhatChu(); capNhat3D(); }));
+    capNhatChu();
+    nap();
+  }
+
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => {
+    if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); }
+  }), { rootMargin: '300px' });
+  document.querySelectorAll<HTMLElement>('[data-dmh3d]').forEach((el) => io.observe(el));
+</script>
