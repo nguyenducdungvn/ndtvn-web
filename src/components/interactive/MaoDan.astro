@@ -38,7 +38,7 @@
     <canvas class="cv-md" data-cv="2" role="img" aria-label="Ống mao dẫn nhúng trong chất lỏng, mức chất lỏng trong ống cao hơn hoặc thấp hơn mặt thoáng bên ngoài"></canvas>
     <p class="mt-md" data-mt="2" aria-live="polite"></p>
     <label>Chất lỏng:
-      <select data-i="chat"><option value="nuoc">Nước (γ = 0,0728 N/m, ρ = 998 kg/m³)</option><option value="tt">Chất thẩm thấu (minh hoạ: γ = 0,030 N/m, ρ = 800 kg/m³)</option></select></label>
+      <select data-i="chat"><option value="nuoc">Nước (γ 0,0728 N/m)</option><option value="tt">Thẩm thấu (minh hoạ, γ 0,030)</option></select></label>
     <label>Bán kính ống r: <output data-o="r"></output>
       <input type="range" data-i="r" min="0" max="100" step="1" value="50" /></label>
     <label>Góc tiếp xúc θ: <output data-o="th"></output>
@@ -46,7 +46,7 @@
   </div>
 
   <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: phân tử chất lỏng hút nhau (liên kết) và hút bề mặt rắn (bám dính). Nếu bám dính đủ mạnh, góc tiếp xúc θ nhỏ, chất lỏng thấm ướt và dâng lên trong ống hẹp một độ cao h = 2γ·cosθ / (ρ·g·r); ống càng hẹp càng dâng cao. Khe nứt hở là một ống mao dẫn, nên chất thẩm thấu chui vào. Nếu θ lớn hơn 90°, mức chất lỏng trong ống hạ xuống.</p></noscript>
-  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Thẻ 1: phân tử, tỉ lệ và tốc độ không theo thực tế. Thẻ 2: dùng phương trình Young–Dupré cosθ = W/γ − 1 với W là công bám dính; các giá trị W của bề mặt gợi ý và γ của chất thẩm thấu là giá trị minh hoạ, không phải số đo. Thẻ 3: ống tròn thẳng đứng đủ hẹp (r nhỏ hơn nhiều so với chiều dài mao dẫn, khoảng 2,7 mm với nước), mặt khum là một phần cầu, bỏ qua khối lượng chất lỏng trong mặt khum; chất lỏng minh hoạ có γ, ρ giả định; hình ống không vẽ theo tỉ lệ bán kính, chỉ thang chiều cao được co giãn theo số thật.</p>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Thẻ 1: phân tử, tỉ lệ và tốc độ không theo thực tế. Thẻ 2: dùng phương trình Young–Dupré cosθ = W/γ − 1 với W là công bám dính; các giá trị W của bề mặt gợi ý và γ của chất thẩm thấu là giá trị minh hoạ, không phải số đo. Thẻ 3: ống tròn thẳng đứng đủ hẹp (r nhỏ hơn nhiều so với chiều dài mao dẫn, khoảng 2,7 mm với nước), mặt khum là một phần cầu, bỏ qua khối lượng chất lỏng trong mặt khum; chất lỏng minh hoạ có γ, ρ giả định; hình ống không vẽ theo tỉ lệ bán kính, chỉ thang chiều cao được co giãn theo số thật. Giá trị W của các bề mặt gợi ý chỉ áp dụng cho nước; với chất thẩm thấu, bề mặt dính dầu thực tế vẫn cản thấm (xem mục Khe bị bịt).</p>
 </figure>
 
 <style>
@@ -107,9 +107,9 @@
   function nenRan(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number, mau = '#C9D1DC') {
     ctx.fillStyle = mau; ctx.fillRect(x0, y, x1 - x0, 14); ctx.strokeStyle = phu; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
   }
-  // Mặt khum: mép tại yMep, tâm lệch xuống (cos>0) hoặc lên (cos<0)
+  // Mặt khum: nối vào path đang dựng (đang ở điểm (xl, yMep)); mép tại yMep, tâm lệch xuống (cos>0) hoặc lên (cos<0)
   function khum(ctx: CanvasRenderingContext2D, xl: number, xr: number, yMep: number, sag: number) {
-    ctx.beginPath(); ctx.moveTo(xl, yMep); ctx.quadraticCurveTo((xl + xr) / 2, yMep + 2 * sag, xr, yMep);
+    ctx.quadraticCurveTo((xl + xr) / 2, yMep + 2 * sag, xr, yMep);
   }
   const mocDe = (t: number, a: number, b: number) => a + (b - a) * (1 - Math.exp(-t * 1.6));
 
@@ -176,13 +176,13 @@
         for (const o of ongs) {
           const h = mocDe(w % 6, 0, o.h), yE = yL - h, sag = o.hw * 0.7, yTop = H * 0.17;
           ctx.fillStyle = 'rgba(142,184,232,.55)'; ctx.beginPath(); ctx.moveTo(o.x - o.hw, yL + 6); ctx.lineTo(o.x - o.hw, yE); khum(ctx, o.x - o.hw, o.x + o.hw, yE, sag); ctx.lineTo(o.x + o.hw, yL + 6); ctx.closePath(); ctx.fill();
-          ctx.strokeStyle = xanh; ctx.lineWidth = 2; khum(ctx, o.x - o.hw, o.x + o.hw, yE, sag); ctx.stroke();
+          ctx.strokeStyle = xanh; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(o.x - o.hw, yE); khum(ctx, o.x - o.hw, o.x + o.hw, yE, sag); ctx.stroke();
           ctx.strokeStyle = phu; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(o.x - o.hw, yTop); ctx.lineTo(o.x - o.hw, dayB - 20); ctx.moveTo(o.x + o.hw, yTop); ctx.lineTo(o.x + o.hw, dayB - 20); ctx.stroke();
           if (h > 8) { muiTen(ctx, o.x + o.hw + 12, yL, o.x + o.hw + 12, yE, camDam, 2); chu2(ctx, 'h', o.x + o.hw + 22, (yL + yE) / 2 + 4, 20, camDam, 'left'); }
         }
         if (buoc === 3) chu2(ctx, 'Mặt khum lõm: chất lỏng thấm ướt thành ống', W / 2, 18, m, chu, 'center', 15);
         else { chu2(ctx, 'Ống rộng: dâng thấp', W * 0.4, 18, W * 0.4, chu, 'center', 15); chu2(ctx, 'Ống hẹp: dâng cao', W * 0.8, 18, W * 0.4, chu, 'center', 15); }
-        chu2(ctx, 'Mặt thoáng ngoài', 8, yL - 20, 80, phu, 'left', 14);
+        chu2(ctx, 'Mặt thoáng ngoài', 20, yL + 20, 80, phu, 'left', 14);
       } else {
         const yM = H * 0.3, x0 = 14, x1 = W - 14, y1 = H * 0.92;
         ctx.fillStyle = '#C9D1DC'; ctx.fillRect(x0, yM, x1 - x0, y1 - yM); ctx.strokeStyle = phu; ctx.lineWidth = 1.5; ctx.strokeRect(x0, yM, x1 - x0, y1 - yM);
@@ -236,10 +236,10 @@
       ctx.beginPath(); ctx.moveTo(px, yd); ctx.lineTo(px - rr * 1.8, yd); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(px, yd); ctx.lineTo(px - rr * 1.8 * Math.cos(thr), yd - rr * 1.8 * Math.sin(thr)); ctx.stroke();
       ctx.beginPath(); ctx.arc(px, yd, rr * 0.6, Math.PI, Math.PI + thr, false); ctx.stroke();
-      ctx.fillStyle = camDam; ctx.textAlign = 'left'; ctx.fillText(`θ = ${so(s.th, 0)}°`, Math.min(px + 8, w - 70), yd - 8);
+      const nuaR = thr > Math.PI / 2 ? h / (1 - Math.cos(thr)) : a; // nửa bề rộng lớn nhất của giọt
+      ctx.fillStyle = camDam; ctx.textAlign = 'left'; ctx.fillText(`θ = ${so(s.th, 0)}°`, Math.min(thr > Math.PI / 2 ? w / 2 + nuaR + 10 : px + 8, w - 70), yd - 8);
       chu2(ctx, `cos θ = ${so(s.cc, 2)}`, w / 2, yd + 40, w - 20, chu, 'center');
       chu2(ctx, s.th < 90 ? 'THẤM ƯỚT (θ < 90°)' : s.th > 90 ? 'KHÔNG THẤM ƯỚT (θ > 90°)' : 'RANH GIỚI (θ = 90°)', w / 2, 26, w - 20, s.th < 90 ? xanh : camDam, 'center');
-      void h;
     }
     function moTa() {
       if (iMat.value && +iMat.value !== +iW.value) iW.value = iMat.value;
@@ -282,16 +282,16 @@
       const hw = 11 + 16 * (Math.log10(s.r / 1e-5) / 2), yE = yL - s.h * 1e3 * ppm, sag = hw * 0.7 * s.c, yTop = H * 0.08;
       // chất lỏng trong ống
       ctx.fillStyle = 'rgba(142,184,232,.55)'; ctx.beginPath(); ctx.moveTo(xc - hw, yL + 8); ctx.lineTo(xc - hw, yE); khum(ctx, xc - hw, xc + hw, yE, sag); ctx.lineTo(xc + hw, yL + 8); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = xanh; ctx.lineWidth = 2; khum(ctx, xc - hw, xc + hw, yE, sag); ctx.stroke();
+      ctx.strokeStyle = xanh; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xc - hw, yE); khum(ctx, xc - hw, xc + hw, yE, sag); ctx.stroke();
       ctx.strokeStyle = phu; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(xc - hw, yTop); ctx.lineTo(xc - hw, dayB - 24); ctx.moveTo(xc + hw, yTop); ctx.lineTo(xc + hw, dayB - 24); ctx.stroke();
       // thước thang: 0 và ± maxT
       ctx.fillStyle = phu; ctx.textAlign = 'left';
-      const xt = doc ? W - 74 : W * 0.74, nh = (v: number) => (Math.abs(v) >= 1000 ? so(v / 1000, 0) + ' m' : so(v, 0) + ' mm');
+      const xt = doc ? W - 86 : W * 0.74, nh = (v: number) => (Math.abs(v) >= 1000 ? so(v / 1000, 0) + ' m' : so(v, 0) + ' mm');
       ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xt, yL - maxT * ppm); ctx.lineTo(xt, yL + maxT * ppm); ctx.stroke();
-      [-maxT, 0, maxT].forEach((v) => { const y = yL - v * ppm; ctx.beginPath(); ctx.moveTo(xt - 4, y); ctx.lineTo(xt + 6, y); ctx.stroke(); ctx.fillText((v > 0 ? '+' : v < 0 ? '−' : '') + nh(Math.abs(v)), xt + 9, y + 4); });
+      [-maxT, 0, maxT].forEach((v) => { const y = yL - v * ppm; ctx.beginPath(); ctx.moveTo(xt - 4, y); ctx.lineTo(xt + 6, y); ctx.stroke(); ctx.fillText((v > 0 ? '+' : v < 0 ? '−' : '') + nh(Math.abs(v)), xt + 9, v === 0 ? y - 6 : y + 4); });
       if (Math.abs(s.h) * 1e3 > 0.001) muiTen(ctx, xc + hw + 14, yL, xc + hw + 14, yE, s.h >= 0 ? camDam : '#8A1F1F', 2);
       chu2(ctx, `h = ${s.h >= 0 ? '+' : '−'}${dai(Math.abs(s.h))}`, xc + hw + 20, (yL + yE) / 2 + 4, 90, camDam, 'left');
-      chu2(ctx, 'Mặt thoáng bên ngoài', 12, yL + 22, 84, phu, 'left', 14);
+      chu2(ctx, 'Mặt thoáng bên ngoài', 16, yL + 22, 76, phu, 'left', 14);
       chu2(ctx, `Thang chiều cao co giãn: tối đa ${maxT >= 1000 ? so(maxT / 1000, 0) + ' m' : maxT + ' mm'} mỗi phía`, W / 2, 18, W - 20, phu, 'center', 15);
     }
     function moTa() {

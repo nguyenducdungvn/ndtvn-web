@@ -60,3 +60,19 @@ Kiến thức phổ quát lượt 2 (không cần nguồn riêng): nguyên lý H
 | Olympus UT technotes (PDF, ĐH Helsinki lưu) | https://electronics.physics.helsinki.fi/wp-content/uploads/2019/10/UT-technotes.pdf | 18/12/2026 | Âm | v dọc/ngang/Z (MRayl): nước 1.480/–/1,48; thép 1020 5.890/3.240/45,63; nhôm 6.320/3.130/17,06; acrylic 2.730/1.430/3,22 |
 
 Tính từ số trên (Âm): R nước–thép 87,8 %, Plexiglas–thép 75,4 %, nhôm–thép 20,8 %; góc tới hạn Plexiglas–thép 27,6°/57,4°, nước–thép 14,6°/27,2°. Phổ quát chưa có nguồn riêng: không khí v ≈ 343 m/s, ρ ≈ 1,2 kg/m³; Curie sắt ≈ 770 °C; μ0 ≈ 4π × 10⁻⁷ H/m.
+
+### Lượt 4 (18/12/2026): Nguyên tử, Tia X, Vật liệu, Mao dẫn
+| Nguồn | URL | Ngày xem | Dùng cho | Ghi chú |
+|---|---|---|---|---|
+| NIST Atomic Weights and Isotopic Compositions | https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Fe (đổi ele=Al, Ti, Cr, Co, Ni, Cu, Se, W, Ir, Pb) | 18/12/2026 | Nguyên tử | Thành phần đồng vị tự nhiên; Fe-56 91,754 %, Ir-191 37,3 %, Ir-193 62,7 %, Pb-208 52,4 % |
+| isotopes.gov (DOE) Ir-192 | https://isotopes.gov/sites/default/files/2023-07/Ir-192.pdf | 18/12/2026 | Nguyên tử | T½ 73,829 ngày; thành Pt-192 (nhánh chính) |
+| isotopes.gov Co-60 | https://isotopes.gov/sites/default/files/2019-09/Co-60.pdf | 18/12/2026 | Nguyên tử | T½ 1.925,28 ngày (≈ 5,27 năm); thành Ni-60 |
+| isotopes.gov Se-75 | https://www.isotopes.gov/sites/default/files/2023-07/Se-75.pdf | 18/12/2026 | Nguyên tử | T½ 119,78 ngày; thành As-75 |
+| OSHA – Principal isotopes | https://www.osha.gov/ionizing-radiation/introduction/principal-isotopes | 18/12/2026 | Nguyên tử | Ir-192, Co-60 dùng trong chụp ảnh bức xạ |
+| NRC Glossary – gray | https://www.nrc.gov/education-regulatory-research/glossary/gray-gy | 18/12/2026 | Tia X | 1 Gy = 1 J/kg |
+| NIST X-Ray Transition Energies (SRD 128) | https://nist.gov/pml/x-ray-transition-energies-database | 18/12/2026 | Tia X | Trang mô tả; chưa lấy số vạch K của W nên bài không nêu số (minh hoạ ghi "minh hoạ") |
+| Carnegie Mellon 24-261 materials.pdf | https://www.andrew.cmu.edu/course/24-261/miscel/materials.pdf | 18/12/2026 | Vật liệu | E thép ≈ 200 GPa, nhôm ≈ 70 GPa |
+| NIST – Surface tension of water (Vargaftik 1983) | https://srd.nist.gov/jpcrdreprint/1.555688.pdf | 18/12/2026 | Mao dẫn | γ nước 20 °C = 72,75 mN/m |
+| UT Austin (Fitzpatrick) – Capillary curves | https://farside.ph.utexas.edu/teaching/336L/Fluid/node45.html | 18/12/2026 | Mao dẫn | Jurin h = 2γcosθ/(ρga); θ > 90° mức hạ |
+
+Chưa dùng vì chỉ có nguồn thứ cấp: năng lượng gamma Co-60 1,17/1,33 MeV; vạch K vonfram. Phổ quát: 1 Ci = 3,7 × 10¹⁰ Bq; ngưỡng tạo cặp 1,022 MeV; E_max (keV) = kV; hc ≈ 1,24 keV·nm; BCC/FCC/HCP 2/4/6, phối trí 8/12/12, APF 0,68/0,74/0,74; ρ nước 998 kg/m³.

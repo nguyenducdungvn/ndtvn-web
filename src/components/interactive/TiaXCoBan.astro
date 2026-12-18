@@ -42,7 +42,7 @@
   </div>
 
   <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: trong ống tia X, sợi đốt ở catốt phát electron, điện áp cao gia tốc chúng đến bia vonfram ở anốt; khi bị hãm lại, electron sinh tia X (phổ liên tục cộng vạch đặc trưng) nhưng phần lớn năng lượng thành nhiệt. Điện áp kV quyết định năng lượng tối đa của photon (keV), dòng mA quyết định số photon. Hiện suất liều giảm theo bình phương khoảng cách và giảm một nửa sau mỗi lớp giá trị một nửa của tấm chắn.</p></noscript>
-  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Thẻ 1: kích thước và tốc độ không theo tỉ lệ thật. Thẻ 2: phổ liên tục vẽ theo mô hình Kramers đơn giản (cường độ tỉ lệ với (E_max − E)/E) nhân với một hàm lọc cửa sổ giả định; hai vạch K của vonfram đặt ở khoảng 59 keV và 67 keV với chiều cao định tính, chỉ để minh hoạ; không có hấp thụ trong bia, không có lọc phụ. Trục tung cố định để so sánh các lần kéo. Thẻ 3: hiện suất liều tương đối (%) so với 1 m không che, giả sử nguồn điểm, chùm hẹp, bỏ qua tán xạ; không phải giá trị liều thật.</p>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Thẻ 1: kích thước và tốc độ không theo tỉ lệ thật. Thẻ 2: phổ liên tục vẽ theo mô hình Kramers đơn giản (cường độ tỉ lệ với (E_max − E)/E) nhân với một hàm lọc cửa sổ giả định; hai vạch K của vonfram đặt ở khoảng 59 keV và 67 keV với chiều cao định tính; ngưỡng kích thích lớp K đặt ở khoảng 69,5 keV và vị trí vạch K chỉ để minh hoạ; không có hấp thụ trong bia, không có lọc phụ. Trục tung cố định để so sánh các lần kéo. Thẻ 3: hiện suất liều tương đối (%) so với 1 m không che, giả sử nguồn điểm, chùm hẹp, bỏ qua tán xạ; không phải giá trị liều thật.</p>
 </figure>
 
 <style>
@@ -237,7 +237,7 @@
         const cao = 0.5 * s.ma * Math.pow(s.kv / KEDGE - 1, 1.5) * (ymax / 10) * 0.9;
         ctx.strokeStyle = camDam; ctx.lineWidth = 3;
         VACH.forEach((E, k) => { const c = lienTuc(E, s.kv, s.ma) + cao * (k ? 0.45 : 1); ctx.beginPath(); ctx.moveTo(X(E), Y(lienTuc(E, s.kv, s.ma))); ctx.lineTo(X(E), Y(c)); ctx.stroke(); });
-        ngat(ctx, 'Vạch K của W (minh hoạ)', X(VACH[1]) + 8, y0 + 10, doc ? 90 : 160, camDam, 'left', 14);
+        ngat(ctx, 'Vạch K của W (minh hoạ)', X(VACH[1]) + 16, y0 + 10, doc ? 90 : 160, camDam, 'left', 14);
       }
       muiTen(ctx, X(s.kv), y1 - 24, X(s.kv), y1 - 2, cam, 2);
       ctx.textAlign = s.kv > 230 ? 'right' : 'left'; ctx.fillStyle = camDam; ctx.fillText(`E_max = ${s.kv} keV`, X(s.kv) + (s.kv > 230 ? -6 : 6), y1 - 30);
@@ -248,7 +248,7 @@
       inp('kv').setAttribute('aria-valuetext', `${s.kv} kilôvôn`); inp('ma').setAttribute('aria-valuetext', `${s.ma} mili ampe`);
       let tx = `Với ${s.kv} kV, photon có năng lượng tối đa ${s.kv} keV (electron mang năng lượng ${s.kv} keV khi đến bia). Dòng ${s.ma} mA. `;
       tx += s.kv > KEDGE ? 'Điện áp đủ cao để kích thích lớp K của vonfram, nên xuất hiện thêm các vạch đặc trưng nhô lên trên phổ liên tục. ' : 'Điện áp chưa đủ cao để kích thích lớp K của vonfram, nên chỉ có phổ liên tục (bức xạ hãm). ';
-      if (cuoi === 'kv') tx += s.kv >= 200 ? 'Điện áp cao: phổ kéo dài sang vùng năng lượng cao, chùm tia xuyên sâu hơn và có nhiều photon hơn.' : 'Điện áp thấp: phổ ngắn, chủ yếu là photon năng lượng thấp, dễ bị vật hấp thụ; hợp vật mỏng.';
+      if (cuoi === 'kv') tx += s.kv >= 250 ? 'Điện áp cao: phổ kéo dài sang vùng năng lượng cao, chùm tia xuyên sâu hơn và có nhiều photon hơn.' : s.kv < 100 ? 'Điện áp thấp: phổ ngắn, chủ yếu là photon năng lượng thấp, dễ bị vật hấp thụ; hợp vật mỏng.' : 'Điện áp trung bình: phổ dài hơn mức thấp nhưng ngắn hơn mức cao, chùm tia xuyên sâu hơn khi tăng điện áp.';
       else tx += 'Đổi dòng ống chỉ nhân số photon, nên đồ thị cao lên hay thấp xuống mà hình dạng và E_max giữ nguyên.';
       mt.textContent = tx; ve();
     }
@@ -265,18 +265,18 @@
     const pc = (v: number) => (v >= 10 ? so(v, 0) : v >= 1 ? so(v, 1) : v >= 0.1 ? so(v, 2) : so(v, 3)) + ' %';
     function ve() {
       const { ctx, W, H, doc } = khung(cv), s = tinh();
-      const x0 = 56, x1 = W - 16, y0 = 24, y1 = H - 46, LMIN = -3, LMAX = 2;
+      const x0 = 56, x1 = W - 16, y0 = 40, y1 = H - 46, LMIN = -3, LMAX = 2;
       const X = (d: number) => x0 + ((x1 - x0) * (d - 1)) / 19, Y = (v: number) => y1 - ((y1 - y0) * (Math.log10(Math.max(v, 1e-3)) - LMIN)) / (LMAX - LMIN);
       ctx.strokeStyle = luoi; ctx.lineWidth = 1; ctx.fillStyle = phu; ctx.textAlign = 'right';
       for (let k = LMIN; k <= LMAX; k++) { const y = Y(Math.pow(10, k)); ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); ctx.fillText(`${so(Math.pow(10, k), k < 0 ? -k : 0)} %`.replace(/,0+ /, ' '), x0 - 5, y + 4); }
       ctx.textAlign = 'center'; for (const d of [1, 5, 10, 15, 20]) { ctx.beginPath(); ctx.moveTo(X(d), y0); ctx.lineTo(X(d), y1); ctx.stroke(); ctx.fillText(String(d), X(d), y1 + 16); }
       chuGiua(ctx, 'Khoảng cách d tới nguồn (m)', (x0 + x1) / 2, y1 + 34, chu);
-      ctx.textAlign = 'left'; ctx.fillStyle = chu; ctx.fillText('Hiện suất liều tương đối (thang logarit)', 8, y0 - 8);
+      ctx.textAlign = 'left'; ctx.fillStyle = chu; ctx.fillText('Hiện suất liều tương đối (thang logarit)', 8, y0 - 22);
       const duong = (f: (d: number) => number, mau: string, day: number, net: boolean) => { ctx.strokeStyle = mau; ctx.lineWidth = day; ctx.setLineDash(net ? [6, 4] : []); ctx.beginPath(); for (let k = 0; k <= 100; k++) { const d = 1 + (19 * k) / 100; k ? ctx.lineTo(X(d), Y(f(d))) : ctx.moveTo(X(d), Y(f(d))); } ctx.stroke(); ctx.setLineDash([]); };
       duong((d) => 100 / (d * d), '#8794A8', 2, s.n > 0); if (s.n > 0) duong((d) => (100 / (d * d)) * Math.pow(0.5, s.n), xanh, 2.5, false);
       ctx.fillStyle = cam; ctx.beginPath(); ctx.arc(X(s.d), Y(s.ch), 6, 0, TAU); ctx.fill();
       ctx.textAlign = 'right'; ctx.fillStyle = camDam; ctx.fillText(`${pc(s.ch)} tại ${so(s.d, s.d % 1 ? 1 : 0)} m`, x1 - 4, y0 + 14);
-      ngat(ctx, s.n > 0 ? 'Xám nét đứt: không che; xanh: có tấm chắn' : 'Đường xám: không che', x1 - 4, y0 + 30, x1 - x0 - 20, phu, 'right', 14);
+      ngat(ctx, s.n > 0 ? 'Xám nét đứt: không che; xanh: có tấm chắn' : 'Đường xám: không che', x1 - 4, y0 + 30, (x1 - x0) * 0.55, phu, 'right', 14);
     }
     function moTa() {
       const s = tinh();
