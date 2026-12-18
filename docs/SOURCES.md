@@ -76,3 +76,5 @@ Tính từ số trên (Âm): R nước–thép 87,8 %, Plexiglas–thép 75,4 %,
 | UT Austin (Fitzpatrick) – Capillary curves | https://farside.ph.utexas.edu/teaching/336L/Fluid/node45.html | 18/12/2026 | Mao dẫn | Jurin h = 2γcosθ/(ρga); θ > 90° mức hạ |
 
 Chưa dùng vì chỉ có nguồn thứ cấp: năng lượng gamma Co-60 1,17/1,33 MeV; vạch K vonfram. Phổ quát: 1 Ci = 3,7 × 10¹⁰ Bq; ngưỡng tạo cặp 1,022 MeV; E_max (keV) = kV; hc ≈ 1,24 keV·nm; BCC/FCC/HCP 2/4/6, phối trí 8/12/12, APF 0,68/0,74/0,74; ρ nước 998 kg/m³.
+
+Lượt 5 (18/12/2026): N = D²/(4λ), áp suất trên trục p/p₀ = 2|sin(π/λ(√(z²+a²)−z))| và δ = 1/√(πfμσ) là công thức phổ quát (đã có ở nguồn UT/ET lượt trước). Hệ số độ loe K = 0,51 chưa đối chiếu nguồn sơ cấp nên ghi là hệ số minh hoạ. Độ dẫn điện đồng–niken 5 MS/m, titan 1,8 MS/m, góc pha tấm đỡ/cặn trong OngBobbin, độ dài suy giảm AC/DC trong BotTu đều là giá trị minh hoạ, cần kiểm chứng nếu dùng làm số liệu.

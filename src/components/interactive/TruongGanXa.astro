@@ -217,7 +217,7 @@
       ctx.strokeStyle = xanh; ctx.lineWidth = 1.8; ctx.beginPath();
       for (let y = 0; y <= Hp; y += 1) { const X = gx0 + (pz(p, Math.max(1e-3, y / s)) / 2) * (gx1 - gx0); y ? ctx.lineTo(X, y0 + y) : ctx.moveTo(X, y0 + y); } ctx.stroke();
       const yN = y0 + p.N * s;
-      if (yN < y0 + Hp) { dashV(ctx, xb, yN, gx1, yN, chu); ctx.fillStyle = chu; ctx.textAlign = 'right'; ctx.fillText(`N = ${mm(p.N)} mm`, gx1 - 2, yN - 4); }
+      if (yN < y0 + Hp) { dashV(ctx, xb, yN, gx1, yN, chu); ctx.fillStyle = chu; ctx.textAlign = 'right'; ctx.fillText(`N = ${mm(p.N)} mm`, gx1 - 6, yN - 4); }
       else { ctx.fillStyle = chu; ctx.textAlign = 'right'; ctx.fillText(`N = ${mm(p.N)} mm (dưới khung)`, gx1 - 2, y0 + Hp - 6); }
     }
     function moTa2(loai: string) {
@@ -252,7 +252,7 @@
       ctx.strokeStyle = phu; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(g.px0, yb); ctx.lineTo(g.px1, yb); ctx.stroke();
       const xung = (x0: number, cao: number, mau: string) => { ctx.strokeStyle = mau; ctx.lineWidth = 1.6; ctx.beginPath(); for (let k = 0; k <= 36; k++) { const u = (k - 12) / 6, x = x0 + k - 12, y = yb - cao * Math.exp(-u * u / 2) * Math.abs(Math.cos(u * 2.4)); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); };
       xung(g.px0 + 12, hh * 0.95, phu); xung(X(z), hh * 0.95 * A(z), cam);
-      ctx.fillStyle = phu; ctx.textAlign = 'left'; ctx.fillText('xung phát', g.px0 + 34, g.a0 + 18);
+      ctx.fillStyle = phu; ctx.textAlign = 'left'; ctx.fillText('xung phát', g.px0 + 34, g.a0 + 36);
       const xe = Math.min(g.px1 - 112, Math.max(g.px0 + 90, X(z) + 6)); ctx.fillStyle = camDam; ctx.fillText(`khuyết tật ${so(A(z) * 100, 0)}%`, xe, g.a0 + 18);
       ctx.fillStyle = phu; ctx.textAlign = 'center';
       [0, 1, 2, 3].forEach((k) => ctx.fillText(k === 0 ? '0' : k === 1 ? 'N' : `${k}N`, X((k * zm) / 3), g.a1 + 14));

@@ -167,7 +167,8 @@
       const t = o.nhan && o.th !== null ? o.nhan(c, phi) : c.n;
       ctx.fillStyle = mau;
       const ls = t.split('\n'), top = Math.min(s.y1, s.y2), x = (s.x1 + s.x2) / 2;
-      ls.forEach((l, i) => ctx.fillText(l, Math.max(pX + 30, Math.min(pX + pW - 30, px(x))), py(top) - 8 - (ls.length - 1 - i) * 14));
+      ls.forEach((l, i) => { const lx = Math.max(pX + 30, Math.min(pX + pW - 30, px(x))), ly = py(top) - 8 - (ls.length - 1 - i) * 14, w = ctx.measureText(l).width + 6;
+        ctx.fillStyle = uv ? 'rgba(20,20,40,0.75)' : 'rgba(255,255,255,0.8)'; ctx.fillRect(lx - w / 2, ly - 11, w, 14); ctx.fillStyle = mau; ctx.fillText(l, lx, ly); });
     }
     ctx.fillStyle = mp; ctx.textAlign = 'left';
     return g;
@@ -246,7 +247,7 @@
     }
     const batDau = () => { if (!idRaf && sim.hoatDong()) { tCu = performance.now(); idRaf = requestAnimationFrame(lap); } };
     function phun() {
-      sim.xoa(); daPhun = true;
+      sim.xoa(); daPhun = true; moTa();
       if (giam) { sim.nhanh(geo(), CS2, th(), m(), true, 5); ve(); } else { sim.batPhun(5); batDau(); }
     }
     function moTa() {

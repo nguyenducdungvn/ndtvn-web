@@ -42,3 +42,4 @@
 | Lượt 4 – Vật liệu + VatLieu | 1 | KHÔNG ĐẠT | 1/1/6 | Câu RT vết nứt sai chiều; chữ canvas bước 2 bị cắt ở 380 px. Phát hiện kèm: bài RT và DR/CR đã đăng có cùng lỗi sai chiều, Agent chủ đã sửa |
 | Lượt 4 – Mao dẫn + MaoDan | 1 | ĐẠT | 0/1/4 | Cột chất lỏng vẽ thành hình nêm (beginPath trong khum()) |
 | Lượt 4 – cả 4 gói + RT, DR/CR | 2 | ĐẠT | 0/1/3 | Đoạn Dân dã RT 6 câu (Agent chủ tách); còn nhẹ: nhãn h ở thẻ 3 Mao dẫn sát ống |
+| Lượt 5 – gói A (7 bài cũ) + B1 TruongGanXa + B2 BotTu + B3 OngBobbin | 1 | ĐẠT | 0/0/8 | Agent chủ sửa: 3 mô tả ngoặc cho khớp bài nền; nhãn chồng/cắt ở 380 px (UT, MT); "Phun bột" cập nhật aria-live. Còn nhẹ, để sau: chữ "minh hoạ" trên hình thẻ 2 OngBobbin, mô tả kiểu cuộn dây khi ở đoạn ống lành |
