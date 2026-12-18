@@ -15,6 +15,35 @@ faq:
     a: Ở cấu hình phát–thu một hướng, dòng xoáy chạy chủ yếu theo một hướng. Vết nứt vuông góc với dòng cắt nhiều dòng nhất nên tín hiệu mạnh; vết nứt song song với dòng gần như không cắt dòng nên tín hiệu yếu. Vì vậy người ta dùng cuộn tuyệt đối hoặc phối hợp nhiều hướng, nhiều cấu hình.
   - q: Dòng xoáy mảng có kiểm tra được vật liệu không dẫn điện không?
     a: Không. Như kiểm tra dòng xoáy thường, phương pháp chỉ áp dụng cho vật liệu dẫn điện. Độ sâu kiểm tra vẫn bị giới hạn bởi độ sâu thấm của dòng xoáy nên khuyết tật nằm sâu không phát hiện được.
+on_tap:
+  - q: "Vì sao máy ECA đọc lần lượt từng cuộn hoặc từng nhóm cuộn?"
+    chon: ["Để tiết kiệm pin cho máy", "Để các cuộn sát nhau không nhiễu từ trường của nhau", "Để tăng độ sâu thấm", "Để tạo ra bức xạ"]
+    dung: 1
+    giai: "Mục Nguyên lý: các cuộn sát nhau cảm ứng tương hỗ nên máy ghép kênh (multiplexing)."
+  - q: "Ở chế độ tuyệt đối (absolute), cuộn dây hoạt động thế nào?"
+    chon: ["Một cuộn phát, cuộn khác thu", "Chỉ thu, không phát", "Một cuộn vừa phát vừa thu", "Phát bằng sóng siêu âm"]
+    dung: 2
+    giai: "Mục Nguyên lý: chế độ tuyệt đối dùng một cuộn vừa phát vừa thu."
+  - q: "Ở cấu hình phát–thu, vết nứt nào cho tín hiệu mạnh?"
+    chon: ["Vuông góc với hướng dòng xoáy", "Song song với dòng xoáy", "Chỉ nứt nằm sâu trong thân", "Mọi hướng như nhau"]
+    dung: 0
+    giai: "Mục Nguyên lý: vết nứt vuông góc dòng cho tín hiệu mạnh, vết nứt song song cho tín hiệu yếu."
+  - q: "Ảnh C-scan của ECA được dựng nhờ gì?"
+    chon: ["Chất hiện dạng bột", "Tia X xuyên qua chi tiết", "Mẫu chuẩn có lỗ nhân tạo", "Bộ mã hoá vị trí gắn mỗi số đo với toạ độ"]
+    dung: 3
+    giai: "Mục Nguyên lý: encoder ghi toạ độ, mỗi số đo được gắn với một điểm trên chi tiết để dựng C-scan."
+  - q: "So với ET dùng một cuộn dây, ưu điểm của ECA là gì?"
+    chon: ["Dùng được cho nhựa", "Một lượt quét phủ cả dải rộng", "Không cần mẫu chuẩn", "Thấy khuyết tật nằm sâu bên trong"]
+    dung: 1
+    giai: "Mục Ưu điểm và nhược điểm: một lượt quét phủ cả dải rộng và cho ảnh gắn với vị trí."
+  - q: "Bạn cần quét nhanh nứt ở mối hàn thép carbon trên vùng rộng và cần ảnh vị trí, chiều dài. Nên dùng gì?"
+    chon: ["Mảng dòng xoáy (ECA)", "Thử bọt khí", "Nhiệt hồng ngoại thụ động", "Thử rò bằng giảm áp"]
+    dung: 0
+    giai: "Mục Ứng dụng và Tiêu chuẩn: ECA dùng tìm nứt mối hàn thép carbon, chỉ thị định vị trên ảnh C-scan."
+  - q: "Hạn chế nào sau đây đúng với ECA?"
+    chon: ["Chỉ dùng cho vật liệu không dẫn điện", "Cần bức xạ ion hoá", "Chỉ dùng cho vật liệu dẫn điện", "Không lưu được dữ liệu quét"]
+    dung: 2
+    giai: "Mục Hạn chế: ECA chỉ dùng cho vật liệu dẫn điện, độ sâu bị giới hạn bởi độ sâu thấm."
 lien_quan:
   - ten: Dòng xoáy (ET)
     href: /phuong-phap/dong-xoay-et/

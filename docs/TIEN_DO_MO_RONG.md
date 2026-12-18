@@ -15,6 +15,7 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 | 7 | Công cụ "Chọn phương pháp NDT" `/chon-phuong-phap/` (`src/data/chon-phuong-phap.ts` bảng luật 15 PP, hai giọng), link ở trang chủ, /phuong-phap/, chân trang | Xong 18/12, QA vòng 1–2 KHÔNG ĐẠT (luật vượt nội dung bài), đã sửa; Agent chủ sửa 3 lỗi cuối và kiểm lại |
 | 8 | NDT và y tế (phần 1): trang mục /y-te/ + menu, 3 bài: siêu âm y tế (`SieuAmYTe`), X-quang và CT y tế (`XQuangYTe`), MRI (`CongHuongTu`) | Xong 18/12, QA vòng 1 ĐẠT (1 lỗi TB lời giải thích MRI, đã sửa). Phần 2 sắp có: nội soi, ảnh nhiệt y tế, y học hạt nhân |
 | 9 | NDT và y tế (phần 2): nội soi (`NoiSoiYTe`), ảnh nhiệt y tế (`AnhNhietYTe`), y học hạt nhân SPECT/PET (`YHocHatNhan`); trang /y-te/ đủ 7 bài | Xong 18/12, QA vòng 1 ĐẠT (2 lỗi TB ảnh nhiệt: khoảng λmax, lời giải thích thẻ 2 – đã sửa) |
+| 10 | Nút lên đầu trang luôn hiện; khối "Ôn tập nhanh" (OnTap, 7–8 câu) cho 35 bài; mục /ung-dung/ với 3 bài: cốt thép trong bê tông (`CotThepBeTong`), hố rỗng trong đất (`HoRongTrongDat`), pig đường ống (`PigDuongOng`); ảnh bìa trang chủ (trên bờ, ngoài khơi, 13 điểm) và ảnh bìa y tế; menu đánh dấu mục đang chọn | Xong 18/12, QA vòng 1: bài ĐẠT; chung KHÔNG ĐẠT 2 TB (trợ năng ảnh bìa, menu) – Agent chủ đã sửa |
 
 ## Cách làm một lượt (đã chạy được)
 1. Đọc file này, STYLE_GUIDE (mục 4 cho bài PP, 4b cho bài nền), CHUAN_MINH_HOA.
@@ -56,3 +57,4 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 - Lượt 8: thêm tiếng Anh trong ngoặc thường làm câu Dân dã vượt 20 chữ; tách câu ngay khi thêm. Bài y tế: khối Lưu ý đầu/cuối, FAQ cuối "tự chẩn đoán", không liều, không chỉ định.
 - 18/12 anh Dũng bảo bỏ qua phần chi phí: không báo chi phí trong tin nhắn nữa.
 - Lượt 9: build song song có thể lỗi "Cannot find module .astro/.prerender" do chung thư mục .astro; chờ ~60 giây build lại. Playwright đôi khi cần NODE_PATH=$(npm root -g).
+- Lượt 10: câu hỏi trắc nghiệm do agent viết hay để đáp án đúng dài nhất → brief ôn tập sau nên yêu cầu các lựa chọn dài tương đương và nhiễu hợp lý. SVG có link bên trong không được dùng role="img" (dùng role="group"). Viết câu năng lực công nghệ ("phát hiện tốt") phải cùng mức với phần Nguyên lý ("thường").

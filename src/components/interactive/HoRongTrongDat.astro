@@ -1,0 +1,371 @@
+---
+// Minh hoạ ứng dụng: tìm hốc rỗng trong đất, 3 thẻ (tiền tố CSS "hr")
+// 1. Câu chuyện: GPR trên mặt đường, đất đồng nhất → hốc khí → hệ số phản xạ → hyperbol → đọc độ sâu → đất sét ẩm.
+// 2. GPR: loại đất, độ ẩm, tần số ăng-ten → suy giảm, độ sâu khảo sát, bước sóng, vùng mù gần mặt (mô hình minh hoạ).
+// 3. ERT giản lược: dàn 24 điện cực, hốc khí/nước, kích thước, độ sâu, khoảng cách điện cực (mô hình minh hoạ).
+---
+<figure class="minh-hoa hr" data-hr data-pagefind-ignore>
+  <h3>Thử nghiệm: tìm hốc rỗng dưới mặt đất</h3>
+  <p>Ba thẻ: xem radar xuyên đất (GPR) “nhìn” hốc rỗng dưới mặt đường thế nào, tự đổi đất và tần số ăng-ten để thấy độ sâu khảo sát thay đổi, rồi xem dàn điện cực của phép chụp ảnh điện (ERT) lộ ra hốc khí hay hốc nước.</p>
+  <div class="the-hr" role="tablist" aria-label="Chọn phần minh hoạ">
+    <button role="tab" aria-selected="true" data-tab="0">1. Câu chuyện GPR</button>
+    <button role="tab" aria-selected="false" data-tab="1">2. Đất và tần số</button>
+    <button role="tab" aria-selected="false" data-tab="2">3. Chụp ảnh điện ERT</button>
+  </div>
+
+  <div class="pn" data-pn="0">
+    <canvas class="cv-hr" data-cv="0" role="img" aria-label="Mặt cắt mặt đường có hốc rỗng và radargram với đường hyperbol"></canvas>
+    <p class="buoc-hr" aria-live="polite"></p>
+    <div class="nut-hr">
+      <button data-b="truoc">◀ Bước trước</button>
+      <button data-b="chay" aria-pressed="true">⏸ Dừng</button>
+      <button data-b="sau">Bước sau ▶</button>
+    </div>
+  </div>
+
+  <div class="pn" data-pn="1" hidden>
+    <canvas class="cv-hr" data-cv="1" role="img" aria-label="Độ sâu khảo sát GPR theo loại đất, độ ẩm và tần số"></canvas>
+    <p class="mt-hr" data-mt="1" aria-live="polite"></p>
+    <label>Loại đất: <output data-o="s"></output>
+      <input type="range" data-i="s" min="0" max="100" step="1" value="0" aria-valuetext="cát" /></label>
+    <label>Độ ẩm: <output data-o="w"></output>
+      <input type="range" data-i="w" min="0" max="100" step="1" value="20" aria-valuetext="khô" /></label>
+    <label>Tần số ăng-ten: <output data-o="f"></output> MHz
+      <input type="range" data-i="f" min="0" max="4" step="1" value="2" aria-valuetext="500 MHz" /></label>
+    <label>Độ sâu hốc cần tìm: <output data-o="h"></output> m
+      <input type="range" data-i="h" min="0.5" max="10" step="0.5" value="2" /></label>
+  </div>
+
+  <div class="pn" data-pn="2" hidden>
+    <canvas class="cv-hr" data-cv="2" role="img" aria-label="Mặt cắt điện trở suất ERT với dàn 24 điện cực"></canvas>
+    <p class="mt-hr" data-mt="2" aria-live="polite"></p>
+    <label>Chứa gì trong hốc: <select data-i="kieu"><option value="khi">Khí (điện trở cao)</option><option value="nuoc">Nước (điện trở thấp)</option></select></label>
+    <label>Vị trí ngang của hốc: <output data-o="x"></output> m (cũng kéo được trên hình)
+      <input type="range" data-i="x" min="0" max="100" step="1" value="50" /></label>
+    <label>Độ sâu hốc: <output data-o="z"></output> m
+      <input type="range" data-i="z" min="0.5" max="6" step="0.5" value="2" /></label>
+    <label>Đường kính hốc: <output data-o="r"></output> m
+      <input type="range" data-i="r" min="0.5" max="4" step="0.5" value="2" /></label>
+    <label>Khoảng cách giữa hai điện cực: <output data-o="a"></output> m
+      <input type="range" data-i="a" min="1" max="3" step="0.5" value="1" /></label>
+  </div>
+
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: hốc chứa khí có hằng số điện môi tương đối khác xa đất nên radar xuyên đất thu phản xạ mạnh, vẽ thành đường hyperbol trên radargram. Đất sét ẩm dẫn điện làm sóng radar tắt nhanh nên độ sâu khảo sát chỉ từ vài centimet đến vài decimét; tần số cao cho chi tiết mịn hơn nhưng nông hơn. Với chụp ảnh điện, hốc khí hiện thành vùng điện trở cao, hốc nước thành vùng điện trở thấp; dàn điện cực thưa thì đi sâu hơn nhưng nhìn thô hơn.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Mọi giá trị số là giá trị minh hoạ: thẻ 1 lấy hằng số điện môi tương đối của đất bằng 6 và của hốc khí bằng 1; thẻ 2 dùng công thức suy hao gần đúng của môi trường ít tổn hao cộng một số hạng phụ thuộc tần số, độ dẫn điện và hằng số điện môi của đất tự đặt, ngưỡng thu 80 dB; thẻ 3 dùng vùng ảnh hưởng dạng Gauss, không giải bài toán nghịch. Độ sâu khảo sát ERT lấy khoảng 20 % chiều dài dàn, độ phân giải khoảng nửa khoảng cách điện cực. Vùng mù gần mặt GPR lấy 1,5 bước sóng. Bỏ qua nhiễu, địa hình và nhiều hốc cùng lúc. Các độ sâu khảo sát ở thẻ 2 chỉ để so xu hướng giữa các loại đất và tần số, không dùng làm số liệu thực tế.</p>
+</figure>
+
+<style>
+  .hr [hidden] { display: none !important; }
+  .hr .the-hr { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .hr button { font: inherit; font-size: .9rem; min-height: 44px; min-width: 44px; padding: .4rem .8rem; border: 1px solid var(--xanh); background: #fff; color: var(--xanh); border-radius: 8px; cursor: pointer; }
+  .hr [role=tab][aria-selected=true] { background: var(--xanh); color: #fff; }
+  .hr .nut-hr { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+  .hr select { font: inherit; min-height: 44px; min-width: 44px; margin-left: .3rem; max-width: 100%; }
+  .hr input[type=range] { min-height: 44px; }
+  .hr .cv-hr { width: 100%; aspect-ratio: 1 / 1.3; background: #F5F7FA; border-radius: 6px; touch-action: pan-y; }
+  .hr [data-cv="1"] { aspect-ratio: 1 / 1.25; }
+  .hr [data-cv="2"] { aspect-ratio: 1 / .78; }
+  .hr .buoc-hr { min-height: 10em; margin: .5rem 0 0; }
+  .hr .mt-hr { min-height: 6em; margin: .5rem 0 0; }
+  @media (min-width: 560px) {
+    .hr .buoc-hr { min-height: 5.5em; } .hr .mt-hr { min-height: 4em; }
+    .hr .cv-hr { aspect-ratio: 1 / .6; } .hr [data-cv="1"] { aspect-ratio: 1 / .55; } .hr [data-cv="2"] { aspect-ratio: 1 / .42; }
+  }
+</style>
+
+<script>
+  const xanh = '#1E4E8C', cam = '#E8772E', camDam = '#B5531A', chu = '#1A1F2B', phu = '#4A5468';
+  const so = (x: number, n = 1) => x.toFixed(n).replace('.', ',');
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  type Ctx = CanvasRenderingContext2D;
+
+  function khung(cv: HTMLCanvasElement) {
+    const ctx = cv.getContext('2d')!, dpr = window.devicePixelRatio || 1;
+    const W = cv.clientWidth || 680, H = cv.clientHeight || Math.round(W * 0.6);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    return { ctx, W, H, doc: W < 560 };
+  }
+  // Nhãn có nền trắng mờ, tự ngắt dòng theo maxW
+  function nhan(ctx: Ctx, s: string, x: number, y: number, maxW = 0, mau = chu, al: CanvasTextAlign = 'left') {
+    const dong: string[] = []; let cur = '';
+    for (const t of s.split(' ')) {
+      const th = cur ? cur + ' ' + t : t;
+      if (maxW && ctx.measureText(th).width > maxW && cur) { dong.push(cur); cur = t; } else cur = th;
+    }
+    dong.push(cur);
+    ctx.textAlign = al;
+    dong.forEach((d, i) => {
+      const w = ctx.measureText(d).width, bx = al === 'left' ? x : al === 'center' ? x - w / 2 : x - w;
+      ctx.fillStyle = 'rgba(255,255,255,.82)'; ctx.fillRect(bx - 2, y + i * 15 - 11, w + 4, 15);
+      ctx.fillStyle = mau; ctx.fillText(d, x, y + i * 15);
+    });
+    return dong.length;
+  }
+
+  // ================= THẺ 1: CÂU CHUYỆN GPR =================
+  const L1 = 4, XV = 2.0, DV = 0.9, EPS = 6, V = 0.3 / Math.sqrt(EPS), TMAX = (2 * 1.6) / V; // m, m, m, -, m/ns, ns
+  const RF = (Math.sqrt(EPS) - 1) / (Math.sqrt(EPS) + 1);
+  const T0 = (2 * DV) / V;
+  const BUOC = [
+    'Bước 1. Ăng-ten radar xuyên đất (GPR) lăn trên mặt đường, phát xung sóng điện từ xuống đất và thu lại. Đất đồng nhất thì gần như không có mặt phản xạ nào bên dưới, nên radargram (hình ghép các lần đo) chỉ có sóng trực tiếp ở sát mặt.',
+    'Bước 2. Dưới đường có một hốc rỗng chứa khí. Ăng-ten lăn qua, mỗi vị trí đo một lần. Sóng chạm mặt hốc thì một phần phản xạ về, dựng dần một vệt cong trên radargram.',
+    `Bước 3. Vì sao hốc phát tín hiệu mạnh: phản xạ lớn khi hằng số điện môi tương đối (εr) đổi nhiều. Giá trị minh hoạ: đất εr = 6, khí εr = 1, hệ số phản xạ biên độ R = (√6 − 1) / (√6 + 1) ≈ ${so(RF, 2)}. Đất đồng nhất không có biên như vậy.`,
+    'Bước 4. Chùm sóng của ăng-ten khá rộng, nên ăng-ten còn cách hốc một đoạn vẫn thu được phản xạ, và đường truyền dài hơn nên tín hiệu về muộn hơn. Ghép các vị trí lại thành đường hyperbol; đỉnh hyperbol nằm ngay trên hốc.',
+    `Bước 5. Đọc độ sâu từ đỉnh: vận tốc v = c / √εr ≈ ${so(V * 1000, 0)} mm/ns (minh hoạ), thời gian khứ hồi ở đỉnh t₀ ≈ ${so(T0)} ns, nên d = v·t₀ / 2 ≈ ${so(DV, 2)} m. Muốn đúng phải biết vận tốc thật của đất.`,
+    'Bước 6. Giới hạn: khi đất là sét ẩm, đất dẫn điện và hút năng lượng sóng. Tín hiệu từ sâu tắt dần (vùng mờ), hyperbol yếu đi hoặc biến mất. Thẻ 2 cho bạn tự thử đất, độ ẩm và tần số.',
+  ];
+  function the1(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="0"]')!, chu1 = goc.querySelector('.buoc-hr')!;
+    const bChay = goc.querySelector<HTMLButtonElement>('[data-b="chay"]')!;
+    let buoc = 0, chay = !giam, t = 0, tCu = performance.now(), idRaf = 0, nhin = false;
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv);
+      const tinh = buoc === 2 || buoc === 4; // ăng-ten đứng trên hốc, radargram đầy đủ
+      const co = buoc >= 1;
+      const quet = chay && !giam && !tinh;
+      const aAnt = quet ? L1 * Math.min(1, (t % 7.5) / 6.2) : XV;
+      const aRg = quet ? aAnt : L1;
+      const sec = doc ? { x: 10, y: 34, w: W - 20, h: H * 0.4 } : { x: 10, y: 34, w: W * 0.47, h: H - 82 };
+      const rg = doc ? { x: 36, y: sec.y + sec.h + 40, w: W - 46, h: H - (sec.y + sec.h + 40) - 34 } : { x: W * 0.47 + 56, y: 34, w: W - W * 0.47 - 66, h: H - 82 };
+      const antH = 24, topSoil = sec.y + antH + 6, sH = sec.h - antH - 6, sy = sH / 1.6; // px mỗi m độ sâu
+      const px = (xm: number) => sec.x + (xm / L1) * sec.w;
+      // --- mặt cắt ---
+      ctx.fillStyle = buoc === 5 ? '#9C8A6B' : '#D8C9A8'; ctx.fillRect(sec.x, topSoil, sec.w, sH);
+      ctx.fillStyle = '#4A5468'; ctx.fillRect(sec.x, topSoil, sec.w, 6);
+      ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(sec.x, topSoil, sec.w, sH);
+      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('Mặt cắt dưới mặt đường', sec.x, sec.y - 12);
+      // chùm sóng
+      const ax = px(aAnt);
+      ctx.save(); ctx.beginPath(); ctx.rect(sec.x, topSoil, sec.w, sH); ctx.clip();
+      ctx.fillStyle = buoc === 5 ? 'rgba(30,78,140,.08)' : 'rgba(30,78,140,.16)';
+      ctx.beginPath(); ctx.moveTo(ax - 8, topSoil); ctx.lineTo(ax + 8, topSoil); ctx.lineTo(ax + sec.w * 0.2, topSoil + sH); ctx.lineTo(ax - sec.w * 0.2, topSoil + sH); ctx.closePath(); ctx.fill(); ctx.restore();
+      // hốc
+      const vx = px(XV), vy = topSoil + DV * sy, rx = (0.35 / L1) * sec.w, ry = 0.15 * sy;
+      if (co) {
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = camDam; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(vx, vy + ry, rx, ry, 0, 0, 6.283); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = chu; ctx.textAlign = 'center'; ctx.fillText('Hốc khí', vx, vy + ry + 4);
+        // tia tới mặt hốc khi ăng-ten gần
+        if (Math.abs(aAnt - XV) < 1.1) {
+          ctx.strokeStyle = cam; ctx.lineWidth = tinh ? 3 : 2; ctx.setLineDash([5, 4]);
+          ctx.beginPath(); ctx.moveTo(ax, topSoil); ctx.lineTo(vx, vy); ctx.stroke(); ctx.setLineDash([]);
+        }
+      }
+      // ăng-ten
+      ctx.fillStyle = '#2B3445'; ctx.fillRect(ax - 16, sec.y + 4, 32, antH - 4);
+      ctx.fillStyle = '#B8BEC7'; ctx.fillRect(ax - 20, sec.y + antH - 2, 40, 4);
+      ctx.fillStyle = chu; ctx.textAlign = 'left';
+      if (buoc === 0) nhan(ctx, 'Đất đồng nhất: không có biên phản xạ', sec.x + 6, topSoil + 28, sec.w - 12);
+      if (buoc === 2) nhan(ctx, `Đất εr = 6 → khí εr = 1: R ≈ ${so(RF, 2)} (minh hoạ)`, sec.x + 6, topSoil + sH - 8 - (doc ? 15 : 0), sec.w - 12, camDam);
+      if (buoc === 5) nhan(ctx, 'Sét ẩm: sóng tắt dần', sec.x + 6, topSoil + sH - 8, sec.w - 12, '#5A2A0A');
+      ctx.fillStyle = phu; ctx.textAlign = 'left'; ctx.fillText('0', sec.x + 2, topSoil + sH + 14);
+      ctx.textAlign = 'right'; ctx.fillText(`${L1} m`, sec.x + sec.w - 2, topSoil + sH + 14);
+      // --- radargram ---
+      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('Radargram: thời gian khứ hồi (ns)', doc ? 10 : rg.x - 46, rg.y - 14);
+      ctx.fillStyle = '#8A93A3'; ctx.fillRect(rg.x, rg.y, rg.w, rg.h);
+      const np = rg.h / TMAX, band = (tt: number, cx: number, mau: string, al: number, d = 0.9) => { ctx.fillStyle = mau.replace('A', String(al)); ctx.fillRect(cx, rg.y + (tt - d / 2) * np, 2.2, d * np + 0.6); };
+      for (let cx = 0; cx < rg.w; cx += 2) {
+        const xm = (cx / rg.w) * L1; if (xm > aRg) break;
+        band(0.5, rg.x + cx, 'rgba(255,255,255,A)', 0.9); band(1.4, rg.x + cx, 'rgba(0,0,0,A)', 0.85); band(2.3, rg.x + cx, 'rgba(255,255,255,A)', 0.9);
+        if (co) {
+          const dist = Math.hypot(xm - XV, DV), tt = (2 * dist) / V; let A = Math.min(1, 0.95 * DV / dist);
+          if (buoc === 5) A *= Math.exp(-tt / 6);
+          if (tt < TMAX - 1) { band(tt - 0.9, rg.x + cx, 'rgba(255,255,255,A)', A); band(tt, rg.x + cx, 'rgba(0,0,0,A)', A); band(tt + 0.9, rg.x + cx, 'rgba(255,255,255,A)', A); }
+        }
+      }
+      if (buoc === 5) { const g = ctx.createLinearGradient(0, rg.y, 0, rg.y + rg.h); g.addColorStop(0, 'rgba(138,147,163,0)'); g.addColorStop(0.55, 'rgba(138,147,163,.85)'); g.addColorStop(1, 'rgba(138,147,163,1)'); ctx.fillStyle = g; ctx.fillRect(rg.x, rg.y, rg.w, rg.h); }
+      ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(rg.x, rg.y, rg.w, rg.h);
+      ctx.fillStyle = chu; ctx.textAlign = 'right';
+      for (let ns = 0; ns <= 25; ns += 5) ctx.fillText(String(ns), rg.x - 4, rg.y + ns * np + 4);
+      ctx.textAlign = 'left'; ctx.fillText('Vị trí ăng-ten (m) →', rg.x, rg.y + rg.h + 16);
+      ctx.fillStyle = camDam; // chấm vị trí ăng-ten
+      ctx.fillRect(rg.x + (aAnt / L1) * rg.w - 1, rg.y + rg.h + 2, 3, 6);
+      if (buoc === 0) nhan(ctx, 'Chỉ có sóng trực tiếp ở sát mặt', rg.x + 6, rg.y + 36, rg.w - 12);
+      if (buoc === 3) nhan(ctx, 'Hyperbol: đỉnh ngay trên hốc', rg.x + 6, rg.y + rg.h - 8, rg.w - 12, camDam);
+      if (buoc === 1 || buoc === 2) nhan(ctx, 'Phản xạ từ mặt hốc', rg.x + 6, rg.y + rg.h - 8, rg.w - 12, camDam);
+      if (buoc === 4) {
+        const yy = rg.y + T0 * np; ctx.strokeStyle = camDam; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(rg.x, yy); ctx.lineTo(rg.x + (XV / L1) * rg.w, yy); ctx.stroke(); ctx.setLineDash([]);
+        nhan(ctx, `t₀ ≈ ${so(T0)} ns → d ≈ ${so(DV, 2)} m`, rg.x + 6, yy - 6, rg.w - 12, camDam);
+      }
+    }
+    function lap(now: number) {
+      const dt = Math.min(0.05, (now - tCu) / 1000); tCu = now;
+      if (chay) t += dt;
+      ve(); idRaf = chay && nhin ? requestAnimationFrame(lap) : 0;
+    }
+    const batDau = () => { if (!idRaf) { tCu = performance.now(); idRaf = requestAnimationFrame(lap); } };
+    function hienBuoc() { chu1.textContent = BUOC[buoc]; t = 0; ve(); }
+    function datLive() { chu1.setAttribute('aria-live', chay ? 'off' : 'polite'); }
+    goc.querySelector('[data-b="truoc"]')!.addEventListener('click', () => { buoc = (buoc + BUOC.length - 1) % BUOC.length; hienBuoc(); datLive(); });
+    goc.querySelector('[data-b="sau"]')!.addEventListener('click', () => { buoc = (buoc + 1) % BUOC.length; hienBuoc(); datLive(); });
+    bChay.addEventListener('click', () => { chay = !chay; bChay.textContent = chay ? '⏸ Dừng' : '▶ Chạy'; bChay.setAttribute('aria-pressed', String(chay)); datLive(); if (chay) batDau(); });
+    if (!chay) { bChay.textContent = '▶ Chạy'; bChay.setAttribute('aria-pressed', 'false'); }
+    datLive();
+    new IntersectionObserver((ds) => { nhin = ds[0].isIntersecting; if (nhin && chay) batDau(); }).observe(cv);
+    hienBuoc();
+    return ve;
+  }
+
+  // ================= THẺ 2: ĐẤT VÀ TẦN SỐ =================
+  const FS = [100, 250, 500, 1000, 1500];
+  function the2(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="1"]')!, mt = goc.querySelector('[data-mt="1"]')!;
+    const vao = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!, ra = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
+    const tenDat = (s: number) => (s < 25 ? 'cát' : s < 60 ? 'đất pha' : 'sét');
+    const tenAm = (w: number) => (w < 25 ? 'khô' : w < 60 ? 'ẩm vừa' : w < 90 ? 'ẩm nhiều' : 'bão hoà');
+    function mo() {
+      const s = +vao('s').value / 100, w = +vao('w').value / 100, f = FS[+vao('f').value], h = +vao('h').value;
+      const x = w * (0.4 + 0.6 * s), sigma = 0.1 * Math.pow(10, 3.3 * x); // mS/m, minh hoạ
+      const er = 4 + 18 * w, v = 0.3 / Math.sqrt(er); // m/ns
+      const alpha = (1.636 * sigma) / Math.sqrt(er) + 0.004 * f * (0.5 + s); // dB/m, minh hoạ
+      const loss = (d: number) => 2 * alpha * d + 20 * Math.log10(1 + 10 * d);
+      let dmax = 0; for (let d = 0.02; d < 200; d *= 1.01) { if (loss(d) > 80) break; dmax = d; }
+      const lam = (v * 1000) / (f / 1000) / 1000; // m: v[m/ns]/ f[GHz] 
+      return { s, w, f, h, sigma, er, v, alpha, dmax, lam, mu: 1.5 * lam };
+    }
+    function ve() {
+      const m = mo();
+      vao('s').setAttribute('aria-valuetext', tenDat(m.s * 100)); vao('w').setAttribute('aria-valuetext', tenAm(m.w * 100)); vao('f').setAttribute('aria-valuetext', m.f + ' MHz');
+      ra('s').value = tenDat(m.s * 100); ra('w').value = tenAm(m.w * 100); ra('f').value = String(m.f); ra('h').value = so(m.h);
+      const { ctx, W, H, doc } = khung(cv);
+      const col = { x: 44, y: 26, w: doc ? 64 : 130, h: H - 78 };
+      const yl = (d: number) => col.y + col.h * (Math.log10(Math.max(d, 0.1) / 0.1) / Math.log10(500)); // 0,1 → 50 m (thang log)
+      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('Độ sâu (m, thang log)', 4, 16);
+      // cột đất, độ đậm theo mức tín hiệu còn lại
+      const N = 60;
+      for (let i = 0; i < N; i++) {
+        const d0 = 0.1 * Math.pow(500, i / N), d1 = 0.1 * Math.pow(500, (i + 1) / N);
+        const dm = Math.sqrt(d0 * d1), con = Math.max(0, 1 - ((2 * m.alpha * dm + 20 * Math.log10(1 + 10 * dm)) / 80));
+        const r = Math.round(216 - 50 * s2(m.s)), g = Math.round(201 - 55 * s2(m.s)), b = Math.round(168 - 40 * s2(m.s));
+        ctx.fillStyle = `rgb(${Math.round(245 - (245 - r) * con)},${Math.round(245 - (245 - g) * con)},${Math.round(247 - (247 - b) * con)})`;
+        ctx.fillRect(col.x, yl(d0), col.w, yl(d1) - yl(d0) + 1);
+      }
+      ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(col.x, col.y, col.w, col.h);
+      ctx.textAlign = 'right'; ctx.fillStyle = chu;
+      for (const d of [0.1, 1, 10, 50]) { ctx.fillText(String(d).replace('.', ','), col.x - 4, yl(d) + 4); ctx.strokeStyle = phu; ctx.beginPath(); ctx.moveTo(col.x - 3, yl(d)); ctx.lineTo(col.x, yl(d)); ctx.stroke(); }
+      // vùng mù gần mặt 1,5 bước sóng
+      ctx.fillStyle = 'rgba(30,78,140,.28)'; ctx.fillRect(col.x, col.y, col.w, Math.max(1, yl(Math.min(50, m.mu)) - col.y));
+      // đường độ sâu khảo sát
+      const yd = yl(Math.min(50, m.dmax));
+      ctx.strokeStyle = camDam; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(col.x - 6, yd); ctx.lineTo(col.x + col.w + 8, yd); ctx.stroke();
+      // hốc
+      const trongMu = m.h < m.mu, quaSau = m.h > m.dmax, thay = !trongMu && !quaSau;
+      const hy = yl(m.h);
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = thay ? '#1E7A3C' : '#B3261E'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.ellipse(col.x + col.w / 2, hy, 16, 8, 0, 0, 6.283); ctx.fill(); ctx.stroke();
+      // bảng số ở bên phải (hoặc dưới trên điện thoại)
+      const bx = col.x + col.w + 18, bw = W - bx - 8, kt = (s: string, y: number, mau = chu) => nhan(ctx, s, bx, y, bw, mau);
+      let y = col.y + 14;
+      y += 15 * kt(`Đất: ${tenDat(m.s * 100)}, ${tenAm(m.w * 100)}`, y);
+      y += 15 * kt(`εr ≈ ${so(m.er, 0)}, σ ≈ ${m.sigma < 10 ? so(m.sigma, 1) : so(m.sigma, 0)} mS/m (minh hoạ)`, y);
+      y += 15 * kt(`Suy hao ≈ ${so(m.alpha, 1)} dB/m`, y);
+      y += 6 + 15 * kt(`Độ sâu khảo sát ≈ ${m.dmax < 1 ? so(m.dmax, 2) : so(m.dmax, 1)} m`, y, camDam);
+      y += 15 * kt(`Bước sóng trong đất λ ≈ ${m.lam < 1 ? so(m.lam, 2) : so(m.lam, 1)} m`, y);
+      y += 6 + 15 * kt(`Vùng mù gần mặt ≈ 1,5λ = ${so(m.mu, 2)} m`, y, xanh);
+      kt(trongMu ? 'Hốc nằm trong vùng mù' : quaSau ? 'Hốc quá sâu, không thấy' : 'Hốc nằm trong tầm thấy', y + 22, thay ? '#1E7A3C' : '#B3261E');
+      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('Đường đỏ nâu: độ sâu khảo sát', 4, H - 24); ctx.fillText('Vùng xanh nhạt: vùng mù gần mặt', 4, H - 8);
+      // aria-live
+      const dm = m.dmax < 1 ? so(m.dmax, 2) : so(m.dmax, 1);
+      let kq: string;
+      if (trongMu) kq = `Hốc ở ${so(m.h)} m nông hơn vùng mù ${so(m.mu, 2)} m: phản xạ bị sóng trực tiếp che; thử tăng tần số để vùng mù mỏng đi.`;
+      else if (quaSau) kq = `Hốc ở ${so(m.h)} m sâu hơn độ sâu khảo sát ${dm} m: tín hiệu tắt trước khi tới hốc; giảm tần số chỉ giúp khi đất ít dẫn điện; với sét ẩm, nên dùng chụp ảnh điện hoặc địa chấn.`;
+      else kq = `Hốc ở ${so(m.h)} m nằm giữa vùng mù (${so(m.mu, 2)} m) và độ sâu khảo sát (${dm} m): GPR về nguyên tắc thấy được.`;
+      const dat = m.sigma > 50 ? 'Đất dẫn điện mạnh (sét ẩm) nên suy hao rất lớn.' : m.sigma < 1 ? 'Đất ít dẫn điện nên suy hao nhỏ.' : 'Đất dẫn điện ở mức trung bình.';
+      mt.textContent = `Đất ${tenDat(m.s * 100)}, ${tenAm(m.w * 100)}, ăng-ten ${m.f} MHz: độ sâu khảo sát khoảng ${dm} m (minh hoạ). ${dat} ${kq}`;
+      cv.setAttribute('aria-label', 'Độ sâu khảo sát GPR. ' + mt.textContent);
+    }
+    const s2 = (s: number) => s;
+    goc.querySelectorAll('[data-pn="1"] input').forEach((i) => i.addEventListener('input', ve));
+    return ve;
+  }
+
+  // ================= THẺ 3: ERT GIẢN LƯỢC =================
+  function the3(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="2"]')!, mt = goc.querySelector('[data-mt="2"]')!;
+    const vao = (k: string) => goc.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!, ra = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
+    const NE = 24; let hinh: { x: number; w: number; sc: number; Lm: number } | null = null;
+    // thang màu phân kỳ: xanh (thấp) – trắng – đỏ (cao), v = log10(ρ/ρ0) ∈ [-1, 1]
+    function mau(v: number) {
+      const k = Math.max(-1, Math.min(1, v));
+      if (k >= 0) return `rgb(255,${Math.round(255 - 175 * k)},${Math.round(255 - 205 * k)})`;
+      return `rgb(${Math.round(255 + 205 * k)},${Math.round(255 + 120 * k)},255)`;
+    }
+    function ve() {
+      const a = +vao('a').value, Lm = (NE - 1) * a, doi = 0.2 * Lm;
+      const r = +vao('r').value, zv = +vao('z').value, khi = (vao('kieu') as HTMLSelectElement).value === 'khi';
+      const xIn = vao('x') as HTMLInputElement, xv = (+xIn.value / 100) * Lm;
+      ra('x').value = so(xv); ra('z').value = so(zv); ra('r').value = so(r); ra('a').value = so(a);
+      const { ctx, W, H, doc } = khung(cv);
+      const ml = 8, mw = W - 2 * ml, sc = mw / Lm, top = 56, cao = Math.min(H - top - (doc ? 62 : 52), 1.5 * doi * sc), zmax = cao / sc;
+      hinh = { x: ml, w: mw, sc, Lm };
+      // tomogram
+      const s0 = 0.5 * a + 0.1 * zv, tuoi = (r * r) / (r * r + s0 * s0) * (1 / (1 + Math.pow(zv / doi, 4)));
+      const A0 = khi ? 1 : -0.7, sp = 0.6 * r + 0.5 * a + 0.12 * zv;
+      const nx = Math.min(80, Math.round(mw / 6)), nz = Math.max(4, Math.round(nx * (cao / mw)));
+      const cw = mw / nx, ch = cao / nz;
+      let dinh = 0;
+      for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+        const x = ((i + 0.5) / nx) * Lm, z = ((j + 0.5) / nz) * zmax, sp2 = 0.6 * r + 0.5 * a + 0.12 * z;
+        const g = Math.exp(-((x - xv) ** 2 + (z - zv) ** 2) / (2 * Math.max(sp, 0.3 * sp2 + 0.7 * sp) ** 2));
+        const v = A0 * tuoi * g; if (Math.abs(v) > Math.abs(dinh)) dinh = v;
+        ctx.fillStyle = mau(v); ctx.fillRect(ml + i * cw, top + j * ch, cw + 0.6, ch + 0.6);
+      }
+      // dưới độ sâu khảo sát: phủ xám
+      const yd = top + doi * sc;
+      if (yd < top + cao) { ctx.fillStyle = 'rgba(120,130,145,.55)'; ctx.fillRect(ml, yd, mw, top + cao - yd); }
+      ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(ml, top, mw, cao);
+      // hốc thật (nét đứt)
+      ctx.strokeStyle = chu; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.arc(ml + xv * sc, top + zv * sc, (r / 2) * sc, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
+      // điện cực
+      for (let k = 0; k < NE; k++) {
+        const ex = ml + (k * a) * sc; const c4 = k === 4 || k === 5 ? cam : k === 6 || k === 7 ? xanh : '#2B3445';
+        ctx.fillStyle = c4; ctx.beginPath(); ctx.arc(ex, top - 8, k >= 4 && k <= 7 ? 5 : 3, 0, 6.283); ctx.fill();
+      }
+      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText(doc ? '24 điện cực; ví dụ 2 cặp dòng (cam) – áp (xanh)' : '24 điện cực trên mặt đất. Ví dụ một lần đo: 2 điện cực phát dòng (cam), 2 điện cực đo điện áp (xanh)', ml, 18);
+      nhan(ctx, `Dàn dài ${so(Lm, 0)} m`, ml + 4, top + 16, mw);
+      nhan(ctx, `Độ sâu khảo sát ≈ 20 % chiều dài dàn = ${so(doi)} m`, ml + 4, Math.min(top + cao - 6, yd + 16) - (yd + 16 > top + cao ? 0 : 0), mw - 8, '#33404F');
+      // thang màu
+      const cy = top + cao + 12, cx0 = ml, cw2 = Math.min(220, mw * 0.55);
+      for (let i = 0; i < cw2; i++) { ctx.fillStyle = mau((i / cw2) * 2 - 1); ctx.fillRect(cx0 + i, cy, 1.5, 10); }
+      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('thấp', cx0, cy + 25); ctx.textAlign = 'right'; ctx.fillText('cao', cx0 + cw2, cy + 25); ctx.textAlign = 'center'; ctx.fillText('điện trở suất', cx0 + cw2 / 2, cy + 25);
+      ctx.textAlign = 'left'; ctx.fillText(doc ? 'Nét đứt: hốc thật' : 'Nét đứt: vị trí hốc thật. Vùng xám: quá sâu', cx0 + cw2 + 10, cy + 9);
+      // lời giải thích rẽ nhánh
+      const ten = khi ? 'khí' : 'nước', tg = khi ? 'điện trở suất cao (đỏ)' : 'điện trở suất thấp (xanh)';
+      const nho = r < a / 2, sau = zv > doi, mo = Math.abs(dinh) < 0.25;
+      let kq: string;
+      if (sau) kq = `Hốc ở ${so(zv)} m sâu hơn độ sâu khảo sát ${so(doi)} m: dàn này gần như không thấy; thử tăng khoảng cách điện cực để dàn dài hơn.`;
+      else if (nho) kq = `Hốc ${ten} đường kính ${so(r)} m nhỏ hơn độ phân giải khoảng ${so(a / 2, 2)} m: vết mờ, dễ bỏ sót; thử giảm khoảng cách điện cực.`;
+      else if (mo) kq = `Hốc ${ten} hiện rất mờ: kích thước tương đối so với độ sâu và độ phân giải còn nhỏ.`;
+      else kq = `Hốc ${ten} hiện thành vùng ${tg}, nên tìm được.`;
+      mt.textContent = `Hốc chứa ${ten}, sâu ${so(zv)} m, đường kính ${so(r)} m, khoảng cách điện cực ${so(a)} m. ${kq}`;
+      cv.setAttribute('aria-label', 'Mặt cắt điện trở suất ERT. ' + mt.textContent);
+    }
+    // kéo ngang trên canvas để dời hốc
+    let keo = false;
+    const dat = (e: PointerEvent) => {
+      if (!hinh) return; const rc = cv.getBoundingClientRect(), px = e.clientX - rc.left;
+      const xin = vao('x') as HTMLInputElement; xin.value = String(Math.max(0, Math.min(100, (((px - hinh.x) / hinh.sc) / hinh.Lm) * 100))); ve();
+    };
+    cv.addEventListener('pointerdown', (e) => { keo = true; cv.setPointerCapture(e.pointerId); dat(e); });
+    cv.addEventListener('pointermove', (e) => { if (keo) dat(e); });
+    cv.addEventListener('pointerup', () => { keo = false; });
+    cv.addEventListener('pointercancel', () => { keo = false; });
+    goc.querySelectorAll('[data-pn="2"] input, [data-pn="2"] select').forEach((i) => i.addEventListener('input', ve));
+    return ve;
+  }
+
+  function khoiTao(goc: HTMLElement) {
+    const ves = [the1(goc), the2(goc), the3(goc)];
+    const tabs = [...goc.querySelectorAll<HTMLButtonElement>('[role=tab]')], pns = [...goc.querySelectorAll<HTMLElement>('.pn')];
+    let hien = 0;
+    tabs.forEach((b, k) => b.addEventListener('click', () => {
+      hien = k; tabs.forEach((x, j) => x.setAttribute('aria-selected', String(j === k))); pns.forEach((p, j) => (p.hidden = j !== k)); ves[k]();
+    }));
+    window.addEventListener('resize', () => ves[hien]());
+  }
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => { if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); } }), { rootMargin: '200px' });
+  document.querySelectorAll<HTMLElement>('[data-hr]').forEach((g) => io.observe(g));
+</script>

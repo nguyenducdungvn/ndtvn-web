@@ -132,3 +132,31 @@ Giá trị minh hoạ (ghi ở ghi chú từng minh hoạ): số HU điển hìn
 | Nobel – Hoá học 1943 (Hevesy) | https://www.nobelprize.org/prizes/chemistry/1943/hevesy/facts/ | 18/12/2026 | Lịch sử | Đồng vị làm chất đánh dấu |
 
 Phổ quát: Wien λmax = 2.898 µm·K / T; Stefan–Boltzmann σT⁴; θc = arcsin(n2/n1). Giá trị minh hoạ: n1 = 1,50; ε da 0,98; hấp thụ không khí 0,01/m.
+
+
+## Lượt 10 – Ứng dụng theo ngành (cốt thép, hố rỗng, pig)
+| Nguồn | URL | Ngày xem | Bài | Ghi chú |
+|---|---|---|---|---|
+| UKOPA – Good Practice Guide 021, In-line Inspection (Edition 2) | https://ukopa.co.uk/wp-content/uploads/2020/01/UKOPA-GPG-021-In-line-Inspection-Ed-2.pdf | 18/12/2026 | kiem-tra-duong-ong-bang-pig | Nguồn trong mục nguon |
+| API STD 1163 – In-line Inspection Systems Qualification (trang BSI Knowledge) | https://knowledge.bsigroup.com/products/in-line-inspection-systems-qualification | 18/12/2026 | kiem-tra-duong-ong-bang-pig | Nguồn trong mục nguon |
+| AMPP (NACE) SP0102 – In-Line Inspection of Pipelines (cửa hàng AMPP) | https://store.ampp.org/sp0102-2010-formerly-rp0102-in-line-inspection-of-pipelines | 18/12/2026 | kiem-tra-duong-ong-bang-pig | Nguồn trong mục nguon |
+| OSTI – In-line inspection tools for crack detection in gas and liquid pipelines (tóm tắt) | https://www.osti.gov/biblio/352565 | 18/12/2026 | kiem-tra-duong-ong-bang-pig | Nguồn trong mục nguon |
+| NDE-ED (ndt-ed.org) – tài liệu giáo dục NDT | https://www.nde-ed.org/ | 18/12/2026 | kiem-tra-duong-ong-bang-pig | Nguồn trong mục nguon |
+| BSI – BS 1881-204:1988, Testing concrete, khuyến nghị dùng máy dò cốt thép điện từ (trang bsigroup.com) | https://knowledge.bsigroup.com/products/testing-concrete-recommendations-on-the-use-of-electromagnetic-covermeters | 18/12/2026 | tim-cot-thep-trong-be-tong | Nguồn trong mục nguon |
+| ASTM D6087 – Đánh giá mặt cầu bê tông phủ nhựa đường bằng radar xuyên đất (trang astm.org) | https://www.astm.org/Standards/D6087.htm | 18/12/2026 | tim-cot-thep-trong-be-tong | Nguồn trong mục nguon |
+| ASTM C876 – Điện thế ăn mòn của thép không phủ trong bê tông (trang store.astm.org) | https://store.astm.org/c0876-15.html | 18/12/2026 | tim-cot-thep-trong-be-tong | Nguồn trong mục nguon |
+| ASTM C805 – Số bật nẩy của bê tông đã đóng rắn (tên theo kết quả tìm kiếm trên astm.org) | https://www.astm.org/Standards/C805.htm | 18/12/2026 | tim-cot-thep-trong-be-tong | Nguồn trong mục nguon |
+| ASTM C597 – Vận tốc xung siêu âm qua bê tông (tên theo kết quả tìm kiếm trên astm.org) | https://astm.org/Standards/C597.htm | 18/12/2026 | tim-cot-thep-trong-be-tong | Nguồn trong mục nguon |
+| NDE-ED (ndt-ed.org) – tài liệu giáo dục NDT | https://www.nde-ed.org/ | 18/12/2026 | tim-cot-thep-trong-be-tong | Nguồn trong mục nguon |
+| US EPA (bản lưu) – Ground-Penetrating Radar (GPR), Environmental Geophysics | https://19january2025snapshot.epa.gov/environmental-geophysics/ground-penetrating-radar-gpr/index.html | 18/12/2026 | tim-ho-rong-trong-dat | Nguồn trong mục nguon |
+| US EPA (bản lưu) – Electrical Resistivity, Environmental Geophysics | https://19january2025snapshot.epa.gov/environmental-geophysics/electrical-resistivity | 18/12/2026 | tim-ho-rong-trong-dat | Nguồn trong mục nguon |
+| US EPA (bản lưu) – Gravity Method, Environmental Geophysics | https://19january2025snapshot.epa.gov/environmental-geophysics/gravity-method/index.html | 18/12/2026 | tim-ho-rong-trong-dat | Nguồn trong mục nguon |
+| US EPA (bản lưu) – Seismic Refraction, Environmental Geophysics | https://19january2025snapshot.epa.gov/environmental-geophysics/seismic-refraction | 18/12/2026 | tim-ho-rong-trong-dat | Nguồn trong mục nguon |
+| USGS – báo cáo WRI 97-4221 (điện trở suất và trọng lực tìm hốc rỗng mỏ) | https://pubs.usgs.gov/wri/1997/4221/report.pdf | 18/12/2026 | tim-ho-rong-trong-dat | Nguồn trong mục nguon |
+| USDA NRCS – Ground-Penetrating Radar (độ phù hợp của đất) | https://www.nrcs.usda.gov/conservation-basics/natural-resource-concerns/soil/ground-penetrating-radar | 18/12/2026 | tim-ho-rong-trong-dat | Nguồn trong mục nguon |
+| MoDOT (phối hợp USDOT/FHWA) – New Technologies for Detecting and Mapping Passages Beneath Missouri Highways | https://rosap.ntl.bts.gov/view/dot/93016/dot_93016_DS1.pdf | 18/12/2026 | tim-ho-rong-trong-dat | Nguồn trong mục nguon |
+| ASTM D6432 – hướng dẫn dùng radar xuyên đất mặt đất khảo sát dưới bề mặt | https://www.astm.org/Standards/D6432.htm | 18/12/2026 | tim-ho-rong-trong-dat | Nguồn trong mục nguon |
+| ASTM D6431 – hướng dẫn dùng phương pháp điện trở suất dòng một chiều | https://www.astm.org/Standards/D6431.htm | 18/12/2026 | tim-ho-rong-trong-dat | Nguồn trong mục nguon |
+| ASTM D5777 – hướng dẫn dùng phương pháp địa chấn khúc xạ | https://www.astm.org/Standards/D5777.htm | 18/12/2026 | tim-ho-rong-trong-dat | Nguồn trong mục nguon |
+
+Ghi chú: ASTM C805/C597, POF, TCVN, ngưỡng 75 mm của C876, năm bản AMPP SP0102 ghi "cần kiểm chứng". Phổ quát: GPR d = v·t/2, v = c/√εr.

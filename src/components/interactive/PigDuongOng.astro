@@ -1,0 +1,262 @@
+---
+// Minh hoạ ứng dụng: kiểm tra đường ống bằng pig thông minh (ILI), 3 thẻ, tiền tố CSS "pg"
+// 1. Câu chuyện: phóng pig, chạy theo dòng, ghi dữ liệu, nhận pig, bản đồ theo khoảng cách (odometer).
+// 2. Kéo pig MFL qua vùng ăn mòn ngoài/trong: tín hiệu rò từ thông theo vị trí.
+// 3. So sánh MFL và UT theo loại khuyết tật và môi chất.
+---
+<figure class="minh-hoa pg" data-pg data-pagefind-ignore>
+  <h3>Thử nghiệm: pig thông minh chạy trong đường ống</h3>
+  <p>Ba thẻ: xem một chuyến chạy pig từ bệ phóng đến bệ nhận, tự kéo pig MFL qua các vùng ăn mòn, rồi chọn loại khuyết tật và môi chất để xem công nghệ nào phù hợp.</p>
+  <div class="the-pg" role="tablist" aria-label="Chọn phần minh hoạ">
+    <button role="tab" aria-selected="true" data-tab="0">1. Chuyến chạy</button>
+    <button role="tab" aria-selected="false" data-tab="1">2. Pig MFL</button>
+    <button role="tab" aria-selected="false" data-tab="2">3. MFL hay UT</button>
+  </div>
+
+  <div class="pn" data-pn="0">
+    <canvas class="cv-pg" data-cv="0" role="img" aria-label="Hoạt hình pig chạy trong đường ống từ bệ phóng đến bệ nhận và bản đồ dữ liệu theo khoảng cách"></canvas>
+    <p class="buoc-pg" aria-live="polite"></p>
+    <div class="nut-pg">
+      <button data-b="truoc">◀ Bước trước</button>
+      <button data-b="chay" aria-pressed="true">⏸ Dừng</button>
+      <button data-b="sau">Bước sau ▶</button>
+    </div>
+  </div>
+
+  <div class="pn" data-pn="1" hidden>
+    <canvas class="cv-pg" data-cv="1" role="img" aria-label="Pig MFL kéo qua đoạn ống có ăn mòn ngoài và ăn mòn trong, đồ thị tín hiệu rò từ thông theo vị trí"></canvas>
+    <p class="mt-pg" data-mt="1" aria-live="polite"></p>
+    <label>Vị trí pig: <output data-o="x"></output>
+      <input type="range" data-i="x" min="0" max="100" step="1" value="10" /></label>
+    <label>Độ sâu ăn mòn ngoài: <output data-o="dn"></output>
+      <input type="range" data-i="dn" min="0" max="80" step="5" value="30" /></label>
+    <label>Độ sâu ăn mòn trong: <output data-o="dt"></output>
+      <input type="range" data-i="dt" min="0" max="80" step="5" value="50" /></label>
+  </div>
+
+  <div class="pn" data-pn="2" hidden>
+    <canvas class="cv-pg" data-cv="2" role="img" aria-label="Bảng so sánh MFL và siêu âm theo loại khuyết tật và môi chất"></canvas>
+    <p class="mt-pg" data-mt="2" aria-live="polite"></p>
+    <label>Loại khuyết tật:
+      <select data-i="kt"><option value="an">Ăn mòn (mất kim loại)</option><option value="nu">Nứt dọc hẹp</option><option value="mo">Móp (biến dạng)</option></select></label>
+    <label>Môi chất trong ống:
+      <select data-i="mc"><option value="long">Chất lỏng</option><option value="khi">Khí</option></select></label>
+  </div>
+
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: pig được đặt vào bệ phóng, dòng sản phẩm đẩy pig dọc ống, cảm biến ghi dữ liệu theo quãng đường đo bằng bánh xe đo (odometer) rồi pig ra ở bệ nhận. Pig MFL cho tín hiệu lớn hơn ở chỗ ăn mòn sâu hơn. Siêu âm đo chiều dày cần chất lỏng tiếp âm nên thường dùng cho ống chứa lỏng; ống khí dùng MFL, EMAT; móp thì dùng pig đo hình học.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Thẻ 1: tỉ lệ và tốc độ không theo thật; đồ thị dữ liệu là số liệu giả định. Thẻ 2: tín hiệu dạng hai cực dựng theo quy tắc đơn giản (sâu hơn thì lớn hơn; mặt xa cảm biến thì yếu và rộng hơn), không dùng số đo thật; cảm biến coi như nằm sát mặt trong thành ống. Thẻ 3: chỉ phản ánh mức khái quát nêu trong bài; thực tế còn tuỳ từng thiết bị và nhà cung cấp.</p>
+</figure>
+
+<style>
+  .pg [hidden] { display: none !important; }
+  .pg .the-pg { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .pg button { font: inherit; font-size: .9rem; min-height: 44px; min-width: 44px; padding: .4rem .8rem; border: 1px solid var(--xanh); background: #fff; color: var(--xanh); border-radius: 8px; cursor: pointer; }
+  .pg [role=tab][aria-selected=true] { background: var(--xanh); color: #fff; }
+  .pg .nut-pg { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+  .pg select { font: inherit; min-height: 44px; min-width: 180px; margin-left: .3rem; }
+  .pg .cv-pg { aspect-ratio: 1 / 1; background: #F5F7FA; border-radius: 6px; touch-action: pan-y; }
+  .pg [data-cv="1"] { touch-action: none; }
+  .pg .buoc-pg { min-height: 9em; margin: .5rem 0 0; }
+  .pg .mt-pg { min-height: 5em; margin: .5rem 0 0; }
+  @media (min-width: 560px) { .pg .buoc-pg { min-height: 5em; } .pg .cv-pg { aspect-ratio: 1 / .55; } }
+</style>
+
+<script>
+  const xanh = '#1E4E8C', cam = '#E8772E', camDam = '#B5531A', chu = '#1A1F2B', phu = '#4A5468', luoi = '#DCE2EA', ong = '#C9D2DE';
+  const so = (x: number, n = 0) => x.toFixed(n).replace('.', ',');
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function khung(cv: HTMLCanvasElement) {
+    const ctx = cv.getContext('2d')!, dpr = window.devicePixelRatio || 1;
+    const W = cv.clientWidth || 680, H = cv.clientHeight || Math.round(W * 0.55);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    return { ctx, W, H, doc: W < 560 };
+  }
+  // chữ có nền trắng mờ, tự ngắt dòng theo độ rộng tối đa
+  function nhan(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, mau = chu, can = 'left', rong = 9999) {
+    const tu = s.split(' '), dong: string[] = []; let cur = '';
+    for (const t of tu) { const th = cur ? cur + ' ' + t : t; if (cur && ctx.measureText(th).width > rong) { dong.push(cur); cur = t; } else cur = th; }
+    dong.push(cur);
+    dong.forEach((d, i) => {
+      const w = ctx.measureText(d).width, xx = can === 'center' ? x - w / 2 : can === 'right' ? x - w : x, yy = y + i * 16;
+      ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fillRect(xx - 2, yy - 12, w + 4, 16);
+      ctx.fillStyle = mau; ctx.textAlign = 'left'; ctx.fillText(d, xx, yy);
+    });
+    return dong.length;
+  }
+  // Các đặc điểm trên tuyến (thẻ 1), vị trí 0..1 theo quãng đường
+  const DACTRUNG: { p: number; ten: string; h: number }[] = [{ p: 0.3, ten: 'ăn mòn', h: 0.8 }, { p: 0.55, ten: 'móp', h: -0.5 }, { p: 0.78, ten: 'mối hàn', h: 0.35 }];
+  const BUOC = [
+    'Bước 1. Pig thông minh được đặt vào bệ phóng (launcher), một đoạn ống có nắp đóng mở ở đầu tuyến. Trước đó đường ống đã được làm sạch và đã chạy pig đo hình học (gauge) để chắc rằng pig thông minh lọt qua mọi chỗ hẹp.',
+    'Bước 2. Mở van, dòng sản phẩm (dầu, khí) trong ống đẩy pig chạy dọc tuyến nhờ các cốc cao su bít quanh thân. Không cần dừng việc vận chuyển. Pig chạy theo dòng chứ không có động cơ riêng.',
+    'Bước 3. Trên đường đi, các cảm biến (ví dụ MFL) quét thành ống và ghi dữ liệu vào bộ nhớ trên pig. Bánh xe đo quãng đường (odometer) ghi pig đã đi bao xa, để mỗi tín hiệu có một vị trí dọc tuyến.',
+    'Bước 4. Pig đến bệ nhận (receiver) ở cuối tuyến và được lấy ra. Bệ phóng và bệ nhận cho phép đưa pig vào và lấy ra mà không phải tháo đường ống.',
+    'Bước 5. Dữ liệu được tải về và phân tích: tín hiệu theo khoảng cách cho thấy các đặc điểm như vùng mất kim loại, móp, mối hàn. Những chỗ đáng ngờ được xếp thứ tự, rồi đào lên đo trực tiếp để xác minh.',
+  ];
+  function the1(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="0"]')!, chu1 = goc.querySelector('.buoc-pg')!;
+    const bChay = goc.querySelector<HTMLButtonElement>('[data-b="chay"]')!;
+    let buoc = 0, chay = !giam, t = 0, tCu = performance.now(), idRaf = 0, nhin = false;
+    const dai = [[0, 0], [0.05, 0.5], [0.5, 0.88], [0.9, 1], [1, 1]];
+    const viTri = () => { const [a, b] = dai[buoc]; return a + (b - a) * ((t * 0.18) % 1); };
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv);
+      const x0 = 34, x1 = W - 34, yo = doc ? H * 0.3 : H * 0.34, rong = x1 - x0, dayO = 26;
+      const p = buoc === 4 ? 1 : viTri(), px = x0 + rong * p;
+      // ống
+      ctx.fillStyle = '#E3E8EF'; ctx.fillRect(x0, yo - dayO / 2, rong, dayO); ctx.strokeStyle = phu; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x0, yo - dayO / 2); ctx.lineTo(x1, yo - dayO / 2); ctx.moveTo(x0, yo + dayO / 2); ctx.lineTo(x1, yo + dayO / 2); ctx.stroke();
+      ctx.fillStyle = '#B9C4D3'; ctx.fillRect(x0 - 14, yo - dayO / 2 - 7, 18, dayO + 14); ctx.fillRect(x1 - 4, yo - dayO / 2 - 7, 18, dayO + 14);
+      nhan(ctx, 'Bệ phóng', x0 - 14, yo - dayO / 2 - 16, phu, 'left'); nhan(ctx, 'Bệ nhận', x1 + 14, yo - dayO / 2 - 16, phu, 'right');
+      // dòng sản phẩm
+      if (buoc >= 1 && buoc <= 2) { ctx.fillStyle = 'rgba(30,78,140,.35)'; for (let k = 0; k < 6; k++) { const xx = x0 + ((rong * (k / 6 + t * 0.4)) % rong); if (xx < px - 14) ctx.fillRect(xx, yo - 2, 12, 4); } }
+      // đặc điểm trên ống
+      for (const d of DACTRUNG) {
+        const dx = x0 + rong * d.p; ctx.fillStyle = cam; ctx.beginPath();
+        if (d.h > 0) ctx.arc(dx, yo + dayO / 2, 5, Math.PI, 0); else ctx.arc(dx, yo - dayO / 2, 6, 0, Math.PI);
+        ctx.fill();
+      }
+      // pig
+      if (buoc < 4) {
+        ctx.fillStyle = xanh; ctx.fillRect(px - 16, yo - 8, 32, 16); ctx.fillStyle = '#fff'; ctx.fillRect(px - 20, yo - 11, 5, 22); ctx.fillRect(px + 15, yo - 11, 5, 22);
+        ctx.fillStyle = camDam; ctx.beginPath(); ctx.arc(px, yo + 11, 3, 0, 6.283); ctx.fill();
+        if (buoc === 2) { ctx.strokeStyle = cam; ctx.lineWidth = 1.5; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(px, yo + s * 8); ctx.lineTo(px + 6, yo + s * (dayO / 2)); ctx.stroke(); } }
+        nhan(ctx, 'Pig', px, yo + dayO / 2 + 22, xanh, 'center');
+      }
+      // dữ liệu theo khoảng cách
+      const gy0 = H * 0.5, gy1 = H - 36, gx0 = x0, gx1 = x1, ym = (gy0 + gy1) / 2;
+      ctx.strokeStyle = luoi; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(gx0, ym); ctx.lineTo(gx1, ym); ctx.stroke(); ctx.strokeRect(gx0, gy0, gx1 - gx0, gy1 - gy0);
+      const tin = (q: number) => { let v = 0.04 * Math.sin(q * 90); for (const d of DACTRUNG) { const u = (q - d.p) / 0.018; v += d.h * -u * Math.exp(-u * u / 2) * 1.6; } return v; };
+      const hien = buoc >= 2;
+      if (hien) { ctx.strokeStyle = xanh; ctx.lineWidth = 2; ctx.beginPath(); const nmax = Math.round(260 * Math.min(1, p)); for (let k = 0; k <= nmax; k++) { const q = k / 260, x = gx0 + (gx1 - gx0) * q, y = ym - (gy1 - gy0) * 0.4 * tin(q); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
+      nhan(ctx, 'Dữ liệu cảm biến theo khoảng cách (giả định)', gx0 + 2, gy0 - 6, phu, 'left', W - 70);
+      ctx.fillStyle = phu; ctx.textAlign = 'left'; ctx.fillText('0', gx0, gy1 + 16); ctx.textAlign = 'right'; ctx.fillText('chiều dài tuyến', gx1, gy1 + 16);
+      if (buoc === 4) for (const d of DACTRUNG) { const dx = gx0 + (gx1 - gx0) * d.p; ctx.strokeStyle = camDam; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(dx, gy0); ctx.lineTo(dx, gy1); ctx.stroke(); ctx.setLineDash([]); nhan(ctx, d.ten, dx, gy1 - 6 - (d.h < 0 ? 0 : 0), camDam, 'center'); }
+      if (!hien) nhan(ctx, 'Chưa ghi dữ liệu', W / 2, ym + 4, phu, 'center');
+    }
+    function lap(now: number) { const dt = Math.min(0.05, (now - tCu) / 1000); tCu = now; if (chay) t += dt; ve(); idRaf = chay && nhin ? requestAnimationFrame(lap) : 0; }
+    const batDau = () => { if (!idRaf) { tCu = performance.now(); idRaf = requestAnimationFrame(lap); } };
+    const live = () => chu1.setAttribute('aria-live', chay ? 'off' : 'polite');
+    function hienBuoc() { chu1.textContent = BUOC[buoc]; ve(); if (chay) batDau(); }
+    goc.querySelector('[data-b="truoc"]')!.addEventListener('click', () => { buoc = (buoc + BUOC.length - 1) % BUOC.length; t = 0; hienBuoc(); });
+    goc.querySelector('[data-b="sau"]')!.addEventListener('click', () => { buoc = (buoc + 1) % BUOC.length; t = 0; hienBuoc(); });
+    bChay.addEventListener('click', () => { chay = !chay; bChay.textContent = chay ? '⏸ Dừng' : '▶ Chạy'; bChay.setAttribute('aria-pressed', String(chay)); live(); if (chay) batDau(); });
+    if (!chay) { bChay.textContent = '▶ Chạy'; bChay.setAttribute('aria-pressed', 'false'); }
+    live();
+    new IntersectionObserver((ds) => { nhin = ds[0].isIntersecting; if (nhin && chay) batDau(); }).observe(cv);
+    hienBuoc();
+    return () => { ve(); if (chay) batDau(); };
+  }
+
+  // ================= THẺ 2: PIG MFL =================
+  const VT = { n: 0.3, t: 0.7 }; // vị trí vùng ăn mòn ngoài, trong (0..1)
+  function the2(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="1"]')!, mt = goc.querySelector('[data-mt="1"]')!;
+    const inp = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!, out = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
+    // mô hình minh hoạ: sâu hơn → tín hiệu lớn hơn; ăn mòn ngoài (xa cảm biến trong lòng ống) yếu và rộng hơn
+    const tinh = () => { const dn = +inp('dn').value, dt = +inp('dt').value; return { dn, dt, x: +inp('x').value / 100 }; };
+    const tin = (q: number, dn: number, dt: number) => {
+      const f = (c: number, d: number, he: number, w: number) => { const u = (q - c) / w; return he * (d / 80) * -u * Math.exp(-u * u / 2); };
+      return f(VT.n, dn, 0.45, 0.034) + f(VT.t, dt, 1, 0.022);
+    };
+    let keo = false;
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv), s = tinh();
+      const x0 = 30, x1 = W - 30, rong = x1 - x0, yo = doc ? H * 0.2 : H * 0.22, dayO = 60, tc = 15; // tc: bề dày thành vẽ
+      ctx.fillStyle = '#C9D2DE'; ctx.fillRect(x0, yo - dayO / 2, rong, dayO);
+      ctx.fillStyle = '#fff'; ctx.fillRect(x0, yo - dayO / 2 + tc, rong, dayO - 2 * tc); // lòng ống
+      const yN = yo - dayO / 2, yT = yo - dayO / 2 + tc; // mặt ngoài, mặt trong của thành trên
+      const dnPx = (s.dn / 100) * tc, dtPx = (s.dt / 100) * tc;
+      ctx.fillStyle = '#fff'; ctx.fillRect(x0 + rong * VT.n - 14, yN, 28, dnPx); // ăn mòn ngoài: khuyết từ mặt ngoài vào
+      ctx.fillStyle = cam; ctx.fillRect(x0 + rong * VT.t - 11, yT - dtPx, 22, dtPx); // ăn mòn trong: khuyết từ mặt trong vào
+      ctx.strokeStyle = phu; ctx.lineWidth = 2; ctx.strokeRect(x0, yo - dayO / 2, rong, dayO);
+      nhan(ctx, 'Ăn mòn ngoài', x0 + rong * VT.n, yN - 8, phu, 'center');
+      nhan(ctx, 'Ăn mòn trong', x0 + rong * VT.t, yN - 8, camDam, 'center');
+      // pig (cảm biến sát mặt trong thành trên)
+      const px = x0 + rong * s.x;
+      ctx.fillStyle = xanh; ctx.fillRect(px - 22, yo - 10, 44, 20); ctx.fillStyle = '#fff'; ctx.fillRect(px - 27, yo - 15, 5, 30); ctx.fillRect(px + 22, yo - 15, 5, 30);
+      ctx.fillStyle = cam; ctx.fillRect(px - 6, yo - 14, 12, 4);
+      nhan(ctx, 'Pig MFL', px, yo + dayO / 2 + 18, xanh, 'center');
+      // đồ thị
+      const gy0 = H * 0.46, gy1 = H - 34, ym = (gy0 + gy1) / 2, A = (gy1 - gy0) * 0.44;
+      ctx.strokeStyle = luoi; ctx.lineWidth = 1; ctx.strokeRect(x0, gy0, rong, gy1 - gy0); ctx.beginPath(); ctx.moveTo(x0, ym); ctx.lineTo(x1, ym); ctx.stroke();
+      ctx.strokeStyle = xanh; ctx.lineWidth = 2; ctx.beginPath(); const nmax = Math.round(300 * s.x);
+      for (let k = 0; k <= nmax; k++) { const q = k / 300, y = ym - A * Math.max(-1, Math.min(1, tin(q, s.dn, s.dt))); k ? ctx.lineTo(x0 + rong * q, y) : ctx.moveTo(x0, y); } ctx.stroke();
+      ctx.strokeStyle = phu; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(px, gy0); ctx.lineTo(px, gy1); ctx.stroke(); ctx.setLineDash([]);
+      nhan(ctx, 'Tín hiệu rò từ thông theo vị trí (minh hoạ)', x0 + 2, gy0 - 6, phu, 'left', W - 60);
+      ctx.fillStyle = phu; ctx.textAlign = 'left'; ctx.fillText('Kéo pig ◀ ▶ trên hình hoặc dùng thanh trượt', x0, gy1 + 18);
+    }
+    function moTa() {
+      const s = tinh(); out('x').value = so(s.x * 100) + ' %'; out('dn').value = so(s.dn) + ' % thành'; out('dt').value = so(s.dt) + ' % thành';
+      inp('x').setAttribute('aria-valuetext', `${so(s.x * 100)} phần trăm chiều dài đoạn ống`);
+      const gan = (c: number) => Math.abs(s.x - c) < 0.06;
+      const bn = Math.max(...Array.from({ length: 200 }, (_, k) => Math.abs(tin(VT.n + (k - 100) / 2000, s.dn, 0))));
+      const bt = Math.max(...Array.from({ length: 200 }, (_, k) => Math.abs(tin(VT.t + (k - 100) / 2000, 0, s.dt))));
+      let tx = '';
+      if (gan(VT.n)) tx = s.dn === 0 ? 'Pig đang qua vùng ăn mòn ngoài nhưng độ sâu bằng 0: không có mất kim loại nên tín hiệu phẳng.' : 'Pig đang qua vùng ăn mòn ngoài: tín hiệu hai cực, nhỏ và rộng vì chỗ mất kim loại nằm xa cảm biến.';
+      else if (gan(VT.t)) tx = s.dt === 0 ? 'Pig đang qua vùng ăn mòn trong nhưng độ sâu bằng 0: tín hiệu phẳng.' : 'Pig đang qua vùng ăn mòn trong: chỗ mất kim loại sát cảm biến nên tín hiệu hai cực to và hẹp.';
+      else tx = 'Pig đang ở đoạn ống nguyên vẹn: tín hiệu gần phẳng.';
+      tx += ` Với độ sâu đang chọn, biên độ đỉnh của vùng ngoài khoảng ${so(bn * 100)} đơn vị, vùng trong khoảng ${so(bt * 100)} đơn vị (đơn vị tương đối, minh hoạ). Sâu hơn thì tín hiệu lớn hơn.`;
+      mt.textContent = tx; ve();
+    }
+    inp('x').addEventListener('input', moTa); inp('dn').addEventListener('input', moTa); inp('dt').addEventListener('input', moTa);
+    const dat = (e: PointerEvent) => { const r = cv.getBoundingClientRect(), x0 = 30, W = r.width; inp('x').value = String(Math.round(Math.max(0, Math.min(1, (e.clientX - r.left - x0) / (W - 60))) * 100)); moTa(); };
+    cv.addEventListener('pointerdown', (e) => { keo = true; cv.setPointerCapture(e.pointerId); dat(e); });
+    cv.addEventListener('pointermove', (e) => { if (keo) dat(e); });
+    cv.addEventListener('pointerup', () => { keo = false; });
+    moTa();
+    return () => ve();
+  }
+
+  // ================= THẺ 3: MFL HAY UT =================
+  const MUC: Record<string, string> = { tot: 'Phù hợp', han: 'Hạn chế', khong: 'Không phù hợp' };
+  function chon(kt: string, mc: string) {
+    let mfl = 'tot', ut = 'tot', goiY = '', rieng = '';
+    if (kt === 'an') {
+      if (mc === 'long') { goiY = 'MFL quét nhanh tìm vùng mất kim loại; siêu âm (UT) đo chiều dày còn lại. Ống lỏng có chất tiếp âm nên dùng được cả hai.'; }
+      else { ut = 'khong'; goiY = 'MFL là lựa chọn chính. UT đo chiều dày cần chất lỏng tiếp âm nên thường không dùng được trong ống khí.'; }
+    } else if (kt === 'nu') {
+      mfl = 'han';
+      if (mc === 'long') { goiY = 'MFL dọc trục kém nhạy với vết nứt dọc hẹp. Ống lỏng có thể dùng pig siêu âm chuyên tìm nứt (UT, cần lỏng tiếp âm).'; rieng = 'ut'; }
+      else { ut = 'khong'; goiY = 'MFL dọc trục kém nhạy với nứt dọc hẹp; UT thường cần lỏng tiếp âm nên ít dùng cho ống khí. Pig EMAT dùng được trong ống khí để tìm nứt, hoặc dùng MFL từ trường ngang (transverse).'; }
+    } else {
+      mfl = 'khong'; ut = 'khong';
+      goiY = 'Móp là biến dạng của ống: dùng pig đo hình học (caliper) đo lòng ống. MFL và UT không phải công cụ chính cho việc này. Môi chất lỏng hay khí đều dùng được pig caliper.';
+    }
+    return { mfl, ut, goiY, rieng };
+  }
+  function the3(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="2"]')!, mt = goc.querySelector('[data-mt="2"]')!;
+    const sel = (k: string) => goc.querySelector<HTMLSelectElement>(`[data-i="${k}"]`)!;
+    const mauM: Record<string, string> = { tot: '#2E7D32', han: '#C77700', khong: '#B3261E' };
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv), r = chon(sel('kt').value, sel('mc').value);
+      const bw = (W - 50) / 2, y0 = 20, bh = H - 60;
+      [['MFL (rò từ thông)', r.mfl, 20], ['UT (siêu âm)', r.ut, 30 + bw]].forEach(([ten, m, x]) => {
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = mauM[m as string]; ctx.lineWidth = 3; ctx.fillRect(x as number, y0, bw, bh); ctx.strokeRect(x as number, y0, bw, bh);
+        ctx.fillStyle = chu; ctx.font = `bold ${doc ? 13 : 15}px 'Be Vietnam Pro', sans-serif`; ctx.textAlign = 'center'; ctx.fillText(ten as string, (x as number) + bw / 2, y0 + 28);
+        ctx.fillStyle = mauM[m as string]; ctx.font = `bold ${doc ? 15 : 18}px 'Be Vietnam Pro', sans-serif`; ctx.fillText(MUC[m as string], (x as number) + bw / 2, y0 + bh / 2 + 6);
+      });
+      ctx.font = `${doc ? 12 : 13}px 'Be Vietnam Pro', sans-serif`;
+      const mc = sel('mc').value === 'long' ? 'ống chứa lỏng' : 'ống chứa khí';
+      nhan(ctx, `${sel('kt').selectedOptions[0].text} – ${mc}`, W / 2, H - 14, phu, 'center', W - 20);
+    }
+    function moTa() { const r = chon(sel('kt').value, sel('mc').value); mt.textContent = `MFL: ${MUC[r.mfl].toLowerCase()}. UT: ${MUC[r.ut].toLowerCase()}. ${r.goiY}`; ve(); }
+    sel('kt').addEventListener('change', moTa); sel('mc').addEventListener('change', moTa);
+    moTa();
+    return () => ve();
+  }
+
+  function khoiTao(goc: HTMLElement) {
+    const ves = [the1(goc), the2(goc), the3(goc)];
+    const tabs = [...goc.querySelectorAll<HTMLButtonElement>('[role=tab]')], pns = [...goc.querySelectorAll<HTMLElement>('.pn')];
+    let hien = 0;
+    tabs.forEach((b, k) => b.addEventListener('click', () => {
+      hien = k; tabs.forEach((x, j) => x.setAttribute('aria-selected', String(j === k))); pns.forEach((p, j) => (p.hidden = j !== k)); ves[k]();
+    }));
+    window.addEventListener('resize', () => ves[hien]());
+  }
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => { if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); } }), { rootMargin: '200px' });
+  document.querySelectorAll<HTMLElement>('[data-pg]').forEach((g) => io.observe(g));
+</script>

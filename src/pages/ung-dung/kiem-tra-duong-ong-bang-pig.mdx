@@ -1,0 +1,189 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Kiểm tra đường ống bằng pig thông minh (ILI)
+description: Pig thông minh (ILI) chạy trong lòng đường ống dầu khí, ghi dữ liệu MFL, siêu âm, EMAT, hình học. Quy trình, công nghệ, ống không pig được, minh hoạ.
+nhom: Ứng dụng theo ngành
+nhom_url: /ung-dung/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Pig thông minh khác pig làm sạch ở điểm nào?
+    a: Pig làm sạch dùng cốc, đĩa, chổi hoặc cạo để đẩy cặn ra khỏi ống. Pig thông minh (ILI) mang cảm biến để đánh giá tình trạng thành ống và ghi dữ liệu. Thường phải làm sạch trước rồi mới chạy pig thông minh.
+  - q: Vì sao ống khí khó dùng pig siêu âm đo chiều dày?
+    a: Siêu âm cần chất lỏng làm chất tiếp âm giữa đầu dò và thành ống. Vì vậy pig siêu âm đo chiều dày thường chỉ dùng cho ống chứa lỏng. Ống khí thường dùng MFL hoặc EMAT, hoặc công nghệ cộng hưởng âm (ART) là lựa chọn mới hơn.
+  - q: Pig đo hình học (caliper) tìm được gì?
+    a: Nó đo lòng ống để tìm móp và độ méo (ovality). Loại độ phân giải thấp hay dùng cho ống mới xây; loại độ phân giải cao định cỡ biến dạng chính xác hơn.
+  - q: Chạy pig xong có biết ngay chỗ nào cần sửa không?
+    a: Không. Dữ liệu cần được phân tích, các chỗ vượt giới hạn phải được đào lên đo xác minh ngoài hiện trường. Kết quả đào cũng giúp đánh giá lại độ chính xác của lần chạy.
+on_tap:
+  - q: "Pig nào mang cảm biến để đánh giá tình trạng thành ống?"
+    chon: ["Pig làm sạch", "Pig thông minh (ILI)", "Pig chổi từ tính", "Pig phóng (launcher)"]
+    dung: 1
+    giai: "Mục Nguyên lý: pig làm sạch đẩy cặn, pig thông minh mang cảm biến."
+  - q: "Pig thường được đẩy đi trong ống bằng cách nào?"
+    chon: ["Động cơ riêng chạy bằng pin", "Cáp kéo từ bệ nhận", "Dòng sản phẩm trong ống", "Bơm nước riêng nối vào pig"]
+    dung: 2
+    giai: "Mục Nguyên lý: pig chạy theo dòng sản phẩm, không dừng vận chuyển."
+  - q: "Bánh xe đo quãng đường (odometer) trên pig dùng để làm gì?"
+    chon: ["Đo áp suất trong ống", "Gắn vị trí dọc tuyến cho từng tín hiệu", "Làm sạch thành ống", "Đo độ nhớt sản phẩm"]
+    dung: 1
+    giai: "Mục Nguyên lý: odometer cho biết pig đã đi bao xa để mỗi tín hiệu có vị trí."
+  - q: "MFL từ trường dọc trục kém nhạy với khuyết tật nào?"
+    chon: ["Mất kim loại theo chu vi", "Ăn mòn rộng", "Vết nứt dọc hẹp", "Mất kim loại trên diện rộng"]
+    dung: 2
+    giai: "Mục Thiết bị: MFL dọc trục kém nhạy với khuyết tật dọc hẹp."
+  - q: "Vì sao pig siêu âm đo chiều dày thường chỉ dùng cho ống lỏng?"
+    chon: ["Siêu âm cần chất lỏng làm chất tiếp âm", "Ống khí quá dày", "Ống lỏng không có mối hàn", "Pig siêu âm nặng hơn"]
+    dung: 0
+    giai: "Mục Thiết bị: siêu âm cần chất lỏng tiếp âm nên thường dùng cho ống chứa lỏng."
+  - q: "Bạn cần tìm móp trên một đoạn ống. Nên dùng loại pig nào?"
+    chon: ["Pig MFL", "Pig siêu âm đo dày", "Pig IMU bản đồ", "Pig đo hình học (caliper)"]
+    dung: 3
+    giai: "Mục Thiết bị: pig đo hình học đo lòng ống để tìm móp và độ méo."
+  - q: "Pig IMU chủ yếu cho kết quả gì?"
+    chon: ["Tọa độ 3D của tuyến ống", "Chiều dày thành ống", "Độ sâu vết nứt", "Thành phần sản phẩm"]
+    dung: 0
+    giai: "Mục Thiết bị: IMU dùng con quay và gia tốc kế để ghi tọa độ 3D tuyến ống."
+  - q: "Bước nào thường chạy ngay trước khi chạy pig thông minh để chắc pig lọt qua ống?"
+    chon: ["Đào xác minh", "Chạy pig đo hình học (gauge)", "Phân tích dữ liệu", "Chạy pig IMU"]
+    dung: 1
+    giai: "Mục Quy trình: làm sạch, chạy pig gauge, rồi mới chạy ILI."
+lien_quan:
+  - ten: Rò từ thông (MFL)
+    href: /phuong-phap/ro-tu-thong-mfl/
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Dòng xoáy (ET)
+    href: /phuong-phap/dong-xoay-et/
+  - ten: Từ và từ trường (kiến thức nền)
+    href: /kien-thuc-nen/tu/
+nguon:
+  - ten: UKOPA – Good Practice Guide 021, In-line Inspection (Edition 2)
+    url: https://ukopa.co.uk/wp-content/uploads/2020/01/UKOPA-GPG-021-In-line-Inspection-Ed-2.pdf
+  - ten: API STD 1163 – In-line Inspection Systems Qualification (trang BSI Knowledge)
+    url: https://knowledge.bsigroup.com/products/in-line-inspection-systems-qualification
+  - ten: AMPP (NACE) SP0102 – In-Line Inspection of Pipelines (cửa hàng AMPP)
+    url: https://store.ampp.org/sp0102-2010-formerly-rp0102-in-line-inspection-of-pipelines
+  - ten: OSTI – In-line inspection tools for crack detection in gas and liquid pipelines (tóm tắt)
+    url: https://www.osti.gov/biblio/352565
+  - ten: NDE-ED (ndt-ed.org) – tài liệu giáo dục NDT
+    url: https://www.nde-ed.org/
+---
+import Giong from '../../components/Giong.astro';
+import PigDuongOng from '../../components/interactive/PigDuongOng.astro';
+
+**Kiến thức nền cần biết:** [Từ](/kien-thuc-nen/tu/) (từ thông, bão hoà, rò từ thông) và [Âm](/kien-thuc-nen/am/) (phản xạ, vai trò chất tiếp âm). Các bài NDT liên quan: [Rò từ thông (MFL)](/phuong-phap/ro-tu-thong-mfl/), [Siêu âm (UT)](/phuong-phap/sieu-am-ut/), [Dòng xoáy (ET)](/phuong-phap/dong-xoay-et/).
+
+<Giong kieu="chuan-muc">
+
+Kiểm tra bằng thiết bị chạy trong lòng ống (In-Line Inspection – ILI), thường gọi là pig thông minh (smart pig), là cách kiểm tra không phá huỷ (Nondestructive Testing – NDT) đường ống dài từ bên trong. Thiết bị chạy dọc tuyến, quét thành ống bằng cảm biến và ghi dữ liệu theo vị trí. Cách này dùng nhiều cho đường ống dầu khí, nơi không thể kiểm tra toàn tuyến từ bên ngoài.
+
+## Nguyên lý
+
+Pig (pipeline inspection gauge) là thiết bị đặt vào trong ống và đi theo dòng sản phẩm. Có hai nhóm chính. Pig làm sạch (cleaning pig) dùng cốc, đĩa, chổi hoặc dụng cụ cạo để loại cặn; một số loại có chổi thép và nam châm. Pig thông minh (inspection tool) mang cảm biến để đánh giá tình trạng thành ống.
+
+Pig được đưa vào và lấy ra qua bệ phóng (launcher) và bệ nhận (receiver), gọi chung là bẫy (trap), nên không phải dừng việc vận chuyển. Dòng sản phẩm đẩy pig đi; pig không có động cơ riêng. Cảm biến ghi dữ liệu liên tục vào bộ nhớ trên pig, kèm quãng đường đo bằng bánh xe đo (odometer) để gắn vị trí cho từng tín hiệu. Báo cáo sau chuyến chạy cần ghi trượt odometer, thay đổi tốc độ và mất tín hiệu cảm biến nếu có.
+
+## Thiết bị: các loại pig thông minh
+
+- **MFL (Magnetic Flux Leakage):** từ hoá thành ống và đo từ thông rò để tìm mất kim loại; nguyên lý xem bài [Rò từ thông (MFL)](/phuong-phap/ro-tu-thong-mfl/). MFL dọc trục (axial) nhạy chủ yếu với mất kim loại theo chu vi và kém nhạy với khuyết tật dọc hẹp. MFL từ trường ngang (transverse) phát hiện mất kim loại dọc, ví dụ dọc mối hàn dọc. Loại xoắn (spiral) phát hiện cả hai, độ chính xác có thể giảm.
+- **Siêu âm (UT):** đo chiều dày thành ống trực tiếp. Pig siêu âm cần chất lỏng làm chất tiếp âm nên thường chỉ dùng cho ống chứa lỏng; có loại chuyên tìm nứt cho ống lỏng. Với ống khí, cộng hưởng âm (Acoustic Resonance Technology – ART) là lựa chọn mới hơn.
+- **EMAT (Electromagnetic Acoustic Transducer):** tạo sóng âm bằng điện từ nên không cần chất tiếp âm; dùng được cho ống khí, phát hiện nứt và bong lớp bọc ngoài.
+- **Pig đo hình học (geometry/caliper):** cánh tay cơ khí hoặc cảm biến điện từ đo lòng ống để tìm móp và độ méo (ovality). Loại caliper độ phân giải thấp thường dùng cho ống mới; loại độ phân giải cao định cỡ biến dạng chính xác hơn.
+- **IMU (Inertial Measurement Unit):** con quay và gia tốc kế ghi tọa độ 3D của tuyến. Cần các điểm tham chiếu đã biết, thường cách nhau khoảng 1 km, để định vị đặc điểm chính xác. Dữ liệu có thể cho thấy cả uốn cong và nhịp treo.
+
+**Ống không pig được (unpiggable):** do đường kính nhỏ hoặc thay đổi, cút gấp hoặc cút ghép, các cút sát nhau, tê không có thanh chắn, lưu lượng hoặc áp suất thấp, nhiều cặn, hoặc không có bệ phóng và bệ nhận. Một số trường hợp sửa đổi được cho phù hợp; thiết bị rô-bốt và thiết bị có dây kéo đang nổi lên.
+
+## Quy trình cơ bản
+
+1. Lập kế hoạch, chọn công nghệ theo khuyết tật cần tìm và theo môi chất (lỏng hay khí).
+2. Làm sạch ống bằng pig làm sạch.
+3. Chạy pig gauge (dummy) để kiểm tra lòng ống; thiết bị đo biến dạng tấm đo, cho biết chỗ hẹp. Phải qua bước này mới chạy ILI.
+4. Chạy pig ILI từ bệ phóng đến bệ nhận.
+5. Tải và phân tích dữ liệu, kiểm tra odometer, tốc độ, cảm biến.
+6. Đào xác minh các đặc điểm vượt giới hạn đánh giá và so sánh số đo ngoài hiện trường với dự đoán của pig.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Phát hiện tốt:** mất kim loại do ăn mòn (MFL, UT); nứt, với công nghệ chuyên dụng (UT thường dùng cho ống lỏng, EMAT cho ống khí); móp và méo (pig hình học); tọa độ tuyến (IMU).
+
+**Hạn chế:** không công nghệ đơn lẻ nào phát hiện được mọi loại khuyết tật. MFL dọc trục kém nhạy với khuyết tật dọc hẹp; UT thường cần lỏng; caliper độ phân giải thấp chỉ cho biết biến dạng ở mức thô. Ống không pig được cần giải pháp khác. Kết quả của pig là dự đoán, nên chỗ vượt giới hạn phải được xác minh bằng đào.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Bạn từng thấy người ta thông cống bằng một "con thoi" đẩy theo dòng nước chưa? Đường ống dầu khí cũng có "con thoi" như vậy. Nó gọi là pig.
+
+Có pig chỉ để cạo sạch. Có pig mang cảm biến để "khám sức khoẻ" thành ống từ bên trong.
+
+Cách khám này gọi là kiểm tra bằng thiết bị chạy trong lòng ống (In-Line Inspection – ILI). Pig có cảm biến được gọi là pig thông minh (smart pig). Mình dùng nó khi ống quá dài để đi bộ kiểm tra từ ngoài. Đây là một cách kiểm tra không phá huỷ (Nondestructive Testing – NDT).
+
+## Nguyên lý
+
+Pig (pipeline inspection gauge) là thiết bị đặt vào trong ống. Có hai nhóm.
+
+Nhóm một là pig làm sạch (cleaning pig). Nó dùng cốc, đĩa, chổi hoặc dụng cụ cạo để đẩy cặn ra. Có loại chổi thép kèm nam châm. Nhóm hai là pig thông minh, mang cảm biến để đánh giá thành ống.
+
+Pig vào và ra qua bệ phóng (launcher) và bệ nhận (receiver). Hai bệ này gọi chung là bẫy (trap). Nhờ vậy không phải dừng việc vận chuyển.
+
+Pig không có động cơ. Dòng sản phẩm trong ống đẩy nó đi. Cảm biến ghi dữ liệu vào bộ nhớ trên pig.
+
+Bánh xe đo quãng đường (odometer) cho biết pig đã đi bao xa. Nhờ vậy tín hiệu nào cũng có vị trí. Sau chuyến chạy, người ta ghi lại odometer có bị trượt không. Họ cũng ghi tốc độ có đổi không và cảm biến có mất tín hiệu không.
+
+## Thiết bị: các loại pig thông minh
+
+- **MFL (Magnetic Flux Leakage):** từ hoá thành ống rồi đo từ thông rò để tìm chỗ mất kim loại. Nguyên lý xem bài [Rò từ thông (MFL)](/phuong-phap/ro-tu-thong-mfl/). MFL dọc trục (axial) nhạy với mất kim loại theo chu vi. Nó kém nhạy với khuyết tật dọc hẹp. MFL từ trường ngang (transverse) bắt được mất kim loại dọc, ví dụ dọc mối hàn dọc. Loại xoắn (spiral) bắt được cả hai, nhưng độ chính xác có thể giảm.
+- **Siêu âm (UT):** đo thẳng chiều dày thành ống. Nó cần chất lỏng làm chất tiếp âm. Vì vậy thường chỉ dùng cho ống chứa lỏng. Có loại chuyên tìm nứt cho ống lỏng. Ống khí có lựa chọn mới hơn là cộng hưởng âm (Acoustic Resonance Technology – ART).
+- **EMAT (Electromagnetic Acoustic Transducer):** tạo sóng âm bằng điện từ, nên không cần chất tiếp âm. Dùng được cho ống khí. Tìm nứt và chỗ lớp bọc ngoài bị bong.
+- **Pig đo hình học (geometry/caliper):** cánh tay cơ khí hoặc cảm biến điện từ đo lòng ống. Nó tìm móp và độ méo (ovality). Loại caliper độ phân giải thấp hay dùng cho ống mới. Loại độ phân giải cao định cỡ biến dạng chính xác hơn.
+- **IMU (Inertial Measurement Unit):** con quay và gia tốc kế ghi tọa độ 3D của tuyến. Cần những điểm tham chiếu đã biết, thường cách nhau khoảng 1 km, để định vị đúng. Dữ liệu còn cho thấy chỗ ống bị uốn và nhịp treo.
+
+**Ống không pig được (unpiggable):** ống nhỏ hoặc đổi đường kính. Cút gấp, cút ghép, hoặc nhiều cút sát nhau. Tê không có thanh chắn. Lưu lượng hay áp suất thấp, nhiều cặn, hoặc không có bệ phóng và bệ nhận.
+
+Một số trường hợp sửa đổi được cho phù hợp. Thiết bị rô-bốt và thiết bị có dây kéo đang nổi lên.
+
+## Quy trình cơ bản
+
+1. Lập kế hoạch. Chọn công nghệ theo khuyết tật cần tìm và theo môi chất (lỏng hay khí).
+2. Làm sạch ống bằng pig làm sạch.
+3. Chạy pig gauge (dummy) để kiểm tra lòng ống. Thiết bị làm biến dạng một tấm đo, cho thấy chỗ hẹp. Qua bước này mới chạy ILI.
+4. Chạy pig ILI từ bệ phóng đến bệ nhận.
+5. Tải và phân tích dữ liệu. Kiểm tra odometer, tốc độ và cảm biến.
+6. Đào xác minh những chỗ vượt giới hạn đánh giá. So số đo ngoài hiện trường với dự đoán của pig.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Bắt bệnh giỏi:** chỗ mất kim loại do ăn mòn (MFL, UT). Vết nứt, nếu dùng loại pig chuyên tìm nứt (UT thường cho ống lỏng, EMAT cho ống khí). Móp và méo (pig hình học). Tọa độ tuyến (IMU).
+
+**Chỗ còn yếu:** không công nghệ nào bắt được mọi khuyết tật. MFL dọc trục kém với khuyết tật dọc hẹp. UT thường cần lỏng. Caliper độ phân giải thấp chỉ thấy biến dạng ở mức thô.
+
+Ống không pig được thì cần cách khác. Kết quả của pig chỉ là dự đoán, nên chỗ vượt giới hạn phải đào lên xác minh.
+
+</Giong>
+
+## Ưu điểm và nhược điểm
+
+| Ưu điểm | Nhược điểm |
+|---|---|
+| Kiểm tra từ bên trong cả tuyến dài mà không dừng vận chuyển | Cần bệ phóng, bệ nhận và ống đủ điều kiện cho pig chạy qua |
+| Dữ liệu theo vị trí dọc tuyến nhờ odometer | Không công nghệ nào bắt được mọi khuyết tật |
+| Có nhiều công nghệ: MFL, UT, EMAT, hình học, IMU | UT cần chất lỏng tiếp âm; MFL dọc trục kém với nứt dọc hẹp |
+| Chỉ ra chỗ cần đào, tránh kiểm tra tràn lan | Kết quả là dự đoán, vẫn phải đào xác minh |
+
+## Tiêu chuẩn tham chiếu
+
+- **API STD 1163:** hệ thống kiểm tra trong lòng ống (In-line Inspection Systems Qualification); bản 2021 theo trang BSI Knowledge.
+- **AMPP (NACE) SP0102:** kiểm tra đường ống bằng ILI (In-Line Inspection of Pipelines); các hoạt động lập kế hoạch, thực hiện và quản lý, phân tích dữ liệu ILI. Năm ban hành bản hiện hành: cần kiểm chứng.
+- **POF (Pipeline Operators Forum):** chưa mở được trang chính thức, cần kiểm chứng.
+- **TCVN liên quan:** cần kiểm chứng.
+
+Tiêu chuẩn áp dụng cụ thể do chủ đường ống, quy phạm và hợp đồng quy định.
+
+## Ứng dụng
+
+- **Dầu khí:** đường ống dẫn dầu thô, sản phẩm lỏng và khí; kiểm tra ăn mòn, nứt, móp và lập bản đồ tuyến trước khi quyết định đào sửa.
+
+## Minh hoạ tương tác
+
+<PigDuongOng />

@@ -1,0 +1,147 @@
+---
+// Ảnh bìa minh hoạ khái niệm: công trình trên bờ, ngoài khơi và phương pháp NDT thường dùng.
+const D = [
+  { n: 1, x: 105, y: 372, nhan: 'UT đo dày', side: 'b', href: '/phuong-phap/sieu-am-ut/', ten: 'Ống nồi hơi nhiệt điện: UT đo chiều dày' },
+  { n: 2, x: 298, y: 250, nhan: 'IRT', side: 'r', href: '/phuong-phap/nhiet-hong-ngoai-irt/', ten: 'Tháp có lớp cách nhiệt và thiết bị điện: nhiệt hồng ngoại IRT' },
+  { n: 3, x: 440, y: 337, nhan: 'UT/PAUT', side: 't', href: '/phuong-phap/sieu-am-mang-pha-paut/', ten: 'Mối hàn đường ống trên giá: UT, PAUT, TOFD, RT' },
+  { n: 4, x: 345, y: 436, nhan: 'ET', side: 'b', href: '/phuong-phap/dong-xoay-et/', ten: 'Ống trao đổi nhiệt: dòng xoáy ET' },
+  { n: 5, x: 472, y: 460, nhan: 'MFL', side: 'b', href: '/phuong-phap/ro-tu-thong-mfl/', ten: 'Đáy bồn chứa: rò từ thông MFL' },
+  { n: 6, x: 600, y: 405, nhan: 'AE', side: 't', href: '/phuong-phap/phat-xa-am-ae/', ten: 'Thành bồn cầu, bình áp lực: phát xạ âm AE' },
+  { n: 7, x: 727, y: 420, nhan: 'Cốt thép', side: 'b', href: '/ung-dung/tim-cot-thep-trong-be-tong/', ten: 'Bê tông cầu: tìm cốt thép' },
+  { n: 8, x: 560, y: 608, nhan: 'Hốc rỗng', side: 'r', href: '/ung-dung/tim-ho-rong-trong-dat/', ten: 'Nền đất: tìm hốc rỗng' },
+  { n: 9, x: 150, y: 530, nhan: 'ILI (pig)', side: 'b', href: '/ung-dung/kiem-tra-duong-ong-bang-pig/', ten: 'Đường ống chôn ngầm: kiểm tra bằng pig ILI' },
+  { n: 10, x: 1143, y: 560, nhan: 'MT', side: 'l', href: '/phuong-phap/hat-tu-mt/', ten: 'Mối hàn nút kết cấu chân đế giàn: hạt từ MT' },
+  { n: 11, x: 1296, y: 420, nhan: 'VT', side: 'r', href: '/phuong-phap/kiem-tra-bang-mat-vt/', ten: 'Vùng sóng vỗ của chân đế giàn: kiểm tra bằng mắt VT' },
+  { n: 12, x: 1212, y: 468, nhan: 'RT', side: 'r', href: '/phuong-phap/chup-anh-buc-xa-rt/', ten: 'Ống đứng (riser) của giàn: chụp ảnh bức xạ RT' },
+  { n: 13, x: 1010, y: 614, nhan: 'ILI (pig)', side: 'b', href: '/ung-dung/kiem-tra-duong-ong-bang-pig/', ten: 'Đường ống dưới biển: kiểm tra bằng pig ILI' },
+];
+const H = 40;
+const nhan = (d) => {
+  const w = d.nhan.length * 15 + 30;
+  const r = { r: [d.x + 26, d.y - H / 2], l: [d.x - 26 - w, d.y - H / 2], t: [d.x - w / 2, d.y - 28 - H], b: [d.x - w / 2, d.y + 28] }[d.side];
+  return { w, x: r[0], y: r[1] };
+};
+---
+<figure class="bia-tc">
+  <svg viewBox="0 0 1600 700" role="group" aria-labelledby="bia-tc-t bia-tc-d" preserveAspectRatio="xMidYMid meet">
+    <title id="bia-tc-t">Công trình trên bờ, ngoài khơi và các phương pháp NDT</title>
+    <desc id="bia-tc-d">Tranh minh hoạ: bên trái là nhà máy nhiệt điện, nhà máy lọc dầu, bồn chứa, cầu bê tông và đường ống chôn ngầm; bên phải là giàn khai thác chân đế thép, đường ống dưới biển và tàu FPSO. Mười ba điểm số là liên kết tới bài về phương pháp NDT phù hợp.</desc>
+    <defs>
+      <linearGradient id="bc-troi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#FFF3E4"/></linearGradient>
+      <linearGradient id="bc-bien" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FC0E8"/><stop offset="1" stop-color="#2D6AA6"/></linearGradient>
+      <linearGradient id="bc-dat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3D3B9"/><stop offset="1" stop-color="#BFA98A"/></linearGradient>
+      <clipPath id="bc-ong-khoi"><path d="M190 470 L200 100 H224 L234 470 Z"/></clipPath>
+    </defs>
+    <g stroke="#33445F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Trời -->
+      <rect width="1600" height="480" fill="url(#bc-troi)" stroke="none"/>
+      <circle cx="1450" cy="100" r="46" fill="#FFCD00" stroke="none" opacity=".85"/>
+      <g fill="#fff" stroke="none" opacity=".85"><ellipse cx="820" cy="90" rx="90" ry="22"/><ellipse cx="870" cy="72" rx="60" ry="20"/><ellipse cx="1060" cy="170" rx="80" ry="18"/><ellipse cx="620" cy="130" rx="70" ry="16"/></g>
+      <!-- Biển -->
+      <rect x="780" y="480" width="820" height="220" fill="url(#bc-bien)" stroke="none"/>
+      <path d="M800 480 H1600" stroke="#fff" stroke-width="4" opacity=".7" fill="none"/>
+      <g fill="none" stroke="#fff" stroke-width="3" opacity=".5"><path d="M900 500 q20 -10 40 0 t40 0 t40 0"/><path d="M1000 540 q20 -10 40 0 t40 0"/><path d="M1380 520 q20 -10 40 0 t40 0 t40 0"/><path d="M1450 580 q20 -10 40 0 t40 0"/></g>
+      <!-- Đất và đáy biển -->
+      <path d="M0 470 H800 C840 472 862 500 920 570 S1040 650 1130 652 H1600 V700 H0 Z" fill="url(#bc-dat)"/>
+      <path d="M0 470 H800 C840 472 862 500 920 570 S1040 650 1130 652 H1600" fill="none" stroke="#33445F" stroke-width="3"/>
+      <g stroke="#fff" stroke-width="3" opacity=".35" fill="none"><path d="M30 590 h60 M200 650 h80 M380 600 h60 M700 650 h90 M1200 685 h90 M1450 675 h70"/></g>
+
+      <!-- Nhà máy nhiệt điện -->
+      <rect x="40" y="300" width="132" height="170" fill="#E6EBF2"/>
+      <rect x="62" y="232" width="88" height="68" fill="#D3DBE6"/>
+      <g stroke="#E8772E" stroke-width="5" fill="none"><path d="M64 328 V452 M82 328 V452 M100 328 V452 M118 328 V452 M136 328 V452 M154 328 V452"/></g>
+      <path d="M190 470 L200 100 H224 L234 470 Z" fill="#F4F6FA"/>
+      <g clip-path="url(#bc-ong-khoi)" stroke="none" fill="#C8102E"><rect x="180" y="100" width="60" height="34"/><rect x="180" y="168" width="60" height="34"/></g>
+      <path d="M190 470 L200 100 H224 L234 470 Z" fill="none"/>
+      <g fill="#fff" stroke="none" opacity=".9"><ellipse cx="214" cy="78" rx="34" ry="20"/><ellipse cx="248" cy="52" rx="38" ry="20"/><ellipse cx="296" cy="36" rx="34" ry="14"/></g>
+      <path d="M172 340 H196 M172 360 H196" stroke-width="6" fill="none"/>
+
+      <!-- Nhà máy lọc dầu -->
+      <path d="M275 470 V190 q22 -34 44 0 V470 Z" fill="#F1F4F8"/>
+      <g fill="none"><path d="M275 240 H319 M275 300 H319 M275 360 H319 M275 420 H319"/></g>
+      <path d="M345 470 V292 q18 -24 36 0 V470 Z" fill="#E6EBF2"/>
+      <path d="M345 340 H381 M345 400 H381" fill="none"/>
+      <path d="M297 160 V120" fill="none"/>
+      <!-- giá ống -->
+      <g fill="none"><path d="M400 340 V470 M532 340 V470 M662 340 V470"/></g>
+      <g stroke-width="9"><path d="M319 330 H662" stroke="#33445F" fill="none"/><path d="M381 346 H662" stroke="#33445F" fill="none"/></g>
+      <g stroke-width="5"><path d="M319 330 H662" stroke="#AEB9C9" fill="none"/><path d="M381 346 H662" stroke="#F2B26B" fill="none"/></g>
+      <rect x="430" y="322" width="20" height="32" rx="3" fill="#fff"/>
+      <!-- bồn chứa -->
+      <path d="M420 470 V396 q0 -10 10 -10 H515 q10 0 10 10 V470 Z" fill="#F7F9FC"/>
+      <path d="M420 410 H525 M420 446 H525" fill="none" opacity=".5"/>
+      <!-- bồn cầu -->
+      <path d="M570 450 L560 470 M630 450 L640 470 M600 450 V470" fill="none"/>
+      <circle cx="600" cy="405" r="50" fill="#F7F9FC"/>
+      <path d="M552 405 H648" fill="none" opacity=".5"/>
+      <!-- bộ trao đổi nhiệt -->
+      <path d="M312 470 V452 M382 470 V452" fill="none"/>
+      <rect x="296" y="418" width="100" height="36" rx="16" fill="#D3DBE6"/>
+      <path d="M320 418 V454 M372 418 V454" fill="none" opacity=".6"/>
+      <!-- cầu bê tông -->
+      <rect x="690" y="368" width="150" height="26" fill="#D5D9DF"/>
+      <rect x="712" y="394" width="30" height="76" fill="#C9CED6"/>
+      <rect x="788" y="394" width="30" height="76" fill="#C9CED6"/>
+      <g stroke="#E8772E" stroke-width="3" fill="none" opacity=".9"><path d="M720 402 V462 M727 402 V462 M734 402 V462 M714 420 H740 M714 440 H740"/></g>
+      <path d="M690 368 V350 H840 V368" fill="none" stroke-width="3"/>
+
+      <!-- Đường ống chôn ngầm và vết hốc rỗng -->
+      <path d="M0 530 H860 C915 548 950 602 1010 622 S1100 636 1250 638" fill="none" stroke="#33445F" stroke-width="18"/>
+      <path d="M0 530 H860 C915 548 950 602 1010 622 S1100 636 1250 638" fill="none" stroke="#F2B26B" stroke-width="11"/>
+      <ellipse cx="560" cy="608" rx="62" ry="32" fill="#8E7D63" stroke-dasharray="8 8"/>
+      <g fill="none" stroke="#1E4E8C" stroke-width="3" opacity=".6"><path d="M470 560 q90 -26 180 0" stroke-dasharray="3 9"/><path d="M490 580 q70 -22 140 0" stroke-dasharray="3 9"/></g>
+
+      <!-- Giàn khai thác chân đế -->
+      <g fill="none" stroke-width="7"><path d="M1130 652 L1168 392 M1330 652 L1292 392 M1160 560 L1300 470 M1300 560 L1150 470 M1150 470 H1308 M1140 560 H1320 M1160 392 L1300 470" stroke="#5B6A80"/><path d="M1212 650 V380" stroke-width="12" stroke="#33445F"/><path d="M1212 650 V380" stroke-width="6" stroke="#F2B26B"/></g>
+      <rect x="1090" y="338" width="290" height="42" fill="#D3DBE6"/>
+      <rect x="1120" y="274" width="86" height="64" fill="#F7F9FC"/>
+      <path d="M1236 338 L1262 190 L1288 338 M1240 300 H1284 M1246 262 H1278" fill="none"/>
+      <path d="M1380 338 H1440" stroke-width="8" fill="none"/><circle cx="1410" cy="324" r="16" fill="#fff"/>
+      <path d="M1340 338 L1388 214" stroke-width="6" fill="none"/>
+      <path d="M1388 214 q-20 -26 0 -44 q22 18 0 44 Z" fill="#FFCD00" stroke="#C8102E"/>
+      <path d="M1100 338 V296 L1060 280" fill="none"/>
+      <!-- Tàu FPSO -->
+      <path d="M1440 480 L1452 446 H1590 V480 Z" fill="#fff" transform="translate(0,6)"/>
+      <rect x="1540" y="414" width="34" height="38" fill="#E6EBF2"/>
+      <path d="M1470 452 V430 H1500 V452 M1510 452 V436 H1530 V452" fill="#D3DBE6"/>
+      <path d="M1450 470 H1590" stroke="#C8102E" stroke-width="6" fill="none" transform="translate(0,6)"/>
+    </g>
+
+    <!-- Điểm nóng -->
+    <g class="diem">
+      {D.map((d) => { const b = nhan(d); return (
+      <a href={d.href} aria-label={d.ten}>
+        <title>{d.ten}</title>
+        <circle class="vung" cx={d.x} cy={d.y} r="48" fill="transparent"/>
+        <g class="nhan">
+          <rect x={b.x} y={b.y} width={b.w} height={H} rx="20" fill="#fff" fill-opacity=".95" stroke="#1E4E8C" stroke-width="2.5"/>
+          <text x={b.x + b.w / 2} y={b.y + 28} text-anchor="middle" font-size="26" font-weight="600" fill="#163A69">{d.nhan}</text>
+        </g>
+        <circle class="dot" cx={d.x} cy={d.y} r="20" fill="#E8772E" stroke="#fff" stroke-width="4"/>
+        <text class="so" x={d.x} y={d.y + 8} text-anchor="middle" font-size="24" font-weight="700" fill="#1A1F2B">{d.n}</text>
+      </a>); })}
+    </g>
+    <g font-size="30" font-weight="600" fill="#163A69" opacity=".75"><text x="24" y="36">TRÊN BỜ</text><text x="1576" y="36" text-anchor="end">NGOÀI KHƠI</text></g>
+  </svg>
+  <ol class="chu-giai">
+    {D.map((d) => <li value={d.n}><a href={d.href}>{d.ten}</a></li>)}
+  </ol>
+  <figcaption>Minh hoạ khái niệm: các công trình trên bờ, ngoài khơi và phương pháp NDT thường dùng. Bấm vào điểm để đọc bài.</figcaption>
+</figure>
+<style>
+  .bia-tc { margin: 1.2rem 0 1.6rem; }
+  .bia-tc svg { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--vien); font-family: inherit; }
+  .bia-tc .diem a { cursor: pointer; }
+  .bia-tc .diem a:hover .dot, .bia-tc .diem a:focus-visible .dot { fill: #FFCD00; }
+  .bia-tc .diem a:focus-visible { outline: none; }
+  .bia-tc .diem a:focus-visible .vung { stroke: #1E4E8C; stroke-width: 4; }
+  .bia-tc figcaption { font-size: .85rem; color: var(--chu-phu); margin-top: .5rem; }
+  .bia-tc .chu-giai { display: none; margin: .8rem 0 0; padding-left: 1.6rem; font-size: .92rem; }
+  .bia-tc .chu-giai a { display: block; padding: .55rem 0; min-height: 44px; }
+  @media (max-width: 719px) {
+    .bia-tc .nhan { display: none; }
+    .bia-tc .dot { r: 34px; }
+    .bia-tc .so { font-size: 42px; }
+    .bia-tc .chu-giai { display: block; }
+  }
+</style>

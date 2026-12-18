@@ -1,0 +1,85 @@
+---
+// Câu hỏi ôn tập cuối bài. Dữ liệu: frontmatter on_tap: [{ q, chon: string[], dung: số thứ tự đáp án đúng (từ 0), giai: giải thích }]
+const { cau = [] } = Astro.props as { cau: { q: string; chon: string[]; dung: number; giai: string }[] };
+const chu = ['A', 'B', 'C', 'D', 'E'];
+---
+{cau.length > 0 && (
+  <section class="on-tap" data-pagefind-ignore>
+    <h2 id="on-tap">Ôn tập nhanh</h2>
+    <p>Tự kiểm tra xem bạn đã nắm bài chưa: chọn một đáp án cho mỗi câu, trang sẽ cho biết đúng sai và giải thích. Không lưu kết quả, không chấm điểm chính thức.</p>
+    <p class="ot-diem" aria-live="polite" hidden></p>
+    <ol class="ot-ds">
+      {cau.map((c, i) => (
+        <li class="ot-cau" data-dung={c.dung}>
+          <p class="ot-hoi"><strong>Câu {i + 1}.</strong> {c.q}</p>
+          <div class="ot-chon" role="group" aria-label={`Đáp án câu ${i + 1}`}>
+            {c.chon.map((x, j) => <button type="button" data-j={j}><span class="ot-chu">{chu[j]}</span> {x}</button>)}
+          </div>
+          <p class="ot-kq" aria-live="polite" tabindex="-1"></p>
+          <details class="ot-xem"><summary>Xem đáp án</summary><p>Đáp án đúng: <strong>{chu[c.dung]}. {c.chon[c.dung]}</strong>. {c.giai}</p></details>
+        </li>
+      ))}
+    </ol>
+    <button type="button" class="ot-lam-lai" hidden>Làm lại</button>
+  </section>
+)}
+<style>
+  .on-tap { border-top: 2px solid var(--vien); margin-top: 2rem; }
+  .ot-ds { padding-left: 0; list-style: none; }
+  .ot-cau { border: 1px solid var(--vien); border-radius: 8px; padding: .75rem 1rem; margin: .75rem 0; }
+  .ot-hoi { margin: 0 0 .5rem; }
+  .ot-chon { display: grid; gap: .4rem; }
+  .ot-chon button { text-align: left; min-height: 44px; padding: .5rem .75rem; border: 1px solid var(--vien); border-radius: 8px; background: var(--nen); color: var(--chu); font: inherit; cursor: pointer; }
+  .ot-chon button:hover:not(:disabled) { border-color: var(--xanh); }
+  .ot-chon button:disabled { cursor: default; }
+  .ot-chon button.dung { background: #E6F4EA; border-color: #2E7D32; }
+  .ot-chon button.sai { background: #FDECEA; border-color: #C62828; }
+  .ot-chu { display: inline-block; min-width: 1.5em; font-weight: 700; color: var(--xanh); }
+  .ot-kq { margin: .5rem 0 0; }
+  .ot-kq:empty { display: none; }
+  .ot-xem { margin-top: .4rem; }
+  .ot-xem summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--chu-phu); }
+  .ot-diem { font-weight: 600; }
+  .ot-lam-lai { min-height: 44px; padding: .5rem 1rem; border-radius: 8px; border: 1px solid var(--xanh); background: var(--nen); color: var(--xanh); font: inherit; cursor: pointer; }
+  [hidden] { display: none !important; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.on-tap').forEach((kh) => {
+    const cau = [...kh.querySelectorAll<HTMLElement>('.ot-cau')];
+    const diem = kh.querySelector<HTMLElement>('.ot-diem')!;
+    const lai = kh.querySelector<HTMLButtonElement>('.ot-lam-lai')!;
+    const capNhat = () => {
+      const xong = cau.filter((c) => c.dataset.da);
+      const dung = xong.filter((c) => c.dataset.da === 'dung').length;
+      diem.hidden = xong.length === 0; lai.hidden = xong.length === 0;
+      diem.textContent = `Bạn đã trả lời ${xong.length}/${cau.length} câu, đúng ${dung} câu.` + (xong.length === cau.length ? (dung === cau.length ? ' Rất tốt!' : ' Đọc lại các mục liên quan rồi thử lại nhé.') : '');
+    };
+    cau.forEach((c) => {
+      const d = +c.dataset.dung!;
+      const nut = [...c.querySelectorAll<HTMLButtonElement>('.ot-chon button')];
+      const kq = c.querySelector<HTMLElement>('.ot-kq')!;
+      const giai = c.querySelector<HTMLElement>('.ot-xem p')!;
+      nut.forEach((b) => b.addEventListener('click', () => {
+        const j = +b.dataset.j!;
+        nut.forEach((x) => { x.disabled = true; });
+        nut[d].classList.add('dung');
+        if (j !== d) b.classList.add('sai');
+        c.dataset.da = j === d ? 'dung' : 'sai';
+        kq.innerHTML = (j === d ? '<strong>Đúng.</strong> ' : '<strong>Chưa đúng.</strong> ') + giai.innerHTML;
+        c.querySelector('details')!.hidden = true;
+        capNhat();
+        kq.focus({ preventScroll: true });
+      }));
+    });
+    lai.addEventListener('click', () => {
+      cau.forEach((c) => {
+        delete c.dataset.da;
+        c.querySelectorAll<HTMLButtonElement>('.ot-chon button').forEach((x) => { x.disabled = false; x.classList.remove('dung', 'sai'); });
+        c.querySelector<HTMLElement>('.ot-kq')!.textContent = '';
+        c.querySelector('details')!.hidden = false;
+      });
+      capNhat();
+      kh.querySelector('h2')!.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
