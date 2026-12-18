@@ -160,3 +160,12 @@ Phổ quát: Wien λmax = 2.898 µm·K / T; Stefan–Boltzmann σT⁴; θc = arc
 | ASTM D5777 – hướng dẫn dùng phương pháp địa chấn khúc xạ | https://www.astm.org/Standards/D5777.htm | 18/12/2026 | tim-ho-rong-trong-dat | Nguồn trong mục nguon |
 
 Ghi chú: ASTM C805/C597, POF, TCVN, ngưỡng 75 mm của C876, năm bản AMPP SP0102 ghi "cần kiểm chứng". Phổ quát: GPR d = v·t/2, v = c/√εr.
+
+## Lượt 11 – Dòng xoáy xung (PEC), sóng dẫn tầm ngắn định lượng (QSR)
+| Nguồn | URL | Ngày xem | Bài | Ghi chú |
+|---|---|---|---|---|
+| Eddyfi – PEC | https://eddyfi.com/en/technology/pulsed-eddy-current-pec | 18/12/2026 | dong-xoay-xung-pec | footprint = 0,65 × lift-off + footprint ở lift-off 0; xuyên bảo ôn 100 mm; chỉ sắt từ; sàng lọc; CUI/FAC/scab/splash zone |
+| TÜV Rheinland – PEC (PDF) | https://origin.tuv.com/content-media-files/master-content/global-landingpages/pdfs/e3/energie-efficiency/tuv-rheinland-pulsed_eddy_current_pec_tuv-e3.pdf | 18/12/2026 | dong-xoay-xung-pec | lift-off 0–200 mm; thành 3–35 mm; −100…+550 °C; ±0,5 mm, lặp lại ±0,05 mm; ~50 % chiều dày bảo ôn; ~10 %; 50 mm; ~5 s/điểm |
+| ISO 20669:2017 (danh mục) | https://www.iso.org/standard/68784.html | 18/12/2026 | dong-xoay-xung-pec | Chỉ tên qua kết quả tìm kiếm; nội dung chưa đọc |
+| GUL – Presenting GUL QSR1 | https://www.guided-ultrasonics.com/presenting-gul-qsr1/ | 18/12/2026 | sieu-am-song-dan-tam-ngan-qsr | QSR = Quantitative Short Range; sóng SH vòng chu vi, hai đường; loại gối áp dụng/không; không có số độ chính xác |
+| BINDT NDT 2019 – Alleyne | https://www.bindt.org/events-and-awards/NDT-2019/the-methodology-of-wall-thickness-measurements-using-guided-wave-modes/ | 18/12/2026 | sieu-am-song-dan-tam-ngan-qsr | Xác suất phát hiện phụ thuộc tay nghề |
