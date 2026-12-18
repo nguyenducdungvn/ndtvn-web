@@ -27,6 +27,8 @@ export const nhomPP: NhomPP[] = [
     pp: [MT, ET, { ten: 'Dòng xoáy mảng (ECA)', href: '/phuong-phap/dong-xoay-mang-eca/', mo: 'Nhiều cuộn dây ghép kênh quét một lượt, dựng ảnh C-scan.' }, { ten: 'Rò từ thông (MFL)', href: '/phuong-phap/ro-tu-thong-mfl/', mo: 'Từ hoá mạnh thành ống, đáy bồn; cảm biến bắt từ thông rò ở chỗ ăn mòn.' }, { ten: 'Dòng xoáy xung (PEC)', href: '/phuong-phap/dong-xoay-xung-pec/', mo: 'Đo chiều dày thép xuyên qua lớp bảo ôn, không phải bóc vỏ.' }] },
   { ten: 'Nhiệt', id: 'nhiet', mo: 'Đo bức xạ hồng ngoại để thấy chênh lệch nhiệt độ do khuyết tật.', nen: ['vat-lieu-va-qua-trinh'],
     pp: [{ ten: 'Nhiệt hồng ngoại (IRT)', href: '/phuong-phap/nhiet-hong-ngoai-irt/', mo: 'Camera nhiệt chụp phân bố nhiệt độ bề mặt.' }] },
+  { ten: 'Vi ba – sóng milimét', id: 'vi-ba', mo: 'Sóng điện từ tần số cao xuyên qua vật liệu không dẫn điện như composite, nhựa, gốm.', nen: ['song', 'dien'],
+    pp: [{ ten: 'Vi ba và sóng milimét', href: '/phuong-phap/vi-ba-song-milimet/', mo: 'Ăng-ten hoặc ống dẫn sóng quét vật, đo phản xạ để tìm tách lớp, rỗ trong composite.' }] },
   { ten: 'Bề mặt: quan sát và mao dẫn', id: 'be-mat', mo: 'Nhìn trực tiếp, hoặc dùng chất lỏng thấm vào khe hở bề mặt.', nen: ['mao-dan', 'vat-lieu-va-qua-trinh'],
     pp: [VT, PT] },
   { ten: 'Rò rỉ', id: 'ro-ri', mo: 'Tìm và đo dòng chất lỏng, khí đi qua thành chứa.', nen: ['vat-lieu-va-qua-trinh'],

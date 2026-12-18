@@ -182,3 +182,18 @@ Ghi chú: ASTM C805/C597, POF, TCVN, ngưỡng 75 mm của C876, năm bản AMPP
 | DOE isotopes.gov – Ir-192, Co-60, Se-75 | https://isotopes.gov/sites/default/files/2023-07/Ir-192.pdf | 18/12/2026 | cong-cu-tinh, bang-vat-lieu | T½: 73,829 ngày; 1.925,28 ngày; 119,78 ngày |
 
 Cần kiểm chứng: hệ số 0,51 (nửa góc loe −6 dB) và 1,22 (mép điểm không) của công thức độ loe chùm tia. Đã bỏ hàng chì khỏi bảng dòng xoáy (số không khớp nguồn).
+
+## Lượt 13 – Vi ba – sóng milimét, Lịch sử NDT
+| Nguồn | URL | Ngày xem | Bài | Ghi chú |
+|---|---|---|---|---|
+| Sensors 2021 (PMC8235114) | https://pmc.ncbi.nlm.nih.gov/articles/PMC8235114/ | 18/12/2026 | vi-ba-song-milimet | Ống dẫn sóng hở đầu, VNA, tách lớp ống composite nước làm mát nhà máy điện |
+| Zoughi 1995 | https://scholarsmine.mst.edu/ele_comeng_facwork/2481 | 18/12/2026 | vi-ba-song-milimet | Xuyên điện môi, đóng rắn composite (tóm tắt) |
+| OSTI 147179 | https://www.osti.gov/biblio/147179 | 18/12/2026 | vi-ba-song-milimet | Cảm biến hở đầu, vật liệu nhiều lớp |
+| Review vi ba cho composite (DOAJ, 10/2024) | https://doaj.org/article/cc34805e1e3e4d9f8d3977ff240000ea | 18/12/2026 | vi-ba-song-milimet | Bối cảnh composite dày (tóm tắt) |
+| ASNT – 85 years | https://www.asnt.org/me/26/8/85-years-of-asnt | 18/12/2026 | lich-su-ndt | 4/8/1941 Boston, 9 người, SNT-TC-1A 1964 |
+| Boeing Technical Journal – NDE | https://www.boeing.com/resources/boeingdotcom/features/innovation-quarterly/nov2017/btj_nde_full.pdf | 18/12/2026 | lich-su-ndt | Sultana, dầu và phấn, Lester, de Forest và Doane, DR/CT 1990s |
+| Evident – lịch sử ECA, PAUT, UT | https://ims.evidentscientific.com/es/learn/ndt-tutorials/eca-tutorial/intro/history | 18/12/2026 | lich-su-ndt | Faraday 1831, Foucault 1851, Hughes 1879, Förster 1933; PAUT 1960s–1990s; ghi 1945 cho bằng Firestone (lệch Wikipedia 1942) |
+| Wikipedia – Floyd Firestone; TOFD | https://en.wikipedia.org/wiki/Floyd_Firestone | 18/12/2026 | lich-su-ndt | 1940, US 2.280.226 cấp 1942; TOFD Anh 1970s, Silk và Lidington 1975 |
+| Nobel 1903, 1979 | https://www.nobelprize.org/prizes/physics/1903/summary/ | 18/12/2026 | lich-su-ndt | Becquerel, Curie; Cormack, Hounsfield |
+| ISO 9712:1992; ISO 9712:2021 | https://www.iso.org/standard/75614.html | 18/12/2026 | lich-su-ndt | 5/1992 bản 1; bản 5 ngày 21/12/2021 |
+| Uniwest – History of NDT (nguồn hãng) | https://uniwest.com/resources/articles/article-history-of-ndt/ | 18/12/2026 | lich-su-ndt | Chỉ đối chiếu; Sokolov 1929, Mulhauser 1931, Hoke 1917 để mục cần kiểm chứng |
