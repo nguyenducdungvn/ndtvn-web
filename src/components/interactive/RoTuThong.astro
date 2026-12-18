@@ -253,7 +253,7 @@
       nutMat.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.mat === 'duoi') === duoi)));
       const pk = dinh(W0 / 2, h) * D / REF3, pk0 = dinh(W0 / 2, 1) * D / REF3, rong = 2 * dk(W0 / 2, h).xp;
       let s = `Khuyết tật ở mặt ${duoi ? 'dưới' : 'trên'}, cảm biến cách nguồn rò ${so(h, 0)} mm (khoảng nhấc ${lift} mm${duoi ? ' cộng chiều dày thép 6 mm' : ''}). Biên độ đỉnh bằng ${so((pk / pk0) * 100, 0)} % so với khuyết tật mặt trên khi nhấc 1 mm; hai đỉnh cách nhau khoảng ${so(rong, 0)} mm.`;
-      s += duoi ? (lift >= 6 ? ' Nhấc cao (hoặc lớp phủ dày) làm tín hiệu mặt dưới đã yếu càng nhỏ và loe rộng hơn.' : ' Với khuyết tật mặt dưới, khoảng nhấc nhỏ ít làm đổi tín hiệu vì nguồn rò vốn đã cách xa cảm biến.') : (lift >= 6 ? ' Nhấc cao (hoặc lớp phủ dày): tín hiệu nhỏ đi nhiều và loe rộng.' : lift > 1 ? ' Với khuyết tật mặt trên, chỉ nhấc thêm vài milimét biên độ đã giảm rõ: tín hiệu rất nhạy với khoảng nhấc.' : ' Cảm biến sát mặt thép: tín hiệu mặt trên mạnh nhất.');
+      s += duoi ? (lift >= 6 ? ' Nhấc cao (hoặc lớp phủ dày) làm tín hiệu mặt dưới đã yếu càng nhỏ và loe rộng hơn.' : ' Với khuyết tật mặt dưới, khoảng nhấc nhỏ ít làm đổi tín hiệu vì nguồn rò vốn đã cách xa cảm biến.') : (lift >= 6 ? ' Nhấc cao (hoặc lớp phủ dày): tín hiệu nhỏ đi nhiều và loe rộng.' : lift > 1 ? ' Với khuyết tật mặt trên, chỉ nhấc thêm một chút biên độ đã giảm rõ: tín hiệu rất nhạy với khoảng nhấc.' : ' Cảm biến sát mặt thép: tín hiệu mặt trên mạnh nhất.');
       s += duoi ? ' Mặt dưới xa cảm biến hơn nên tín hiệu yếu và rộng hơn mặt trên.' : ' Mặt trên gần cảm biến nhất nên tín hiệu mạnh và hẹp nhất.';
       mt.textContent = s; ve();
     }

@@ -42,3 +42,21 @@ Kiến thức phổ quát dùng trong bài Điện (không cần nguồn riêng)
 | ASTM E2582 | https://www.astm.org/Standards/E2582.htm | 18/12/2026 | IRT | Nhiệt chớp cho tấm composite, miếng vá hàng không |
 
 Kiến thức phổ quát lượt 2 (không cần nguồn riêng): nguyên lý Huygens, luật trễ, λ = v/f (5.900 m/s, 5 MHz → 1,18 mm), điều kiện không thuỳ lưới p < λ/(1+|sin θ|); x = (L − v·Δt)/2, định vị phẳng ≥ 3 cảm biến, Felicity = tải phát xạ lại / tải cao nhất trước đó, V = 10^(dB/20) µV; σ ≈ 5,67 × 10⁻⁸ W/(m²·K⁴), Wien 2.898 µm·K, LWIR 8–14 µm, MWIR 3–5 µm, t ~ d²/α. Chưa có nguồn riêng: đầu dò mảng 2–10 MHz, 16/32/64/128 phần tử (phổ quát, nên đối chiếu khi có thư viện).
+
+### Lượt 3 (18/12/2026): DR/CR, MFL, Từ, Sóng, Âm
+| Nguồn | URL | Ngày xem | Dùng cho | Ghi chú |
+|---|---|---|---|---|
+| ISO 17636-2:2022 | https://www.iso.org/standard/78320.html | 18/12/2026 | DR/CR | RT mối hàn bằng bộ thu số |
+| ISO 16371-1 (và DIS ed.2) | https://www.iso.org/standard/56520.html | 18/12/2026 | DR/CR | CR với tấm phosphor nhớ, ed.1 2011; ed.2 https://www.iso.org/standard/87457.html |
+| ISO 16371-2:2017 | https://www.iso.org/standard/67690.html | 18/12/2026 | DR/CR | Chỉ tên (kết quả tìm kiếm) |
+| ISO 19232-1:2013, 19232-5:2018 | https://www.iso.org/standard/57710.html ; https://www.iso.org/standard/71853.html | 18/12/2026 | DR/CR | IQI dây; IQI dây kép (độ nhoè) |
+| ASTM E2698, E2339, E2737 | https://store.astm.org/e2698-26.html ; https://store.astm.org/e2339-21.html ; https://store.astm.org/e2737-10r18.html | 18/12/2026 | DR/CR | DDA; DICONDE; đánh giá hiệu năng DDA (bản hiệu lực E2737-23) |
+| ASTM E2007, E2033 | https://www.astm.org/Standards/E2007.htm ; https://www.astm.org/Standards/E2033.htm | 18/12/2026 | DR/CR | CR, chỉ tên |
+| ASTM E570 | https://www.astm.org/Standards/E570.htm | 18/12/2026 | MFL | MFL ống thép sắt từ |
+| ISO 10893-3:2011 | https://www.iso.org/standard/44678.html | 18/12/2026 | MFL | MFL tự động toàn chu vi ống liền, ống hàn; Amd 2019, 2020 |
+| ASTM E1571 | https://astm.org/Standards/E1571.htm | 18/12/2026 | MFL | Điện từ dây cáp thép sắt từ |
+| Evident – Material Sound Velocities | https://ims.evidentscientific.com/en/learn/ndt-tutorials/thickness-gauge/appendices-velocities | 18/12/2026 | Sóng, Âm | v dọc: nước 20 °C 1.480; thép 1020 5.890; nhôm 6.320; acrylic 2.730 m/s |
+| Evident – Ultrasonic Thickness Gauge Tutorial (PDF) | https://adobeassets.evidentscientific.com/content/dam/downloads/276829641/UltrasonicThickness_Tutorial_ebook_2021_10_Web.pdf | 18/12/2026 | Sóng | Thép 4340 5.850; thép không gỉ 302 5.740 m/s |
+| Olympus UT technotes (PDF, ĐH Helsinki lưu) | https://electronics.physics.helsinki.fi/wp-content/uploads/2019/10/UT-technotes.pdf | 18/12/2026 | Âm | v dọc/ngang/Z (MRayl): nước 1.480/–/1,48; thép 1020 5.890/3.240/45,63; nhôm 6.320/3.130/17,06; acrylic 2.730/1.430/3,22 |
+
+Tính từ số trên (Âm): R nước–thép 87,8 %, Plexiglas–thép 75,4 %, nhôm–thép 20,8 %; góc tới hạn Plexiglas–thép 27,6°/57,4°, nước–thép 14,6°/27,2°. Phổ quát chưa có nguồn riêng: không khí v ≈ 343 m/s, ρ ≈ 1,2 kg/m³; Curie sắt ≈ 770 °C; μ0 ≈ 4π × 10⁻⁷ H/m.

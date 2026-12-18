@@ -8,7 +8,7 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 | 0 | Khung: `/kien-thuc-nen/`, chia 7 nhóm ở `/phuong-phap/`, menu, trang chủ, dữ liệu `src/data/phuong-phap.ts` | Xong 08/12 |
 | 1 | Bài mẫu "Điện" + minh hoạ `DienCoBan.astro` (3 thẻ) | Xong 08/12, QA đạt vòng 3 |
 | 2 | 3 bài PP: PAUT (`MangPha.astro`), Phát xạ âm AE (`PhatXaAm.astro`), Nhiệt hồng ngoại IRT (`NhietHongNgoai.astro`), mỗi minh hoạ 3 thẻ | Xong 18/12, QA: PAUT đạt vòng 2, AE và IRT đạt vòng 3 |
-| 3 | 2 bài PP: DR/CR, MFL + 3 bài nền: Từ, Sóng, Âm | Chưa làm |
+| 3 | 2 bài PP: DR/CR (`BucXaSo.astro`), MFL (`RoTuThong.astro`) + 3 bài nền: Từ (`TuCoBan`), Sóng (`SongCoBan`), Âm (`AmCoBan`) | Xong 18/12, QA đạt vòng 2 (MFL vòng 1 vướng 1 câu chưa có nguồn) |
 | 4 | 4 bài nền: Nguyên tử, Tia X, Vật liệu, Mao dẫn | Chưa làm |
 | 5 | Bổ sung 7 bài cũ: mục "Kiến thức nền cần biết" + nợ minh hoạ (UT trường gần/xa, MT bột từ, ET ống bobbin) | Chưa làm |
 
@@ -34,3 +34,7 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 - (Lượt 2) Tiêu chuẩn: chỉ ghi khi mở được trang tổ chức ban hành. ASME BPVC V Article 4/11/12/13 không xác nhận được trên asme.org nên không nêu số Article. Dải tần AE lấy theo EN 13554 (20 kHz–2 MHz).
 - (Lượt 2) Lời giải thích động trong minh hoạ (aria-live) phải rẽ nhánh theo đúng điều kiện vật lý, không dùng một câu "hoặc … hoặc" chung; QA nên thử nhiều tổ hợp tham số.
 - (Lượt 2) aria-live của hoạt hình chạy liên tục: tắt (`off`) khi đang chạy, bật lại `polite` khi dừng.
+- (Lượt 3) Chạy 5 Agent triển khai song song + 2 Agent kiểm tra song song (PP / nền) được; build riêng `--outDir /tmp/dist-<slug>` tránh đổ lỗi chéo. Agent triển khai hay để "sắp có" cho bài cùng lượt: Agent chủ rà `lien_quan` thiếu href sau khi gộp.
+- (Lượt 3) Bài nền dài ~1.500–1.700 từ mỗi giọng (như bài Điện) là chấp nhận được; brief nên ghi rõ để agent khỏi băn khoăn.
+- (Lượt 3) Ý lấy từ brief mà không có nguồn (ví dụ "cảm biến phụ ET" của MFL) bị QA đánh Nghiêm trọng A2: brief chỉ nên gợi ý ý có nguồn, hoặc dặn agent tra và bỏ nếu không thấy.
+- (Lượt 3) Hai bài cùng nói một số liệu (vận tốc thép 5.900/5.890) cần ghi rõ làm tròn từ đâu để không lệch giữa các bài.
