@@ -47,3 +47,4 @@
 | Lượt 7 – công cụ chọn PP | 1 | KHÔNG ĐẠT | 1/4/3 | description 168 ký tự; UT "nhôm, đồng làm được"; TOFD × không sắt từ thiếu luật; LT × ăn mòn quá chặt; RT/MT × tách lớp lý do mâu thuẫn |
 | Lượt 7 – công cụ chọn PP | 2 | KHÔNG ĐẠT | 1/1/2 | PAUT × tách lớp "tốt" không có trong bài; lý do VT "sát bề mặt"; lý do RT/CT vận hành, một phía. Agent chủ sửa cả 3, kiểm lại ví dụ 3 và build: 0 lỗi |
 | Lượt 8 – Siêu âm y tế, X-quang/CT y tế, MRI, trang /y-te/ | 1 | ĐẠT | 0/1/15 | TB: lời giải thích MRI TR ngắn/TE dài nói "triệt tiêu" mâu thuẫn số; đã sửa. Nhẹ đã sửa: thuật ngữ tiếng Anh HIFU, TR/TE, DR; John Reid; câu dài; ghi "minh hoạ" cho kV thẻ 2 X-quang |
+| Lượt 9 – Nội soi, ảnh nhiệt, y học hạt nhân, trang /y-te/ | 1 | ĐẠT | 0/2/5 | TB: λmax da ghi 9,4–9,5 µm (đúng 9,3–9,5); thẻ 2 ảnh nhiệt gán "cơ thể người" cho mọi nhiệt độ LWIR. Nhẹ: độ rọi "0 %", câu kim loại bóng khi ε thật cao, câu trùng phùng PET. Agent chủ đã sửa hết |
