@@ -1,0 +1,176 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Siêu âm TOFD là gì? Nguyên lý, ưu nhược điểm, ứng dụng
+description: Siêu âm nhiễu xạ thời gian bay (TOFD) đo chiều cao vết nứt trong mối hàn bằng thời gian đến của sóng nhiễu xạ ở đỉnh và chân. Nguyên lý, vùng chết, tiêu chuẩn.
+nhom: Phương pháp NDT
+nhom_url: /phuong-phap/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: TOFD khác siêu âm thường ở điểm nào?
+    a: Siêu âm thường dựa vào biên độ tiếng vọng phản xạ từ khuyết tật, nên phụ thuộc hướng và hình dạng khuyết tật. TOFD dùng hai đầu dò sóng dọc phát–thu hai bên mối hàn và đo thời gian đến của sóng nhiễu xạ từ đỉnh và chân khuyết tật. Vị trí và chiều cao suy ra từ thời gian nên ít phụ thuộc hướng khuyết tật.
+  - q: Vì sao TOFD không thấy khuyết tật sát mặt trên và sát đáy?
+    a: Sát mặt trên, tín hiệu của khuyết tật đến gần như cùng lúc với sóng lướt bề mặt nên bị che. Sát đáy, tín hiệu bị phản xạ đáy che. Hai vùng này gọi là vùng chết. Vì vậy TOFD thường được dùng cùng một kỹ thuật khác như siêu âm xung–phản xạ hoặc mảng pha.
+  - q: Có thể bỏ chụp ảnh bức xạ mà chỉ dùng TOFD không?
+    a: Không tự quyết được. TOFD không dùng bức xạ ion hoá, cho dữ liệu số và đo được chiều cao khuyết tật phẳng. Nhưng việc thay thế phương pháp phải theo quy phạm áp dụng và được khách hàng chấp thuận.
+  - q: Đảo pha giữa tín hiệu đỉnh và chân có ý nghĩa gì?
+    a: Tín hiệu từ đỉnh vết nứt ngược pha với sóng lướt bề mặt, còn tín hiệu từ chân cùng pha với nó. Nhờ đó người đọc nhận ra hai đầu mút của một vết nứt và tách chúng khỏi các tín hiệu khác trên ảnh B-scan.
+lien_quan:
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Siêu âm mảng pha (PAUT)
+    href: /phuong-phap/sieu-am-mang-pha-paut/
+  - ten: Chụp ảnh bức xạ (RT)
+    href: /phuong-phap/chup-anh-buc-xa-rt/
+  - ten: Sóng
+    href: /kien-thuc-nen/song/
+nguon:
+  - ten: ISO 10863:2020 – Siêu âm mối hàn, sử dụng kỹ thuật TOFD (trang giới thiệu tiêu chuẩn)
+    url: https://www.iso.org/standard/75443.html
+  - ten: ISO 15626:2018 – Mối hàn, TOFD, mức chấp nhận (trang giới thiệu tiêu chuẩn)
+    url: https://www.iso.org/standard/72746.html
+  - ten: ASTM E2373/E2373M – Thực hành sử dụng kỹ thuật TOFD
+    url: https://store.astm.org/e2373_e2373m-19r24.html
+  - ten: TWI – Time of Flight Diffraction (giới thiệu kỹ thuật)
+    url: https://www.twi-global.com/what-we-do/services-and-support/asset-management/non-destructive-testing/ndt-techniques/time-of-flight-diffraction
+  - ten: Waygate Technologies – What is Time-of-Flight Diffraction (TOFD)
+    url: https://www.waygatetechnologies.com/blog/what-is-time-of-flight-diffraction-tofd
+  - ten: Wikipedia – Time-of-flight diffraction ultrasonics
+    url: https://en.wikipedia.org/wiki/Time-of-flight_diffraction_ultrasonics
+  - ten: NDE-ED (ndt-ed.org) – tài liệu giáo dục NDT, phần Ultrasonic Testing
+    url: https://www.nde-ed.org/
+---
+import Giong from '../../components/Giong.astro';
+import NhieuXaTofd from '../../components/interactive/NhieuXaTofd.astro';
+
+**Kiến thức nền cần biết:** bài [Sóng](/kien-thuc-nen/song/) (pha, nguyên lý Huygens, nhiễu xạ ở đầu mút vết nứt), [Âm](/kien-thuc-nen/am/) (vận tốc sóng dọc trong thép, phản xạ và đảo pha); bài [Siêu âm (UT)](/phuong-phap/sieu-am-ut/) cho khái niệm A-scan, B-scan.
+
+<Giong kieu="chuan-muc">
+
+Siêu âm nhiễu xạ thời gian bay (Time-of-Flight Diffraction – TOFD) là kỹ thuật siêu âm dùng một cặp đầu dò sóng dọc phát–thu đặt hai bên mối hàn. Vị trí và chiều cao khuyết tật được suy ra từ thời gian đến của sóng nhiễu xạ phát ra ở hai đầu mút khuyết tật, không dựa vào biên độ tiếng vọng. Kỹ thuật đặc biệt phù hợp để phát hiện và đo chiều cao vết nứt trong mối hàn bình áp lực và đường ống.
+
+## Nguyên lý
+
+Hai đầu dò đặt đối xứng qua tâm mối hàn theo kiểu phát–thu (pitch-catch). Đầu dò có tần số cao, băng rộng, đường kính nhỏ để chùm loe rộng và phủ cả bề dày; trục hai chùm thường giao nhau ở khoảng 2/3 chiều dày. Khoảng cách hai điểm vào gọi là PCS (Probe Centre Separation), giữ không đổi trong lúc quét; S là nửa PCS.
+
+Đầu thu nhận bốn nhóm tín hiệu theo thứ tự thời gian:
+
+- **Sóng lướt bề mặt (lateral wave):** đi sát mặt trên theo đường ngắn nhất, đến đầu tiên. Đây vẫn là sóng dọc. Đỉnh của nó đánh dấu độ sâu 0.
+- **Nhiễu xạ ở đỉnh khuyết tật:** đầu mút trên của vết nứt toả sóng cầu yếu theo mọi hướng, một phần đến đầu thu.
+- **Nhiễu xạ ở chân khuyết tật:** tương tự, đến muộn hơn tín hiệu đỉnh.
+- **Phản xạ đáy (back-wall echo):** đến sau cùng trong nhóm sóng dọc.
+
+Từ thời gian đến *t* (tính từ lúc phát), độ sâu mút nứt nằm giữa hai đầu dò là *d = √((c·t/2)² − S²)*, với *c* là vận tốc sóng dọc trong thép (khoảng 5.900 m/s). Quan hệ này không tuyến tính. Chiều cao vết nứt là hiệu độ sâu của chân và đỉnh. Khi mút lệch khỏi trung điểm, thời gian đến dài hơn nên độ sâu đo bị sai thêm. Tài liệu của TWI nêu độ chính xác định cỡ tốt hơn ±1 mm trên nhiều chiều dày.
+
+Pha của tín hiệu mang thông tin quan trọng: sóng lướt bề mặt và phản xạ đáy ngược pha nhau; tín hiệu đỉnh ngược pha với sóng lướt bề mặt, tín hiệu chân cùng pha với nó. Vì vậy trên ảnh B-scan, tín hiệu đỉnh và chân của một vết nứt có kiểu sáng–tối đảo nhau.
+
+## Thiết bị
+
+- **Hai đầu dò sóng dọc có nêm:** tần số cao, băng rộng, đường kính nhỏ.
+- **Khung quét (scanner) có bộ mã hoá vị trí:** giữ PCS không đổi và ghi vị trí dọc mối hàn.
+- **Máy thu số hoá dạng sóng:** lưu A-scan tại mỗi bước quét và ghép thành B-scan mức xám (đen–trắng).
+- **Khối chuẩn có lỗ khoan ngang (side-drilled hole):** kiểm tra độ chính xác định cỡ và vùng chết theo ISO 10863.
+- **Chất tiếp âm** như trong UT.
+
+## Quy trình cơ bản
+
+1. Lập quy trình theo tiêu chuẩn áp dụng: chọn tần số, góc, PCS và số vùng độ sâu. Theo EN ISO 10863 (dẫn trong tài liệu Waygate), mối hàn dày trên 50 mm cần chia thành từ hai vùng độ sâu trở lên.
+2. Chuẩn bị bề mặt, gắn cặp đầu dò vào khung quét, bôi chất tiếp âm.
+3. Hiệu chuẩn: vận tốc âm, điểm 0 độ sâu theo sóng lướt bề mặt, kiểm tra trên khối chuẩn.
+4. Quét dọc mối hàn. Độ phân giải theo chiều dài bằng bước quét, thường 1–3 mm.
+5. Phân tích B-scan: nhận ra sóng lướt bề mặt và phản xạ đáy, tìm tín hiệu nằm giữa, đọc pha, đo độ sâu, chiều cao và chiều dài chỉ thị.
+6. Đánh giá chỉ thị theo mức chấp nhận áp dụng. Theo ISO 15626, mức này dựa trên chiều dài và chiều cao chỉ thị, không dựa trên biên độ. Lập báo cáo và lưu dữ liệu.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Phát hiện tốt:** vết nứt và các khuyết tật phẳng như thiếu ngấu, vì sóng nhiễu xạ ít phụ thuộc hướng khuyết tật; theo dõi sự phát triển của vết nứt (như nứt mỏi nhiệt) bằng cách so sánh dữ liệu giữa các đợt kiểm tra.
+
+**Hạn chế:** hai vùng chết, một sát mặt trên do sóng lướt bề mặt che, một sát đáy do phản xạ đáy che. Vùng chết trên là điểm yếu chính, nên TOFD thường dùng cùng siêu âm xung–phản xạ (pulse-echo) hoặc siêu âm mảng pha (Phased Array Ultrasonic Testing – PAUT). Biên độ không đáng tin để định cỡ; cần kỹ thuật viên được đào tạo nâng cao; hình học mối hàn phức tạp khó áp dụng.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Ba bạn chạy từ điểm A sang điểm B với cùng tốc độ. Một bạn chạy thẳng trên mặt đường. Một bạn xuống hầm rồi lên. Một bạn rẽ qua chỗ khác.
+
+Ai về trước, ai về sau cho biết ai đi đường dài hơn. Siêu âm nhiễu xạ thời gian bay (Time-of-Flight Diffraction – TOFD) làm đúng như vậy với sóng siêu âm.
+
+Mình đặt một cặp đầu dò sóng dọc hai bên mối hàn: một đầu phát, một đầu thu. Máy không đo tiếng vọng mạnh hay yếu. Máy chỉ đo thời gian đến. Từ đó suy ra vị trí và chiều cao vết nứt trong mối hàn bình áp lực, đường ống.
+
+## Nguyên lý
+
+Hai đầu dò đặt đối xứng qua tâm mối hàn, kiểu phát–thu (pitch-catch). Đầu dò có tần số cao, băng rộng, đường kính nhỏ. Nhờ vậy chùm loe rộng và phủ cả bề dày. Hai trục chùm thường giao nhau ở khoảng 2/3 chiều dày.
+
+Khoảng cách giữa hai điểm vào là PCS (Probe Centre Separation). PCS giữ nguyên khi quét. S là nửa PCS.
+
+Đầu thu nhận bốn nhóm tín hiệu, theo thứ tự đến:
+
+- **Sóng lướt bề mặt (lateral wave):** đi sát mặt trên, đường ngắn nhất nên đến đầu tiên. Nó vẫn là sóng dọc, "lướt" chỉ là đi sát mặt. Đỉnh của nó đánh dấu độ sâu 0.
+- **Nhiễu xạ ở đỉnh vết nứt:** đầu mút trên toả sóng yếu ra mọi hướng, một phần về đầu thu.
+- **Nhiễu xạ ở chân vết nứt:** giống đỉnh, nhưng đến muộn hơn.
+- **Phản xạ đáy (back-wall echo):** đến sau cùng trong nhóm sóng dọc.
+
+Ví von: ném đá xuống ao có cái cọc nhô lên. Cọc làm gợn sóng toả tròn quanh nó. Đầu mút vết nứt cũng thế. Chỗ khác: sóng ở đây là sóng đàn hồi trong thép, không phải sóng nước.
+
+Gọi *t* là thời gian từ lúc phát đến lúc thu. Gọi *c* là vận tốc sóng dọc trong thép, khoảng 5.900 m/s. Với mút nằm giữa hai đầu dò, độ sâu là *d = √((c·t/2)² − S²)*. Quan hệ này không tuyến tính.
+
+Chiều cao vết nứt bằng độ sâu chân trừ độ sâu đỉnh. Mút lệch khỏi trung điểm thì đường đi dài hơn, độ sâu đo bị sai thêm. TWI nêu độ chính xác định cỡ tốt hơn ±1 mm trên nhiều chiều dày.
+
+Pha cũng cho thông tin. Sóng lướt bề mặt và phản xạ đáy ngược pha nhau. Tín hiệu đỉnh ngược pha với sóng lướt bề mặt, tín hiệu chân cùng pha với nó. Trên ảnh B-scan, đỉnh và chân của một vết nứt có kiểu sáng–tối đảo nhau.
+
+## Thiết bị
+
+- **Hai đầu dò sóng dọc có nêm:** tần số cao, băng rộng, đường kính nhỏ.
+- **Khung quét (scanner) có bộ mã hoá vị trí:** giữ PCS không đổi, ghi vị trí dọc mối hàn.
+- **Máy thu số hoá dạng sóng:** lưu A-scan mỗi bước quét, ghép thành B-scan mức xám (đen–trắng).
+- **Khối chuẩn có lỗ khoan ngang (side-drilled hole):** kiểm tra độ chính xác và vùng chết theo ISO 10863.
+- **Chất tiếp âm:** giống UT.
+
+## Quy trình cơ bản
+
+1. Lập quy trình theo tiêu chuẩn: chọn tần số, góc, PCS, số vùng độ sâu. Mối hàn dày trên 50 mm phải chia từ hai vùng độ sâu trở lên. Điều này theo EN ISO 10863.
+2. Làm sạch bề mặt, gắn cặp đầu dò vào khung quét, bôi chất tiếp âm.
+3. Chỉnh máy: vận tốc âm, điểm 0 độ sâu theo sóng lướt bề mặt. Kiểm tra lại trên khối chuẩn.
+4. Quét dọc mối hàn. Độ phân giải chiều dài bằng bước quét, thường 1–3 mm.
+5. Đọc B-scan: tìm sóng lướt bề mặt và phản xạ đáy trước, rồi xét tín hiệu nằm giữa. Xem pha, đo độ sâu, chiều cao, chiều dài.
+6. So với mức chấp nhận. Theo ISO 15626, mức này dựa trên chiều dài và chiều cao chỉ thị, không dựa trên biên độ. Viết báo cáo và lưu dữ liệu.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Bắt bệnh giỏi:** vết nứt và khuyết tật phẳng như thiếu ngấu. Sóng nhiễu xạ ít phụ thuộc hướng khuyết tật nên khó sót. Quét lại sau vài đợt rồi so dữ liệu. Bạn theo dõi được vết nứt, như nứt mỏi nhiệt, có lớn thêm không.
+
+**Chỗ còn yếu:** TOFD có hai vùng chết. Một vùng sát mặt trên, vì sóng lướt bề mặt che mất. Một vùng sát đáy, vì phản xạ đáy che.
+
+Vùng chết trên là điểm yếu chính. Vì thế TOFD hay đi cùng siêu âm xung–phản xạ (pulse-echo) hoặc siêu âm mảng pha (PAUT).
+
+Biên độ không đáng tin để định cỡ. Kỹ thuật viên cần đào tạo nâng cao. Hình học mối hàn phức tạp thì khó áp dụng.
+
+</Giong>
+
+## Ưu điểm và nhược điểm
+
+| Ưu điểm | Nhược điểm |
+|---|---|
+| Không dùng bức xạ ion hoá, không cần sơ tán khu vực | Có vùng chết sát mặt trên và sát đáy |
+| Phát hiện ít phụ thuộc hướng khuyết tật phẳng | Biên độ không đáng tin để định cỡ, phải đọc theo thời gian và pha |
+| Đo được chiều cao vết nứt, độ chính xác cỡ ±1 mm theo TWI | Cần kỹ thuật viên đào tạo nâng cao, đọc ảnh B-scan khó hơn A-scan |
+| Quét nhanh, lưu dữ liệu số để xem lại và so sánh giữa các đợt | Khó áp dụng với hình học mối hàn phức tạp; mối hàn dày cần nhiều vùng độ sâu |
+| Dùng được ở nhiệt độ trên 200 °C (theo TWI; cần thiết bị chịu nhiệt) | Thường phải kết hợp kỹ thuật khác để phủ vùng chết |
+
+## Tiêu chuẩn tham chiếu
+
+- **ISO 10863:** siêu âm mối hàn bằng TOFD (bản 2020); áp dụng cho mối hàn nóng chảy ngấu hoàn toàn trong kim loại dày từ 6 mm, hình học đơn giản; chia bốn mức kiểm tra A–D; không đặt mức chấp nhận.
+- **ISO 15626:** mối hàn, TOFD, mức chấp nhận (bản 2018); cho mối hàn ngấu hoàn toàn trong thép ferit dày 6–300 mm, tương ứng các mức chất lượng của ISO 5817.
+- **ASTM E2373/E2373M:** thực hành sử dụng kỹ thuật TOFD, đặt yêu cầu khi xây dựng quy trình kiểm tra.
+
+Tiêu chuẩn áp dụng cụ thể do hợp đồng, quy phạm của dự án hoặc khách hàng quy định.
+
+## Ứng dụng
+
+- **Dầu khí:** mối hàn đường ống và bình áp lực dày; theo dõi nứt khi bảo dưỡng.
+- **Nhiệt điện:** mối hàn đường ống hơi, ống lò hơi; theo dõi nứt mỏi nhiệt.
+- **Cơ khí chế tạo:** mối hàn bình, bồn chịu áp lực dày, nơi muốn lưu dữ liệu số và tránh vùng khoanh bức xạ.
+
+## Minh hoạ tương tác
+
+<NhieuXaTofd />

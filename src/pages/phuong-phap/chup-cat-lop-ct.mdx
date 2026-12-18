@@ -1,0 +1,195 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Chụp cắt lớp công nghiệp (CT) là gì? Nguyên lý và ứng dụng
+description: Chụp cắt lớp công nghiệp (CT) dựng ảnh mặt cắt và khối 3D từ nhiều ảnh chiếu tia X. Nguyên lý, sinogram, chiếu ngược, độ phóng đại, voxel, ưu nhược điểm.
+nhom: Phương pháp NDT
+nhom_url: /phuong-phap/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Chụp cắt lớp công nghiệp (CT) khác chụp ảnh bức xạ (RT) ở điểm nào?
+    a: RT cho một ảnh chiếu, trong đó mọi lớp của vật chồng lên nhau nên không biết khuyết tật nằm sâu bao nhiêu. CT chụp nhiều ảnh chiếu ở nhiều góc rồi dùng máy tính dựng lại từng lát cắt và khối 3D, nên xác định được vị trí, độ sâu và kích thước khuyết tật trong không gian.
+  - q: Vì sao phải lọc hình chiếu trước khi chiếu ngược?
+    a: Chiếu ngược đơn thuần cộng mọi hình chiếu lại theo hướng tia, nên mỗi điểm bị nhoè bởi các tia đi ngang nó, ảnh bị mờ. Lọc hình chiếu bằng bộ lọc dạng dốc (ramp) trước khi chiếu ngược khử phần nhoè này và cho ảnh nét. Cách làm đó gọi là chiếu ngược có lọc.
+  - q: Kích thước voxel của CT quyết định bởi những gì?
+    a: Chủ yếu là cỡ điểm ảnh của đầu thu chia cho độ phóng đại hình học M, với M bằng khoảng cách nguồn–đầu thu chia khoảng cách nguồn–vật. Đưa vật lại gần nguồn thì voxel nhỏ hơn nhưng trường nhìn hẹp lại. Cỡ tiêu điểm của nguồn tia X cũng làm nhoè ảnh khi phóng đại lớn.
+  - q: CT có hết cần an toàn bức xạ không?
+    a: Không. CT dùng tia X nên vẫn là bức xạ ion hoá. Vẫn phải che chắn, khoanh vùng, có khoá liên động ở buồng chụp và tuân thủ quy định pháp luật Việt Nam về an toàn bức xạ. Người vận hành cần được đào tạo.
+lien_quan:
+  - ten: Chụp ảnh bức xạ (RT)
+    href: /phuong-phap/chup-anh-buc-xa-rt/
+  - ten: Chụp ảnh bức xạ số (DR, CR)
+    href: /phuong-phap/chup-anh-buc-xa-so-dr-cr/
+  - ten: Tia X và bức xạ (kiến thức nền)
+    href: /kien-thuc-nen/tia-x-va-buc-xa/
+  - ten: Siêu âm mảng pha (PAUT)
+    href: /phuong-phap/sieu-am-mang-pha-paut/
+nguon:
+  - ten: "ISO 15708-2 – Radiation methods for computed tomography, Part 2 (tên theo kết quả tìm kiếm iso.org, cần kiểm chứng)"
+    url: https://www.iso.org/standard/87454.html
+  - ten: "ISO 15708-3 – Radiation methods for computed tomography, Part 3 (tên theo kết quả tìm kiếm iso.org, cần kiểm chứng)"
+    url: https://www.iso.org/standard/87455.html
+  - ten: "ISO 15708-4 – Radiation methods for computed tomography, Part 4 (tên theo kết quả tìm kiếm iso.org, cần kiểm chứng)"
+    url: https://www.iso.org/standard/87456.html
+  - ten: ASTM E1441 – Hướng dẫn chụp cắt lớp (CT) (trang astm.org)
+    url: https://www.astm.org/Standards/E1441.htm
+  - ten: NDE-ED (ndt-ed.org) – tài liệu giáo dục NDT, phần Radiographic Testing
+    url: https://www.nde-ed.org/
+  - ten: ASNT – Hiệp hội Kiểm tra không phá huỷ Hoa Kỳ
+    url: https://www.asnt.org/
+---
+import Giong from '../../components/Giong.astro';
+import CatLopCT from '../../components/interactive/CatLopCT.astro';
+
+**Kiến thức nền cần biết:** bài [Tia X và bức xạ](/kien-thuc-nen/tia-x-va-buc-xa/) (suy giảm tia theo hàm mũ và hệ số suy giảm μ, ống tia X, tiêu điểm và độ nhoè hình học, an toàn bức xạ); bài [Chụp ảnh bức xạ (RT)](/phuong-phap/chup-anh-buc-xa-rt/) và [DR/CR](/phuong-phap/chup-anh-buc-xa-so-dr-cr/) cho ảnh chiếu và đầu thu số.
+
+<Giong kieu="chuan-muc">
+
+Chụp cắt lớp công nghiệp (Computed Tomography – CT) là kỹ thuật dựng lại ảnh mặt cắt và khối 3D bên trong vật từ nhiều ảnh chiếu tia X chụp ở các góc khác nhau. Chụp ảnh bức xạ (Radiographic Testing – RT) cho một ảnh trong đó mọi lớp chồng lên nhau, còn CT tách được từng lớp nên xác định được vị trí, độ sâu và kích thước khuyết tật trong không gian. Kỹ thuật được dùng cho phân tích rỗ khí trong vật đúc và chi tiết in 3D kim loại, đo kích thước bên trong và kiểm tra lắp ráp.
+
+## Nguyên lý
+
+Mỗi hình chiếu là một ảnh bức xạ số. Với chùm đơn năng, giá trị −ln(I/I₀) tại mỗi điểm ảnh bằng tích phân hệ số suy giảm tuyến tính μ dọc đường tia. Vật quay trên bàn quay (hoặc nguồn và đầu thu quay quanh vật) và ảnh được ghi ở nhiều góc.
+
+Với một lát cắt, các giá trị đo được xếp theo góc quay và vị trí trên đầu thu thành sinogram. Bài toán dựng ảnh là tìm μ(x, y) từ các tích phân đường đó; nền toán là biến đổi Radon (Radon transform).
+
+Hai bước tái tạo cơ bản:
+
+- **Chiếu ngược (back-projection):** phết mỗi hình chiếu ngược lại theo hướng tia rồi cộng mọi góc. Kết quả bị mờ, vì mỗi điểm còn nhận đóng góp từ các tia đi ngang qua nó.
+- **Lọc rồi chiếu ngược (Filtered Back-Projection – FBP):** hình chiếu được lọc bằng bộ lọc dạng dốc (ramp) trước khi chiếu ngược, nhờ đó ảnh nét. Với chùm hình nón thường dùng biến thể Feldkamp–Davis–Kress (FDK); ngoài ra còn các thuật toán lặp (iterative).
+
+Số góc chiếu quá ít làm ảnh có sọc (streak artifact). Giá trị mỗi khối điểm ảnh (voxel) liên quan đến μ tại điểm đó, hiển thị theo thang xám; μ phụ thuộc mật độ, nguyên tử số và năng lượng tia.
+
+Hình học chùm có hai kiểu. Chùm quạt (fan beam) với đầu thu tuyến tính dựng từng lát một. Chùm hình nón (cone beam) với tấm phẳng thu cả khối sau một vòng quay.
+
+Với chùm hình nón, độ phóng đại hình học M = SDD / SOD, trong đó SDD là khoảng cách nguồn–đầu thu và SOD là khoảng cách nguồn–vật. Kích thước voxel xấp xỉ cỡ điểm ảnh đầu thu chia cho M. Trường nhìn xấp xỉ bề rộng đầu thu chia cho M. Đưa vật lại gần nguồn thì voxel nhỏ hơn nhưng trường nhìn hẹp lại. Cỡ tiêu điểm của nguồn làm nhoè ảnh tăng theo độ phóng đại, nên không phóng đại vô hạn được.
+
+## Thiết bị
+
+- **Nguồn tia X:** ống tia X, cỡ tiêu điểm nhỏ khi cần voxel nhỏ; điện áp đủ cao để tia xuyên qua vật.
+- **Bàn quay chính xác (manipulator):** quay vật và dịch vật theo trục nguồn–đầu thu để chỉnh M.
+- **Đầu thu số:** tấm phẳng cho chùm hình nón, hoặc dãy tuyến tính cho chùm quạt.
+- **Máy tính tái tạo và phần mềm:** dựng lát cắt, khối 3D, đo kích thước, phân tích rỗ, so với mô hình thiết kế (CAD).
+- **Buồng che chắn:** có khoá liên động.
+- **Mẫu chuẩn (phantom):** kiểm tra độ phân giải và hiệu chuẩn kích thước.
+
+## Quy trình cơ bản
+
+1. Xác định mục tiêu (tìm rỗ, đo kích thước, soi lắp ráp) và độ phân giải cần có.
+2. Đặt vật trên bàn quay sao cho lọt trường nhìn, chọn M, điện áp, dòng, bộ lọc kim loại đặt trước chùm tia, thời gian phơi và số hình chiếu.
+3. Hiệu chuẩn: hiệu chỉnh đầu thu (điểm ảnh hỏng, độ đồng đều), tâm quay và hình học hệ thống.
+4. Quét: vật quay một vòng, ghi hình chiếu ở từng góc.
+5. Tái tạo và hiệu chỉnh artifact.
+6. Phân tích lát cắt và khối 3D, so với mức chấp nhận, lập báo cáo và lưu dữ liệu gốc.
+
+### An toàn bức xạ
+
+CT dùng tia X nên vẫn là bức xạ ion hoá. Nguyên tắc chung như RT: giảm thời gian, tăng khoảng cách và dùng che chắn. Hệ thống thường nằm trong buồng che chắn có khoá liên động. Người vận hành phải được đào tạo, mang thiết bị đo liều cá nhân khi cần và có thiết bị đo suất liều. Mọi hoạt động tuân thủ quy định pháp luật Việt Nam về an toàn bức xạ. Bài này không nêu giá trị liều và không nêu số văn bản.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Phát hiện tốt:** rỗ khí và co ngót trong vật đúc, chi tiết in 3D; lẫn vật lạ; vết nứt đủ mở so với voxel; khoảng trống và lắp sai trong cụm chi tiết; kích thước và chiều dày thành ở bên trong; so sánh với CAD; kênh dẫn nội bộ.
+
+**Hạn chế:** vật rất dày hoặc mật độ cao khó xuyên. Vật to thì voxel lớn. Nứt rất khít, độ mở nhỏ hơn nhiều voxel, khó thấy. Artifact như làm cứng chùm tia (beam hardening), tán xạ, sọc quanh kim loại và vòng do điểm ảnh hỏng có thể bị nhầm với khuyết tật. Thời gian quét và dựng lâu hơn RT, dữ liệu lớn, thiết bị đắt. CT là bức xạ ion hoá nên phải che chắn.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Bạn đoán đồ vật trong hộp kín bằng cách soi bóng của nó từ nhiều phía chưa? Chụp cắt lớp công nghiệp (Computed Tomography – CT) làm điều đó bằng tia X và máy tính. Máy dựng lại ảnh mặt cắt và khối 3D bên trong vật. Nguyên liệu là nhiều ảnh chiếu ở các góc khác nhau.
+
+Chụp ảnh bức xạ (Radiographic Testing – RT) chỉ cho một ảnh, mọi lớp chồng lên nhau. CT tách được từng lớp, nên biết khuyết tật ở đâu, sâu bao nhiêu, to cỡ nào. Hay dùng để đếm rỗ khí trong vật đúc và chi tiết in 3D kim loại. Cũng dùng đo kích thước bên trong và soi lắp ráp.
+
+## Nguyên lý
+
+Mỗi hình chiếu là một ảnh bức xạ số. Mỗi điểm ảnh biết "tổng độ cản" dọc đường tia. Nói gọn là −ln(I/I₀) bằng tích phân của hệ số suy giảm μ dọc tia, với chùm đơn năng.
+
+Vật quay trên bàn quay, hoặc nguồn và đầu thu quay quanh vật. Máy chụp ở nhiều góc.
+
+Với một lát cắt, mình xếp các số đo theo góc quay và vị trí trên đầu thu. Ra một tấm ảnh lạ gọi là sinogram. Việc cần làm là tìm μ(x, y) từ các "tổng độ cản" đó. Toán học gọi nó là biến đổi Radon (Radon transform).
+
+Dựng ảnh có hai bước:
+
+- **Chiếu ngược (back-projection):** mỗi hình chiếu được "phết" ngược lại theo hướng tia, rồi cộng mọi góc. Ảnh bị mờ, vì mỗi điểm còn nhận phần từ các tia đi ngang qua nó.
+- **Lọc rồi chiếu ngược (Filtered Back-Projection – FBP):** lọc hình chiếu bằng bộ lọc dạng dốc (ramp) trước khi chiếu ngược. Ảnh trở nên nét.
+
+Chùm hình nón thường dùng biến thể Feldkamp–Davis–Kress (FDK). Cũng có các thuật toán lặp (iterative).
+
+Ít góc quá thì ảnh có sọc (streak artifact). Mỗi khối điểm ảnh gọi là voxel. Giá trị voxel liên quan đến μ tại điểm đó và hiện bằng thang xám. μ phụ thuộc mật độ, nguyên tử số và năng lượng tia.
+
+Hình học chùm có hai kiểu. Chùm quạt (fan beam) dùng đầu thu tuyến tính, dựng từng lát một. Chùm hình nón (cone beam) dùng tấm phẳng, thu cả khối sau một vòng quay.
+
+Với chùm hình nón có độ phóng đại hình học M = SDD / SOD. SDD là khoảng cách nguồn–đầu thu. SOD là khoảng cách nguồn–vật.
+
+Kích thước voxel xấp xỉ cỡ điểm ảnh đầu thu chia cho M. Trường nhìn xấp xỉ bề rộng đầu thu chia cho M. Đưa vật lại gần nguồn thì voxel nhỏ hơn nhưng trường nhìn hẹp lại. Cỡ tiêu điểm làm nhoè ảnh tăng theo độ phóng đại, nên không phóng đại mãi được.
+
+## Thiết bị
+
+Bộ đồ nghề gồm:
+
+- **Nguồn tia X:** ống tia X, tiêu điểm nhỏ khi cần voxel nhỏ. Điện áp phải đủ cao để tia xuyên qua vật.
+- **Bàn quay chính xác (manipulator):** quay vật, và dịch vật dọc trục nguồn–đầu thu để chỉnh M.
+- **Đầu thu số:** tấm phẳng cho chùm hình nón, hoặc dãy tuyến tính cho chùm quạt.
+- **Máy tính và phần mềm:** dựng lát cắt và khối 3D. Đo kích thước, phân tích rỗ, so với mô hình thiết kế (CAD).
+- **Buồng che chắn:** có khoá liên động.
+- **Mẫu chuẩn (phantom):** để kiểm tra độ phân giải và hiệu chuẩn kích thước.
+
+## Quy trình cơ bản
+
+1. Xác định mục tiêu (tìm rỗ, đo kích thước, soi lắp ráp) và độ phân giải cần có.
+2. Đặt vật lên bàn quay cho lọt trường nhìn. Chọn M, điện áp, dòng, bộ lọc kim loại đặt trước chùm tia, thời gian phơi và số hình chiếu.
+3. Chỉnh máy: hiệu chỉnh đầu thu (điểm ảnh hỏng, độ đồng đều), tâm quay và hình học hệ thống.
+4. Quét: vật quay một vòng, máy ghi hình chiếu ở từng góc.
+5. Tái tạo ảnh và hiệu chỉnh artifact.
+6. Phân tích lát cắt và khối 3D, so với mức chấp nhận, lập báo cáo và lưu dữ liệu gốc.
+
+### An toàn bức xạ
+
+CT dùng tia X nên vẫn là bức xạ ion hoá. Nguyên tắc như RT: ở gần ngắn thôi, đứng xa ra, có vật che chắn. Hệ thống thường nằm trong buồng che chắn có khoá liên động.
+
+Người vận hành phải được đào tạo và có máy đo suất liều. Khi cần thì mang máy đo liều cá nhân. Mọi hoạt động tuân thủ quy định pháp luật Việt Nam về an toàn bức xạ. Bài này không nêu giá trị liều và không nêu số văn bản.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Bắt bệnh giỏi:**
+
+- Rỗ khí và co ngót trong vật đúc, chi tiết in 3D.
+- Vật lạ lẫn bên trong; vết nứt đủ mở so với voxel.
+- Khoảng trống và lắp sai trong cụm chi tiết.
+- Kích thước và chiều dày thành ở bên trong; so sánh với CAD; kênh dẫn nội bộ.
+
+**Chỗ còn yếu:** vật rất dày hoặc mật độ cao khó xuyên. Vật to thì voxel lớn. Nứt rất khít, độ mở nhỏ hơn nhiều voxel, khó thấy.
+
+Artifact có thể bị nhầm với khuyết tật. Gồm làm cứng chùm tia (beam hardening), tán xạ, sọc quanh kim loại và vòng do điểm ảnh hỏng.
+
+Quét và dựng lâu hơn RT. Dữ liệu lớn, thiết bị đắt, phải che chắn bức xạ.
+
+</Giong>
+
+## Ưu điểm và nhược điểm
+
+| Ưu điểm | Nhược điểm |
+|---|---|
+| Cho lát cắt và khối 3D, biết vị trí, độ sâu, kích thước khuyết tật | Thiết bị, bảo trì và buồng che chắn đắt |
+| Đo kích thước bên trong, so với CAD, phân tích rỗ | Thời gian quét và tái tạo lâu hơn RT; dữ liệu lớn |
+| Không cần cắt vật, xem lại dữ liệu sau này | Vật rất dày hoặc mật độ cao khó xuyên; vật to thì voxel lớn |
+| Không chồng lớp như ảnh chiếu đơn | Artifact (làm cứng chùm, tán xạ, sọc kim loại, vòng) cần nhận ra, tránh nhầm với khuyết tật |
+| Thấy cả vật liệu và hình dạng phức tạp, kênh nội bộ | Bức xạ ion hoá, phải che chắn và tuân thủ quy định an toàn |
+
+## Tiêu chuẩn tham chiếu
+
+- **ISO 15708 (các phần 2, 3, 4):** phương pháp bức xạ cho chụp cắt lớp – phần 2 về nguyên lý, thiết bị và mẫu; phần 3 về vận hành và diễn giải; phần 4 về thẩm định hệ thống (qualification). Phạm vi chi tiết cần kiểm chứng trên trang ISO.
+- **ASTM E1441:** hướng dẫn về chụp cắt lớp (CT), gồm cơ sở vật lý và toán học, phần cứng, phần mềm và các đại lượng đánh giá hiệu năng; không quy định tiêu chí chấp nhận.
+- **ISO 9712:** chứng nhận nhân sự NDT.
+
+Tiêu chuẩn áp dụng cụ thể do hợp đồng, quy phạm của dự án hoặc khách hàng quy định; phiên bản và tình trạng hiệu lực cần tra lại. Quy định an toàn bức xạ do cơ quan có thẩm quyền của từng nước ban hành.
+
+## Ứng dụng
+
+- **Dầu khí:** kiểm tra chi tiết bơm, van và bộ phận đúc, tìm rỗ và co ngót mà ảnh chiếu đơn khó cho biết độ sâu.
+- **Nhiệt điện:** phân tích hư hỏng của chi tiết nhỏ sau sự cố; kiểm tra bộ phận phức tạp khi không cắt được.
+- **Cơ khí chế tạo:** phân tích rỗ trong vật đúc và chi tiết in 3D, đo kích thước bên trong, soi lắp ráp.
+
+## Minh hoạ tương tác
+
+<CatLopCT />
