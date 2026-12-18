@@ -1,0 +1,239 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: "Từ học cơ bản cho người học NDT: từ trường, vòng từ trễ"
+description: "Kiến thức từ học cho người học NDT: từ trường, H và B, độ từ thẩm, miền từ, vòng từ trễ, khử từ, rò từ thông. Hai giọng văn, có minh hoạ tương tác."
+nhom: Kiến thức nền
+nhom_url: /kien-thuc-nen/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Vì sao kiểm tra hạt từ chỉ dùng được cho thép từ tính?
+    a: Vật liệu sắt từ như thép cacbon mới từ hoá mạnh và khi có khuyết tật cắt ngang đường sức thì từ thông bị đẩy ra ngoài mặt, giữ được bột từ. Thép không gỉ austenit gần như không từ tính (độ từ thẩm tương đối xấp xỉ 1), nhôm và đồng cũng vậy, nên không tạo được từ thông rò đủ rõ để dùng phương pháp này.
+  - q: Từ dư và lực kháng từ khác nhau thế nào?
+    a: Từ dư Br là mật độ từ thông còn lại trong vật liệu khi cường độ từ trường đã giảm về 0. Lực kháng từ Hc là độ lớn của từ trường ngược chiều cần đặt vào để đưa mật độ từ thông về 0. Thép mềm có Hc nhỏ, vòng từ trễ hẹp; thép cứng có Hc lớn, vòng rộng và giữ từ dư lâu hơn.
+  - q: Vì sao phải khử từ chi tiết sau khi kiểm tra?
+    a: Từ dư có thể làm mạt sắt bám vào chi tiết gây mòn, nhiễu thiết bị đo hoặc làm lệch hồ quang khi hàn. Cách phổ biến là cho chi tiết chịu từ trường xoay chiều rồi giảm biên độ từ từ về 0, để vòng từ trễ thu nhỏ dần về gốc. Thép cứng khó khử từ hơn thép mềm.
+  - q: Vì sao thép từ tính làm khó kiểm tra dòng xoáy?
+    a: Độ từ thẩm cao làm dòng xoáy tập trung sát bề mặt hơn, và độ từ thẩm thay đổi từ chỗ này sang chỗ khác sinh tín hiệu nhiễu lớn, che tín hiệu khuyết tật. Khi cần, người ta dùng nam châm hoặc cuộn dây đưa vùng đo tới bão hoà từ, làm độ từ thẩm tương đối giảm gần về 1 để việc đo dễ hơn.
+lien_quan:
+  - ten: Hạt từ (MT)
+    href: /phuong-phap/hat-tu-mt/
+  - ten: Rò từ thông (MFL)
+    href: /phuong-phap/ro-tu-thong-mfl/
+  - ten: Dòng xoáy (ET)
+    href: /phuong-phap/dong-xoay-et/
+  - ten: Điện
+    href: /kien-thuc-nen/dien/
+nguon:
+  - ten: NDE-ED (nde-ed.org) – Physics of Nondestructive Evaluation, phần Magnetism (tham khảo cấu trúc, mục lục chung)
+    url: https://www.nde-ed.org/Physics/index.xhtml
+  - ten: BIPM – The International System of Units (SI Brochure), định nghĩa và đơn vị tesla, weber, henry
+    url: https://www.bipm.org/en/publications/si-brochure
+---
+import Giong from '../../components/Giong.astro';
+import TuCoBan from '../../components/interactive/TuCoBan.astro';
+
+<Giong kieu="chuan-muc">
+
+Từ học là nền tảng của hai phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) cho vật liệu từ tính. Kiểm tra hạt từ (Magnetic Particle Testing – MT) và kiểm tra rò từ thông (Magnetic Flux Leakage – MFL) đều từ hoá chi tiết rồi tìm chỗ từ trường bị nhiễu bởi khuyết tật. Từ tính cũng ảnh hưởng đến kiểm tra dòng xoáy (Eddy Current Testing – ET) trên thép. Bài này trình bày các khái niệm từ học ở mức kỹ thuật viên cấp 1–2 cần nắm.
+
+## Nam châm, cực và đường sức
+
+Nam châm có hai cực: cực Bắc (N) và cực Nam (S). Hai cực cùng tên đẩy nhau, khác tên hút nhau. Không thể tách riêng một cực: cắt đôi nam châm sẽ cho hai nam châm nhỏ, mỗi cái vẫn có đủ hai cực.
+
+Từ trường (magnetic field) là vùng không gian quanh nam châm hay dòng điện mà ở đó có lực từ. Ta biểu diễn nó bằng các đường sức (lines of force). Bên ngoài nam châm, đường sức đi từ cực N sang cực S; bên trong đi từ S sang N, nên đường sức luôn khép kín. Đường sức dày hơn nghĩa là từ trường mạnh hơn.
+
+## Từ trường quanh dây dẫn và cuộn dây
+
+Dòng điện sinh ra từ trường. Quanh dây thẳng dài, đường sức là các vòng tròn đồng tâm nằm trong mặt phẳng vuông góc với dây (từ trường tròn). Chiều xác định theo quy tắc bàn tay phải: ngón cái chỉ chiều dòng điện quy ước, bốn ngón còn lại cuộn theo chiều đường sức. Cường độ từ trường giảm theo khoảng cách r: H = I / (2πr).
+
+Quấn dây thành cuộn dây (solenoid) thì từ trường các vòng cộng lại. Trong lòng cuộn dài, từ trường gần đều và chạy dọc trục (từ trường dọc), với H = N · I / L (N là số vòng, I là dòng điện, L là chiều dài cuộn). Quy tắc bàn tay phải cho cuộn dây: bốn ngón theo chiều dòng điện, ngón cái chỉ chiều từ trường, tức hướng ra đầu cực N. Công thức chỉ gần đúng khi cuộn dài hơn nhiều so với đường kính và chỉ áp dụng cho vùng giữa lòng cuộn.
+
+## Cường độ từ trường, mật độ từ thông và từ thông
+
+- **Cường độ từ trường (magnetic field strength)** H, đơn vị ampe trên mét (A/m): đại lượng do dòng điện tạo ra, không phụ thuộc vật liệu đặt trong đó.
+- **Mật độ từ thông (magnetic flux density, cảm ứng từ)** B, đơn vị tesla (T): từ trường thực tế trong vật liệu, gồm cả phần do chính vật liệu bị từ hoá thêm vào. 1 T = 1 Wb/m².
+- **Từ thông (magnetic flux)** Φ, đơn vị vebe (weber, Wb): lượng đường sức xuyên qua một tiết diện A vuông góc đường sức, Φ = B · A.
+
+## Độ từ thẩm
+
+Trong chân không (và gần đúng trong không khí), B = μ0 · H, với độ từ thẩm chân không (permeability of free space) μ0 ≈ 4π × 10⁻⁷ H/m, tức khoảng 1,257 × 10⁻⁶ H/m. Trong vật liệu, B = μ · H, với μ = μ0 · μr; μr là độ từ thẩm tương đối (relative permeability), không có đơn vị. Vật liệu có μr càng lớn thì cùng một H cho B càng lớn: lõi thép trong cuộn dây có thể làm B tăng hàng trăm lần so với lõi không khí.
+
+## Nghịch từ, thuận từ và sắt từ
+
+- **Vật liệu nghịch từ (diamagnetic):** μr hơi nhỏ hơn 1, bị đẩy rất yếu bởi từ trường. Ví dụ đồng, vàng, bạc.
+- **Vật liệu thuận từ (paramagnetic):** μr hơi lớn hơn 1, bị hút rất yếu. Ví dụ nhôm, magiê, titan.
+- **Vật liệu sắt từ (ferromagnetic):** μr từ hàng trăm đến hàng nghìn hoặc hơn, bị hút mạnh và giữ được từ tính. Ví dụ sắt, niken, coban và thép cacbon.
+
+Với NDT, chỉ vật liệu sắt từ dùng được MT và MFL. Thép không gỉ austenit gần như không từ tính (μr xấp xỉ 1), dù có thể xuất hiện chút từ tính ở mối hàn hoặc sau gia công nguội. Vật liệu sắt từ mất tính sắt từ khi nóng quá nhiệt độ Curie; với sắt, nhiệt độ này khoảng 770 °C.
+
+## Miền từ
+
+Vật liệu sắt từ gồm vô số vùng nhỏ gọi là miền từ (magnetic domain). Trong mỗi miền, các nguyên tử có từ trường nhỏ thẳng hàng nên mỗi miền là một nam châm bé. Khi vật liệu chưa bị từ hoá, các miền hướng lộn xộn và từ trường của chúng triệt tiêu nhau.
+
+Khi đặt vào từ trường ngoài, các miền cùng hướng với từ trường lớn dần, các miền khác xoay dần theo. Khi gần như mọi miền đã thẳng hàng, vật liệu không thể từ hoá thêm: đó là bão hoà.
+
+## Đường cong từ hoá và bão hoà
+
+Vẽ B theo H cho vật liệu chưa từ hoá, ta được đường từ hoá ban đầu (virgin curve): B tăng chậm lúc đầu, tăng nhanh ở đoạn giữa rồi tiến tới giá trị bão hoà Bs. Vì độ dốc của đường cong thay đổi nên độ từ thẩm không phải hằng số: μr phụ thuộc H, đạt cực đại ở đoạn dốc nhất rồi giảm mạnh khi bão hoà, và ở sâu trong bão hoà thì tiến gần về 1.
+
+## Vòng từ trễ
+
+Từ hoá đến bão hoà rồi giảm H về 0, B không đi lại đường cũ. Tăng H theo chiều ngược lại rồi lại tăng theo chiều thuận, ta được một đường khép kín gọi là vòng từ trễ (hysteresis loop).
+
+- **Từ dư Br (retentivity, remanence):** giá trị B còn lại khi H = 0, thể hiện khả năng giữ từ tính.
+- **Lực kháng từ Hc (coercive force):** độ lớn H ngược chiều cần để đưa B về 0.
+- **Bão hoà Bs:** mức B mà tăng H thêm cũng không làm B tăng đáng kể.
+
+Thép từ mềm có Hc nhỏ, vòng hẹp, dễ từ hoá và dễ mất từ. Thép từ cứng có Hc lớn, vòng rộng, khó từ hoá nhưng giữ từ dư lâu. Diện tích bên trong vòng tỉ lệ với năng lượng bị tiêu hao thành nhiệt trong mỗi chu kỳ từ hoá, tính trên một đơn vị thể tích vật liệu.
+
+## Từ trường tròn và từ trường dọc khi từ hoá chi tiết
+
+Khuyết tật được phát hiện rõ nhất khi nó nằm vuông góc với đường sức. Vì vậy hướng từ hoá phải chọn theo hướng khuyết tật cần tìm.
+
+- **Từ trường tròn (circular field):** tạo bằng cách cho dòng điện chạy qua chi tiết, hoặc qua thanh dẫn đặt xuyên tâm chi tiết rỗng. Đường sức bao quanh trục, nên tìm tốt khuyết tật dọc theo trục.
+- **Từ trường dọc (longitudinal field):** tạo bằng cuộn dây quấn quanh chi tiết hoặc gông từ (yoke). Đường sức chạy dọc chi tiết, nên tìm tốt khuyết tật nằm ngang (ngang trục).
+
+Do đó chi tiết thường được từ hoá theo cả hai hướng, lần lượt.
+
+## Khử từ
+
+Sau khi từ hoá, chi tiết còn từ dư. Từ dư có thể làm mạt sắt bám vào chi tiết, nhiễu thiết bị đo, hoặc làm lệch hồ quang khi hàn. Khi đó cần khử từ (demagnetization).
+
+Nguyên lý: đặt chi tiết vào từ trường xoay chiều, đảo chiều liên tục và giảm biên độ từ từ về 0. Vòng từ trễ thu nhỏ dần về gốc, B tiến gần 0. Thực hành, người ta đưa chi tiết qua cuộn xoay chiều rồi kéo ra xa, hoặc giảm dòng dần. Biên độ đầu phải đủ lớn so với Hc, nên thép cứng khó khử từ hơn thép mềm.
+
+## Rò từ thông ở khuyết tật
+
+Trong thép bị từ hoá, đường sức chạy dọc bên trong. Vết nứt hay rỗ là khe có độ từ thẩm thấp, cản đường sức. Một phần từ thông đi vòng xuống dưới khuyết tật, một phần bị đẩy thoát ra ngoài mặt rồi quay lại thép: đó là từ thông rò (magnetic flux leakage). Chỗ rò có thể giữ bột từ hoặc được cảm biến đo trực tiếp. Khuyết tật nằm song song với đường sức hầu như không gây rò.
+
+## Từ trong các phương pháp NDT
+
+- **MT:** từ hoá chi tiết sắt từ bằng dòng điện, cuộn dây hoặc gông từ; bột từ bám vào chỗ từ thông rò, tạo chỉ thị thấy được trên bề mặt.
+- **MFL:** từ hoá đến gần bão hoà (thường bằng nam châm hoặc cuộn dây) các vật như ống, thành bể, rồi quét cảm biến để đo từ thông rò do ăn mòn hay nứt.
+- **ET:** độ từ thẩm cao của thép làm dòng xoáy thấm nông hơn và sinh nhiễu do μ thay đổi; trên vật sắt từ, người ta có thể dùng từ hoá bão hoà để đưa μr về gần 1 trong vùng đo.
+- **Từ hoá bão hoà:** dùng chung cho MFL và ET trên thép; ở bão hoà, B ít thay đổi theo H, nên tín hiệu ít bị nhiễu bởi sự không đồng nhất của độ từ thẩm.
+
+**An toàn:** thiết bị từ hoá dùng dòng điện lớn nên có nguy cơ điện giật và nóng cháy; chỉ người được đào tạo mới vận hành. Nam châm mạnh có thể kẹp tay khi hai vật sắt hút nhau đột ngột. Người đeo máy trợ tim hoặc thiết bị y tế cấy ghép cần thận trọng và hỏi bác sĩ cùng nhà sản xuất thiết bị trước khi đến gần từ trường mạnh. Luôn tuân theo hướng dẫn của nhà sản xuất và quy định an toàn của đơn vị.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Hai phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) dựa hẳn vào từ tính. Một là kiểm tra hạt từ (Magnetic Particle Testing – MT). Hai là kiểm tra rò từ thông (Magnetic Flux Leakage – MFL). Cả hai biến chi tiết thép thành nam châm, rồi tìm chỗ từ trường bị khuyết tật làm nhiễu.
+
+Từ tính còn làm khó kiểm tra dòng xoáy (Eddy Current Testing – ET) trên thép. Bài này viết cho mức kỹ thuật viên cấp 1–2.
+
+## Nam châm, cực và đường sức
+
+Nam châm có hai cực: Bắc (N) và Nam (S). Cùng tên thì đẩy nhau, khác tên thì hút nhau. Cắt đôi nam châm, bạn không được "một cực": mỗi nửa lại có đủ hai cực.
+
+Vùng có lực từ quanh nam châm hay dòng điện là từ trường (magnetic field). Ta vẽ nó bằng các đường sức (lines of force).
+
+Bên ngoài, đường sức đi từ N sang S. Bên trong, đi từ S sang N. Vậy nên đường sức khép kín. Chỗ nào đường sức dày, chỗ đó từ trường mạnh.
+
+## Từ trường quanh dây dẫn và cuộn dây
+
+Dòng điện sinh ra từ trường. Quanh một dây thẳng dài, đường sức là các vòng tròn đồng tâm, vuông góc với dây. Ta gọi đó là từ trường tròn. Xa dây thì yếu dần: H = I / (2πr).
+
+Chiều thì nhớ bằng bàn tay phải. Ngón cái chỉ chiều dòng điện quy ước. Bốn ngón kia cuộn theo chiều đường sức.
+
+Quấn dây thành cuộn dây (solenoid), từ trường các vòng cộng lại. Trong lòng cuộn dài, từ trường gần đều và chạy dọc trục. Đó là từ trường dọc, với H = N · I / L. N là số vòng, I là dòng điện, L là chiều dài cuộn.
+
+Với cuộn dây, bốn ngón theo chiều dòng điện, ngón cái chỉ chiều từ trường, tức về đầu cực N. Công thức chỉ gần đúng khi cuộn dài hơn nhiều đường kính, và chỉ cho vùng giữa lòng cuộn.
+
+## Cường độ từ trường, mật độ từ thông và từ thông
+
+- **Cường độ từ trường (magnetic field strength)** H, đơn vị ampe trên mét (A/m). Do dòng điện tạo ra, không phụ thuộc vật liệu đặt trong đó.
+- **Mật độ từ thông (magnetic flux density)** B, còn gọi cảm ứng từ, đơn vị tesla (T). Là từ trường thực tế trong vật liệu, tính cả phần vật liệu tự bị từ hoá thêm. 1 T = 1 Wb/m².
+- **Từ thông (magnetic flux)** Φ, đơn vị vebe (weber, Wb). Là lượng đường sức xuyên qua một tiết diện A vuông góc đường sức: Φ = B · A.
+
+## Độ từ thẩm
+
+Trong chân không, và gần đúng trong không khí, B = μ0 · H. Ở đây μ0 là độ từ thẩm chân không (permeability of free space). Giá trị μ0 ≈ 4π × 10⁻⁷ H/m, khoảng 1,257 × 10⁻⁶ H/m.
+
+Trong vật liệu thì B = μ · H, với μ = μ0 · μr. Số μr là độ từ thẩm tương đối (relative permeability), không có đơn vị. μr càng lớn, cùng một H cho B càng lớn. Nhét lõi thép vào cuộn dây, B có thể tăng hàng trăm lần so với lõi không khí.
+
+## Nghịch từ, thuận từ và sắt từ
+
+- **Nghịch từ (diamagnetic):** μr hơi nhỏ hơn 1, bị đẩy rất yếu. Như đồng, vàng, bạc.
+- **Thuận từ (paramagnetic):** μr hơi lớn hơn 1, bị hút rất yếu. Như nhôm, magiê, titan.
+- **Sắt từ (ferromagnetic):** μr từ hàng trăm đến hàng nghìn hoặc hơn. Bị hút mạnh và giữ được từ tính. Như sắt, niken, coban và thép cacbon.
+
+Với NDT, chỉ vật liệu sắt từ dùng được MT và MFL.
+
+Thép không gỉ austenit gần như không từ tính, μr xấp xỉ 1. Có thể thấy chút từ tính ở mối hàn hoặc sau gia công nguội. Vật liệu sắt từ còn mất tính sắt từ khi nóng quá nhiệt độ Curie. Với sắt, mốc này khoảng 770 °C.
+
+## Miền từ
+
+Thép gồm vô số vùng nhỏ gọi là miền từ (magnetic domain). Trong mỗi miền, các nguyên tử thẳng hàng từ tính, nên mỗi miền là một nam châm bé xíu. Thép chưa từ hoá thì các miền hướng lộn xộn, triệt tiêu nhau. Bên ngoài nhìn như không có từ tính.
+
+Đặt thép vào từ trường ngoài, miền cùng hướng lớn dần, miền khác xoay theo. Gần như mọi miền thẳng hàng thì hết đường từ hoá thêm. Đó là bão hoà.
+
+## Đường cong từ hoá và bão hoà
+
+Vẽ B theo H cho thép chưa từ hoá, bạn có đường từ hoá ban đầu (virgin curve). B tăng chậm lúc đầu, rồi tăng nhanh ở đoạn giữa, rồi tiến tới mức bão hoà Bs.
+
+Độ dốc đổi liên tục, nên độ từ thẩm không phải hằng số. μr phụ thuộc H. Nó lớn nhất ở đoạn dốc nhất, rồi giảm mạnh khi bão hoà. Sâu trong bão hoà, μr tiến gần về 1.
+
+## Vòng từ trễ
+
+Từ hoá đến bão hoà rồi giảm H về 0, B không đi lại đường cũ. Đảo chiều H rồi lại tăng thuận, bạn được một đường khép kín: vòng từ trễ (hysteresis loop).
+
+- **Từ dư Br (retentivity, remanence):** B còn lại khi H = 0. Thép "nhớ" từ tính.
+- **Lực kháng từ Hc (coercive force):** độ lớn H ngược chiều cần để đưa B về 0.
+- **Bão hoà Bs:** mức B mà tăng H thêm cũng chẳng tăng đáng kể.
+
+Thép từ mềm có Hc nhỏ, vòng hẹp, dễ từ hoá và dễ mất từ. Thép từ cứng có Hc lớn, vòng rộng, khó từ hoá nhưng giữ từ dư lâu. Diện tích vòng tỉ lệ với năng lượng hao thành nhiệt mỗi chu kỳ, trên một đơn vị thể tích.
+
+## Từ trường tròn và từ trường dọc khi từ hoá chi tiết
+
+Khuyết tật lộ rõ nhất khi nó vuông góc với đường sức. Nên hướng từ hoá phải chọn theo hướng khuyết tật cần tìm.
+
+- **Từ trường tròn (circular field):** cho dòng chạy qua chi tiết, hoặc qua thanh dẫn xuyên tâm chi tiết rỗng. Đường sức quấn quanh trục, nên bắt tốt khuyết tật dọc trục.
+- **Từ trường dọc (longitudinal field):** dùng cuộn dây quấn quanh chi tiết hoặc gông từ (yoke). Đường sức chạy dọc chi tiết, nên bắt tốt khuyết tật nằm ngang trục.
+
+Vì thế người ta hay từ hoá lần lượt theo cả hai hướng.
+
+## Khử từ
+
+Từ hoá xong, chi tiết còn từ dư. Từ dư làm mạt sắt bám vào, nhiễu thiết bị đo, hoặc làm lệch hồ quang khi hàn. Lúc đó phải khử từ (demagnetization).
+
+Cách làm: đặt chi tiết vào từ trường xoay chiều, đảo chiều liên tục, biên độ giảm dần về 0. Vòng từ trễ co dần về gốc, B tiến gần 0. Ngoài xưởng, thợ đưa chi tiết qua cuộn xoay chiều rồi kéo ra xa, hoặc giảm dòng dần. Biên độ đầu phải đủ lớn so với Hc, nên thép cứng khó khử hơn thép mềm.
+
+## Rò từ thông ở khuyết tật
+
+Trong thép đã từ hoá, đường sức chạy dọc bên trong.
+
+Vết nứt hay lỗ rỗ là khe có độ từ thẩm thấp, cản đường sức. Một phần từ thông đi vòng xuống dưới khuyết tật. Một phần bị đẩy thoát ra mặt thép rồi quay lại. Đó là từ thông rò (magnetic flux leakage).
+
+Chỗ rò giữ được bột từ, hoặc cảm biến đo thẳng được. Khuyết tật nằm song song với đường sức thì hầu như không gây rò.
+
+## Từ trong các phương pháp NDT
+
+- **MT:** từ hoá chi tiết sắt từ bằng dòng điện, cuộn dây hoặc gông từ. Bột từ bám vào chỗ từ thông rò, hiện chỉ thị thấy được trên bề mặt.
+- **MFL:** từ hoá gần tới bão hoà (thường bằng nam châm hoặc cuộn dây) các vật như ống, thành bể. Rồi quét cảm biến để đo từ thông rò do ăn mòn hay nứt.
+- **ET:** thép có độ từ thẩm cao nên dòng xoáy thấm nông hơn. Độ từ thẩm đổi chỗ này chỗ kia còn gây nhiễu. Trên vật sắt từ, có thể từ hoá bão hoà để đưa μr về gần 1 ở vùng đo.
+- **Từ hoá bão hoà:** dùng chung cho MFL và ET trên thép. Ở bão hoà, B ít đổi theo H, nên tín hiệu bớt nhiễu vì độ từ thẩm không đồng đều.
+
+**An toàn:** máy từ hoá dùng dòng lớn nên có nguy cơ điện giật và nóng cháy. Chỉ người được đào tạo mới vận hành.
+
+Nam châm mạnh có thể kẹp tay khi hai vật sắt hút nhau đột ngột. Ai đeo máy trợ tim hay thiết bị y tế cấy ghép cần thận trọng. Hãy hỏi bác sĩ và nhà sản xuất thiết bị trước khi đến gần từ trường mạnh. Luôn làm theo hướng dẫn của nhà sản xuất và quy định an toàn của đơn vị.
+
+</Giong>
+
+## Bảng tóm tắt đại lượng
+
+| Đại lượng | Ký hiệu | Đơn vị | Công thức chính |
+|---|---|---|---|
+| Cường độ từ trường | H | ampe trên mét (A/m) | Cuộn dài: H = N · I / L; dây thẳng: H = I / (2πr) |
+| Mật độ từ thông | B | tesla (T) | B = μ · H; 1 T = 1 Wb/m² |
+| Từ thông | Φ | vebe (Wb) | Φ = B · A |
+| Độ từ thẩm chân không | μ0 | henry trên mét (H/m) | μ0 ≈ 4π × 10⁻⁷ H/m |
+| Độ từ thẩm | μ | henry trên mét (H/m) | μ = μ0 · μr |
+| Độ từ thẩm tương đối | μr | không có đơn vị | μr = μ / μ0 |
+| Từ dư | Br | tesla (T) | Giá trị B khi H = 0 |
+| Lực kháng từ | Hc | ampe trên mét (A/m) | Giá trị H làm B = 0 |
+
+## Minh hoạ tương tác
+
+<TuCoBan />

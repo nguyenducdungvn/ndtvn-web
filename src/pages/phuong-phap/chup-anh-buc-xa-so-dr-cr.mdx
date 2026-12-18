@@ -1,0 +1,209 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Chụp ảnh bức xạ số (DR, CR) là gì? Nguyên lý và ứng dụng
+description: Chụp ảnh bức xạ số (DR, CR) thay phim bằng tấm phosphor hoặc tấm phẳng. Nguyên lý, độ phân giải, tỉ số tín hiệu trên nhiễu, ưu nhược điểm, minh hoạ.
+nhom: Phương pháp NDT
+nhom_url: /phuong-phap/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: CR và DR khác nhau ở điểm nào?
+    a: CR (Computed Radiography) dùng tấm phosphor nhớ đặt như một tấm phim, chiếu xong phải đưa vào máy quét laser mới ra ảnh, rồi xoá và dùng lại. DR (Digital Radiography) dùng tấm phẳng nối thẳng với máy tính, ảnh hiện gần như tức thì, không cần máy quét riêng.
+  - q: Chỉnh độ sáng, độ tương phản trên ảnh số có làm lộ thêm khuyết tật không?
+    a: Không thêm thông tin. Chỉnh cửa sổ độ sáng chỉ thay cách hiển thị những gì đầu thu đã ghi được, giúp mắt phân biệt các mức xám gần nhau. Nếu tín hiệu bị nhiễu lấn át ngay từ lúc chụp thì xử lý ảnh không cứu được, và không được dùng xử lý để che khuyết tật.
+  - q: Chụp số có luôn cần liều thấp hơn chụp phim không?
+    a: Không phải lúc nào. Với nhiều ứng dụng, đầu thu số cho phép giảm thời gian chiếu hoặc liều so với phim, nhưng điều đó phụ thuộc đầu thu, chiều dày, năng lượng và độ nhạy ảnh yêu cầu. Cần kiểm chứng trên chính quy trình đang dùng, không nên mặc định.
+  - q: Chụp số có hết cần an toàn bức xạ không?
+    a: Không. Nguồn vẫn là tia X hoặc tia gamma, nên vẫn phải khoanh vùng, đo suất liều, đeo máy đo liều cá nhân và tuân thủ quy định như chụp phim. Chỉ khâu thu và xử lý ảnh là khác.
+lien_quan:
+  - ten: Chụp ảnh bức xạ (RT)
+    href: /phuong-phap/chup-anh-buc-xa-rt/
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Siêu âm mảng pha (PAUT)
+    href: /phuong-phap/sieu-am-mang-pha-paut/
+  - ten: Sóng (kiến thức nền)
+    href: /kien-thuc-nen/song/
+nguon:
+  - ten: NDE-ED (ndt-ed.org) – tài liệu giáo dục NDT, phần Radiographic Testing
+    url: https://www.nde-ed.org/
+  - ten: ASNT – Hiệp hội Kiểm tra không phá huỷ Hoa Kỳ
+    url: https://www.asnt.org/
+  - ten: ISO 17636-2:2022 – Chụp ảnh bức xạ mối hàn, kỹ thuật tia X và gamma dùng bộ thu số (trang iso.org)
+    url: https://www.iso.org/standard/78320.html
+  - ten: ISO 16371-1 – Chụp ảnh bức xạ công nghiệp bằng tấm phosphor nhớ, phần 1 (trang iso.org)
+    url: https://www.iso.org/standard/56520.html
+  - ten: ISO 16371-2:2017 – Chụp ảnh bức xạ công nghiệp bằng tấm phosphor nhớ, phần 2 (trang iso.org)
+    url: https://www.iso.org/standard/67690.html
+  - ten: ISO 19232-1 – Chất lượng ảnh bức xạ, giá trị chất lượng ảnh bằng IQI dây (trang iso.org)
+    url: https://www.iso.org/standard/57710.html
+  - ten: ISO 19232-5 – Chất lượng ảnh bức xạ, độ nhoè ảnh bằng IQI dây kép (trang iso.org)
+    url: https://www.iso.org/standard/71853.html
+  - ten: ASTM E2007 – Hướng dẫn chụp bức xạ bằng CR
+    url: https://www.astm.org/Standards/E2007.htm
+  - ten: ASTM E2033 – Thực hành chụp bức xạ bằng CR (phương pháp phát quang kích thích bằng ánh sáng)
+    url: https://www.astm.org/Standards/E2033.htm
+  - ten: ASTM E2698 – Thực hành chụp bức xạ bằng mảng đầu thu số (DDA)
+    url: https://store.astm.org/e2698-26.html
+  - ten: ASTM E2737 – Đánh giá hiệu năng và độ ổn định lâu dài của DDA
+    url: https://store.astm.org/e2737-10r18.html
+  - ten: ASTM E2339 – Ảnh và truyền dữ liệu số trong đánh giá không phá huỷ (DICONDE)
+    url: https://store.astm.org/e2339-21.html
+  - ten: ASME – Boiler and Pressure Vessel Code (BPVC) Section V
+    url: https://www.asme.org/codes-standards/find-codes-standards/bpvc-v-bpvc-section-v-nondestructive-examination
+---
+import Giong from '../../components/Giong.astro';
+import BucXaSo from '../../components/interactive/BucXaSo.astro';
+
+**Kiến thức nền cần biết:** sóng điện từ và tia X (bài [Sóng](/kien-thuc-nen/song/)); nguyên lý suy giảm tia xem thêm bài [Chụp ảnh bức xạ (RT)](/phuong-phap/chup-anh-buc-xa-rt/).
+
+<Giong kieu="chuan-muc">
+
+Chụp ảnh bức xạ số là cách làm chụp ảnh bức xạ (Radiographic Testing – RT) trong đó phim hoá học được thay bằng đầu thu số. Có hai họ chính: chụp số dùng tấm phosphor nhớ (Computed Radiography – CR) và chụp số dùng tấm phẳng (Digital Radiography – DR). Mục đích kiểm tra không đổi: tìm khuyết tật bên trong mối hàn, vật đúc, van và linh kiện. Khác biệt nằm ở cách thu, đọc, xử lý và lưu ảnh.
+
+## Nguyên lý
+
+Phần vật lý giống RT với phim: chùm tia X hoặc gamma xuyên qua chi tiết, cường độ giảm theo dạng *I = I0·e^(−μx)* (*μ* là hệ số suy giảm, *x* là chiều dày). Chỗ có rỗ khí nhận nhiều tia hơn chỗ kim loại đặc. Điểm khác là đầu thu đổi lượng tia nhận được thành giá trị số cho từng điểm ảnh (pixel).
+
+- **CR:** tấm ảnh phosphor nhớ (imaging plate, photostimulable phosphor – PSP) hấp thụ tia và giữ lại "ảnh ẩn" dưới dạng điện tích bị bẫy. Máy quét laser kích thích tấm, tấm phát ánh sáng tỉ lệ với lượng tia đã nhận; ánh sáng đó được đo và số hoá. Sau đó tấm được xoá bằng ánh sáng mạnh để dùng lại.
+- **DR gián tiếp:** lớp nhấp nháy (scintillator) đổi tia X thành ánh sáng; mảng photodiode kết hợp transistor màng mỏng (TFT) đổi ánh sáng thành điện tích và đọc từng điểm ảnh.
+- **DR trực tiếp:** lớp bán dẫn selen vô định hình đổi tia X thành điện tích ngay, không qua ánh sáng.
+
+Tấm DR còn gọi là mảng đầu thu số (digital detector array – DDA). Ảnh DR gần như tức thì.
+
+Các khái niệm đánh giá chất lượng ảnh số:
+
+- **Dải động (dynamic range):** đầu thu số đáp ứng gần tuyến tính với lượng tia trên một dải rộng; phim có đường cong hình chữ S và bão hoà ở độ đen cao.
+- **Độ phân giải không gian cơ bản (basic spatial resolution – SRb):** chi tiết nhỏ nhất mà đầu thu tự phân biệt được, đo bằng IQI dây kép (duplex wire).
+- **Tỉ số tín hiệu trên nhiễu chuẩn hoá (normalized signal-to-noise ratio – SNRN):** nhiễu lượng tử tăng theo căn bậc hai số photon, nên SNR tăng theo căn bậc hai của liều.
+- **Độ nhạy chỉ thị chất lượng ảnh (Image Quality Indicator – IQI):** loại dây, loại bậc – lỗ; nhìn thấy dây hoặc lỗ nhỏ nhất cho biết độ nhạy đạt được.
+
+Xử lý ảnh (chỉnh cửa sổ độ sáng và tương phản, lọc) chỉ đổi cách hiển thị, không thêm thông tin; không được dùng để che khuyết tật. Ảnh gốc cần được giữ nguyên, định dạng lưu trữ thường theo DICONDE.
+
+## Thiết bị
+
+- **Nguồn:** máy phát tia X hoặc nguồn gamma, như trong RT.
+- **Đầu thu:** tấm phosphor kèm máy quét laser (CR); tấm phẳng DR gián tiếp hoặc trực tiếp.
+- **Máy tính và phần mềm:** thu, hiệu chỉnh đầu thu, đo, xử lý và lưu ảnh.
+- **Màn hình đạt chuẩn:** đủ độ sáng, độ phân giải và hiển thị đủ mức xám, trong phòng đọc ánh sáng kiểm soát.
+- **IQI dây, IQI lỗ, IQI dây kép** để kiểm chứng độ nhạy và SRb; ký hiệu chì, thước, thiết bị đo bức xạ.
+
+## Quy trình cơ bản
+
+1. Xem quy trình kỹ thuật và tiêu chuẩn chấp nhận áp dụng.
+2. Kiểm tra đầu thu: với DR hiệu chỉnh (điểm ảnh hỏng, độ đồng đều); với CR xoá tấm cũ, kiểm tra tấm.
+3. Chọn nguồn, năng lượng, khoảng cách và kỹ thuật chụp (một thành, hai thành, chụp tiếp tuyến) theo vật và yêu cầu.
+4. Đặt IQI và ký hiệu; khoanh vùng an toàn.
+5. Chụp; với CR quét tấm, với DR nhận ảnh trên máy.
+6. Đánh giá: SNRN, IQI nhìn thấy, SRb đạt yêu cầu; đọc ảnh trên màn hình đạt chuẩn, so với tiêu chuẩn chấp nhận, lưu ảnh gốc và lập báo cáo.
+
+### An toàn bức xạ
+
+Chụp số vẫn dùng bức xạ ion hoá nên giữ nguyên các nguyên tắc như RT: giảm thời gian, tăng khoảng cách, dùng che chắn. Phải khoanh vùng, đeo thiết bị đo liều cá nhân và dùng thiết bị đo suất liều. Đầu thu số nhạy thường cho phép rút ngắn thời gian chiếu, nhưng mức giảm phụ thuộc từng trường hợp. Giới hạn liều và cấp phép theo quy định pháp luật từng nước, không nêu ở đây.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Phát hiện tốt:** như RT, gồm rỗ khí, ngậm xỉ và khuyết tật dạng khối. Dải động rộng giúp thấy cả vùng dày và vùng mỏng trên một ảnh. Chụp tiếp tuyến đo được thành ống còn lại khi nghi ăn mòn dưới lớp bảo ôn (corrosion under insulation – CUI).
+
+**Hạn chế:** nứt hoặc thiếu ngấu dạng phẳng song song với chùm tia vẫn khó thấy; ảnh không cho biết độ sâu; cần tiếp cận hai phía. Độ phân giải của đầu thu số có thể thấp hơn phim hạt mịn. Tấm DR cứng khó ôm ống; chi tiết dày vẫn cần năng lượng cao; ảnh quá nhiễu thì xử lý không cứu được.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Bạn từng chụp ảnh bằng máy phim rồi chuyển sang điện thoại chưa? Chụp ảnh bức xạ số cũng vậy. Mình vẫn dùng tia X hoặc tia gamma như chụp ảnh bức xạ (Radiographic Testing – RT). Nhưng thay vì phim hoá học, mình dùng đầu thu số.
+
+Có hai họ. Chụp số dùng tấm phosphor nhớ gọi là CR (Computed Radiography). Chụp số dùng tấm phẳng gọi là DR (Digital Radiography). Mục đích vẫn là tìm khuyết tật trong mối hàn, vật đúc, van và linh kiện.
+
+## Nguyên lý
+
+Phần vật lý giống RT. Tia xuyên qua chi tiết và yếu dần, theo công thức khái niệm sau.
+
+*I = I0·e^(−μx)*
+
+*μ* là hệ số suy giảm, *x* là chiều dày. Chỗ có rỗ khí mỏng hơn nên nhận nhiều tia hơn. Khác chỗ này: đầu thu biến lượng tia thành con số cho từng điểm ảnh (pixel).
+
+Ba cách thu ảnh:
+
+- **CR:** tấm phosphor nhớ (imaging plate, photostimulable phosphor – PSP) như tấm "bảng nhớ". Tia chiếu vào để lại "ảnh ẩn". Máy quét laser quét qua, tấm phát sáng, máy đo ánh sáng đó và ra ảnh. Cuối cùng tấm được xoá bằng ánh sáng mạnh để dùng lại.
+- **DR gián tiếp:** lớp nhấp nháy (scintillator) đổi tia X thành ánh sáng. Mảng photodiode và transistor màng mỏng (TFT) đổi ánh sáng thành điện tích rồi đọc từng điểm ảnh.
+- **DR trực tiếp:** lớp selen vô định hình đổi tia X thẳng thành điện tích, bỏ qua bước ánh sáng.
+
+Tấm DR còn gọi là mảng đầu thu số (digital detector array – DDA). Ảnh hiện gần như tức thì.
+
+Mấy khái niệm cần nhớ khi đánh giá ảnh:
+
+- **Dải động (dynamic range):** đầu thu số đáp ứng gần tuyến tính trên dải tia rộng. Phim thì đường cong hình chữ S, và bão hoà khi quá đen.
+- **Độ phân giải không gian cơ bản (basic spatial resolution – SRb):** chi tiết nhỏ nhất đầu thu phân biệt được. Đo bằng IQI dây kép (duplex wire).
+- **Tỉ số tín hiệu trên nhiễu chuẩn hoá (normalized signal-to-noise ratio – SNRN):** nhiễu lượng tử tăng theo căn bậc hai số photon. Nên SNR tăng theo căn bậc hai liều.
+- **IQI (Image Quality Indicator):** miếng thử có dây hoặc lỗ. Thấy dây hay lỗ nhỏ nhất nào thì biết độ nhạy ảnh đến đâu.
+
+Xử lý ảnh như chỉnh độ sáng, tương phản hay lọc chỉ đổi cách hiển thị. Nó không thêm thông tin, và không được dùng để che khuyết tật. Ảnh gốc phải giữ nguyên, thường lưu theo định dạng DICONDE.
+
+## Thiết bị
+
+Bộ đồ nghề gồm:
+
+- **Nguồn:** máy tia X hoặc nguồn gamma, như RT.
+- **Đầu thu:** tấm phosphor kèm máy quét laser (CR), hoặc tấm phẳng DR gián tiếp hay trực tiếp.
+- **Máy tính và phần mềm:** thu ảnh, hiệu chỉnh đầu thu, đo, xử lý, lưu.
+- **Màn hình đạt chuẩn:** đủ sáng, đủ nét, hiện đủ mức xám, đặt trong phòng đọc ánh sáng kiểm soát.
+- **IQI dây, IQI lỗ, IQI dây kép:** kiểm tra độ nhạy và SRb. Thêm ký hiệu chì, thước, máy đo bức xạ.
+
+## Quy trình cơ bản
+
+1. Đọc quy trình kỹ thuật và tiêu chuẩn chấp nhận của việc đó.
+2. Kiểm tra đầu thu. DR thì hiệu chỉnh (điểm ảnh hỏng, độ đồng đều). CR thì xoá tấm cũ và soi tấm.
+3. Chọn nguồn, năng lượng, khoảng cách và cách chụp (một thành, hai thành, tiếp tuyến).
+4. Đặt IQI và ký hiệu, rồi khoanh vùng an toàn.
+5. Chụp. CR thì quét tấm, DR thì nhận ảnh ngay trên máy.
+6. Xem ảnh trên màn hình đạt chuẩn: SNRN, IQI thấy được, SRb đạt yêu cầu. Rồi so với tiêu chuẩn chấp nhận, lưu ảnh gốc, lập báo cáo.
+
+### An toàn bức xạ
+
+Chụp số vẫn dùng bức xạ ion hoá, nên mọi quy tắc của RT vẫn còn. Ở ngắn thôi, đứng xa ra, có vật che chắn. Phải rào khu vực, đeo máy đo liều cá nhân và dùng máy đo suất liều.
+
+Đầu thu số nhạy thường cho phép chiếu ngắn hơn. Nhưng mức giảm tuỳ từng trường hợp, đừng mặc định. Giới hạn liều và cấp phép do luật từng nước quy định, bài này không nêu số.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Bắt bệnh giỏi:** như RT, gồm rỗ khí, xỉ kẹt và lỗi dạng khối. Dải động rộng giúp thấy cả chỗ dày lẫn chỗ mỏng trên một ảnh. Nghi ăn mòn dưới lớp bảo ôn (corrosion under insulation – CUI)? Chụp tiếp tuyến cho biết thành ống còn lại bao nhiêu.
+
+**Chỗ còn yếu:** vết nứt song song với tia vẫn khó thấy. Ảnh không cho biết độ sâu, và phải đứng được cả hai phía.
+
+Độ phân giải đầu thu số có thể thấp hơn phim hạt mịn. Tấm DR cứng nên khó ôm ống. Chi tiết dày vẫn cần năng lượng cao. Ảnh quá nhiễu thì xử lý cũng không cứu được.
+
+</Giong>
+
+## Ưu điểm và nhược điểm
+
+| Ưu điểm | Nhược điểm |
+|---|---|
+| Không cần hoá chất tráng phim, không phòng tối | Đầu thu (tấm DR, máy quét CR) đắt |
+| Có ảnh nhanh, DR gần như tức thì | Tấm DR cứng, khó ôm ống; tấm CR mỏng manh cần giữ gìn |
+| Dải động rộng, đáp ứng gần tuyến tính, thấy cả vùng dày và mỏng | Cần màn hình đạt chuẩn và phòng đọc ảnh phù hợp |
+| Thời gian chiếu hoặc liều thường giảm được (cần kiểm chứng từng trường hợp) | Độ phân giải có thể thấp hơn phim hạt mịn |
+| Lưu số, truyền và tìm lại dễ; chỉnh hiển thị, đo trên ảnh | Vẫn là bức xạ ion hoá, an toàn như RT; xử lý ảnh sai cách có thể che khuyết tật |
+
+## Tiêu chuẩn tham chiếu
+
+- **ISO 17636-2:** chụp ảnh bức xạ mối hàn – kỹ thuật tia X và gamma dùng bộ thu số.
+- **ISO 16371-1 và ISO 16371-2:** chụp ảnh bức xạ công nghiệp bằng tấm phosphor nhớ (CR) – phân loại hệ thống; nguyên tắc chung kiểm tra vật liệu kim loại.
+- **ISO 19232 (phần 1 và phần 5):** chất lượng ảnh bức xạ – IQI dây (giá trị chất lượng ảnh) và IQI dây kép (độ nhoè ảnh).
+- **ASTM E2007:** hướng dẫn chụp bức xạ bằng CR. **ASTM E2033:** thực hành chụp bức xạ bằng CR.
+- **ASTM E2698:** thực hành chụp bức xạ bằng mảng đầu thu số (DDA). **ASTM E2737:** đánh giá hiệu năng và độ ổn định lâu dài của DDA.
+- **ASTM E2339:** ảnh và truyền dữ liệu số trong đánh giá không phá huỷ (DICONDE).
+- **ASME BPVC Section V:** các phương pháp NDT dùng cho bình chịu áp lực và nồi hơi (nêu chung).
+- **ISO 9712:** chứng nhận nhân sự NDT (cấp 1, 2, 3).
+
+Tiêu chuẩn áp dụng cụ thể do hợp đồng, quy phạm của dự án hoặc khách hàng quy định; phiên bản và tình trạng hiệu lực cần tra lại. Quy định an toàn bức xạ do cơ quan có thẩm quyền của từng nước ban hành.
+
+## Ứng dụng
+
+- **Dầu khí:** kiểm tra mối hàn đường ống (CR ôm ống được); chụp tiếp tuyến tìm ăn mòn dưới lớp bảo ôn (CUI); van và bình áp lực.
+- **Nhiệt điện:** mối hàn ống lò hơi và đường hơi; theo dõi thành ống nghi ăn mòn bằng chụp tiếp tuyến.
+- **Cơ khí chế tạo:** vật đúc, van, linh kiện và mối hàn kết cấu, kiểm tra nhanh nhờ ảnh tức thì và lưu số.
+
+## Minh hoạ tương tác
+
+<BucXaSo />

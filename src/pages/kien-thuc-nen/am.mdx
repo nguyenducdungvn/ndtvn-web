@@ -1,0 +1,265 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: "Âm cho người học NDT: trở kháng, phản xạ, góc tới hạn"
+description: "Kiến thức âm cho người học NDT: vận tốc, trở kháng âm, phản xạ, khúc xạ, góc tới hạn, suy giảm, decibel. Hai giọng văn, có minh hoạ tương tác."
+nhom: Kiến thức nền
+nhom_url: /kien-thuc-nen/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Vì sao đầu dò siêu âm đặt lên thép phải có gel hoặc dầu?
+    a: Không khí có trở kháng âm cỡ 0,0004 MRayl, thép cỡ 45,6 MRayl. Với chênh lệch đó, hệ số phản xạ năng lượng ở mặt phân cách gần 100 %, nên nếu còn khe không khí thì hầu như không có sóng vào được thép. Chất tiếp âm lấp khe, đưa trở kháng hai bên lại gần nhau.
+  - q: Trở kháng âm khác vận tốc âm thế nào?
+    a: Vận tốc âm v là tốc độ sóng lan trong vật liệu, phụ thuộc mô đun đàn hồi và khối lượng riêng. Trở kháng âm Z = ρ·v là mức cản của vật liệu với sự dao động của hạt, quyết định tỉ lệ năng lượng phản xạ khi sóng gặp mặt phân cách. Hai vật liệu có thể có vận tốc gần nhau nhưng trở kháng khác nhau vì khối lượng riêng khác.
+  - q: Góc tới hạn là gì và dùng vào việc gì?
+    a: Khi sóng đi từ môi trường chậm sang môi trường nhanh hơn, tăng góc tới thì góc khúc xạ tăng nhanh hơn và có lúc đạt 90°. Góc tới đó là góc tới hạn. Từ nêm Plexiglas vào thép, góc tới hạn thứ nhất cỡ 27,6° (hết sóng dọc) và thứ hai cỡ 57,4° (hết sóng ngang); đầu dò góc sóng ngang chọn góc tới nằm giữa hai giá trị này.
+  - q: Tăng thêm 6 dB nghĩa là gì?
+    a: Với biên độ, số decibel là 20·log10 của tỉ số hai biên độ. Tăng 6 dB tương ứng biên độ gần gấp đôi, tăng 20 dB ứng với gấp 10 lần, giảm 6 dB là còn khoảng một nửa. Cách tính này dùng khi so sánh biên độ xung trên màn hình hoặc nói về độ suy giảm.
+lien_quan:
+  - ten: Sóng
+    href: /kien-thuc-nen/song/
+  - ten: Điện
+    href: /kien-thuc-nen/dien/
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Siêu âm mảng pha (PAUT)
+    href: /phuong-phap/sieu-am-mang-pha-paut/
+  - ten: Phát xạ âm (AE)
+    href: /phuong-phap/phat-xa-am-ae/
+  - ten: Rò rỉ (LT)
+    href: /phuong-phap/ro-ri-lt/
+nguon:
+  - ten: NDE-ED (nde-ed.org) – Physics of Nondestructive Evaluation, phần Sound
+    url: https://www.nde-ed.org/
+  - ten: Evident – Material Sound Velocities (vận tốc sóng dọc của nước, thép, nhôm, acrylic)
+    url: https://ims.evidentscientific.com/en/learn/ndt-tutorials/thickness-gauge/appendices-velocities
+  - ten: Olympus/Evident – UT Technotes (bảng vận tốc dọc, ngang và trở kháng âm; định luật Snell)
+    url: https://electronics.physics.helsinki.fi/wp-content/uploads/2019/10/UT-technotes.pdf
+---
+import Giong from '../../components/Giong.astro';
+import AmCoBan from '../../components/interactive/AmCoBan.astro';
+
+<Giong kieu="chuan-muc">
+
+Âm là cơ sở vật lý của nhiều phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT). Kiểm tra siêu âm (Ultrasonic Testing – UT) và siêu âm mảng pha (Phased Array Ultrasonic Testing – PAUT) đưa xung âm tần số cao vào vật liệu và đọc tiếng vọng. Phát xạ âm (Acoustic Emission – AE) lắng nghe âm do vật liệu tự phát ra khi biến dạng hoặc nứt. Kiểm tra rò rỉ (Leak Testing – LT) có thể dò âm do khí rò tạo ra. Bài này trình bày các khái niệm âm ở mức kỹ thuật viên cấp 1–2 cần nắm.
+
+Kiến thức nền cần biết: bài [Sóng](/kien-thuc-nen/song/) giải thích tần số, bước sóng, sóng dọc, sóng ngang và giao thoa; bài này đi tiếp với những gì xảy ra khi sóng âm gặp mặt phân cách.
+
+## Âm là sóng cơ
+
+Âm là dao động cơ học lan truyền trong môi trường vật chất (chất rắn, lỏng, khí): các hạt dao động quanh vị trí cân bằng và truyền năng lượng cho hạt bên cạnh, không có vật chất dịch chuyển theo sóng. Vì cần môi trường nên âm không truyền được trong chân không, khác với sóng điện từ. Tai người nghe được khoảng 20 Hz đến 20 kHz; siêu âm là âm có tần số trên 20 kHz. Dò khuyết tật thường dùng khoảng 0,5–10 MHz.
+
+## Vận tốc âm
+
+Vận tốc âm v là tốc độ lan truyền của sóng trong vật liệu. Nó không phụ thuộc tần số hay biên độ, mà phụ thuộc vào vật liệu: vật liệu càng cứng (mô đun đàn hồi lớn) và càng nhẹ (khối lượng riêng nhỏ) thì sóng càng nhanh. Với sóng ngang trong chất rắn, v = √(G/ρ), G là mô đun cắt. Với sóng dọc, mô đun liên quan lớn hơn (kể cả hệ số Poisson ν): v = √(E(1 − ν)/(ρ(1 + ν)(1 − 2ν))), E là mô đun Young.
+
+Hệ quả: trong cùng một chất rắn, sóng dọc nhanh hơn sóng ngang (thép khoảng 5.890 m/s so với 3.240 m/s). Chất lỏng và chất khí không chịu cắt nên chỉ truyền sóng dọc. Vận tốc phụ thuộc nhiệt độ và thành phần vật liệu, nên giá trị trong bảng chỉ là gần đúng.
+
+| Vật liệu | v dọc (m/s) | v ngang (m/s) | Z (MRayl) |
+|---|---|---|---|
+| Nước (20 °C) | 1.480 | – | 1,48 |
+| Thép 1020 | 5.890 | 3.240 | 45,63 |
+| Nhôm | 6.320 | 3.130 | 17,06 |
+| Acrylic (Plexiglas, Perspex) | 2.730 | 1.430 | 3,22 |
+| Không khí (khoảng 20 °C) | khoảng 343 | – | khoảng 0,0004 |
+
+## Trở kháng âm
+
+Trở kháng âm (acoustic impedance) Z = ρ · v, với ρ là khối lượng riêng. Đơn vị là kg/(m²·s), thường gọi rayl và viết theo megarayl: 1 MRayl = 10⁶ kg/(m²·s). Z cho biết vật liệu "cản" dao động của hạt nhiều hay ít; thép (cỡ 45,6 MRayl) cứng và nặng hơn nước (cỡ 1,48 MRayl) hàng chục lần, không khí chỉ cỡ 0,0004 MRayl.
+
+Trở kháng không quyết định sóng nhanh hay chậm; nó quyết định việc sóng đổi bao nhiêu khi đi từ vật liệu này sang vật liệu khác.
+
+## Phản xạ và truyền qua ở mặt phân cách
+
+Khi sóng tới vuông góc mặt phân cách giữa hai môi trường có trở kháng Z1 và Z2, một phần phản xạ, phần còn lại truyền qua. Hệ số phản xạ theo năng lượng:
+
+**R = ((Z2 − Z1) / (Z2 + Z1))²**, hệ số truyền qua T = 1 − R.
+
+Kết quả như nhau theo cả hai chiều. Z1 và Z2 càng khác nhau thì phản xạ càng mạnh; bằng nhau thì không có phản xạ.
+
+- **Nước–thép:** (45,63 − 1,48) / (45,63 + 1,48) ≈ 0,937, bình phương ≈ 0,878: khoảng 87,8 % năng lượng phản xạ, khoảng 12,2 % truyền vào thép.
+- **Thép–không khí:** R ≈ 99,996 %. Gần như toàn bộ năng lượng phản xạ; đây là lý do mặt thép hở thể hiện như một "gương" với sóng âm.
+- **Plexiglas–thép:** R ≈ 75 %; **nhôm–thép:** R ≈ 21 %.
+
+Về dấu: nếu Z2 lớn hơn Z1, áp suất âm phản xạ cùng pha với sóng tới; nếu Z2 nhỏ hơn Z1, áp suất phản xạ đảo pha. Đây cũng là cách một khuyết tật chứa khí (như vết nứt, rỗ khí) hiện ra: nó tạo mặt phân cách có trở kháng chênh rất lớn với kim loại xung quanh.
+
+## Chất tiếp âm
+
+Giữa đầu dò và vật kiểm luôn có khe không khí cực mỏng do bề mặt không phẳng tuyệt đối. Theo phép tính trên, khe này phản xạ gần như toàn bộ sóng. Chất tiếp âm (couplant: gel, dầu, nước, mỡ) lấp khe, thay không khí bằng chất có trở kháng gần hơn nhiều, nên năng lượng đi vào vật được. Kiểm tra bằng bể nước (immersion) dùng chính nước làm môi trường tiếp âm.
+
+## Khúc xạ, định luật Snell và chuyển dạng sóng
+
+Khi sóng tới xiên, phần truyền qua đổi hướng (khúc xạ) vì vận tốc ở hai bên khác nhau. Định luật Snell:
+
+**sin θ1 / v1 = sin θ2 / v2**
+
+Các góc đo so với pháp tuyến của mặt phân cách; v1, v2 là vận tốc của loại sóng tương ứng ở mỗi môi trường. Sóng sang môi trường nhanh hơn thì lệch ra xa pháp tuyến.
+
+Ở mặt phân cách chất rắn, một sóng dọc tới xiên sinh ra cả sóng dọc và sóng ngang khúc xạ, cùng sóng phản xạ: đó là chuyển dạng sóng (mode conversion). Hai sóng khúc xạ có vận tốc khác nhau nên đi theo hai góc khác nhau theo cùng định luật Snell, mỗi sóng dùng vận tốc riêng của nó. Ví dụ nêm Plexiglas (v dọc 2.730 m/s) trên thép: với góc tới 36,6°, sóng ngang trong thép đi ở 45° (sin 36,6° = 2.730/3.240 · sin 45°).
+
+## Góc tới hạn
+
+Vì thép nhanh hơn nêm, tăng góc tới thì các góc khúc xạ tăng nhanh hơn và lần lượt chạm 90°.
+
+- **Góc tới hạn thứ nhất:** sóng dọc khúc xạ đạt 90° và biến mất khỏi thép. Với Plexiglas–thép: arcsin(2.730 / 5.890) ≈ 27,6°. Với nước–thép: arcsin(1.480 / 5.890) ≈ 14,6°.
+- **Góc tới hạn thứ hai:** sóng ngang khúc xạ đạt 90°. Plexiglas–thép: arcsin(2.730 / 3.240) ≈ 57,4°; nước–thép: arcsin(1.480 / 3.240) ≈ 27,2°.
+
+Giữa hai góc này chỉ còn sóng ngang trong thép: đây là điều kiện của đầu dò góc sóng ngang. Vượt góc thứ hai thì không còn sóng thể tích nào vào thép; năng lượng phản xạ và một phần lan dọc mặt thành sóng bề mặt. Các góc này chỉ là hình học; biên độ mỗi sóng còn phụ thuộc góc tới và trở kháng.
+
+## Suy giảm
+
+Biên độ sóng giảm dần khi đi xa. Một phần do chùm loe ra, phần khác là suy giảm (attenuation) trong vật liệu, gồm hai cơ chế: tán xạ (scattering), khi sóng bị hạt, ranh giới tinh thể và tạp chất đổi hướng; hấp thụ (absorption), khi năng lượng cơ học thành nhiệt. Tần số càng cao thì suy giảm càng mạnh, nhất là tán xạ ở vật liệu hạt thô như gang, thép đúc, thép không gỉ austenit. Vì vậy chọn tần số là thoả hiệp giữa độ phân giải (tần số cao) và khả năng xuyên sâu (tần số thấp). Suy giảm thường được biểu thị bằng decibel trên đơn vị chiều dài.
+
+## Trường gần và độ loe chùm tia
+
+Đầu dò đường kính D, tần số f phát chùm không đồng đều ngay trước mặt: vùng đó gọi là trường gần (near field), dài N = D² · f / (4v), v là vận tốc trong vật. Ví dụ đầu dò D = 10 mm, f = 5 MHz trong thép (5.890 m/s): N ≈ 21 mm. Ngoài trường gần là trường xa (far field), chùm loe dần (beam spread); đầu dò đường kính nhỏ hoặc tần số thấp (bước sóng dài) loe nhiều hơn. Khuyết tật nằm trong trường gần cho biên độ khó diễn giải.
+
+## Decibel trong UT
+
+Biên độ tín hiệu rất khác nhau nên được so sánh bằng decibel (dB). Với biên độ A2 và A1: **dB = 20 · log10(A2 / A1)**. Mốc dễ nhớ: gấp đôi biên độ là +6 dB, gấp 10 là +20 dB, một nửa là −6 dB. Thiết bị UT chỉnh độ khuếch đại (gain) theo dB; còn hệ số phản xạ năng lượng R có thể đổi sang dB bằng 10 · log10(R) vì năng lượng tỉ lệ với bình phương biên độ.
+
+## Âm trong các phương pháp NDT
+
+- **UT:** chất tiếp âm bắt buộc khi dùng đầu dò tiếp xúc. Đầu dò góc dùng nêm (thường Plexiglas) để tạo sóng ngang trong thép; góc tới chọn giữa hai góc tới hạn. Trường gần, loe chùm và suy giảm quyết định chọn đầu dò và tần số.
+- **PAUT:** nhiều phần tử đầu dò phát lệch thời gian để lái chùm theo góc mong muốn, và vẫn chịu cùng các quy luật phản xạ, khúc xạ qua nêm.
+- **AE:** cảm biến áp điện thu sóng âm do vật liệu phát ra khi khuyết tật phát triển; sóng phải truyền từ nguồn đến cảm biến, nên suy giảm và chất tiếp âm quyết định cảm biến nghe được xa bao nhiêu.
+- **Kiểm tra gõ (tap test):** gõ nhẹ rồi nghe hoặc đo âm; vùng bị tách lớp (composite, bê tông) cho tiếng khác vùng nguyên vẹn vì dao động của phần mỏng đã tách khác phần liền khối.
+- **LT dò rò bằng siêu âm:** khí thoát qua lỗ rò tạo dòng rối phát ra âm có thành phần trên 20 kHz; đầu thu siêu âm cầm tay "nghe" được tiếng đó trong môi trường ồn thông thường.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Âm là "ngôn ngữ" của nhiều phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT). Kiểm tra siêu âm (Ultrasonic Testing – UT) đưa xung âm vào vật liệu rồi nghe tiếng vọng. Siêu âm mảng pha (Phased Array Ultrasonic Testing – PAUT) làm tương tự bằng nhiều phần tử.
+
+Phát xạ âm (Acoustic Emission – AE) thì nghe âm vật liệu tự kêu khi biến dạng hoặc nứt. Kiểm tra rò rỉ (Leak Testing – LT) có thể dò tiếng khí rít qua lỗ rò.
+
+Bài này viết cho mức kỹ thuật viên cấp 1–2. Bạn nên đọc trước bài [Sóng](/kien-thuc-nen/song/) về tần số, bước sóng, sóng dọc, sóng ngang và giao thoa. Bài này đi tiếp: chuyện gì xảy ra khi sóng âm gặp mặt phân cách.
+
+## Âm là sóng cơ
+
+Âm là dao động cơ học lan trong môi trường: chất rắn, lỏng hoặc khí. Các hạt chỉ rung quanh chỗ cũ và truyền năng lượng sang hạt bên cạnh. Không có vật chất chạy theo sóng.
+
+Giống người xếp hàng truyền tay nhau cái xô: xô đi xa, người vẫn đứng yên. Vì cần môi trường nên âm không truyền được trong chân không. Sóng điện từ thì khác.
+
+Tai người nghe được khoảng 20 Hz đến 20 kHz. Siêu âm là âm trên 20 kHz. Dò khuyết tật thường dùng khoảng 0,5–10 MHz.
+
+## Vận tốc âm
+
+Vận tốc âm v là tốc độ sóng lan trong vật liệu. Nó không đổi theo tần số hay biên độ. Nó phụ thuộc vật liệu. Càng cứng (mô đun đàn hồi lớn) và càng nhẹ (khối lượng riêng nhỏ) thì sóng càng nhanh.
+
+Với sóng ngang trong chất rắn, v = √(G/ρ), G là mô đun cắt. Sóng dọc phức tạp hơn, có thêm hệ số Poisson ν. Công thức: v = √(E(1 − ν)/(ρ(1 + ν)(1 − 2ν))), E là mô đun Young.
+
+Trong cùng một chất rắn, sóng dọc nhanh hơn sóng ngang. Thép: khoảng 5.890 m/s so với 3.240 m/s. Chất lỏng và chất khí không chịu cắt, nên chỉ truyền sóng dọc. Vận tốc còn đổi theo nhiệt độ và thành phần vật liệu, nên bảng dưới chỉ là gần đúng.
+
+| Vật liệu | v dọc (m/s) | v ngang (m/s) | Z (MRayl) |
+|---|---|---|---|
+| Nước (20 °C) | 1.480 | – | 1,48 |
+| Thép 1020 | 5.890 | 3.240 | 45,63 |
+| Nhôm | 6.320 | 3.130 | 17,06 |
+| Acrylic (Plexiglas, Perspex) | 2.730 | 1.430 | 3,22 |
+| Không khí (khoảng 20 °C) | khoảng 343 | – | khoảng 0,0004 |
+
+## Trở kháng âm
+
+Trở kháng âm (acoustic impedance) Z = ρ · v, với ρ là khối lượng riêng. Đơn vị là kg/(m²·s), gọi là rayl. Người ta hay viết theo megarayl: 1 MRayl = 10⁶ kg/(m²·s).
+
+Z cho biết vật liệu "cản" dao động của hạt nhiều hay ít. Thép (cỡ 45,6 MRayl) nặng và cứng hơn nước (cỡ 1,48 MRayl) hàng chục lần. Không khí chỉ cỡ 0,0004 MRayl.
+
+Z không quyết định sóng nhanh hay chậm. Nó quyết định sóng "đổi" bao nhiêu khi bước từ vật liệu này sang vật liệu kia.
+
+## Phản xạ và truyền qua ở mặt phân cách
+
+Sóng tới vuông góc mặt phân cách giữa hai môi trường có Z1 và Z2. Một phần bật ngược lại, phần còn lại đi qua. Hệ số phản xạ theo năng lượng là:
+
+**R = ((Z2 − Z1) / (Z2 + Z1))²**, và hệ số truyền qua T = 1 − R.
+
+Chiều đi nào cũng cho kết quả như nhau. Z1 và Z2 càng chênh thì bật ngược càng mạnh. Bằng nhau thì không bật ngược gì.
+
+Giống quả bóng ném vào tường: tường cứng và nặng thì bóng nảy lại gần hết. Chỉ là ví von cho dễ hình dung, sóng âm thì còn phần truyền qua tính được bằng công thức.
+
+- **Nước–thép:** (45,63 − 1,48) / (45,63 + 1,48) ≈ 0,937, bình phương ≈ 0,878. Khoảng 87,8 % năng lượng phản xạ, khoảng 12,2 % chui vào thép.
+- **Thép–không khí:** R ≈ 99,996 %. Gần như toàn bộ năng lượng bật ngược. Mặt thép hở như một chiếc "gương" với sóng âm.
+- **Plexiglas–thép:** R ≈ 75 %. **Nhôm–thép:** R ≈ 21 %.
+
+Về dấu: Z2 lớn hơn Z1 thì áp suất âm phản xạ cùng pha với sóng tới. Z2 nhỏ hơn Z1 thì áp suất phản xạ đảo pha. Khuyết tật chứa khí (vết nứt, rỗ khí) hiện ra theo cách này. Nó tạo mặt phân cách chênh trở kháng rất lớn với kim loại quanh nó.
+
+## Chất tiếp âm
+
+Giữa đầu dò và vật kiểm luôn còn khe không khí cực mỏng, vì bề mặt không phẳng tuyệt đối. Theo phép tính trên, khe này phản xạ gần hết sóng.
+
+Chất tiếp âm (couplant: gel, dầu, nước, mỡ) lấp khe đó. Không khí được thay bằng chất có Z gần hơn nhiều, nên năng lượng đi vào vật được. Kiểm tra bằng bể nước (immersion) thì dùng luôn nước làm chất tiếp âm.
+
+## Khúc xạ, định luật Snell và chuyển dạng sóng
+
+Sóng tới xiên thì phần đi qua bị đổi hướng, gọi là khúc xạ. Lý do: vận tốc hai bên khác nhau. Định luật Snell:
+
+**sin θ1 / v1 = sin θ2 / v2**
+
+Các góc đo so với pháp tuyến của mặt phân cách. v1, v2 là vận tốc của loại sóng tương ứng ở mỗi bên. Sang môi trường nhanh hơn thì sóng lệch ra xa pháp tuyến.
+
+Ở mặt phân cách chất rắn còn một chuyện nữa.
+
+Một sóng dọc tới xiên sinh ra cả sóng dọc lẫn sóng ngang khúc xạ, cộng với sóng phản xạ. Đó là chuyển dạng sóng (mode conversion). Hai sóng khúc xạ có vận tốc khác nhau nên đi hai hướng khác nhau. Mỗi sóng dùng vận tốc riêng.
+
+Ví dụ nêm Plexiglas (v dọc 2.730 m/s) trên thép. Góc tới 36,6° cho sóng ngang trong thép đi ở 45°, vì sin 36,6° = 2.730/3.240 · sin 45°.
+
+## Góc tới hạn
+
+Thép nhanh hơn nêm. Tăng góc tới thì các góc khúc xạ tăng nhanh hơn và lần lượt chạm 90°.
+
+- **Góc tới hạn thứ nhất:** sóng dọc khúc xạ chạm 90° và biến mất khỏi thép. Plexiglas–thép: arcsin(2.730 / 5.890) ≈ 27,6°. Nước–thép: arcsin(1.480 / 5.890) ≈ 14,6°.
+- **Góc tới hạn thứ hai:** sóng ngang khúc xạ chạm 90°. Plexiglas–thép: arcsin(2.730 / 3.240) ≈ 57,4°. Nước–thép: arcsin(1.480 / 3.240) ≈ 27,2°.
+
+Nằm giữa hai góc này, trong thép chỉ còn sóng ngang. Đầu dò góc sóng ngang chọn đúng vùng đó. Vượt góc thứ hai thì không còn sóng thể tích nào vào thép. Năng lượng phản xạ, một phần chạy dọc mặt thành sóng bề mặt.
+
+Các góc này chỉ là hình học. Biên độ mỗi sóng còn phụ thuộc góc tới và trở kháng.
+
+## Suy giảm
+
+Sóng đi xa thì yếu dần. Một phần vì chùm loe ra. Phần khác là suy giảm (attenuation) ngay trong vật liệu, gồm hai cơ chế.
+
+Thứ nhất là tán xạ (scattering): hạt, ranh giới tinh thể và tạp chất làm sóng đổi hướng. Thứ hai là hấp thụ (absorption): năng lượng cơ học biến thành nhiệt. Tần số càng cao, suy giảm càng mạnh. Tán xạ nặng nhất ở vật liệu hạt thô như gang, thép đúc, thép không gỉ austenit.
+
+Vì vậy chọn tần số là thoả hiệp. Tần số cao cho độ phân giải tốt. Tần số thấp xuyên sâu hơn. Suy giảm thường tính bằng decibel trên đơn vị chiều dài.
+
+## Trường gần và độ loe chùm tia
+
+Đầu dò đường kính D, tần số f phát chùm không đều ngay trước mặt. Vùng đó là trường gần (near field), dài N = D² · f / (4v), v là vận tốc trong vật. Ví dụ D = 10 mm, f = 5 MHz trong thép (5.890 m/s): N ≈ 21 mm.
+
+Qua trường gần là trường xa (far field), chùm loe dần (beam spread). Đầu dò nhỏ hoặc tần số thấp (bước sóng dài) thì loe nhiều hơn. Khuyết tật nằm trong trường gần cho biên độ khó diễn giải.
+
+## Decibel trong UT
+
+Biên độ tín hiệu chênh nhau rất xa, nên người ta so bằng decibel (dB). Với biên độ A2 và A1: **dB = 20 · log10(A2 / A1)**.
+
+Ba mốc dễ nhớ: gấp đôi biên độ là +6 dB. Gấp 10 là +20 dB. Một nửa là −6 dB.
+
+Máy UT chỉnh độ khuếch đại (gain) theo dB. Hệ số phản xạ năng lượng R cũng đổi được sang dB bằng 10 · log10(R). Lý do: năng lượng tỉ lệ với bình phương biên độ.
+
+## Âm trong các phương pháp NDT
+
+- **UT:** đầu dò tiếp xúc bắt buộc có chất tiếp âm. Đầu dò góc dùng nêm (thường Plexiglas) để tạo sóng ngang trong thép. Góc tới nằm giữa hai góc tới hạn. Trường gần, loe chùm và suy giảm quyết định chọn đầu dò và tần số.
+- **PAUT:** nhiều phần tử phát lệch thời gian để lái chùm theo góc mong muốn. Vẫn cùng luật phản xạ, khúc xạ qua nêm.
+- **AE:** cảm biến áp điện thu sóng âm do vật liệu phát ra khi khuyết tật phát triển. Sóng phải đi từ nguồn đến cảm biến. Nên suy giảm và chất tiếp âm quyết định cảm biến nghe được xa bao nhiêu.
+- **Kiểm tra gõ (tap test):** gõ nhẹ rồi nghe hoặc đo âm. Vùng tách lớp (composite, bê tông) cho tiếng khác vùng liền khối. Phần mỏng đã tách dao động khác.
+- **LT dò rò bằng siêu âm:** khí thoát qua lỗ rò tạo dòng rối. Dòng rối phát âm có thành phần trên 20 kHz. Đầu thu siêu âm cầm tay "nghe" được tiếng đó ngay trong môi trường ồn thông thường.
+
+</Giong>
+
+## Bảng tóm tắt đại lượng
+
+| Đại lượng | Ký hiệu | Đơn vị | Công thức chính |
+|---|---|---|---|
+| Vận tốc âm | v | m/s | sóng ngang v = √(G/ρ) |
+| Trở kháng âm | Z | kg/(m²·s); 1 MRayl = 10⁶ | Z = ρ · v |
+| Hệ số phản xạ (năng lượng) | R | % hoặc không thứ nguyên | R = ((Z2 − Z1)/(Z2 + Z1))² |
+| Hệ số truyền qua (năng lượng) | T | % hoặc không thứ nguyên | T = 1 − R |
+| Định luật Snell | θ1, θ2 | độ (°) | sin θ1 / v1 = sin θ2 / v2 |
+| Góc tới hạn | θc | độ (°) | θc = arcsin(v1 / v2) |
+| Trường gần | N | mm | N = D² · f / (4v) |
+| Decibel (biên độ) | dB | dB | 20 · log10(A2 / A1) |
+
+## Minh hoạ tương tác
+
+<AmCoBan />

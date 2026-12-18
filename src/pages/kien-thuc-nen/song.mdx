@@ -1,0 +1,253 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: "Sóng cho người học NDT: tần số, bước sóng, vận tốc"
+description: "Kiến thức sóng cho người học NDT: tần số, bước sóng, vận tốc, sóng dọc và ngang, chồng chập, nhiễu xạ, phổ tần. Hai giọng văn, có minh hoạ tương tác."
+nhom: Kiến thức nền
+nhom_url: /kien-thuc-nen/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Sóng có mang vật chất đi cùng không?
+    a: Không. Sóng truyền năng lượng và thông tin, còn mỗi phần tử của môi trường chỉ dao động quanh vị trí cân bằng của nó. Sóng nước đi qua làm chiếc phao nhấp nhô tại chỗ chứ không kéo phao theo. Trong thép, hạt kim loại chỉ rung rất nhẹ quanh chỗ cũ khi siêu âm đi qua.
+  - q: Vì sao sóng ngang không truyền được trong chất lỏng và chất khí?
+    a: Sóng ngang làm các lớp vật chất trượt lên nhau, nên môi trường phải chống lại được lực cắt. Chất rắn làm được việc đó, còn chất lỏng và chất khí thì chảy, không có lực kéo hạt trở về. Vì vậy trong nước chỉ có sóng dọc, và đây là lý do người ta phải dùng chất tiếp âm lỏng hoặc gel giữa đầu dò và chi tiết.
+  - q: Đổi tần số thì vận tốc và bước sóng thay đổi thế nào?
+    a: Trong môi trường không tán sắc, vận tốc chỉ phụ thuộc vật liệu và loại sóng, không phụ thuộc tần số. Vì λ = v / f nên tần số tăng bao nhiêu lần thì bước sóng giảm bấy nhiêu lần. Ví dụ sóng dọc trong thép, v khoảng 5.900 m/s, ở 5 MHz có λ khoảng 1,18 mm, còn ở 10 MHz chỉ còn khoảng 0,59 mm.
+  - q: Siêu âm và tia X khác nhau ở điểm nào?
+    a: Siêu âm là sóng cơ, cần môi trường vật chất, tần số trên 20 kHz và vận tốc cỡ vài nghìn mét trên giây trong chất rắn. Tia X là sóng điện từ, truyền được cả trong chân không với vận tốc c khoảng 3 × 10⁸ m/s, tần số cao hơn nhiều và có khả năng gây ion hoá. Hai loại sóng này dùng cho hai phương pháp khác nhau là UT và RT.
+lien_quan:
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Siêu âm mảng pha (PAUT)
+    href: /phuong-phap/sieu-am-mang-pha-paut/
+  - ten: Phát xạ âm (AE)
+    href: /phuong-phap/phat-xa-am-ae/
+  - ten: Chụp ảnh bức xạ (RT)
+    href: /phuong-phap/chup-anh-buc-xa-rt/
+  - ten: Nhiệt hồng ngoại (IRT)
+    href: /phuong-phap/nhiet-hong-ngoai-irt/
+  - ten: Dòng xoáy (ET)
+    href: /phuong-phap/dong-xoay-et/
+  - ten: Âm
+    href: /kien-thuc-nen/am/
+  - ten: Điện
+    href: /kien-thuc-nen/dien/
+  - ten: Nhiễu xạ thời gian bay (TOFD)
+nguon:
+  - ten: NDE-ED (nde-ed.org) – Physics of Nondestructive Evaluation, phần Waves
+    url: https://www.nde-ed.org/Physics/index.xhtml
+  - ten: Evident – Ultrasonic Thickness Gauge Tutorial (bảng vận tốc âm trong vật liệu)
+    url: https://adobeassets.evidentscientific.com/content/dam/downloads/276829641/UltrasonicThickness_Tutorial_ebook_2021_10_Web.pdf
+  - ten: Evident – Introduction to Flaw Detection (dải tần dò khuyết tật, bước sóng và khuyết tật nhỏ)
+    url: https://ims.evidentscientific.com/en/applications/introductory-ultrasonics/introduction-flaw-detection
+  - ten: EN 13554:2011 – Phát xạ âm, nguyên tắc chung (trang tóm tắt iteh.ai)
+    url: https://standards.iteh.ai/catalog/standards/cen/1818c70a-d3d8-47f6-a360-e0216f2ff2b1/en-13554-2011
+---
+import Giong from '../../components/Giong.astro';
+import SongCoBan from '../../components/interactive/SongCoBan.astro';
+
+<Giong kieu="chuan-muc">
+
+Hầu hết các phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) đều dùng sóng. Siêu âm (Ultrasonic Testing – UT) và siêu âm mảng pha (Phased Array Ultrasonic Testing – PAUT) dùng sóng đàn hồi. Phát xạ âm (Acoustic Emission – AE) thu sóng ứng suất do chính vật liệu phát ra. Chụp ảnh bức xạ (Radiographic Testing – RT) dùng tia X và tia gamma, nhiệt hồng ngoại (Infrared Thermography – IRT) thu bức xạ hồng ngoại, còn dòng xoáy (Eddy Current Testing – ET) dùng trường điện từ biến thiên. Bài này trình bày các khái niệm về sóng ở mức kỹ thuật viên cấp 1–2 cần nắm. Phần âm thanh, trở kháng âm, phản xạ và khúc xạ nằm ở bài [Âm](/kien-thuc-nen/am/).
+
+## Sóng là gì
+
+Sóng (wave) là sự lan truyền của một dao động trong không gian. Sóng truyền năng lượng và thông tin từ nơi này đến nơi khác, nhưng không mang vật chất đi theo. Mỗi phần tử của môi trường chỉ dao động quanh vị trí cân bằng của nó, rồi truyền dao động sang phần tử bên cạnh.
+
+## Dao động: biên độ, chu kỳ, tần số và pha
+
+Dao động điều hoà dạng hình sin được mô tả bằng bốn đại lượng.
+
+- **Biên độ (amplitude) A:** độ lệch lớn nhất so với vị trí cân bằng. Biên độ gắn với năng lượng của sóng; trên màn hình UT, chiều cao xung phản ánh biên độ tín hiệu.
+- **Chu kỳ (period) T:** thời gian của một dao động đầy đủ, đơn vị giây (s).
+- **Tần số (frequency) f:** số dao động trong một giây, f = 1 / T, đơn vị hertz (Hz). 1 MHz = 10⁶ Hz.
+- **Pha (phase):** vị trí trong chu kỳ, đo bằng độ; một chu kỳ ứng với 360°. Hai sóng cùng tần số lệch nhau 0° là cùng pha, lệch 180° là ngược pha.
+
+## Bước sóng và vận tốc sóng
+
+Bước sóng (wavelength) λ là khoảng cách giữa hai điểm liên tiếp có cùng pha, ví dụ hai đỉnh liền nhau. Trong đúng một chu kỳ, sóng đi được một bước sóng, nên v = λ · f hay **λ = v / f**.
+
+Với sóng dọc trong thép, v ≈ 5.900 m/s: ở 2 MHz, λ ≈ 2,95 mm; ở 5 MHz, λ ≈ 1,18 mm. Với sóng ngang trong thép, v ≈ 3.200 m/s: ở 5 MHz, λ ≈ 0,64 mm. Bước sóng là thước đo của UT: khuyết tật nhỏ hơn khoảng nửa bước sóng rất khó thấy. Tăng tần số làm bước sóng ngắn lại và thấy được khuyết tật nhỏ hơn, nhưng sóng suy giảm và tán xạ mạnh hơn.
+
+## Sóng cơ và sóng điện từ
+
+Sóng cơ (mechanical wave) cần môi trường vật chất đàn hồi để lan truyền, nên không đi qua chân không. Âm thanh, siêu âm, sóng địa chấn và sóng trên mặt nước đều là sóng cơ.
+
+Sóng điện từ (electromagnetic wave) là dao động lan truyền của điện trường và từ trường, truyền được cả trong chân không. Ánh sáng, hồng ngoại, tia X và sóng vô tuyến đều thuộc loại này. Vận tốc trong chân không c ≈ 3 × 10⁸ m/s, lớn hơn vận tốc sóng cơ trong thép hơn 50.000 lần.
+
+## Sóng dọc và sóng ngang
+
+- **Sóng dọc (longitudinal wave, còn gọi sóng nén – compression wave):** hạt dao động song song với hướng truyền, tạo thành các vùng nén và vùng giãn nối tiếp nhau. Truyền được trong chất rắn, chất lỏng và chất khí.
+- **Sóng ngang (transverse wave, còn gọi sóng cắt – shear wave):** hạt dao động vuông góc với hướng truyền. Môi trường phải chịu được lực cắt, nên sóng ngang chỉ truyền trong chất rắn, không truyền trong chất lỏng và chất khí.
+
+Trong thép, sóng ngang (≈ 3.200 m/s) chậm hơn sóng dọc (≈ 5.900 m/s), chỉ bằng chừng một nửa. Vì vậy ở cùng tần số, sóng ngang có bước sóng ngắn hơn.
+
+## Sóng bề mặt và sóng Lamb
+
+Sóng bề mặt Rayleigh (Rayleigh wave) lan dọc mặt vật rắn; hạt chuyển động theo quỹ đạo hình elip và năng lượng tập trung trong lớp mỏng, sâu cỡ một bước sóng. Vận tốc hơi thấp hơn sóng ngang. Sóng này nhạy với vết nứt hở ra bề mặt.
+
+Sóng Lamb (Lamb wave) truyền trong tấm mỏng, khi bề dày không lớn hơn nhiều so với bước sóng. Sóng có nhiều dạng (mode), vận tốc phụ thuộc cả tần số lẫn bề dày tấm. Hai loại sóng này chỉ được giới thiệu ở đây.
+
+## Vận tốc phụ thuộc vật liệu, không phụ thuộc tần số
+
+Vận tốc sóng cơ do vật liệu và loại sóng quyết định, không do nguồn phát. Độ cứng và khối lượng riêng là hai yếu tố chính: vật liệu càng cứng và càng nhẹ thì sóng thường càng nhanh. Đổi tần số chỉ đổi bước sóng. Trong môi trường không tán sắc (non-dispersive), mọi tần số có cùng vận tốc; sóng Lamb là ví dụ có tán sắc.
+
+Số liệu sóng dọc tham khảo: nhôm ≈ 6.320 m/s, thép carbon khoảng 5.850–5.890 m/s, nước (20 °C) ≈ 1.480 m/s. Bài này làm tròn thép ≈ 5.900 m/s. Khi đo chiều dày hoặc định vị khuyết tật, phải hiệu chuẩn vận tốc theo đúng vật liệu đang kiểm tra.
+
+## Chồng chập và giao thoa
+
+Theo nguyên lý chồng chập (superposition), khi hai sóng gặp nhau, độ lệch tại mỗi điểm bằng tổng hai độ lệch. Sau khi đi qua nhau, mỗi sóng tiếp tục như cũ.
+
+Giao thoa (interference) là kết quả chồng chập của hai sóng cùng tần số. Cùng pha thì tăng cường: hai sóng bằng nhau cho biên độ gấp đôi. Ngược pha thì triệt tiêu: hoàn toàn nếu biên độ bằng nhau. Lệch pha trung gian cho kết quả ở giữa. Nếu hai tần số gần nhau, biên độ tổng dao động chậm theo thời gian, gọi là phách (beat), với tần số phách |f₁ − f₂|. Đầu dò mảng pha là ứng dụng trực tiếp, xem bài [PAUT](/phuong-phap/sieu-am-mang-pha-paut/).
+
+## Nguyên lý Huygens
+
+Nguyên lý Huygens (Huygens' principle): mỗi điểm trên một mặt sóng là nguồn phát sóng cầu thứ cấp; mặt sóng tiếp theo là đường bao của các sóng thứ cấp đó. Nhiều nguồn điểm xếp thẳng hàng và cùng pha cho mặt sóng phẳng. Làm trễ pha giữa các nguồn thì mặt sóng nghiêng đi hoặc hội tụ; đây là nguyên tắc điều khiển chùm tia của PAUT.
+
+## Nhiễu xạ
+
+Nhiễu xạ (diffraction) là hiện tượng sóng lan vòng qua cạnh vật cản, qua khe hẹp hoặc toả ra từ một mút nhỏ. Hiện tượng rõ nhất khi kích thước vật cỡ bước sóng. Chùm siêu âm loe ra ở rìa đầu dò cũng do nhiễu xạ. Đầu mút của vết nứt phát ra sóng nhiễu xạ yếu theo mọi hướng; kỹ thuật nhiễu xạ thời gian bay (Time-of-Flight Diffraction – TOFD) dùng sóng này để đo chiều cao vết nứt. Bài TOFD sắp có.
+
+## Phổ tần
+
+- **Âm nghe được:** 20 Hz–20 kHz. **Siêu âm:** trên 20 kHz. Dải thường dùng để dò khuyết tật bằng UT là 0,5–10 MHz.
+- **Sóng ứng suất trong AE:** khoảng 20 kHz–2 MHz tuỳ ứng dụng (theo EN 13554).
+- **Phổ điện từ:** theo tần số tăng dần (bước sóng giảm dần) gồm sóng vô tuyến, vi ba, hồng ngoại, ánh sáng nhìn thấy, tử ngoại, tia X và tia gamma. Công thức λ = c / f vẫn đúng. Tia X và tia gamma có năng lượng cao, xuyên qua kim loại được và gây ion hoá; đó là cơ sở của RT.
+- **Hồng ngoại cho IRT:** thường dùng dải sóng trung 3–5 µm (MWIR) hoặc sóng dài 8–14 µm (LWIR).
+
+## Sóng trong các phương pháp NDT
+
+- **UT:** dùng sóng cơ dọc hoặc ngang, tần số thường 0,5–10 MHz. Thời gian đi và về cho biết chiều dày hoặc vị trí khuyết tật, nên cần biết đúng vận tốc.
+- **PAUT:** nhiều phần tử phát cùng lúc với độ trễ định trước; chồng chập và nguyên lý Huygens tạo chùm nghiêng hoặc hội tụ.
+- **AE:** đầu thu bắt sóng ứng suất do vật liệu tự phát ra khi chịu tải, dải khoảng 20 kHz–2 MHz.
+- **TOFD:** đo thời gian của sóng nhiễu xạ từ đầu mút khuyết tật.
+- **RT:** dùng sóng điện từ năng lượng cao (tia X, tia gamma); phần bức xạ xuyên qua vật tạo ảnh.
+- **IRT:** camera thu bức xạ hồng ngoại, tức sóng điện từ do bề mặt vật phát ra vì nhiệt độ.
+- **ET:** dùng trường điện từ biến thiên, tần số từ vài trăm hertz đến vài megahertz. Tần số càng cao, dòng xoáy càng dồn sát bề mặt (xem bài [Điện](/kien-thuc-nen/dien/)).
+
+**An toàn:** tia X và tia gamma gây ion hoá. Chỉ người đã được đào tạo và cấp phép mới thao tác, và luôn tuân theo quy định an toàn bức xạ.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Gần như phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) nào cũng dựa vào sóng. Siêu âm (Ultrasonic Testing – UT) và siêu âm mảng pha (Phased Array Ultrasonic Testing – PAUT) dùng sóng đàn hồi. Phát xạ âm (Acoustic Emission – AE) "nghe" sóng do vật liệu tự phát ra.
+
+Chụp ảnh bức xạ (Radiographic Testing – RT) dùng tia X và tia gamma. Nhiệt hồng ngoại (Infrared Thermography – IRT) thu bức xạ hồng ngoại. Dòng xoáy (Eddy Current Testing – ET) dùng trường điện từ biến thiên.
+
+Bài này viết cho mức kỹ thuật viên cấp 1–2. Chuyện âm thanh, trở kháng âm, phản xạ và khúc xạ nằm ở bài [Âm](/kien-thuc-nen/am/).
+
+## Sóng là gì
+
+Sóng (wave) là một dao động lan truyền trong không gian. Sóng chở năng lượng và thông tin đi xa. Nhưng sóng không mang vật chất đi theo.
+
+Hình dung chiếc phao trên mặt hồ. Sóng đi qua, phao chỉ nhấp nhô tại chỗ. Mỗi phần tử của môi trường chỉ dao động quanh vị trí cân bằng. Rồi nó "truyền tay" dao động cho phần tử bên cạnh.
+
+## Dao động: biên độ, chu kỳ, tần số và pha
+
+Dao động hình sin có bốn đại lượng cần nhớ.
+
+- **Biên độ (amplitude) A:** độ lệch lớn nhất so với vị trí cân bằng. Biên độ gắn với năng lượng của sóng. Trên màn hình UT, chiều cao xung cho biết biên độ tín hiệu.
+- **Chu kỳ (period) T:** thời gian của một dao động đầy đủ, đơn vị giây (s).
+- **Tần số (frequency) f:** mỗi giây có bao nhiêu dao động. Công thức f = 1 / T, đơn vị hertz (Hz). 1 MHz = 10⁶ Hz.
+- **Pha (phase):** đang ở đoạn nào của chu kỳ, tính bằng độ. Một chu kỳ là 360°. Hai sóng cùng tần số lệch nhau 0° là cùng pha. Lệch 180° là ngược pha.
+
+## Bước sóng và vận tốc sóng
+
+Bước sóng (wavelength) λ là khoảng cách giữa hai điểm liên tiếp cùng pha, ví dụ hai đỉnh liền nhau. Trong đúng một chu kỳ, sóng đi được đúng một bước sóng. Suy ra v = λ · f, hay **λ = v / f**.
+
+Lấy sóng dọc trong thép, v ≈ 5.900 m/s. Ở 2 MHz, λ ≈ 2,95 mm. Ở 5 MHz, λ ≈ 1,18 mm.
+
+Lấy sóng ngang trong thép, v ≈ 3.200 m/s. Ở 5 MHz, λ ≈ 0,64 mm.
+
+Bước sóng là "thước đo" của UT. Khuyết tật nhỏ hơn khoảng nửa bước sóng rất khó thấy. Tăng tần số thì bước sóng ngắn lại, thấy được khuyết tật nhỏ hơn. Đổi lại, sóng suy giảm và tán xạ mạnh hơn.
+
+## Sóng cơ và sóng điện từ
+
+Sóng cơ (mechanical wave) cần môi trường vật chất đàn hồi mới đi được. Trong chân không thì không có sóng cơ. Âm thanh, siêu âm, sóng địa chấn, sóng nước đều là sóng cơ.
+
+Sóng điện từ (electromagnetic wave) là điện trường và từ trường dao động rồi lan đi. Nó truyền được cả trong chân không. Ánh sáng, hồng ngoại, tia X, sóng vô tuyến đều thuộc loại này.
+
+Vận tốc của sóng điện từ trong chân không là c ≈ 3 × 10⁸ m/s. Con số này lớn hơn vận tốc sóng cơ trong thép hơn 50.000 lần.
+
+## Sóng dọc và sóng ngang
+
+- **Sóng dọc (longitudinal wave, còn gọi sóng nén – compression wave):** hạt dao động song song với hướng truyền. Tạo vùng nén và vùng giãn nối tiếp nhau, giống nén rồi thả một lò xo dài. Truyền được trong chất rắn, chất lỏng và chất khí.
+- **Sóng ngang (transverse wave, còn gọi sóng cắt – shear wave):** hạt dao động vuông góc với hướng truyền. Giống giật một đầu sợi dây. Môi trường phải chịu lực cắt, nên chỉ truyền trong chất rắn, không truyền trong chất lỏng và chất khí.
+
+Trong thép, sóng ngang (≈ 3.200 m/s) chậm hơn sóng dọc (≈ 5.900 m/s). Nó chỉ bằng chừng một nửa. Cùng tần số thì sóng ngang có bước sóng ngắn hơn.
+
+## Sóng bề mặt và sóng Lamb
+
+Sóng bề mặt Rayleigh (Rayleigh wave) bò dọc mặt vật rắn. Hạt chuyển động theo quỹ đạo hình elip. Năng lượng dồn trong lớp mỏng sát mặt, sâu cỡ một bước sóng. Vận tốc hơi thấp hơn sóng ngang.
+
+Sóng này nhạy với vết nứt hở ra bề mặt.
+
+Sóng Lamb (Lamb wave) đi trong tấm mỏng, khi bề dày không lớn hơn nhiều so với bước sóng. Sóng có nhiều dạng (mode). Vận tốc phụ thuộc cả tần số lẫn bề dày tấm. Hai loại này mình chỉ giới thiệu ở đây.
+
+## Vận tốc phụ thuộc vật liệu, không phụ thuộc tần số
+
+Vận tốc sóng cơ do vật liệu và loại sóng quyết định. Hai yếu tố chính là độ cứng và khối lượng riêng. Vật liệu càng cứng và càng nhẹ thì sóng thường càng nhanh.
+
+Nguồn phát không quyết định vận tốc. Đổi tần số chỉ đổi bước sóng.
+
+Môi trường mà mọi tần số cùng vận tốc gọi là không tán sắc (non-dispersive). Sóng Lamb là ví dụ có tán sắc.
+
+Số liệu sóng dọc tham khảo: nhôm ≈ 6.320 m/s, thép carbon khoảng 5.850–5.890 m/s. Nước ở 20 °C ≈ 1.480 m/s. Bài này làm tròn thép ≈ 5.900 m/s. Khi đo chiều dày hoặc định vị khuyết tật, bạn phải hiệu chuẩn vận tốc theo đúng vật liệu.
+
+## Chồng chập và giao thoa
+
+Hai sóng gặp nhau không đẩy nhau ra. Tại mỗi điểm, độ lệch bằng tổng hai độ lệch. Đó là nguyên lý chồng chập (superposition). Đi qua nhau xong, mỗi sóng vẫn như cũ.
+
+Giao thoa (interference) là chồng chập của hai sóng cùng tần số. Cùng pha thì tăng cường: hai sóng bằng nhau cho biên độ gấp đôi. Ngược pha thì triệt tiêu, hoàn toàn nếu biên độ bằng nhau. Lệch pha trung gian cho kết quả ở giữa.
+
+Nếu hai tần số gần nhau, biên độ tổng lên xuống chậm theo thời gian. Hiện tượng đó gọi là phách (beat), giống hai dây đàn hơi lệch tông. Tần số phách là |f₁ − f₂|. Đầu dò mảng pha dùng đúng ý này, xem bài [PAUT](/phuong-phap/sieu-am-mang-pha-paut/).
+
+## Nguyên lý Huygens
+
+Nguyên lý Huygens (Huygens' principle) nói: mỗi điểm trên một mặt sóng là nguồn phát sóng cầu mới. Mặt sóng kế tiếp là đường bao của các sóng cầu đó.
+
+Xếp nhiều nguồn điểm thẳng hàng, cùng pha, bạn được mặt sóng phẳng. Làm trễ pha giữa các nguồn thì mặt sóng nghiêng đi hoặc hội tụ. PAUT điều khiển chùm tia đúng theo cách này.
+
+## Nhiễu xạ
+
+Nhiễu xạ (diffraction) là sóng "uốn" quanh cạnh vật cản, qua khe hẹp, hoặc toả ra từ một mút nhỏ. Hiện tượng rõ nhất khi kích thước vật cỡ bước sóng. Chùm siêu âm loe ra ở rìa đầu dò cũng vì nhiễu xạ.
+
+Đầu mút của vết nứt phát ra sóng nhiễu xạ yếu theo mọi hướng. Kỹ thuật nhiễu xạ thời gian bay (Time-of-Flight Diffraction – TOFD) dùng sóng này để đo chiều cao vết nứt. Bài TOFD sắp có.
+
+## Phổ tần
+
+- **Âm nghe được:** 20 Hz–20 kHz. **Siêu âm:** trên 20 kHz. Dải thường dùng để dò khuyết tật bằng UT là 0,5–10 MHz.
+- **Sóng ứng suất trong AE:** khoảng 20 kHz–2 MHz tuỳ ứng dụng, theo EN 13554.
+- **Phổ điện từ:** xếp theo tần số tăng dần, bước sóng giảm dần. Thứ tự là sóng vô tuyến, vi ba, hồng ngoại, ánh sáng nhìn thấy, tử ngoại, tia X, tia gamma. Công thức λ = c / f vẫn đúng. Tia X và tia gamma có năng lượng cao, xuyên qua kim loại và gây ion hoá. Đó là cơ sở của RT.
+- **Hồng ngoại cho IRT:** thường dùng dải sóng trung 3–5 µm (MWIR) hoặc sóng dài 8–14 µm (LWIR).
+
+## Sóng trong các phương pháp NDT
+
+- **UT:** dùng sóng cơ dọc hoặc ngang, tần số thường 0,5–10 MHz. Đo thời gian đi và về để biết chiều dày hoặc vị trí khuyết tật. Vì vậy phải biết đúng vận tốc.
+- **PAUT:** nhiều phần tử phát cùng lúc với độ trễ định trước. Chồng chập và nguyên lý Huygens tạo chùm nghiêng hoặc hội tụ.
+- **AE:** đầu thu bắt sóng ứng suất do vật liệu tự phát ra khi chịu tải. Dải khoảng 20 kHz–2 MHz.
+- **TOFD:** đo thời gian của sóng nhiễu xạ từ đầu mút khuyết tật.
+- **RT:** dùng sóng điện từ năng lượng cao (tia X, tia gamma). Phần bức xạ xuyên qua vật tạo thành ảnh.
+- **IRT:** camera thu bức xạ hồng ngoại, tức sóng điện từ do bề mặt vật phát ra vì nhiệt độ.
+- **ET:** dùng trường điện từ biến thiên, tần số từ vài trăm hertz đến vài megahertz. Tần số càng cao, dòng xoáy càng dồn sát bề mặt (xem bài [Điện](/kien-thuc-nen/dien/)).
+
+**An toàn:** tia X và tia gamma gây ion hoá. Chỉ người đã được đào tạo và cấp phép mới thao tác. Luôn tuân theo quy định an toàn bức xạ.
+
+</Giong>
+
+## Bảng tóm tắt đại lượng
+
+| Đại lượng | Ký hiệu | Đơn vị | Công thức chính |
+|---|---|---|---|
+| Biên độ | A | đơn vị của đại lượng dao động (mm, Pa, V…) | độ lệch lớn nhất so với vị trí cân bằng |
+| Chu kỳ | T | giây (s) | T = 1 / f |
+| Tần số | f | hertz (Hz) | f = 1 / T |
+| Bước sóng | λ | mét (m), thường dùng mm | λ = v / f |
+| Vận tốc sóng | v | mét trên giây (m/s) | v = λ · f; điện từ trong chân không c ≈ 3 × 10⁸ m/s |
+| Độ lệch pha | Δφ | độ (°) | Δφ = 360° · Δt / T |
+| Tần số phách | f_b | hertz (Hz) | f_b = \|f₁ − f₂\| |
+
+## Minh hoạ tương tác
+
+<SongCoBan />
