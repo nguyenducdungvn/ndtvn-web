@@ -291,7 +291,7 @@
         const Br = bx(0), nb = Math.abs(B) > 0.93 * v.Bs, o = Math.abs(H) < 0.03 * v.Hmax, ko = Math.abs(B) < 0.04 * v.Bs;
         tx = `H = ${bac(H, 'A/m')}, B = ${bac(B, 'T')} (${v.ten}, Br ≈ ${so(Br, 2)} T, Hc = ${bac(v.Hc, 'A/m')}, Bs = ${so(v.Bs, 1)} T). `;
         if (tho && ko && o) tx += 'Vật liệu chưa từ hoá: ở H = 0 thì B = 0. Kéo H sang một phía để vẽ đường từ hoá ban đầu.';
-        else if (nb) tx += `Bão hoà: gần mọi miền từ đã thẳng hàng, tăng thêm H thì B hầu như không tăng. Giảm H để thấy B đi xuống theo đường khác.`;
+        else if (nb) tx += `Bão hoà: gần mọi miền từ đã thẳng hàng, tăng thêm H thì B hầu như không tăng. ${H >= 0 ? 'Giảm H để thấy B đi xuống' : 'Tăng H (về phía dương) để thấy B đi lên'} theo đường khác.`;
         else if (o && Math.abs(B) > 0.2 * v.Bs) tx += `H đã về 0 nhưng B vẫn còn ${bac(Math.abs(B), 'T')} (${B > 0 ? 'dương' : 'âm'}): đó là từ dư Br. Thép vẫn bị từ hoá dù không còn dòng điện.`;
         else if (!tho && ko && o) tx += 'Đã khử từ: H = 0 và B gần như bằng 0, không còn từ dư. Vòng từ trễ đã thu nhỏ về gốc.';
         else if (!tho && ko && Math.abs(H) > 0.3 * v.Hc) tx += `B đang bằng 0 nhờ H đã đảo chiều đến cỡ ${H < 0 ? '−' : '+'}Hc: đó là lực kháng từ, độ lớn từ trường ngược cần để triệt tiêu từ dư.`;

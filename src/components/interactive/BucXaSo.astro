@@ -296,10 +296,10 @@
         const r = vung(t); let c: string;
         if (r.m < lo) c = 'nằm dưới cửa sổ nên hiện đen kịt (không thấy rỗ khí)';
         else if (r.m > hi) c = 'nằm trên cửa sổ nên hiện trắng bệch (không thấy rỗ khí)';
-        else { const dG = r.dP / wd * 255, nG = r.sd / wd * 255; c = `rỗ khí lệch ${so(dG, 0)} mức xám hiển thị (trên 255), nhiễu khoảng ${so(nG, 0)} mức; ${dG >= 2 * nG && dG >= 4 ? 'thấy được' : dG < 4 ? 'tương phản quá nhạt, khó thấy' : 'bị nhiễu che, khó thấy'}`; }
+        else { const dG = r.dP / wd * 255, nG = r.sd / wd * 255; c = `rỗ khí lệch ${so(dG, 0)} mức xám hiển thị (trên 255), nhiễu ${nG < 1 ? 'dưới 1 mức' : `khoảng ${so(nG, 0)} mức`}; ${dG >= 2 * nG && dG >= 4 ? 'thấy được' : dG < 4 ? 'tương phản quá nhạt, khó thấy' : 'bị nhiễu che, khó thấy'}`; }
         let nho = -1; for (let k = 0; k < DAY.length; k++) if (MU * DAY[k] * Math.sqrt(r.N) * Math.sqrt(LDAY * 2) >= 3) nho = k;
-        const inside = r.m >= lo && r.m <= hi;
-        tx += ` Vùng ${ten}: ${c}. Dây IQI ${inside && nho >= 0 ? `mảnh nhất thấy là dây ${nho + 1} (${so(DAY[nho], 2)} mm)` : inside ? 'không thấy dây nào (nhiễu)' : 'không thấy (ngoài cửa sổ)'}.`;
+        const inside = r.m >= lo && r.m <= hi, roRet = inside && r.dP / wd * 255 >= 4;
+        tx += ` Vùng ${ten}: ${c}. Dây IQI ${!roRet && inside ? 'cũng khó thấy vì tương phản hiển thị quá nhạt (thu hẹp cửa sổ)' : inside && nho >= 0 ? `mảnh nhất thấy là dây ${nho + 1} (${so(DAY[nho], 2)} mm)` : inside ? 'không thấy dây nào (nhiễu)' : 'không thấy (ngoài cửa sổ)'}.`;
       }
       if (wd > 40000) tx += ' Cửa sổ rất rộng: các mức xám bị nén lại, ảnh nhạt.'; else if (wd < 1500) tx += ' Cửa sổ rất hẹp: nhiễu bị phóng đại, vùng ngoài cửa sổ đen hoặc trắng.';
       tx += ' Chỉnh cửa sổ không thêm thông tin; nếu chi tiết đã chìm trong nhiễu thì không cứu được.'; mt.textContent = tx; ve();

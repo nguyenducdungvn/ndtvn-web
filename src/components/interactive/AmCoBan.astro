@@ -247,7 +247,7 @@
       inp('z1').setAttribute('aria-valuetext', out('z1').value); inp('z2').setAttribute('aria-valuetext', out('z2').value);
       let tx = `${s.n1} → ${s.n2}: Z1 = ${dMRayl(s.z1)}, Z2 = ${dMRayl(s.z2)}. R = ((Z2 − Z1)/(Z2 + Z1))² = ${pct(s.R * 100)}; truyền qua T = 1 − R = ${pct(s.T * 100)} (theo năng lượng, tới vuông góc).`;
       const hs = (s.z2 - s.z1) / (s.z2 + s.z1);
-      if (s.R >= 0.99) tx += ' Gần như phản xạ toàn bộ: sóng gần như không vào được môi trường 2. Đó là lý do đầu dò đặt lên thép cần chất tiếp âm để loại lớp không khí.';
+      if (s.R >= 0.99) tx += ' Gần như phản xạ toàn bộ: sóng gần như không vào được môi trường 2. ' + (s.k === 'tk' ? 'Đó là lý do đầu dò đặt lên thép cần chất tiếp âm để loại lớp không khí.' : 'Hai trở kháng chênh nhau quá lớn.');
       else if (s.R < 0.01) tx += ' Hai trở kháng gần bằng nhau nên sóng truyền qua gần như trọn vẹn và rất ít phản xạ, nghĩa là mặt phân cách khó hiện thành tín hiệu.';
       else if (s.R >= 0.5) tx += ' Phần lớn năng lượng bị phản xạ, chỉ một phần nhỏ đi tiếp.';
       else tx += ' Một phần đáng kể năng lượng đi tiếp, phần còn lại phản xạ.';
