@@ -1,0 +1,197 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Kiểm tra bằng vi ba và sóng milimét là gì?
+description: Kiểm tra bằng vi ba và sóng milimét dùng sóng điện từ tần số cao để thấy tách lớp, độ ẩm bên trong composite, nhựa, gốm. Nguyên lý, ưu nhược điểm, minh hoạ.
+nhom: Phương pháp NDT
+nhom_url: /phuong-phap/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Vì sao vi ba thấy được bên trong composite nhưng không thấy bên trong thép?
+    a: Composite là vật liệu cách điện nên sóng vi ba đi vào được và phản xạ ở các mặt phân cách bên trong. Thép là kim loại, sóng bị phản xạ gần hoàn toàn ngay ở mặt thép nên không đi sâu vào được. Với kim loại, phương pháp chỉ cho biết về bề mặt.
+  - q: Vi ba và sóng milimét khác nhau ở điểm nào?
+    a: Chỉ khác tần số. Vi ba khoảng 300 MHz đến 30 GHz, bước sóng từ cỡ mét xuống 10 mm. Sóng milimét khoảng 30 đến 300 GHz, bước sóng từ 10 mm xuống 1 mm. Bước sóng ngắn hơn cho chi tiết nhỏ hơn, nhưng thường xuyên nông hơn.
+  - q: Kiểm tra bằng vi ba có dùng bức xạ ion hoá không?
+    a: Không. Vi ba và sóng milimét là sóng điện từ có tần số thấp hơn nhiều so với tia X và tia gamma, không gây ion hoá. Đầu dò cũng không cần tiếp xúc hay chất tiếp âm như siêu âm. Khi làm việc vẫn phải theo quy định an toàn của thiết bị và nơi làm việc.
+  - q: Vi ba có thay được siêu âm hay chụp ảnh bức xạ không?
+    a: Không thay hoàn toàn. Vi ba mạnh ở vật liệu cách điện như composite và lớp phủ, là nơi siêu âm thường khó vì cần chất tiếp âm. Với kim loại dày thì vẫn phải dùng siêu âm, chụp ảnh bức xạ hoặc phương pháp khác. Phương pháp này còn chủ yếu ở mức nghiên cứu và ứng dụng chuyên biệt.
+on_tap:
+  - q: "Vì sao vi ba không thấy được bên trong tấm thép dày?"
+    chon: ["Thép hấp thụ hết nhiệt của sóng", "Bước sóng vi ba quá dài so với tấm thép", "Sóng bị phản xạ gần hoàn toàn ở mặt kim loại", "Vi ba chỉ phát ra khi vật đang nóng"]
+    dung: 2
+    giai: "Mục Nguyên lý: kim loại phản xạ gần hoàn toàn nên phương pháp chỉ thấy bề mặt kim loại."
+  - q: "Sóng milimét khác vi ba ở điểm nào?"
+    chon: ["Tần số cao hơn, bước sóng ngắn hơn", "Là sóng cơ chứ không phải sóng điện từ", "Chỉ truyền được trong chân không", "Dùng chất tiếp âm bắt buộc"]
+    dung: 0
+    giai: "Mục Nguyên lý: sóng milimét khoảng 30–300 GHz, bước sóng 10–1 mm, thuộc cùng họ sóng điện từ."
+  - q: "Khi sóng đi từ không khí vào vật liệu có hằng số điện môi lớn hơn, sóng phản xạ thế nào?"
+    chon: ["Cùng pha với sóng tới", "Đảo pha, hệ số Γ âm", "Không có sóng phản xạ", "Luôn phản xạ hoàn toàn"]
+    dung: 1
+    giai: "Mục Nguyên lý: Γ = (√ε1 − √ε2)/(√ε1 + √ε2) âm khi ε2 > ε1, nghĩa là sóng phản xạ đảo pha."
+  - q: "Thiết bị nào thường tạo và thu tín hiệu trong thí nghiệm vi ba ở bài này?"
+    chon: ["Máy dò khuyết tật xung phản hồi", "Camera nhiệt hồng ngoại", "Gông từ", "Máy phân tích mạng vector (VNA)"]
+    dung: 3
+    giai: "Mục Thiết bị: máy phân tích mạng vector nối với đầu dò ống dẫn sóng hở đầu hoặc anten."
+  - q: "Bạn cần tìm tách lớp bên trong ống composite sợi thuỷ tinh mà không tiếp xúc. Nên xét phương pháp nào?"
+    chon: ["Hạt từ (MT)", "Dòng xoáy (ET)", "Vi ba", "Phát xạ âm (AE)"]
+    dung: 2
+    giai: "Mục Phát hiện được gì: tách lớp trong composite cách điện là ứng dụng điển hình của vi ba."
+  - q: "Tăng tần số thì độ phân giải thường thay đổi thế nào?"
+    chon: ["Xấu đi vì bước sóng dài hơn và sóng yếu đi", "Không đổi vì chỉ phụ thuộc loại đầu dò", "Chỉ phụ thuộc vào biên độ tín hiệu thu", "Tốt hơn vì bước sóng ngắn hơn, nhưng xuyên nông hơn"]
+    dung: 3
+    giai: "Mục Nguyên lý: bước sóng ngắn cho chi tiết nhỏ hơn, đổi lại thường xuyên nông hơn."
+  - q: "Điều nào là hạn chế của vi ba?"
+    chon: ["Không xuyên kim loại; chỉ dùng biên độ thì khó ước độ sâu", "Bắt buộc dùng chất tiếp âm lên bề mặt vật", "Gây ion hoá nên cần che chắn bức xạ", "Chỉ kiểm tra được vật liệu đang bị nóng"]
+    dung: 0
+    giai: "Mục Phát hiện được gì và bảng Ưu nhược điểm: không xuyên kim loại; biên độ đơn lẻ chưa đủ ước độ sâu."
+  - q: "Trong bản đồ quét, vì sao tần số thấp làm vùng tách lớp nhỏ bị nhoè?"
+    chon: ["Máy quét chạy chậm hơn ở tần số thấp", "Bước sóng dài hơn nên vết quét rộng hơn", "Composite hấp thụ hết sóng ở tần số thấp", "Đầu dò bị nóng lên khi quét lâu"]
+    dung: 1
+    giai: "Mục Nguyên lý và thẻ 3 của minh hoạ: độ phân giải phụ thuộc bước sóng."
+lien_quan:
+  - ten: Nhiệt hồng ngoại (IRT)
+    href: /phuong-phap/nhiet-hong-ngoai-irt/
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Tìm hốc rỗng trong đất (radar GPR)
+    href: /ung-dung/tim-ho-rong-trong-dat/
+  - ten: Tìm cốt thép trong bê tông
+    href: /ung-dung/tim-cot-thep-trong-be-tong/
+nguon:
+  - ten: Rahman, Abou-Khousa, Akbar – A review on microwave non-destructive testing (NDT) of composites (Engineering Science and Technology, an International Journal, 10/2024; trang DOAJ)
+    url: https://doaj.org/article/cc34805e1e3e4d9f8d3977ff240000ea
+  - ten: Sensors 2021 – Kiểm tra bằng vi ba tìm tách lớp trong ống composite nhiều lớp (PMC8235114)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8235114/
+  - ten: "Zoughi (1995) – Microwave and Millimeter Wave Nondestructive Testing: A Succinct Introduction (trang tóm tắt)"
+    url: https://scholarsmine.mst.edu/ele_comeng_facwork/2481
+  - ten: Luận án Colorado State University (1992) – Open-ended sensors for microwave nondestructive evaluation of layered composite media (OSTI 147179)
+    url: https://www.osti.gov/biblio/147179
+  - ten: NDE-ED (ndt-ed.org) – tài liệu giáo dục NDT
+    url: https://www.nde-ed.org/
+---
+import Giong from '../../components/Giong.astro';
+import ViBa from '../../components/interactive/ViBa.astro';
+
+**Kiến thức nền cần biết:** bài [Sóng](/kien-thuc-nen/song/) (sóng điện từ truyền được cả trong chân không, công thức λ = c / f, phổ điện từ có vi ba) và [Điện](/kien-thuc-nen/dien/) (vật dẫn và vật cách điện); cùng nguyên lý điện từ với radar GPR ở bài [Tìm hốc rỗng trong đất](/ung-dung/tim-ho-rong-trong-dat/).
+
+<Giong kieu="chuan-muc">
+
+Kiểm tra bằng vi ba và sóng milimét (Microwave and Millimeter Wave Testing) phát sóng điện từ tần số cao vào vật liệu, rồi đo sóng phản xạ hoặc sóng truyền qua. Sóng đi vào được vật liệu cách điện như composite, nhựa, gốm, nên phương pháp thấy được cấu trúc dưới bề mặt mà không cần tiếp xúc và không cần chất tiếp âm. Với kim loại, sóng phản xạ gần hoàn toàn nên chỉ thấy bề mặt. Phương pháp hiện chủ yếu ở mức nghiên cứu và ứng dụng chuyên biệt.
+
+## Nguyên lý
+
+Vi ba (microwave) là sóng điện từ khoảng 300 MHz–30 GHz. Sóng milimét (millimeter wave) khoảng 30–300 GHz, ứng với bước sóng trong không khí từ 10 mm xuống 1 mm (λ = c / f). Cả hai là sóng điện từ không gây ion hoá, khác tia X và tia gamma của chụp ảnh bức xạ (Radiographic Testing – RT).
+
+Trong vật liệu cách điện (điện môi), sóng lan truyền và yếu dần. Độ xuyên sâu phụ thuộc hệ số tổn hao của vật liệu và tần số. Ở mỗi mặt phân cách giữa hai vật liệu có hằng số điện môi tương đối khác nhau, một phần sóng phản xạ. Với sóng tới vuông góc, vật liệu không từ, hệ số phản xạ biên độ là:
+
+Γ = (√ε₁ − √ε₂) / (√ε₁ + √ε₂)
+
+Ví dụ minh hoạ: từ không khí (ε₁ = 1) vào vật liệu ε₂ = 4 thì Γ = −1/3; khoảng 11 % công suất phản xạ và sóng phản xạ đảo pha. Khi ε₂ rất lớn, hoặc khi gặp kim loại, Γ tiến tới −1: phản xạ gần hoàn toàn.
+
+Máy đo biên độ và pha của sóng phản xạ (hoặc truyền qua). Tách lớp là lớp khí mỏng, đổi chiều dày hay đổi hằng số điện môi cục bộ (ví dụ do ẩm) đều làm đổi biên độ và pha này.
+
+Độ phân giải bị giới hạn bởi bước sóng: tần số cao hơn cho bước sóng ngắn hơn, thấy chi tiết nhỏ hơn, nhưng thường xuyên nông hơn. Đặt đầu dò rất gần mặt vật (trường gần) có thể thấy chi tiết nhỏ hơn bước sóng, song tương tác phức tạp hơn nên phải hiểu rõ phản xạ, suy giảm và tán xạ để đọc kết quả.
+
+## Thiết bị
+
+- **Máy phân tích mạng vector (Vector Network Analyzer – VNA):** phát tín hiệu quét tần số, đo biên độ và pha của sóng phản xạ và truyền qua.
+- **Đầu dò:** ống dẫn sóng hở đầu (open-ended waveguide) hoặc anten loa, đặt sát hoặc cách mặt vật một khoảng cố định.
+- **Cơ cấu quét:** bàn quét hai trục hoặc tay quét có mã hoá vị trí, để gắn mỗi số đo với một toạ độ.
+- **Phần mềm:** dựng bản đồ biên độ hoặc pha; một số hệ còn dùng kỹ thuật ảnh tổng hợp khẩu độ (Synthetic Aperture Radar – SAR) để tạo ảnh.
+- **Mẫu đối chứng:** vùng hoặc mẫu không khuyết tật làm nền so sánh.
+
+## Quy trình cơ bản
+
+1. Xác định cấu trúc vật liệu (số lớp, loại vật liệu) và mục tiêu cần tìm.
+2. Chọn dải tần, đầu dò và khoảng cách đầu dò–bề mặt; khoảng cách phải ổn định vì thay đổi nhỏ cũng làm đổi tín hiệu.
+3. Hiệu chuẩn VNA, đo vùng đối chứng không khuyết tật.
+4. Quét theo lưới, ghi biên độ và pha tại từng điểm.
+5. Dựng bản đồ, so với vùng đối chứng, đánh dấu vùng bất thường.
+6. Đối chiếu bằng phương pháp khác khi cần, lập báo cáo.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Phát hiện tốt:** tách lớp (delamination) song song bề mặt trong composite thuỷ tinh, như thử nghiệm trên đoạn ống composite nhiều lớp của hệ thống nước làm mát nhà máy điện; thay đổi chiều dày lớp điện môi; vùng có hằng số điện môi khác thường, như vùng ẩm; theo dõi tình trạng đóng rắn của composite.
+
+**Hạn chế:** không nhìn xuyên và không thấy bên trong kim loại. Vật liệu tổn hao lớn làm sóng xuyên nông. Chỉ dùng biên độ thì chưa đủ để ước độ sâu tách lớp; kết quả truyền qua còn nhạy với việc đầu dò xê dịch nhẹ. Độ phân giải phụ thuộc bước sóng. Chưa có tiêu chuẩn riêng được nêu trong bài này.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Lò vi sóng nấu được đồ ăn trong đĩa sứ, nhưng sóng không lọt qua lưới kim loại ở cửa. Kiểm tra bằng vi ba và sóng milimét (Microwave and Millimeter Wave Testing) dựa trên đúng chuyện đó. Máy phát sóng điện từ tần số cao vào vật, rồi đo phần sóng dội lại hoặc đi xuyên qua.
+
+Sóng vào được composite, nhựa, gốm, nên thấy được bên dưới bề mặt. Không cần chạm vật, không cần chất tiếp âm. Gặp kim loại, sóng dội lại gần hết, nên chỉ thấy mặt kim loại. Phương pháp này còn chủ yếu ở mức nghiên cứu và dùng chuyên biệt.
+
+## Nguyên lý
+
+Vi ba (microwave) là sóng điện từ khoảng 300 MHz–30 GHz. Sóng milimét (millimeter wave) khoảng 30–300 GHz. Bước sóng trong không khí từ 10 mm xuống 1 mm, theo công thức λ = c / f.
+
+Cả hai không gây ion hoá, khác tia X và tia gamma của chụp ảnh bức xạ (Radiographic Testing – RT).
+
+Trong vật liệu cách điện (điện môi), sóng đi vào và yếu dần. Đi được sâu bao nhiêu tuỳ vật liệu hao sóng nhiều hay ít, và tuỳ tần số. Ở mặt giữa hai vật liệu, nếu hằng số điện môi tương đối khác nhau, một phần sóng dội lại.
+
+Với sóng tới vuông góc, vật liệu không từ, hệ số phản xạ biên độ là:
+
+Γ = (√ε₁ − √ε₂) / (√ε₁ + √ε₂)
+
+Ví dụ minh hoạ: không khí (ε₁ = 1) vào vật liệu ε₂ = 4 cho Γ = −1/3. Khoảng 11 % công suất dội lại, và sóng dội bị đảo pha. Gặp kim loại, Γ tiến tới −1: dội gần hết.
+
+Máy đo biên độ và pha của sóng dội (hoặc sóng xuyên qua). Lớp khí mỏng của chỗ tách lớp làm tín hiệu đổi. Chiều dày đổi hay vùng ẩm, tức hằng số điện môi đổi cục bộ, cũng làm tín hiệu đổi.
+
+Độ phân giải bị bước sóng giới hạn. Tần số cao hơn thì bước sóng ngắn hơn, thấy chi tiết nhỏ hơn. Đổi lại sóng thường xuyên nông hơn.
+
+Đặt đầu dò rất sát mặt vật (trường gần) có thể thấy chi tiết nhỏ hơn bước sóng. Nhưng khi đó tương tác phức tạp hơn. Phải hiểu rõ phản xạ, suy giảm và tán xạ mới đọc đúng kết quả.
+
+## Thiết bị
+
+Bộ đồ nghề gồm:
+
+- **Máy phân tích mạng vector (Vector Network Analyzer – VNA):** quét tần số, đo biên độ và pha của sóng dội và sóng xuyên.
+- **Đầu dò:** ống dẫn sóng hở đầu (open-ended waveguide) hoặc anten loa. Đặt sát mặt vật hoặc cách một khoảng cố định.
+- **Cơ cấu quét:** bàn quét hai trục hoặc tay quét có mã hoá vị trí. Mỗi số đo gắn với một toạ độ.
+- **Phần mềm:** dựng bản đồ biên độ hoặc pha. Một số hệ dùng thêm ảnh tổng hợp khẩu độ (Synthetic Aperture Radar – SAR) để tạo ảnh.
+- **Mẫu đối chứng:** vùng hoặc mẫu không khuyết tật để so sánh.
+
+## Quy trình cơ bản
+
+1. Xác định cấu trúc vật liệu (mấy lớp, loại gì) và thứ cần tìm.
+2. Chọn dải tần, đầu dò, khoảng cách đầu dò–bề mặt. Khoảng cách phải ổn định, vì xê dịch nhỏ cũng làm tín hiệu đổi.
+3. Hiệu chuẩn VNA. Đo vùng đối chứng không khuyết tật.
+4. Quét theo lưới, ghi biên độ và pha từng điểm.
+5. Dựng bản đồ, so với vùng đối chứng, đánh dấu chỗ bất thường.
+6. Khi cần, đối chiếu bằng phương pháp khác rồi lập báo cáo.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Bắt bệnh giỏi:** tách lớp (delamination) song song bề mặt trong composite thuỷ tinh. Ví dụ là thử nghiệm trên đoạn ống composite nhiều lớp của hệ thống nước làm mát nhà máy điện. Còn có thay đổi chiều dày lớp điện môi và vùng có hằng số điện môi lạ, như vùng ẩm. Phương pháp cũng theo dõi được tình trạng đóng rắn của composite.
+
+**Chỗ còn yếu:** không nhìn xuyên và không thấy bên trong kim loại. Vật liệu hao sóng nhiều thì sóng xuyên nông.
+
+Chỉ dùng biên độ thì chưa đủ để ước độ sâu tách lớp. Kết quả xuyên qua còn nhạy với việc đầu dò xê dịch nhẹ. Độ phân giải phụ thuộc bước sóng. Bài này chưa nêu tiêu chuẩn riêng.
+
+</Giong>
+
+## Ưu điểm và nhược điểm
+
+| Ưu điểm | Nhược điểm |
+|---|---|
+| Không tiếp xúc, không cần chất tiếp âm | Không xuyên qua kim loại, chỉ thấy bề mặt kim loại |
+| Không gây ion hoá | Vật liệu tổn hao lớn làm sóng xuyên nông |
+| Xuyên được vật liệu cách điện như composite, nhựa, gốm | Độ phân giải phụ thuộc bước sóng (trừ khi làm việc ở trường gần) |
+| Nhạy với thay đổi nhỏ về chiều dày và hằng số điện môi | Chỉ dùng biên độ thì chưa đủ ước độ sâu; cần cả pha và hiệu chuẩn tốt |
+| Đo cả biên độ và pha, dựng được bản đồ khi quét | Còn chủ yếu ở mức nghiên cứu; đọc kết quả cần hiểu mô hình phản xạ |
+
+## Tiêu chuẩn tham chiếu
+
+Bài này chưa nêu tiêu chuẩn riêng cho kiểm tra bằng vi ba và sóng milimét, vì chưa xác nhận được tên tiêu chuẩn trên trang của tổ chức ban hành. Quy trình cụ thể do hợp đồng, quy phạm của dự án hoặc khách hàng quy định.
+
+## Ứng dụng
+
+- **Nhiệt điện:** tìm tách lớp trong ống composite của hệ thống nước làm mát (ví dụ từ nghiên cứu trên đoạn ống thật tháo ra từ nhà máy điện).
+- **Cơ khí chế tạo và vật liệu composite:** tìm tách lớp, đo chiều dày lớp điện môi, theo dõi đóng rắn.
+- **Dầu khí:** bài này chưa nêu ứng dụng cụ thể vì chưa có nguồn đã kiểm. Cùng nguyên lý điện từ nhưng ở dải tần thấp hơn, xem radar GPR ở bài [Tìm hốc rỗng trong đất](/ung-dung/tim-ho-rong-trong-dat/) và [Tìm cốt thép trong bê tông](/ung-dung/tim-cot-thep-trong-be-tong/).
+
+## Minh hoạ tương tác
+
+<ViBa />

@@ -1,0 +1,182 @@
+---
+// Minh hoạ tổng quan: Dòng thời gian NDT, 3 thẻ (HTML/CSS + JS, không canvas)
+// 1. Câu chuyện: sáu giai đoạn, dải sáng trên trục năm, Trước/Dừng/Sau.
+// 2. Lọc theo phương pháp: thẻ mốc cuộn ngang, bấm xem chi tiết và nguồn.
+// 3. Tua năm: kéo thanh năm, xem mỗi nhóm phương pháp đã có bao nhiêu mốc.
+---
+<figure class="minh-hoa dt" data-dt data-pagefind-ignore>
+  <h3>Thử nghiệm: dòng thời gian của NDT</h3>
+  <p>Ba thẻ: xem câu chuyện theo từng giai đoạn, lọc các mốc theo phương pháp rồi bấm để đọc chi tiết và nguồn, hoặc kéo thanh năm để xem NDT "lớn lên" thế nào.</p>
+  <div class="dt-the" role="tablist" aria-label="Chọn phần minh hoạ">
+    <button role="tab" aria-selected="true" data-tab="0">1. Câu chuyện</button>
+    <button role="tab" aria-selected="false" data-tab="1">2. Lọc các mốc</button>
+    <button role="tab" aria-selected="false" data-tab="2">3. Tua năm</button>
+  </div>
+
+  <div class="dt-pn" data-pn="0">
+    <div class="dt-truc" data-truc="0" role="img" aria-label="Trục năm từ 1800 đến 2025, dải màu cam là giai đoạn đang xem">
+      <div class="dt-dai" data-dai></div><div class="dt-cham-ds" data-cham="0"></div>
+      <span class="dt-moc" style="left:0">1800</span><span class="dt-moc" style="left:44.4%">1900</span><span class="dt-moc" style="left:100%">2025</span>
+    </div>
+    <h4 class="dt-tg" data-tg></h4>
+    <p class="dt-mt" data-buoc aria-live="off"></p>
+    <div class="dt-nut">
+      <button data-b="truoc">◀ Bước trước</button>
+      <button data-b="chay" aria-pressed="true">⏸ Dừng</button>
+      <button data-b="sau">Bước sau ▶</button>
+    </div>
+  </div>
+
+  <div class="dt-pn" data-pn="1" hidden>
+    <div class="dt-loc" role="group" aria-label="Lọc theo phương pháp" data-loc></div>
+    <p class="dt-sl" data-sl aria-live="polite"></p>
+    <div class="dt-cuon" tabindex="0" role="region" aria-label="Các mốc theo thứ tự năm, cuộn ngang để xem tiếp"><ol class="dt-ds" data-ds></ol></div>
+    <div class="dt-ct" data-ct aria-live="polite"><p>Bấm một mốc để đọc chi tiết.</p></div>
+  </div>
+
+  <div class="dt-pn" data-pn="2" hidden>
+    <label class="dt-nhan">Năm: <output data-o="nam"></output>
+      <input type="range" data-i="nam" min="1800" max="2025" step="1" value="1900" aria-label="Năm" /></label>
+    <div class="dt-thanh" data-thanh></div>
+    <p class="dt-mt" data-mt2 aria-live="polite"></p>
+  </div>
+
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: 1831 Faraday phát hiện cảm ứng điện từ; 1895 Röntgen phát hiện tia X; những năm 1920 hạt từ vào công nghiệp; 1933 Förster đưa dòng xoáy vào công nghiệp; 1940 Firestone phát minh máy siêu âm xung phản hồi; 1941 thành lập hội mà sau này là ASNT; những năm 1970 TOFD ra đời; 1979 giải Nobel cho CT; 1992 ISO 9712 ban hành lần đầu.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Chỉ gồm các mốc có nguồn trong phần nguồn của bài; mốc chưa đủ nguồn bị loại. Vị trí trên trục tỉ lệ theo năm; mốc ghi "những năm 1920" hay "giữa thế kỷ 19" được đặt ở một năm đại diện (1925, 1855, 1975, 1985, 1995), không phải năm chính xác. Thẻ 3 chỉ đếm số mốc đã nêu, không đo mức phát triển thật của kỹ thuật.</p>
+</figure>
+
+<style is:global>
+  .dt [hidden] { display: none !important; }
+  .dt .dt-the { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .dt button { font: inherit; font-size: .9rem; min-height: 44px; min-width: 44px; padding: .4rem .8rem; border: 1px solid var(--xanh); background: #fff; color: var(--xanh); border-radius: 8px; cursor: pointer; }
+  .dt [role=tab][aria-selected=true], .dt .dt-loc button[aria-pressed=true] { background: var(--xanh); color: #fff; }
+  .dt .dt-nut { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+  .dt .dt-truc { position: relative; height: 64px; margin: .8rem 12px 0; border-bottom: 2px solid #4A5468; }
+  .dt .dt-dai { position: absolute; top: 4px; bottom: 0; background: rgba(232,119,46,.25); border: 1px solid #B5531A; border-radius: 4px; transition: left .5s, width .5s; }
+  .dt .dt-cham { position: absolute; bottom: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #1E4E8C; }
+  .dt .dt-cham.sang { background: #E8772E; box-shadow: 0 0 0 3px rgba(232,119,46,.3); }
+  .dt .dt-moc { position: absolute; bottom: -24px; font-size: .75rem; color: #4A5468; transform: translateX(-50%); }
+  .dt .dt-truc { margin-bottom: 30px; }
+  .dt .dt-tg { margin: .4rem 0 0; font-size: 1rem; }
+  .dt .dt-mt { min-height: 9em; margin: .3rem 0 0; }
+  .dt .dt-loc { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+  .dt .dt-sl { margin: .2rem 0; color: #4A5468; font-size: .9rem; }
+  .dt .dt-cuon { overflow-x: auto; padding: .4rem 0 .8rem; -webkit-overflow-scrolling: touch; border-top: 2px solid #DCE2EA; }
+  .dt .dt-ds { list-style: none; margin: 0; padding: 0; display: flex; gap: .6rem; width: max-content; }
+  .dt .dt-ds li { margin: 0; }
+  .dt .dt-ds button { width: 148px; min-height: 84px; text-align: left; display: block; padding: .5rem; line-height: 1.3; }
+  .dt .dt-ds button[aria-pressed=true] { background: #FCE9DA; border-color: #B5531A; color: #1A1F2B; }
+  .dt .dt-ds b { display: block; color: #B5531A; }
+  .dt .dt-ds li.mo { display: none; }
+  .dt .dt-ct { background: #F5F7FA; border-radius: 6px; padding: .6rem .8rem; min-height: 8em; }
+  .dt .dt-ct p { margin: .3rem 0; }
+  .dt .dt-nhan { display: block; }
+  .dt input[type=range] { width: 100%; min-height: 44px; }
+  .dt .dt-thanh { display: grid; gap: .4rem; margin: .5rem 0; }
+  .dt .dt-hang { display: grid; grid-template-columns: 7.5em 1fr 2.2em; align-items: center; gap: .5rem; font-size: .9rem; }
+  .dt .dt-bar { height: 14px; background: #E3E8EF; border-radius: 7px; overflow: hidden; }
+  .dt .dt-bar i { display: block; height: 100%; background: #1E4E8C; }
+  @media (min-width: 560px) { .dt .dt-mt { min-height: 5em; } .dt .dt-ds button { width: 180px; } }
+</style>
+
+<script>
+  type M = { n: number; nh: string; ten: string; pp: string; nd: string; ng: string };
+  const PP: Record<string, string> = { et: 'Dòng xoáy', vt: 'Mắt và thẩm thấu', rt: 'Bức xạ (RT, CT)', mt: 'Hạt từ', ut: 'Siêu âm', tc: 'Chuẩn và nhân sự' };
+  const MOC: M[] = [
+    { n: 1831, nh: '1831', ten: 'Faraday: cảm ứng điện từ', pp: 'et', nd: 'Michael Faraday phát hiện cảm ứng điện từ, nền vật lý của kiểm tra dòng xoáy.', ng: 'Evident, Lịch sử dòng xoáy' },
+    { n: 1851, nh: '1851', ten: 'Foucault: dòng xoáy', pp: 'et', nd: 'Léon Foucault phát hiện dòng xoáy bằng một đĩa đồng trong từ trường.', ng: 'Evident, Lịch sử dòng xoáy' },
+    { n: 1855, nh: 'Giữa thế kỷ 19', ten: 'Mắt, "dầu và phấn"', pp: 'vt', nd: 'Kiểm tra bằng mắt phát triển sau các vụ nổ nồi hơi như thảm hoạ Sultana. Cách "dầu và phấn" cho đường sắt là tiền thân của kiểm tra thẩm thấu.', ng: 'Boeing Technical Journal' },
+    { n: 1879, nh: '1879', ten: 'Hughes: cuộn dây gần kim loại', pp: 'et', nd: 'David Hughes chỉ ra tính chất cuộn dây đổi khi đặt gần kim loại có độ dẫn điện và độ từ thẩm khác nhau.', ng: 'Evident, Lịch sử dòng xoáy' },
+    { n: 1895, nh: '1895', ten: 'Röntgen: tia X', pp: 'rt', nd: 'Wilhelm Conrad Röntgen phát hiện tia X, nền của chụp ảnh bức xạ. Ông nhận giải Nobel Vật lý năm 1901.', ng: 'Nobel Prize; Boeing' },
+    { n: 1903, nh: '1903', ten: 'Nobel: Becquerel và Curie', pp: 'rt', nd: 'Giải Nobel Vật lý chia cho Henri Becquerel (phóng xạ tự nhiên) và Pierre cùng Marie Curie (nghiên cứu bức xạ đó).', ng: 'Nobel Prize, Vật lý 1903' },
+    { n: 1925, nh: 'Những năm 1920', ten: 'Hạt từ và RT công nghiệp', pp: 'mt', nd: 'De Forest và Doane đưa kiểm tra hạt từ vào công nghiệp; Horace Lester phát triển chụp ảnh bức xạ công nghiệp cho kim loại.', ng: 'Boeing Technical Journal' },
+    { n: 1933, nh: '1933', ten: 'Förster: dòng xoáy công nghiệp', pp: 'et', nd: 'Friedrich Förster ở Đức bắt đầu đưa dòng xoáy vào công nghiệp, như đo độ dẫn điện và phân loại chi tiết.', ng: 'Evident; Uniwest (đối chiếu)' },
+    { n: 1940, nh: '1940', ten: 'Firestone: siêu âm xung phản hồi', pp: 'ut', nd: 'Floyd Firestone phát minh phương pháp xung phản hồi ở Đại học Michigan. Bằng sáng chế Mỹ số 2.280.226 cấp năm 1942; máy Reflectoscope do hãng Sperry sản xuất. Trang hướng dẫn của Evident ghi 1945: cần kiểm chứng năm cấp bằng.', ng: 'Wikipedia, Floyd Firestone; Evident' },
+    { n: 1941, nh: '1941', ten: 'Thành lập hội, sau là ASNT', pp: 'tc', nd: 'Ngày 4 tháng 8, chín thợ chụp ảnh bức xạ công nghiệp ký thoả thuận lập American Industrial Radium and X-Ray Society tại Boston.', ng: 'ASNT, 85 năm ASNT' },
+    { n: 1964, nh: '1964', ten: 'SNT-TC-1A', pp: 'tc', nd: 'Khuyến cáo SNT-TC-1A ra đời, nêu yêu cầu về trình độ và chứng nhận nhân sự.', ng: 'ASNT, 85 năm ASNT' },
+    { n: 1975, nh: 'Những năm 1970', ten: 'TOFD ra đời ở Anh', pp: 'ut', nd: 'TOFD ra đời ở Anh, ban đầu là công cụ nghiên cứu, từ công trình nhiễu xạ ở đỉnh vết nứt của Silk và Lidington, công bố năm 1975.', ng: 'Wikipedia, TOFD' },
+    { n: 1979, nh: '1979', ten: 'Nobel cho CT', pp: 'rt', nd: 'Giải Nobel Y học thuộc về Allan Cormack và Godfrey Hounsfield vì phát triển chụp cắt lớp vi tính.', ng: 'Nobel Prize, Y học 1979' },
+    { n: 1985, nh: 'Những năm 1980', ten: 'Mảng pha công nghiệp đầu tiên', pp: 'ut', nd: 'Hệ siêu âm mảng pha công nghiệp đầu tiên rất lớn, cần máy tính, chủ yếu cho nhà máy điện. Xử lý tín hiệu số và vi xử lý rẻ bắt đầu cho phép chế tạo máy xách tay.', ng: 'Evident, mảng pha; Evident, UT' },
+    { n: 1992, nh: '1992', ten: 'ISO 9712 lần đầu', pp: 'tc', nd: 'ISO 9712 về chứng nhận nhân sự NDT ban hành lần đầu vào tháng 5 năm 1992.', ng: 'iso.org, ISO 9712:1992' },
+    { n: 1995, nh: 'Những năm 1990', ten: 'Máy mảng pha xách tay; RT số, CT', pp: 'rt', nd: 'Máy mảng pha xách tay chạy pin xuất hiện. Chụp ảnh bức xạ số và CT được phát triển và áp dụng trong công nghiệp hàng không.', ng: 'Evident, mảng pha; Boeing' },
+    { n: 2021, nh: '2021', ten: 'ISO 9712 ấn bản 5', pp: 'tc', nd: 'Ấn bản thứ 5, ban hành ngày 21 tháng 12 năm 2021, thay bản 2012; chứng nhận nhân sự cho mười phương pháp.', ng: 'iso.org, ISO 9712:2021' },
+  ];
+  const GD = [
+    { a: 1831, b: 1903, tg: 'Thế kỷ 19 đến 1903: vật lý đi trước', t: 'Faraday (1831), Foucault (1851) và Hughes (1879) đặt nền cho dòng xoáy. Giữa thế kỷ 19, kiểm tra bằng mắt phát triển sau các vụ nổ nồi hơi. Năm 1895 Röntgen phát hiện tia X; năm 1903 giải Nobel Vật lý trao cho Becquerel và vợ chồng Curie.' },
+    { a: 1925, b: 1942, tg: 'Những năm 1920 đến 1942: công cụ đầu tiên', t: 'Những năm 1920: hạt từ và chụp ảnh bức xạ công nghiệp vào nhà máy. Năm 1933 Förster đưa dòng xoáy vào công nghiệp. Năm 1940 Firestone phát minh máy siêu âm xung phản hồi, bằng sáng chế cấp năm 1942.' },
+    { a: 1941, b: 1964, tg: '1941 đến 1964: lập hội, chuẩn hoá nghề', t: 'Năm 1941 chín thợ chụp ảnh bức xạ lập hội ở Boston, sau này là ASNT. Năm 1964 khuyến cáo SNT-TC-1A nêu yêu cầu về trình độ và chứng nhận nhân sự.' },
+    { a: 1975, b: 1979, tg: 'Những năm 1970: TOFD và chụp cắt lớp', t: 'TOFD ra đời ở Anh, từ công trình nhiễu xạ ở đỉnh vết nứt công bố năm 1975. Năm 1979 giải Nobel Y học trao cho Cormack và Hounsfield vì chụp cắt lớp vi tính.' },
+    { a: 1985, b: 1995, tg: 'Những năm 1980 và 1990: số hoá', t: 'Hệ mảng pha công nghiệp đầu tiên rất lớn, cần máy tính. Nhờ vi xử lý rẻ, máy mảng pha xách tay có từ những năm 1990, cùng chụp ảnh bức xạ số và CT trong công nghiệp.' },
+    { a: 1992, b: 2021, tg: '1992 đến 2021: chuẩn nhân sự quốc tế', t: 'ISO 9712 ban hành lần đầu tháng 5 năm 1992. Ấn bản thứ 5 ra ngày 21 tháng 12 năm 2021, thay bản 2012 và quy định chứng nhận cho mười phương pháp.' },
+  ];
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pc = (n: number) => ((n - 1800) / 225) * 100;
+  const hienTrucCham = (el: HTMLElement, sang: (m: M) => boolean) => {
+    el.innerHTML = '';
+    MOC.forEach((m) => { const d = document.createElement('span'); d.className = 'dt-cham' + (sang(m) ? ' sang' : ''); d.style.left = pc(m.n) + '%'; el.appendChild(d); });
+  };
+
+  function khoiTao(g: HTMLElement) {
+    const $ = <T extends HTMLElement>(s: string) => g.querySelector<T>(s)!;
+    // Chuyển thẻ
+    const tabs = g.querySelectorAll<HTMLButtonElement>('[role=tab]'), pns = g.querySelectorAll<HTMLElement>('.dt-pn');
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+      pns.forEach((p) => (p.hidden = p.dataset.pn !== t.dataset.tab));
+    }));
+    // Thẻ 1
+    let b = 0, chay = !giam, tm = 0;
+    const dai = $('[data-dai]'), tg = $('[data-tg]'), nd = $('[data-buoc]'), bChay = $<HTMLButtonElement>('[data-b="chay"]'), cham = $('[data-cham]');
+    function ve1() {
+      const s = GD[b];
+      dai.style.left = pc(s.a) + '%'; dai.style.width = Math.max(pc(s.b) - pc(s.a), 1.5) + '%';
+      hienTrucCham(cham, (m) => m.n >= s.a && m.n <= s.b);
+      tg.textContent = `Bước ${b + 1}/${GD.length}. ${s.tg}`; nd.textContent = s.t;
+      nd.setAttribute('aria-live', chay ? 'off' : 'polite');
+      bChay.textContent = chay ? '⏸ Dừng' : '▶ Chạy'; bChay.setAttribute('aria-pressed', String(chay));
+    }
+    function hen() { clearTimeout(tm); if (chay) tm = window.setTimeout(() => { b = (b + 1) % GD.length; ve1(); hen(); }, 7000); }
+    $('[data-b="truoc"]').addEventListener('click', () => { b = (b + GD.length - 1) % GD.length; ve1(); hen(); });
+    $('[data-b="sau"]').addEventListener('click', () => { b = (b + 1) % GD.length; ve1(); hen(); });
+    bChay.addEventListener('click', () => { chay = !chay; ve1(); hen(); });
+    ve1(); hen();
+    new IntersectionObserver((ds) => { if (!ds[0].isIntersecting) clearTimeout(tm); else hen(); }).observe(g);
+
+    // Thẻ 2
+    let loc = 'all', chon = -1;
+    const boLoc = $('[data-loc]'), ds = $('[data-ds]'), ct = $('[data-ct]'), sl = $('[data-sl]');
+    const nut: [string, string][] = [['all', 'Tất cả'], ...Object.entries(PP)];
+    nut.forEach(([k, ten]) => { const e = document.createElement('button'); e.type = 'button'; e.textContent = ten; e.dataset.k = k; e.setAttribute('aria-pressed', String(k === 'all')); boLoc.appendChild(e); });
+    MOC.forEach((m, i) => {
+      const li = document.createElement('li'), e = document.createElement('button'); e.type = 'button'; e.setAttribute('aria-pressed', 'false');
+      e.innerHTML = `<b>${m.nh}</b>${m.ten}`; e.addEventListener('click', () => { chon = i; ve2(); });
+      li.appendChild(e); ds.appendChild(li);
+    });
+    function ve2() {
+      let dem = 0;
+      ds.querySelectorAll('li').forEach((li, i) => { const hien = loc === 'all' || MOC[i].pp === loc; li.classList.toggle('mo', !hien); if (hien) dem++; li.firstElementChild!.setAttribute('aria-pressed', String(i === chon)); });
+      boLoc.querySelectorAll('button').forEach((e) => e.setAttribute('aria-pressed', String((e as HTMLElement).dataset.k === loc)));
+      sl.textContent = loc === 'all' ? `Hiển thị ${dem} mốc, thứ tự theo năm.` : `Nhóm "${PP[loc]}": ${dem} mốc.`;
+      if (chon >= 0 && loc !== 'all' && MOC[chon].pp !== loc) { chon = -1; }
+      if (chon < 0) ct.innerHTML = '<p>Bấm một mốc để đọc chi tiết.</p>';
+      else { const m = MOC[chon]; ct.innerHTML = ''; const h = document.createElement('p'), t = document.createElement('p'), s = document.createElement('p'); h.innerHTML = `<strong></strong>`; h.firstChild!.textContent = `${m.nh}: ${m.ten} (${PP[m.pp]})`; t.textContent = m.nd; s.textContent = 'Nguồn: ' + m.ng + '.'; ct.append(h, t, s); }
+    }
+    boLoc.addEventListener('click', (ev) => { const e = (ev.target as HTMLElement).closest('button'); if (e) { loc = e.dataset.k!; ve2(); } });
+    ve2();
+
+    // Thẻ 3
+    const nam = $<HTMLInputElement>('[data-i="nam"]'), out = $('[data-o="nam"]'), th = $('[data-thanh]'), mt = $('[data-mt2]');
+    const keys = Object.keys(PP);
+    keys.forEach((k) => { const r = document.createElement('div'); r.className = 'dt-hang'; r.innerHTML = `<span>${PP[k]}</span><div class="dt-bar"><i data-k="${k}" style="width:0"></i></div><span data-n="${k}">0</span>`; th.appendChild(r); });
+    const tong = (k: string) => MOC.filter((m) => m.pp === k).length;
+    function ve3() {
+      const y = +nam.value; out.textContent = String(y); nam.setAttribute('aria-valuetext', `Năm ${y}`);
+      const co = MOC.filter((m) => m.n <= y);
+      keys.forEach((k) => { const c = co.filter((m) => m.pp === k).length; g.querySelector<HTMLElement>(`i[data-k="${k}"]`)!.style.width = (tong(k) ? (c / tong(k)) * 100 : 0) + '%'; g.querySelector(`[data-n="${k}"]`)!.textContent = `${c}/${tong(k)}`; });
+      if (!co.length) mt.textContent = `Đến năm ${y}: chưa có mốc nào trong bài. Vật lý nền tảng đầu tiên là cảm ứng điện từ năm 1831.`;
+      else { const g2 = co[co.length - 1], nhom = keys.filter((k) => co.some((m) => m.pp === k)).map((k) => PP[k]); mt.textContent = `Đến năm ${y}: ${co.length}/${MOC.length} mốc, thuộc ${nhom.length} nhóm (${nhom.join('; ')}). Mốc gần nhất: ${g2.nh}, ${g2.ten}.` + (y >= 2021 ? ' Đã đủ tất cả mốc của bài.' : ''); }
+    }
+    nam.addEventListener('input', ve3); ve3();
+  }
+  document.querySelectorAll<HTMLElement>('[data-dt]').forEach(khoiTao);
+</script>

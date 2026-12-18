@@ -18,6 +18,7 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 | 10 | Nút lên đầu trang luôn hiện; khối "Ôn tập nhanh" (OnTap, 7–8 câu) cho 35 bài; mục /ung-dung/ với 3 bài: cốt thép trong bê tông (`CotThepBeTong`), hố rỗng trong đất (`HoRongTrongDat`), pig đường ống (`PigDuongOng`); ảnh bìa trang chủ (trên bờ, ngoài khơi, 13 điểm) và ảnh bìa y tế; menu đánh dấu mục đang chọn | Xong 18/12, QA vòng 1: bài ĐẠT; chung KHÔNG ĐẠT 2 TB (trợ năng ảnh bìa, menu) – Agent chủ đã sửa |
 | 11 | Dòng xoáy xung PEC (`DongXoayXung`), sóng dẫn tầm ngắn định lượng QSR (`SongDanQsr`), có ôn tập; nút cam "về ảnh bìa trang chủ" (/#ban-do-ndt) cạnh nút lên đầu trang | Xong 18/12, QA vòng 1 ĐẠT (2 TB đã sửa) |
 | 12 | Mục /tra-cuu/ (menu "Tra cứu"): bảng tính chất vật liệu (UT 19 vật liệu, hệ số phản xạ, %IACS và δ, nguồn gamma) + 6 máy tính (λ, trường gần/độ loe, Snell, dB, δ dòng xoáy, phân rã và bình phương nghịch đảo) | Xong 18/12, QA vòng 1: 1 TB (số chì) đã sửa |
+| 13 | Vi ba – sóng milimét (`ViBa`, nhóm mới "Vi ba" ở /phuong-phap/), Lịch sử NDT (/tong-quan/lich-su-ndt/, dòng thời gian `DongThoiGian`) | Xong 18/12, QA vòng 1 ĐẠT (1 TB đã sửa). Đủ mọi mục nde-ed có |
 
 ## Cách làm một lượt (đã chạy được)
 1. Đọc file này, STYLE_GUIDE (mục 4 cho bài PP, 4b cho bài nền), CHUAN_MINH_HOA.
