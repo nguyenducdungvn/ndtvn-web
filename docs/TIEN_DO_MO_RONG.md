@@ -13,6 +13,7 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 | 5 | Bổ sung 7 bài cũ: mục "Kiến thức nền cần biết" + nợ minh hoạ (UT trường gần/xa, MT bột từ, ET ống bobbin) | Xong 18/12: dòng "Kiến thức nền cần biết" ở 7 bài, đoạn AC/DC + liên quan MFL ở bài MT; minh hoạ TruongGanXa, BotTu, OngBobbin; QA vòng 1 ĐẠT |
 | 6 | 3 bài PP nâng cao: TOFD (`NhieuXaTofd`), dòng xoáy mảng ECA (`DongXoayMang`), chụp cắt lớp CT (`CatLopCT`) | Xong 18/12, QA vòng 1 ĐẠT (1 lỗi TB về nguồn ISO 15708 đã sửa) |
 | 7 | Công cụ "Chọn phương pháp NDT" `/chon-phuong-phap/` (`src/data/chon-phuong-phap.ts` bảng luật 15 PP, hai giọng), link ở trang chủ, /phuong-phap/, chân trang | Xong 18/12, QA vòng 1–2 KHÔNG ĐẠT (luật vượt nội dung bài), đã sửa; Agent chủ sửa 3 lỗi cuối và kiểm lại |
+| 8 | NDT và y tế (phần 1): trang mục /y-te/ + menu, 3 bài: siêu âm y tế (`SieuAmYTe`), X-quang và CT y tế (`XQuangYTe`), MRI (`CongHuongTu`) | Xong 18/12, QA vòng 1 ĐẠT (1 lỗi TB lời giải thích MRI, đã sửa). Phần 2 sắp có: nội soi, ảnh nhiệt y tế, y học hạt nhân |
 
 ## Cách làm một lượt (đã chạy được)
 1. Đọc file này, STYLE_GUIDE (mục 4 cho bài PP, 4b cho bài nền), CHUAN_MINH_HOA.
@@ -51,3 +52,5 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 - Lượt 6: kế hoạch gốc đã hết sau lượt 5; lượt 6 lấy từ P4 của KE_HOACH_GIAI_DOAN_2 (TOFD, ECA, CT). P4 đến đây đủ 8/8 bài nâng cao.
 - Lượt 7: công cụ dựa trên luật phải bám đúng chữ trong bài: bài không nói thì tối đa "hạn chế", lý do "không" viết "Bài X không nêu …"; ghi nguyên tắc này ngay trong brief từ đầu để khỏi mất 2 vòng QA.
 - Lượt 7: hạn chế hiện ra từ bài cũ: bài UT/PAUT chưa nói composite và tách lớp nên công cụ chỉ gợi ý IRT cho composite tách lớp; nên bổ sung bài UT/PAUT nếu muốn.
+- Lượt 8: thêm tiếng Anh trong ngoặc thường làm câu Dân dã vượt 20 chữ; tách câu ngay khi thêm. Bài y tế: khối Lưu ý đầu/cuối, FAQ cuối "tự chẩn đoán", không liều, không chỉ định.
+- 18/12 anh Dũng bảo bỏ qua phần chi phí: không báo chi phí trong tin nhắn nữa.

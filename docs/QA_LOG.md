@@ -46,3 +46,4 @@
 | Lượt 6 – TOFD, ECA, CT + link chéo | 1 | ĐẠT | 0/1/6 | TB: nguồn ISO 15708 ghi "(trang iso.org)" dù chỉ thấy tên qua tìm kiếm → Agent chủ đổi nhãn "cần kiểm chứng", bỏ năm bản. Nhẹ đã sửa: nêu tên Waygate, nguồn 50 mm, ghi chú hướng dòng ECA, chú thích chỉ số tương quan CT, thống nhất tên TOFD |
 | Lượt 7 – công cụ chọn PP | 1 | KHÔNG ĐẠT | 1/4/3 | description 168 ký tự; UT "nhôm, đồng làm được"; TOFD × không sắt từ thiếu luật; LT × ăn mòn quá chặt; RT/MT × tách lớp lý do mâu thuẫn |
 | Lượt 7 – công cụ chọn PP | 2 | KHÔNG ĐẠT | 1/1/2 | PAUT × tách lớp "tốt" không có trong bài; lý do VT "sát bề mặt"; lý do RT/CT vận hành, một phía. Agent chủ sửa cả 3, kiểm lại ví dụ 3 và build: 0 lỗi |
+| Lượt 8 – Siêu âm y tế, X-quang/CT y tế, MRI, trang /y-te/ | 1 | ĐẠT | 0/1/15 | TB: lời giải thích MRI TR ngắn/TE dài nói "triệt tiêu" mâu thuẫn số; đã sửa. Nhẹ đã sửa: thuật ngữ tiếng Anh HIFU, TR/TE, DR; John Reid; câu dài; ghi "minh hoạ" cho kV thẻ 2 X-quang |

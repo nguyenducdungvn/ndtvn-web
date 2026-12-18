@@ -1,0 +1,191 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Siêu âm y tế nhìn từ góc người làm NDT
+description: Siêu âm y tế dùng cùng nguyên lý xung dội với siêu âm NDT nhưng cho ảnh mô mềm sống. Nguyên lý, B-mode, Doppler, an toàn, điểm giống và khác UT công nghiệp.
+nhom: NDT và y tế
+nhom_url: /y-te/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Siêu âm y tế khác siêu âm NDT ở điểm cốt lõi nào?
+    a: Cùng nguyên lý xung dội, đầu dò áp điện và chất tiếp âm. Khác ở môi trường và mục tiêu. Mô mềm có trở kháng âm gần nhau nên phản xạ yếu và cho ảnh nhiều lớp tới độ sâu lớn, còn thép phản xạ rất mạnh ở khuyết tật. Y tế đọc hình mô mềm sống; NDT tìm khuyết tật và đo chiều dày.
+  - q: Vì sao đầu dò tần số cao nhìn rõ hơn nhưng không đi sâu?
+    a: Tần số cao có bước sóng ngắn nên phân giải dọc tốt hơn, nhưng suy giảm trong mô tăng theo tần số nên tín hiệu cạn sớm. Trong mô mềm suy giảm cỡ 0,5 dB/cm/MHz. Vì vậy chọn tần số là thoả hiệp giữa độ phân giải và độ xuyên sâu, giống như trong UT công nghiệp.
+  - q: Doppler đo được gì và vì sao phụ thuộc góc?
+    a: Doppler đo độ lệch tần số do vật phản xạ chuyển động, từ đó biết tốc độ và hướng dòng chảy, ví dụ máu. Độ lệch tỉ lệ với cosθ, nên chỉ thành phần chuyển động dọc theo chùm được đo; dòng vuông góc chùm cho độ lệch gần bằng 0.
+  - q: Bài này có dùng để tự chẩn đoán được không?
+    a: Không. Bài chỉ giải thích nguyên lý ở mức giáo dục để người làm NDT so sánh với siêu âm công nghiệp. Mọi vấn đề sức khoẻ cần được bác sĩ thăm khám và tư vấn.
+lien_quan:
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Siêu âm mảng pha (PAUT)
+    href: /phuong-phap/sieu-am-mang-pha-paut/
+  - ten: NDT và chẩn đoán hình ảnh y tế
+    href: /y-te/ndt-va-chan-doan-hinh-anh/
+  - ten: Sóng (kiến thức nền)
+    href: /kien-thuc-nen/song/
+  - ten: Âm (kiến thức nền)
+    href: /kien-thuc-nen/am/
+  - ten: X-quang và CT y tế
+    href: /y-te/x-quang-va-ct-y-te/
+  - ten: Cộng hưởng từ (MRI)
+    href: /y-te/cong-huong-tu-mri/
+nguon:
+  - ten: FDA - Ultrasound Imaging (cách hoạt động, ứng dụng, nhiệt và cavitation, ALARA)
+    url: https://www.fda.gov/radiation-emitting-products/medical-imaging/ultrasound-imaging
+  - ten: NIBIB (NIH) - Ultrasound Fact Sheet (nguyên lý, Doppler, elastography, giới hạn)
+    url: https://www.nibib.nih.gov/sites/default/files/2022-05/Fact-Sheet-Ultrasound.pdf
+  - ten: RadiologyInfo.org (RSNA/ACR) - General Ultrasound (các loại Doppler, ứng dụng, giới hạn)
+    url: https://www.radiologyinfo.org/info/genus
+  - ten: Stanford RAD 225 - Class 3 (vận tốc âm, suy giảm và trở kháng của mô)
+    url: https://web.stanford.edu/class/rad225/subdir/Class3.pdf
+  - ten: PubMed Central - Vận tốc âm và suy giảm trong mô mềm (PMC3183956)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3183956
+  - ten: PubMed Central - A short history of sonography in obstetrics and gynaecology
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3987368
+---
+import Giong from '../../components/Giong.astro';
+import SieuAmYTe from '../../components/interactive/SieuAmYTe.astro';
+
+<p class="hop"><strong>Lưu ý:</strong> Nội dung chỉ nhằm mục đích giáo dục, không thay thế chẩn đoán hay tư vấn của bác sĩ.</p>
+
+**Kiến thức nền cần biết:** [Sóng](/kien-thuc-nen/song/) (tần số, bước sóng, vận tốc), [Âm](/kien-thuc-nen/am/) (trở kháng âm, phản xạ, suy giảm). Bài NDT tương ứng: [Siêu âm (UT)](/phuong-phap/sieu-am-ut/) và [Siêu âm mảng pha (PAUT)](/phuong-phap/sieu-am-mang-pha-paut/).
+
+<Giong kieu="chuan-muc">
+
+Siêu âm y tế (diagnostic ultrasound, còn gọi sonography) dùng sóng âm tần số cao để tạo ảnh bên trong cơ thể theo thời gian thực, không dùng bức xạ ion hoá. Với người làm kiểm tra không phá huỷ (Nondestructive Testing – NDT), đây là họ hàng gần của siêu âm (Ultrasonic Testing – UT): cùng đầu dò áp điện, cùng chất tiếp âm, cùng nguyên lý đo thời gian bay, nhưng đối tượng là mô mềm sống.
+
+## Nguyên lý vật lý
+
+Đầu dò (transducer) phát xung siêu âm và thu lại tiếng vọng từ các ranh giới giữa những mô khác nhau. Máy dựa vào vận tốc âm và thời gian tiếng vọng quay về để tính khoảng cách. Với mô mềm, thường lấy vận tốc trung bình c = 1.540 m/s; phần lớn mô quan tâm nằm trong khoảng 2–3 % quanh giá trị này. Độ sâu d = c·t/2, với t là thời gian đi và về.
+
+Cường độ tiếng vọng phụ thuộc trở kháng âm (acoustic impedance) Z hai bên ranh giới: R = ((Z2 − Z1)/(Z2 + Z1))². Theo số liệu giảng dạy, Z của mỡ khoảng 1,33; cơ 1,65; gan 1,64; xương 5,69; không khí 0,0004 MRayl. Vì vậy mỡ – cơ chỉ phản xạ khoảng 1,2 % năng lượng, gan – xương khoảng 31 %, còn không khí – mô mềm khoảng 99,9 %. Đó là lý do phải dùng gel và vì sao xương, phổi chứa khí khó khảo sát.
+
+Suy giảm (attenuation) trong mô mềm cỡ 0,5 dB/cm/MHz và tăng theo tần số. Tần số cao cho bước sóng ngắn, phân giải dọc tốt hơn (ước lượng thô: cỡ một bước sóng, ví dụ 0,31 mm ở 5 MHz), nhưng tín hiệu cạn nhanh nên xuyên nông. Tần số thấp thì ngược lại.
+
+Hiệu ứng Doppler: vật phản xạ chuyển động làm lệch tần số tiếng vọng, Δf = 2·f·v·cosθ/c, với θ là góc giữa hướng chuyển động và đường nối tới đầu dò. Lại gần thì tần số tăng, ra xa thì giảm, vuông góc (θ = 90°) thì Δf bằng 0.
+
+## Thiết bị và cách tạo ảnh
+
+Đầu dò chứa nhiều phần tử áp điện. Ở đầu dò mảng tuyến tính (linear array), mỗi lần một nhóm phần tử phát và thu, tạo một đường quét thẳng xuống; nhóm dời sang vị trí kế tiếp để quét hết hàng. Biên độ tiếng vọng theo thời gian trên mỗi đường được đổi thành độ sáng và ghép các đường thành ảnh B-mode (brightness mode), thường nén theo thang logarit để nhìn được cả tiếng vọng yếu lẫn mạnh. Ảnh được làm mới liên tục nên thấy mô chuyển động; có thể dựng 3D và 4D (3D theo thời gian).
+
+Doppler hiển thị dưới các dạng: Doppler màu (tốc độ và hướng), Doppler năng lượng (nhạy hơn khi dòng yếu, không cho hướng), Doppler phổ (đồ thị đo, có thể đổi thành âm thanh). Đàn hồi mô (elastography) đo độ cứng của mô.
+
+## Dùng để làm gì trong y tế
+
+Ở mức tổng quát, siêu âm được dùng để khảo sát tim và mạch máu, các tạng ổ bụng, tuyến giáp, vú, mắt, thai kỳ, và ở trẻ nhỏ là não, hông, cột sống. Doppler dùng để xem dòng máu. Siêu âm cũng dẫn hướng kim khi sinh thiết hoặc hút dịch. Ngoài chẩn đoán còn có siêu âm hội tụ cường độ cao (High-Intensity Focused Ultrasound – HIFU) dùng để gây nhiệt trị liệu. Bài này không hướng dẫn chỉ định.
+
+## An toàn
+
+Siêu âm không dùng bức xạ ion hoá. Tuy vậy, năng lượng siêu âm có thể làm mô nóng lên chút ít và tạo bọt khí nhỏ (cavitation); hậu quả lâu dài còn chưa rõ. Do đó áp dụng nguyên tắc ALARA (As Low As Reasonably Achievable – thấp nhất có thể đạt được một cách hợp lý) và theo dõi chỉ số nhiệt (Thermal Index) và cơ học (Mechanical Index). Cơ quan quản lý và các hội nghề nghiệp không khuyến khích dùng cho mục đích không y tế như video lưu niệm. Bài không đưa mức phơi nhiễm cho cá nhân.
+
+## Giống và khác so với NDT công nghiệp
+
+**Giống:** xung dội, đầu dò áp điện, chất tiếp âm, đo thời gian bay, hiển thị A/B-scan, và đầu dò mảng (cùng họ với mảng pha PAUT).
+
+**Khác:**
+
+- **Môi trường:** mô mềm có Z cỡ 1,3–1,7 MRayl nên mỗi ranh giới chỉ phản xạ vài phần trăm; ảnh gồm nhiều tiếng vọng yếu. Thép có Z cỡ 45,6 MRayl và vận tốc khoảng 5.900 m/s; thép – nước phản xạ khoảng 88 %, còn khuyết tật chứa khí phản xạ gần toàn phần.
+- **Bước sóng:** ở 5 MHz, λ khoảng 0,31 mm trong mô mềm nhưng khoảng 1,18 mm trong thép.
+- **Suy giảm:** mô mềm cỡ 0,5 dB/cm/MHz; thép phụ thuộc cỡ hạt (xem bài Âm).
+- **Giả định vận tốc:** y tế dùng một c chung cho mô mềm; NDT hiệu chuẩn trên mẫu chuẩn đúng loại vật liệu.
+- **Bóng cản:** sau xương ảnh tối đi, tương tự mất tiếng vọng đáy sau một phản xạ lớn trong UT.
+- **Đối tượng và mục tiêu:** y tế đọc hình mô sống chuyển động và dòng máu; NDT tìm khuyết tật, đo chiều dày, đối chiếu tiêu chuẩn chấp nhận.
+- **Người thực hiện:** bác sĩ, kỹ thuật viên y tế; NDT là kỹ thuật viên cấp 1, 2, 3.
+
+## Lịch sử ngắn
+
+Christian Doppler mô tả hiệu ứng mang tên ông năm 1842. Pierre Curie mô tả hiệu ứng áp điện năm 1880, nền tảng của đầu dò. Năm 1949 George Ludwig dùng máy dò khuyết tật kim loại để tìm sỏi mật. Năm 1952 Douglass Howry công bố ảnh cắt lớp đầu tiên, và John Wild cùng John Reid công bố ảnh 2D. Năm 1958 Ian Donald cùng cộng sự công bố trên tạp chí The Lancet những ảnh siêu âm sản phụ khoa đầu tiên.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Mình hay gọi siêu âm y tế (diagnostic ultrasound, hay sonography) là "UT cho cơ thể". Máy "hét" sóng âm cao tần vào người rồi nghe tiếng vọng để vẽ ảnh. Ảnh hiện ngay lúc đó, nên thấy được cả mô đang chuyển động. Máy không dùng bức xạ ion hoá.
+
+Với dân kiểm tra không phá huỷ (Nondestructive Testing – NDT), thứ này rất quen. Cùng đầu dò áp điện, cùng gel, cùng đo thời gian bay. Khác ở chỗ vật cần xem là mô mềm sống. Siêu âm công nghiệp là Ultrasonic Testing – UT.
+
+## Nguyên lý vật lý
+
+Đầu dò (transducer) phát một xung ngắn. Xung đụng ranh giới giữa hai mô khác nhau thì dội về một phần. Máy đo thời gian dội về rồi đổi ra khoảng cách.
+
+Trong mô mềm, máy lấy vận tốc trung bình 1.540 m/s. Phần lớn mô quan tâm lệch quanh số này chỉ 2–3 %. Độ sâu d = c·t/2. Chia đôi vì xung đi cả lượt về.
+
+Tiếng vọng mạnh hay yếu phụ thuộc trở kháng âm (acoustic impedance) Z hai bên ranh giới. Công thức phản xạ: R = ((Z2 − Z1)/(Z2 + Z1))². Số liệu giảng dạy: mỡ 1,33; cơ 1,65; gan 1,64; xương 5,69; không khí 0,0004 MRayl.
+
+Nên mỡ – cơ chỉ dội khoảng 1,2 %. Gan – xương dội khoảng 31 %. Không khí – mô mềm dội khoảng 99,9 %. Vì vậy phải bôi gel, và xương, phổi chứa khí rất khó xem.
+
+Sóng đi xa thì yếu dần. Suy giảm (attenuation) trong mô mềm cỡ 0,5 dB/cm/MHz và tăng theo tần số.
+
+Tần số cao cho bước sóng ngắn nên nét hơn. Ước lượng thô, độ nét dọc cỡ một bước sóng, ví dụ 0,31 mm ở 5 MHz. Đổi lại sóng cạn nhanh nên chỉ thấy nông. Tần số thấp thì ngược lại.
+
+Hiệu ứng Doppler giống tiếng còi xe cứu thương đổi tông khi lao qua. Vật chuyển động làm lệch tần số tiếng vọng. Công thức là Δf = 2·f·v·cosθ/c.
+
+Ở đây θ là góc giữa hướng chuyển động và đường nối tới đầu dò. Lại gần thì tần số tăng, ra xa thì giảm. Vuông góc (θ = 90°) thì Δf bằng 0.
+
+## Thiết bị và cách tạo ảnh
+
+Đầu dò chứa nhiều phần tử áp điện. Loại mảng tuyến tính (linear array) cho từng nhóm phần tử phát và nghe, tạo một đường quét thẳng xuống. Rồi nhóm dời sang vị trí kế bên, cho tới hết hàng.
+
+Mỗi đường cho một dải tiếng vọng theo thời gian. Máy đổi độ mạnh thành độ sáng. Ghép các đường lại ta có ảnh B-mode (brightness mode). Máy thường nén theo thang logarit, để thấy cả tiếng vọng yếu lẫn mạnh.
+
+Ảnh làm mới liên tục nên thấy mô chuyển động. Máy còn dựng được 3D và 4D (3D theo thời gian).
+
+Doppler có ba kiểu hiển thị. Doppler màu cho tốc độ và hướng. Doppler năng lượng nhạy hơn khi dòng yếu nhưng không cho hướng. Doppler phổ vẽ đồ thị đo, và có thể đổi thành âm thanh.
+
+Đàn hồi mô (elastography) thì đo độ cứng của mô.
+
+## Dùng để làm gì trong y tế
+
+Nói chung, siêu âm dùng để xem tim, mạch máu, tạng ổ bụng, tuyến giáp, vú, mắt và thai kỳ. Ở trẻ nhỏ, nó còn xem não, hông và cột sống. Doppler dùng để xem dòng máu.
+
+Siêu âm cũng dẫn đường cho kim khi sinh thiết hoặc hút dịch. Ngoài chẩn đoán còn có siêu âm hội tụ cường độ cao (High-Intensity Focused Ultrasound – HIFU). Loại này dùng để gây nhiệt trị liệu. Bài này không hướng dẫn chỉ định.
+
+## An toàn
+
+Siêu âm không dùng bức xạ ion hoá. Nhưng năng lượng sóng vẫn có thể làm mô nóng nhẹ. Nó cũng có thể tạo bọt khí nhỏ (cavitation). Hậu quả lâu dài còn chưa rõ.
+
+Nên người ta theo nguyên tắc ALARA (As Low As Reasonably Achievable): thấp nhất có thể đạt được. Máy còn có chỉ số nhiệt (Thermal Index) và chỉ số cơ học (Mechanical Index) để theo dõi.
+
+Cơ quan quản lý không khuyến khích dùng không vì y tế, như quay video lưu niệm. Bài không đưa mức phơi nhiễm cho cá nhân.
+
+## Giống và khác so với NDT công nghiệp
+
+**Giống:** xung dội, đầu dò áp điện, gel, đo thời gian bay, hiện A-scan và B-scan. Cả hai đều có đầu dò mảng, cùng họ với mảng pha (PAUT).
+
+**Khác**, theo từng điểm:
+
+- **Môi trường:** mô mềm có Z cỡ 1,3–1,7 MRayl nên mỗi ranh giới chỉ dội vài phần trăm. Ảnh là nhiều tiếng vọng yếu. Thép có Z cỡ 45,6 MRayl, vận tốc khoảng 5.900 m/s. Thép – nước dội khoảng 88 %. Khuyết tật chứa khí dội gần hết.
+- **Bước sóng:** ở 5 MHz, λ khoảng 0,31 mm trong mô mềm. Trong thép là khoảng 1,18 mm.
+- **Suy giảm:** mô mềm cỡ 0,5 dB/cm/MHz. Thép tuỳ cỡ hạt (xem bài Âm).
+- **Giả định vận tốc:** y tế dùng một c chung cho mô mềm. NDT chỉnh máy trên mẫu chuẩn đúng loại vật liệu.
+- **Bóng cản:** sau xương ảnh tối đi. Giống như mất tiếng vọng đáy sau một phản xạ lớn trong UT.
+- **Đối tượng, mục tiêu:** y tế đọc hình mô sống đang chuyển động và dòng máu. NDT tìm khuyết tật, đo chiều dày và so với tiêu chuẩn chấp nhận.
+- **Người làm:** bác sĩ và kỹ thuật viên y tế. Bên NDT là kỹ thuật viên cấp 1, 2, 3.
+
+## Lịch sử ngắn
+
+Năm 1842, Christian Doppler mô tả hiệu ứng mang tên ông. Năm 1880, Pierre Curie mô tả hiệu ứng áp điện, nền tảng của đầu dò. Năm 1949, George Ludwig dùng máy dò khuyết tật kim loại để tìm sỏi mật.
+
+Năm 1952, Douglass Howry công bố ảnh cắt lớp đầu tiên. Cùng năm, John Wild và John Reid công bố ảnh 2D. Năm 1958, Ian Donald và cộng sự đăng trên The Lancet các ảnh siêu âm sản phụ khoa đầu tiên.
+
+</Giong>
+
+## So sánh y tế và NDT
+
+| Nội dung | Siêu âm y tế | UT công nghiệp |
+|---|---|---|
+| Vật được xem | Mô mềm sống, chuyển động | Thép, mối hàn, vật đúc, vật liệu kỹ thuật |
+| Vận tốc âm | Khoảng 1.540 m/s (quy ước cho mô mềm) | Khoảng 5.900 m/s (sóng dọc trong thép; 5.890 m/s ở bài Âm) |
+| Trở kháng âm | Mô mềm khoảng 1,3–1,7 MRayl | Thép khoảng 45,6 MRayl |
+| Phản xạ ở ranh giới | Vài phần trăm; xương và khí mạnh | Thép – nước khoảng 88 %; khí gần toàn phần |
+| Suy giảm | Khoảng 0,5 dB/cm/MHz | Tuỳ cỡ hạt và tần số |
+| Bước sóng ở 5 MHz | Khoảng 0,31 mm | Khoảng 1,18 mm |
+| Kết quả | Ảnh B-mode thời gian thực, Doppler | A-scan, B-scan, C-scan; so tiêu chuẩn chấp nhận |
+| An toàn | Không bức xạ ion hoá; nguyên tắc ALARA cho mô sống | Không bức xạ ion hoá; an toàn lao động thông thường |
+
+## Minh hoạ tương tác
+
+<SieuAmYTe />
+
+<p class="hop"><strong>Lưu ý:</strong> Nội dung chỉ nhằm mục đích giáo dục, không thay thế chẩn đoán hay tư vấn của bác sĩ.</p>

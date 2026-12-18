@@ -1,0 +1,171 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Cộng hưởng từ (MRI) nhìn từ góc người làm NDT
+description: "MRI hoạt động ra sao: spin hydro, tần số Larmor, T1 và T2, gradient; an toàn từ trường và so sánh với kiểm tra không phá huỷ (NDT) công nghiệp."
+nhom: NDT và y tế
+nhom_url: /y-te/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Vì sao MRI không dùng tia X mà vẫn cho ảnh bên trong cơ thể?
+    a: MRI dùng từ trường tĩnh mạnh, từ trường biến thiên (gradient) và sóng vô tuyến để thu tín hiệu từ hạt nhân hydro, chủ yếu trong nước và mỡ của mô. Đây là bức xạ không ion hoá, khác với tia X của X-quang và CT.
+  - q: Tần số Larmor là gì và phụ thuộc vào đâu?
+    a: Là tần số mà spin hạt nhân tiến động quanh từ trường, tính bằng f = γ̄·B0. Với proton, γ̄ khoảng 42,577 MHz/T, nên tần số tỉ lệ thuận với từ trường B0; ở 1,5 T là khoảng 63,9 MHz.
+  - q: Vì sao MRI ít được dùng trong NDT công nghiệp?
+    a: Phần lớn vật cần kiểm tra là kim loại, và kim loại có ba trở ngại là ít hydro để cho tín hiệu, dẫn điện nên chắn sóng vô tuyến, và vật sắt từ bị từ trường mạnh hút và làm méo từ trường. Cộng hưởng từ hạt nhân chỉ gặp trong một số nghiên cứu vật liệu như đá, polyme, thực phẩm.
+  - q: Bài này có dùng để tự chẩn đoán được không?
+    a: Không. Bài chỉ giải thích nguyên lý ở mức giáo dục và so sánh với NDT. Mọi vấn đề sức khoẻ cần được bác sĩ thăm khám và tư vấn.
+lien_quan:
+  - ten: Hạt từ (MT)
+    href: /phuong-phap/hat-tu-mt/
+  - ten: Dòng xoáy (ET)
+    href: /phuong-phap/dong-xoay-et/
+  - ten: NDT và chẩn đoán hình ảnh y tế
+    href: /y-te/ndt-va-chan-doan-hinh-anh/
+  - ten: Siêu âm y tế
+    href: /y-te/sieu-am-y-te/
+  - ten: X-quang và CT y tế
+    href: /y-te/x-quang-va-ct-y-te/
+  - ten: Từ
+    href: /kien-thuc-nen/tu/
+nguon:
+  - ten: "FDA - MRI (Magnetic Resonance Imaging): Benefits and Risks"
+    url: https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks
+  - ten: NIBIB (NIH) - Magnetic Resonance Imaging (MRI)
+    url: https://www.nibib.nih.gov/science-education/science-topics/magnetic-resonance-imaging-mri
+  - ten: RadiologyInfo.org (RSNA, ACR) - MRI Safety
+    url: https://www.radiologyinfo.org/en/info/safety-mr
+  - ten: Nobel Prize - Giải Nobel Sinh lý học hoặc Y học 2003 (Lauterbur, Mansfield), thông cáo báo chí
+    url: https://www.nobelprize.org/prizes/medicine/2003/press-release/
+  - ten: NIST - CODATA 2022, hằng số vật lý cơ bản (tỉ số từ hồi chuyển của proton)
+    url: https://physics.nist.gov/cuu/pdf/wall_2022.pdf
+---
+import Giong from '../../components/Giong.astro';
+import CongHuongTu from '../../components/interactive/CongHuongTu.astro';
+
+<p class="hop"><strong>Lưu ý:</strong> Nội dung chỉ nhằm mục đích giáo dục, không thay thế chẩn đoán hay tư vấn của bác sĩ.</p>
+
+**Kiến thức nền cần biết:** [Từ](/kien-thuc-nen/tu/) (từ trường, mật độ từ thông đơn vị tesla, vật liệu sắt từ), [Nguyên tử và nguyên tố](/kien-thuc-nen/nguyen-tu-va-nguyen-to/) (proton trong hạt nhân, đồng vị), [Điện](/kien-thuc-nen/dien/) (cảm ứng điện từ, dòng xoay chiều, hiệu ứng bề mặt).
+
+<Giong kieu="chuan-muc">
+
+Cộng hưởng từ (Magnetic Resonance Imaging – MRI) tạo ảnh bên trong cơ thể mà không dùng bức xạ ion hoá. Máy kết hợp từ trường tĩnh mạnh, từ trường biến thiên và sóng vô tuyến để thu tín hiệu từ hạt nhân nguyên tử, chủ yếu hydro trong nước và mỡ. Với người làm kiểm tra không phá huỷ (Nondestructive Testing – NDT), MRI là kỹ thuật gần như không có tương đương thường quy, nhưng mượn nhiều khái niệm quen thuộc: từ trường, cảm ứng điện từ, tần số, cộng hưởng.
+
+## Nguyên lý vật lý
+
+Hạt nhân hydro là một proton, có spin và vì thế có mômen từ như một nam châm rất nhỏ. Khi chưa có từ trường mạnh, các mômen này hướng ngẫu nhiên và từ hoá tổng bằng không. Đặt vào từ trường tĩnh B0, chúng sắp hàng theo B0; độ chênh giữa số spin cùng chiều và ngược chiều rất nhỏ nhưng đủ tạo từ hoá tổng M dọc B0.
+
+Spin tiến động quanh B0 ở tần số Larmor f = γ̄·B0. Với proton, γ̄ ≈ 42,577 MHz/T, nên ở 1,5 T tần số khoảng 63,9 MHz, ở 3 T khoảng 127,7 MHz. Tần số tỉ lệ thuận với từ trường.
+
+Một xung vô tuyến (radiofrequency – RF) đúng tần số Larmor gây cộng hưởng và lật từ hoá ra khỏi trục B0. Sau xung, từ hoá trở về cân bằng theo hai quá trình. Thành phần dọc hồi phục với hằng số thời gian T1; thành phần ngang mất dần với hằng số T2, thường ngắn hơn. Phần ngang quay làm cuộn thu cảm ứng ra tín hiệu điện. Hai thông số T1, T2 khác nhau giữa các mô, nên tín hiệu khác nhau; thời gian lặp (Repetition Time – TR) và thời gian tạo tiếng vang (Echo Time – TE) quyết định ảnh thiên về T1 hay T2.
+
+Vị trí được mã hoá bằng gradient: từ trường biến thiên đều theo không gian làm tần số Larmor phụ thuộc vị trí, rồi biến đổi Fourier tách tín hiệu theo từng vùng.
+
+## Thiết bị và cách tạo ảnh
+
+Máy gồm nam châm tạo B0, cuộn gradient tạo biến thiên từ trường theo ba hướng, cuộn RF phát xung và thu tín hiệu, cùng hệ thống máy tính dựng ảnh. Chất tương phản chứa gadolinium đôi khi được dùng để làm hồi phục nhanh hơn và ảnh sáng hơn ở vùng cần nhấn mạnh.
+
+Ảnh là bản đồ độ sáng phản ánh mật độ proton, T1 và T2 của từng vùng. Cùng một vùng có thể sáng hay tối tuỳ chuỗi xung, nên người đọc luôn xem kèm thông số chụp.
+
+## Dùng để làm gì trong y tế
+
+MRI thường được dùng khi cần phân biệt các mô mềm: não và tuỷ sống, khớp, cơ, tim mạch và các cơ quan trong ổ bụng. Việc chọn kỹ thuật cho từng người bệnh thuộc về bác sĩ; bài này không đưa ra chỉ định.
+
+## An toàn
+
+MRI không dùng bức xạ ion hoá; rủi ro đến từ từ trường và RF. Từ trường luôn bật nên vật sắt từ như bình oxy, dụng cụ có thể bị hút thành vật bay, gây thương tích và hỏng máy. RF làm nóng mô, nguy cơ cao hơn khi quét lâu; kim loại có thể nóng lên và gây bỏng. Từ trường biến thiên gây tiếng ồn lớn cần bảo vệ thính giác. Vật cấy ghép phải được sàng lọc: thiết bị cần được xác nhận an toàn trong môi trường MR (MR Safe hoặc MR Conditional), thiết bị không rõ thì coi là không an toàn. Chất tương phản gadolinium có thể gây tác dụng phụ, kể cả dị ứng. Quy trình sàng lọc do cơ sở y tế thực hiện.
+
+## Giống và khác so với NDT công nghiệp
+
+**Giống.** Cùng dựa trên cảm ứng điện từ như kiểm tra dòng xoáy (Eddy Current Testing – ET): cuộn dây phát trường biến thiên và cuộn thu nhận tín hiệu cảm ứng. Cùng dùng từ trường mạnh như kiểm tra hạt từ (Magnetic Particle Testing – MT), và cùng phải kiểm soát vật sắt từ ở gần. Cùng dùng khái niệm cộng hưởng như siêu âm (Ultrasonic Testing – UT), nhưng đối tượng khác: sóng vô tuyến cộng hưởng với spin hạt nhân, còn trong UT sóng cơ cộng hưởng với phiến áp điện. Tần số Larmor cỡ vài chục đến một trăm MHz, cao hơn dải siêu âm NDT (0,5–10 MHz) và dải dòng xoáy (đến vài MHz).
+
+**Khác.** Tín hiệu MRI đến từ hạt nhân hydro nên hợp với mô giàu nước và mỡ; kim loại có rất ít hydro. Kim loại dẫn điện nên chắn sóng RF, chỉ lớp rất mỏng ở bề mặt chịu tác động (hiệu ứng bề mặt, giống ET). Vật sắt từ bị hút và làm méo từ trường đồng đều mà ảnh cần. Vì vậy MRI không dùng được cho kết cấu kim loại thường gặp trong dầu khí, nhiệt điện, cơ khí. Cộng hưởng từ hạt nhân (NMR) xuất hiện ở mức chuyên biệt trong nghiên cứu vật liệu như đá, polyme, thực phẩm.
+
+## Lịch sử ngắn
+
+Năm 1973, Paul Lauterbur chỉ ra rằng thêm gradient vào từ trường cho phép dựng ảnh hai chiều; Peter Mansfield hoàn thiện cách dùng gradient, phân tích toán học tín hiệu và chỉ ra cách chụp nhanh bằng echo-planar. Hai ông nhận Giải Nobel Sinh lý học hoặc Y học năm 2003.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Cộng hưởng từ (Magnetic Resonance Imaging – MRI) tạo ảnh bên trong cơ thể mà không dùng bức xạ ion hoá. Máy dùng nam châm rất mạnh, từ trường biến thiên và sóng vô tuyến. Nó nghe tín hiệu từ hạt nhân hydro trong nước và mỡ.
+
+Với người làm kiểm tra không phá huỷ (Nondestructive Testing – NDT), nó gần như không có bản sao thường quy. Nhưng nó mượn nhiều thứ quen: từ trường, cảm ứng điện từ, tần số và cộng hưởng.
+
+## Nguyên lý vật lý
+
+Hạt nhân hydro là một proton, có spin nên giống nam châm tí hon. Khi chưa có từ trường mạnh, chúng chỉ lung tung đủ hướng. Cộng lại thì từ hoá tổng bằng không.
+
+Đặt vào từ trường tĩnh mạnh B0, chúng sắp hàng theo B0. Số cùng chiều chỉ nhỉnh hơn số ngược chiều một chút xíu. Phần nhỉnh đó cộng lại thành từ hoá tổng M dọc B0.
+
+Spin không đứng yên mà tiến động, như con quay nghiêng xoay quanh trục thẳng đứng. Tần số này gọi là tần số Larmor, f = γ̄·B0. Với proton, γ̄ ≈ 42,577 MHz/T. Ở 1,5 T tần số khoảng 63,9 MHz, ở 3 T khoảng 127,7 MHz.
+
+Từ trường gấp đôi thì tần số gấp đôi.
+
+Giờ phát một xung vô tuyến (radiofrequency – RF) đúng tần số đó. Giống đẩy xích đu đúng nhịp, nó gây cộng hưởng và lật từ hoá ra khỏi trục B0. Sau xung, từ hoá tự trở về. Phần dọc hồi phục với hằng số T1, phần ngang mất dần với hằng số T2 (thường ngắn hơn).
+
+Phần ngang quay làm cuộn thu cảm ứng ra tín hiệu điện. Mô khác nhau có T1, T2 khác nhau nên tín hiệu khác nhau.
+
+Người chụp chọn thời gian lặp (Repetition Time – TR). Họ cũng chọn thời gian tạo tiếng vang (Echo Time – TE). Hai số này quyết định ảnh thiên về T1 hay T2.
+
+Còn vị trí thì sao? Máy thêm gradient: từ trường biến thiên đều theo không gian. Mỗi vị trí có tần số Larmor riêng, như mỗi phím đàn một nốt. Biến đổi Fourier tách tín hiệu theo từng vùng.
+
+## Thiết bị và cách tạo ảnh
+
+Máy có nam châm tạo B0 và cuộn gradient tạo biến thiên từ trường theo ba hướng. Cuộn RF vừa phát xung vừa thu tín hiệu. Máy tính dựng ảnh.
+
+Đôi khi bác sĩ dùng chất tương phản chứa gadolinium. Chất này làm hồi phục nhanh hơn, nên vùng cần xem sáng rõ hơn.
+
+Ảnh là bản đồ độ sáng, phản ánh mật độ proton, T1 và T2 từng vùng. Cùng một vùng có thể sáng hay tối tuỳ chuỗi xung, nên người đọc luôn xem kèm thông số chụp.
+
+## Dùng để làm gì trong y tế
+
+MRI hay được dùng khi cần phân biệt mô mềm. Đó là não và tuỷ sống, khớp, cơ, tim mạch và các cơ quan trong ổ bụng. Chọn kỹ thuật nào cho từng người là việc của bác sĩ. Bài này không đưa chỉ định.
+
+## An toàn
+
+MRI không dùng bức xạ ion hoá. Rủi ro nằm ở từ trường và sóng RF. Nam châm luôn bật, kể cả khi không chụp.
+
+Vật sắt từ như bình oxy hay dụng cụ có thể bị hút bay vào máy. Chúng gây thương tích và làm hỏng máy. RF làm nóng mô, nhất là khi quét lâu, và kim loại có thể nóng lên gây bỏng. Từ trường biến thiên gây tiếng ồn lớn, nên cần bảo vệ tai.
+
+Vật cấy ghép phải được sàng lọc. Thiết bị cần được xác nhận an toàn trong môi trường MR (MR Safe hoặc MR Conditional). Thiết bị không rõ thì coi là không an toàn.
+
+Chất gadolinium có thể gây tác dụng phụ, kể cả dị ứng. Việc sàng lọc do cơ sở y tế làm.
+
+## Giống và khác so với NDT công nghiệp
+
+**Giống ET:** cuộn phát trường biến thiên, cuộn thu tín hiệu cảm ứng, như dòng xoáy (Eddy Current Testing – ET).
+
+**Giống MT:** dùng từ trường mạnh và phải canh vật sắt từ, như hạt từ (Magnetic Particle Testing – MT).
+
+**Giống UT:** cùng có khái niệm cộng hưởng, như trong siêu âm (Ultrasonic Testing – UT). Nhưng đối tượng khác. MRI là sóng vô tuyến cộng hưởng với spin hạt nhân. UT là sóng cơ cộng hưởng với phiến áp điện.
+
+Tần số Larmor cỡ vài chục đến một trăm MHz. Cao hơn dải siêu âm NDT (0,5–10 MHz) và dải dòng xoáy (đến vài MHz).
+
+**Khác:** tín hiệu MRI đến từ hydro, nên hợp mô giàu nước và mỡ. Kim loại có rất ít hydro. Kim loại lại dẫn điện nên chắn sóng RF. Chỉ lớp rất mỏng ở bề mặt chịu tác động, giống hiệu ứng bề mặt ở ET.
+
+Vật sắt từ còn bị hút và làm méo từ trường đồng đều mà ảnh cần. Vì thế MRI không dùng được cho kết cấu kim loại trong dầu khí, nhiệt điện, cơ khí. Cộng hưởng từ hạt nhân (NMR) chỉ gặp ở nghiên cứu chuyên biệt về đá, polyme, thực phẩm.
+
+## Lịch sử ngắn
+
+Năm 1973, Paul Lauterbur chỉ ra rằng thêm gradient vào từ trường giúp dựng ảnh hai chiều. Peter Mansfield hoàn thiện cách dùng gradient và phân tích toán học tín hiệu. Ông còn chỉ ra cách chụp nhanh bằng echo-planar. Hai ông nhận Giải Nobel Sinh lý học hoặc Y học năm 2003.
+
+</Giong>
+
+## So sánh y tế và NDT
+
+| Khía cạnh | MRI (y tế) | NDT công nghiệp gần nhất |
+|---|---|---|
+| Đối tượng | Mô sống giàu nước và mỡ | Kim loại, hợp kim, vật liệu kỹ thuật |
+| Nguồn tín hiệu | Spin hạt nhân hydro trong từ trường mạnh | Sóng cơ (UT), dòng xoáy (ET), từ thông rò (MT) |
+| Bức xạ ion hoá | Không dùng | Không dùng (khác RT) |
+| Tần số chính | Tần số Larmor: khoảng 21–128 MHz ở 0,5–3 T | UT 0,5–10 MHz; ET tới vài MHz |
+| Rủi ro chính | Vật sắt từ bị hút, RF làm nóng, tiếng ồn, vật cấy ghép | Từ trường mạnh khi từ hoá (MT); an toàn điện |
+| Với vật kim loại | Chắn RF, làm méo từ trường, ít hydro | Đối tượng chính của NDT |
+
+## Minh hoạ tương tác
+
+<CongHuongTu />
+
+<p class="hop"><strong>Lưu ý:</strong> Nội dung chỉ nhằm mục đích giáo dục, không thay thế chẩn đoán hay tư vấn của bác sĩ.</p>

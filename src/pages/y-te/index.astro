@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+const bai = [
+  { href: '/y-te/ndt-va-chan-doan-hinh-anh/', ten: 'NDT và chẩn đoán hình ảnh y tế', mo: 'Bài tổng quan: siêu âm, X-quang, CT, MRI, nội soi, ảnh nhiệt giống và khác NDT công nghiệp ở đâu.', ndt: 'Mọi phương pháp' },
+  { href: '/y-te/sieu-am-y-te/', ten: 'Siêu âm y tế', mo: 'Ảnh B-mode, đánh đổi tần số và độ sâu, Doppler đo dòng chảy.', ndt: 'UT, PAUT' },
+  { href: '/y-te/x-quang-va-ct-y-te/', ten: 'X-quang và CT y tế', mo: 'Suy giảm tia qua mô, chọn kV, số CT (Hounsfield) và cửa sổ hiển thị.', ndt: 'RT, DR/CR, CT công nghiệp' },
+  { href: '/y-te/cong-huong-tu-mri/', ten: 'Cộng hưởng từ (MRI)', mo: 'Spin proton, tần số Larmor, T1 và T2, vì sao NDT công nghiệp ít dùng.', ndt: 'MT, ET (từ, cảm ứng)' },
+  { ten: 'Nội soi y tế', mo: 'Ống soi mềm, camera đầu ống; so với borescope trong VT.', ndt: 'VT' },
+  { ten: 'Ảnh nhiệt y tế', mo: 'Camera hồng ngoại đo nhiệt độ bề mặt da; so với IRT.', ndt: 'IRT' },
+  { ten: 'Y học hạt nhân (SPECT, PET)', mo: 'Dược chất phóng xạ trong cơ thể; so với nguồn gamma trong RT.', ndt: 'RT' },
+];
+---
+<Base title="NDT và y tế: các phương pháp chẩn đoán hình ảnh" description="Siêu âm, X-quang, CT, MRI trong y tế nhìn từ góc người làm kiểm tra không phá huỷ (NDT): nguyên lý chung, khác biệt, an toàn. Nội dung chỉ mang tính giáo dục.">
+  <nav class="duong-dan" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › NDT và y tế</nav>
+  <h1>NDT và y tế</h1>
+  <p class="mo-ta">Chẩn đoán hình ảnh y tế và kiểm tra không phá huỷ (Nondestructive Testing – NDT) cùng nhìn vào bên trong mà không mổ xẻ hay phá vật. Các bài dưới đây giải thích từng kỹ thuật y tế bằng chính phần vật lý mà người làm NDT đã quen, và chỉ ra chỗ giống, chỗ khác.</p>
+  <p class="hop"><strong>Lưu ý:</strong> Nội dung chỉ nhằm mục đích giáo dục, không thay thế chẩn đoán hay tư vấn của bác sĩ.</p>
+  <div class="the">{bai.map((b) => b.href
+    ? <a href={b.href}><strong>{b.ten}</strong>{b.mo}<small>Liên hệ NDT: {b.ndt}</small></a>
+    : <div class="sap-co"><strong>{b.ten}</strong>{b.mo}<small>Liên hệ NDT: {b.ndt} · Sắp có</small></div>)}</div>
+</Base>
+<style>
+  .the small { display: block; margin-top: .4rem; color: var(--chu-phu); font-size: .85rem; }
+</style>
