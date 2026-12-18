@@ -246,7 +246,9 @@
       if (s.Th === null) tx += 'Camera hiển thị dưới thang đo: ε đặt quá cao so với thực tế nên phần bù trừ làm số đo tụt xuống.';
       else {
         const sai = s.Th - s.Tv; tx += `Camera hiển thị ${so(s.Th, 0)} °C, sai số ${sai >= 0 ? '+' : '−'}${so(Math.abs(sai), 0)} °C. `;
-        tx += Math.abs(sai) < 1 ? 'Đặt đúng ε nên số đọc khớp nhiệt độ thật.' : sai < 0 ? 'Đọc thấp hơn thật: ε đặt lớn hơn ε thật, hoặc bề mặt bóng phản xạ nhiệt độ môi trường lạnh hơn vật.' : 'Đọc cao hơn thật: ε đặt nhỏ hơn ε thật, hoặc bề mặt bóng phản xạ nguồn nóng hơn vật.';
+        const lechE = Math.abs(s.es - s.er) > 0.005;
+        tx += Math.abs(sai) < 1 ? (lechE ? 'Số đọc gần đúng dù đặt sai ε, vì vật gần bằng nhiệt độ môi trường phản xạ.' : 'Đặt đúng ε nên số đọc khớp nhiệt độ thật.')
+          : `Đọc ${sai < 0 ? 'thấp' : 'cao'} hơn thật vì ε đặt ${s.es > s.er ? 'lớn' : 'nhỏ'} hơn ε thật, trong khi môi trường phản xạ ${s.Tp > s.Tv ? 'nóng' : 'lạnh'} hơn vật: camera bù sai phần bức xạ phản xạ.`;
       }
       mt.textContent = tx; ve();
     }
@@ -293,7 +295,7 @@
       const gx0 = sx0 + (sx1 - sx0) * 0.35, gx1 = sx0 + (sx1 - sx0) * 0.65, zg = sy0 + d * e;
       ctx.fillStyle = '#F5F7FA'; ctx.fillRect(gx0, zg - 1.5, gx1 - gx0, 3); vung = { y0: sy0, y1: sy1 };
       ctx.strokeStyle = cam; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(sx0, zg); ctx.lineTo(gx0, zg); ctx.stroke(); ctx.setLineDash([]);
-      chuG(ctx, `d = ${so(d)} mm`, 6, zg - 5, camDam, 'left');
+      { const nh = `d = ${so(d)} mm`, w = ctx.measureText(nh).width; ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillRect(3, zg - 19, w + 8, 17); chuG(ctx, nh, 7, zg - 6, camDam, 'left'); }
       ctx.fillStyle = phu; ctx.textAlign = 'left'; ctx.fillText('Dày 5 mm', 6, sy1 + 14);
       const fl = Math.max(0, 1 - p * 40);
       if (p > 0 || dang) { ctx.fillStyle = `rgba(255,214,90,${0.25 + 0.75 * fl})`; ctx.fillRect(sx0, sy0 - 12, sx1 - sx0, 6); }
@@ -330,7 +332,7 @@
     function lap(now: number) {
       const dt = Math.min(0.05, (now - tCu) / 1000); tCu = now;
       if (dang) { p = Math.min(1, p + dt / 9); if (p >= 1) dang = false; }
-      ve(); if (now - tKy > 250) { tKy = now; moTa(); }
+      ve(); if (now - tKy > 250 || !dang) { tKy = now; mt.setAttribute('aria-live', dang ? 'off' : 'polite'); moTa(); }
       idRaf = dang && nhin ? requestAnimationFrame(lap) : 0;
     }
     const batDau = () => { if (!idRaf) { tCu = performance.now(); idRaf = requestAnimationFrame(lap); } };

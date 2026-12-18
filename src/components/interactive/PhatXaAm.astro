@@ -37,12 +37,12 @@
     <p class="mt-pa" data-mt="2" aria-live="polite"></p>
     <label>Ngưỡng phát hiện: <output data-o="n"></output> dB AE
       <input type="range" data-i="n" min="30" max="80" step="1" value="45" /></label>
-    <label>Biên độ nguồn tại cảm biến: <output data-o="a"></output> dB AE
+    <label>Biên độ tín hiệu tại cảm biến: <output data-o="a"></output> dB AE
       <input type="range" data-i="a" min="30" max="100" step="1" value="70" /></label>
   </div>
 
   <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: khi tải tăng, vết nứt nhích thêm một chút và phát ra sóng ứng suất lan hình tròn; cảm biến gần nhận sóng trước. Từ hiệu thời gian đến Δt giữa hai cảm biến ở hai đầu thanh dài L, vị trí nguồn tính từ cảm biến 1 là x = (L − v·Δt)/2. Một hit được ghi khi biên độ vượt ngưỡng; ngưỡng càng cao thì số đếm (counts) và thời gian kéo dài (duration) càng nhỏ. Xả áp rồi tăng lại: dưới mức tải cũ vật liệu gần như im lặng (hiệu ứng Kaiser); khuyết tật nguy hiểm phát xạ sớm hơn (tỉ số Felicity nhỏ hơn 1).</p></noscript>
-  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Thẻ 1: hình thành bình vẽ phẳng, vị trí và tốc độ sóng không theo tỉ lệ thật. Thẻ 2: thanh dài L = 2 m, một chiều, vận tốc thật của minh hoạ là 3.000 m/s (giá trị giả định, cần chỉnh theo vật liệu và dạng sóng thực tế); bỏ qua suy giảm, phản xạ và nhiều dạng sóng. Thẻ 3: dạng sóng sin tắt dần tần số 150 kHz là giá trị minh hoạ, trục biên độ tuyến tính theo biên độ nguồn; quy ước 0 dB AE tương ứng 1 µV tại đầu ra cảm biến, nên biên độ V = 10^(dB/20) µV.</p>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Thẻ 1: hình thành bình vẽ phẳng, vị trí và tốc độ sóng không theo tỉ lệ thật. Thẻ 2: thanh dài L = 2 m, một chiều, vận tốc dùng trong minh hoạ là 3.000 m/s (giá trị giả định, cần chỉnh theo vật liệu và dạng sóng thực tế); bỏ qua suy giảm, phản xạ và nhiều dạng sóng. Thẻ 3: dạng sóng sin tắt dần tần số 150 kHz là giá trị minh hoạ, trục biên độ tuyến tính theo biên độ nguồn; quy ước 0 dB AE tương ứng 1 µV tại đầu ra cảm biến, nên biên độ V = 10^(dB/20) µV.</p>
 </figure>
 
 <style>

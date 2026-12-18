@@ -45,6 +45,8 @@ nguon:
 import Giong from '../../components/Giong.astro';
 import NhietHongNgoai from '../../components/interactive/NhietHongNgoai.astro';
 
+**Kiến thức nền cần biết:** [Điện cơ bản](/kien-thuc-nen/dien/) (dòng điện toả nhiệt, vì sao mối nối lỏng nóng lên).
+
 <Giong kieu="chuan-muc">
 
 Kiểm tra nhiệt hồng ngoại (Infrared Thermography – IRT) là phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) dùng camera nhiệt ghi lại bức xạ hồng ngoại phát ra từ bề mặt vật, rồi quy thành bản đồ nhiệt độ. Phương pháp tìm điểm nóng bất thường ở thiết bị điện và cơ khí, chỗ mất cách nhiệt, mức chất lỏng trong bồn, và khuyết tật gần bề mặt trong vật liệu như composite.
@@ -68,8 +70,8 @@ Với kỹ thuật chủ động, khuyết tật như tách lớp cản dòng nh
 
 ## Thiết bị
 
-- **Camera nhiệt sóng dài (LWIR):** thường nhạy trong dải khoảng 8–14 µm, dùng vi nhiệt kế (microbolometer) không cần làm lạnh; phổ biến nhất ở hiện trường.
-- **Camera sóng trung (MWIR):** thường nhạy trong dải khoảng 3–5 µm, dùng cảm biến làm lạnh; nhanh và nhạy hơn nhưng đắt hơn.
+- **Camera nhiệt sóng dài (Long-Wave Infrared – LWIR):** thường nhạy trong dải khoảng 8–14 µm, dùng vi nhiệt kế (microbolometer) không cần làm lạnh; phổ biến nhất ở hiện trường.
+- **Camera sóng trung (Mid-Wave Infrared – MWIR):** thường nhạy trong dải khoảng 3–5 µm, dùng cảm biến làm lạnh; nhanh và nhạy hơn nhưng đắt hơn.
 - **Thông số chính:** độ nhạy nhiệt NETD (Noise Equivalent Temperature Difference) cho biết chênh lệch nhiệt độ nhỏ nhất phân biệt được; độ phân giải không gian IFOV (Instantaneous Field of View) cho biết vật nhỏ nhất đo đúng ở một khoảng cách.
 - **Nguồn kích thích** cho kỹ thuật chủ động: đèn chớp, đèn halogen, đầu rung siêu âm, cuộn cảm ứng.
 - **Phụ kiện:** băng dán hoặc sơn có ε đã biết, nhiệt kế tiếp xúc để đối chiếu.
@@ -93,19 +95,21 @@ Với kỹ thuật chủ động, khuyết tật như tách lớp cản dòng nh
 
 <Giong kieu="dan-da">
 
-Bạn từng áp tay vào ấm nước để biết nó nóng chưa? Kiểm tra nhiệt hồng ngoại (Infrared Thermography – IRT) làm việc đó từ xa, và cho cả một vùng rộng cùng lúc. Camera nhiệt ghi lại ánh sáng hồng ngoại mà mọi vật tự phát ra, rồi vẽ thành bức ảnh màu theo nhiệt độ.
+Bạn từng áp tay vào ấm nước để biết nó nóng chưa? Kiểm tra nhiệt hồng ngoại (Infrared Thermography – IRT) làm việc đó từ xa. Nó cho cả một vùng rộng cùng lúc. Camera nhiệt ghi ánh sáng hồng ngoại mà mọi vật tự phát ra. Rồi nó vẽ thành bức ảnh màu theo nhiệt độ.
 
 Nhờ vậy, mình tìm được điểm nóng ở tủ điện hay ổ trục mà không chạm vào. Mình còn tìm được chỗ mất cách nhiệt, mức chất lỏng trong bồn và khuyết tật gần mặt trong composite.
 
 ## Nguyên lý
 
-Mọi vật trên 0 K đều phát hồng ngoại. Nóng hơn thì phát mạnh hơn rất nhiều. Công suất tỉ lệ với nhiệt độ tuyệt đối mũ bốn, nhân độ phát xạ ε của mặt vật (emissivity, từ 0 đến 1).
+Mọi vật trên 0 K đều phát hồng ngoại. Nóng hơn thì phát mạnh hơn rất nhiều. Công suất bức xạ trên mỗi mét vuông tỉ lệ với nhiệt độ tuyệt đối mũ bốn. Nó còn nhân với độ phát xạ ε của mặt vật (emissivity, từ 0 đến 1).
 
 Hằng số kèm theo là σ ≈ 5,67 × 10⁻⁸ W/(m²·K⁴). Đó là định luật Stefan–Boltzmann: E = εσT⁴.
 
 Vật nóng còn đổi "màu" bức xạ. Định luật Wien nói đỉnh phổ nằm ở bước sóng khoảng 2.898 µm·K chia cho T. Ở khoảng 300 K, đỉnh quanh 9,7 µm. Vật nóng hơn thì đỉnh dịch về bước sóng ngắn, giống thanh sắt nung từ đỏ sang vàng.
 
-Camera chỉ thu bức xạ rời khỏi mặt vật. Nên nó chỉ cho biết nhiệt độ bề mặt, không nhìn xuyên vào trong. Số hiển thị còn phụ thuộc độ phát xạ ε, nhiệt độ phản xạ biểu kiến của môi trường (reflected apparent temperature), khoảng cách và độ ẩm. Không khí hấp thụ một phần bức xạ trên đường đi.
+Camera chỉ thu bức xạ rời khỏi mặt vật. Nên nó chỉ cho biết nhiệt độ bề mặt, không nhìn xuyên vào trong. Số hiển thị còn phụ thuộc độ phát xạ ε. Nó cũng phụ thuộc nhiệt độ phản xạ biểu kiến của môi trường (reflected apparent temperature). Khoảng cách và độ ẩm cũng ảnh hưởng.
+
+Không khí hấp thụ một phần bức xạ trên đường đi.
 
 Kim loại bóng như tấm gương: ε thấp, nó phản chiếu cả phòng. Camera lẫn phần phản chiếu vào số đo nên đọc sai. Cách chữa: dán băng hoặc phủ sơn có ε đã biết lên điểm đo, hoặc đo ε theo ASTM E1933.
 
@@ -120,8 +124,8 @@ Thời gian điểm nóng hiện ra tỉ lệ với d²/α. Ở đây d là đ�
 
 ## Thiết bị
 
-- **Camera sóng dài (LWIR):** thường nhạy khoảng 8–14 µm. Dùng vi nhiệt kế (microbolometer) không cần làm lạnh. Loại này phổ biến nhất ở hiện trường.
-- **Camera sóng trung (MWIR):** thường nhạy khoảng 3–5 µm. Cảm biến phải làm lạnh. Nhanh và nhạy hơn nhưng đắt hơn.
+- **Camera sóng dài (Long-Wave Infrared – LWIR):** thường nhạy khoảng 8–14 µm. Dùng vi nhiệt kế (microbolometer) không cần làm lạnh. Loại này phổ biến nhất ở hiện trường.
+- **Camera sóng trung (Mid-Wave Infrared – MWIR):** thường nhạy khoảng 3–5 µm. Cảm biến phải làm lạnh. Nhanh và nhạy hơn nhưng đắt hơn.
 - **NETD** (Noise Equivalent Temperature Difference): chênh nhiệt nhỏ nhất camera phân biệt được. Số càng nhỏ càng nhạy.
 - **IFOV** (Instantaneous Field of View): vật nhỏ nhất camera đo đúng ở một khoảng cách. Vật nhỏ hơn thì số đo bị "pha loãng".
 - **Nguồn kích thích** cho cách chủ động: đèn chớp, đèn halogen, đầu rung siêu âm, cuộn cảm ứng.
@@ -138,13 +142,13 @@ Thời gian điểm nóng hiện ra tỉ lệ với d²/α. Ở đây d là đ�
 
 ## Phát hiện được gì, không phát hiện được gì
 
-**Bắt bệnh giỏi:** mối nối lỏng, tiếp xúc kém trong tủ và trạm điện. Ổ trục, động cơ quá nhiệt. Cách nhiệt và lớp chịu lửa của lò hơi, đường ống hơi bị hỏng hay mất. Mức chất lỏng trong bồn. Với cách chủ động còn thấy tách lớp và ăn mòn mặt sau tấm mỏng.
+**Bắt bệnh giỏi:** mối nối lỏng, tiếp xúc kém trong tủ và trạm điện. Ổ trục, động cơ quá nhiệt.
+
+Cách nhiệt và lớp chịu lửa của lò hơi, đường ống hơi bị hỏng hay mất. Mức chất lỏng trong bồn. Với cách chủ động còn thấy tách lớp và ăn mòn mặt sau tấm mỏng.
 
 **Chỗ còn yếu:** chỉ thấy khuyết tật gần bề mặt, và phải có chênh nhiệt đủ lớn. Khuyết tật sâu hiện muộn và mờ. Mặt bóng cho số sai nếu không xử lý ε. Kính thông thường chắn hồng ngoại sóng dài, nên camera chỉ thấy mặt kính chứ không thấy qua kính.
 
 </Giong>
-
-Kiến thức nền cần biết: [Điện cơ bản](/kien-thuc-nen/dien/) (dòng điện toả nhiệt, vì sao mối nối lỏng nóng lên).
 
 ## Ưu điểm và nhược điểm
 
