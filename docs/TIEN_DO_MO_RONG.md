@@ -7,7 +7,7 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 |---|---|---|
 | 0 | Khung: `/kien-thuc-nen/`, chia 7 nhóm ở `/phuong-phap/`, menu, trang chủ, dữ liệu `src/data/phuong-phap.ts` | Xong 08/12 |
 | 1 | Bài mẫu "Điện" + minh hoạ `DienCoBan.astro` (3 thẻ) | Xong 08/12, QA đạt vòng 3 |
-| 2 | 3 bài PP: PAUT, Phát xạ âm (AE), Nhiệt hồng ngoại (IRT) | Chưa làm |
+| 2 | 3 bài PP: PAUT (`MangPha.astro`), Phát xạ âm AE (`PhatXaAm.astro`), Nhiệt hồng ngoại IRT (`NhietHongNgoai.astro`), mỗi minh hoạ 3 thẻ | Xong 18/12, QA: PAUT đạt vòng 2, AE và IRT đạt vòng 3 |
 | 3 | 2 bài PP: DR/CR, MFL + 3 bài nền: Từ, Sóng, Âm | Chưa làm |
 | 4 | 4 bài nền: Nguyên tử, Tia X, Vật liệu, Mao dẫn | Chưa làm |
 | 5 | Bổ sung 7 bài cũ: mục "Kiến thức nền cần biết" + nợ minh hoạ (UT trường gần/xa, MT bột từ, ET ống bobbin) | Chưa làm |
@@ -28,3 +28,9 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 - Sửa nhanh có thể sinh lỗi mới (thiếu ngoặc `if`): luôn chụp lại mọi bước sau khi sửa.
 - Thanh trượt thang log cần `aria-valuetext`.
 - Cập nhật bản xem trước local: `unzip -o` trên máy anh lỗi vì không được xoá file cũ; dùng python `zipfile` ghi đè từng file (open 'wb') thì chạy. Cần `device_request_folder_access` cho thư mục NDTvn-Web ở mỗi phiên mới.
+- (Lượt 2) Chạy 3 Agent triển khai song song được, nhưng một file lỗi YAML làm hỏng build của cả ba: dặn mỗi agent build ra thư mục riêng (`astro build --outDir /tmp/dist-<slug>`) khi chụp ảnh.
+- (Lượt 2) Brief chung ghi ở một file (/tmp/brief/chung.md), mỗi agent chỉ thêm phần riêng: tiết kiệm token, giọng văn đồng đều. Agent triển khai không sửa file dùng chung (phuong-phap.ts, SOURCES.md); Agent chủ gộp sau.
+- (Lượt 2) Tách câu Dân dã cho ngắn lại hay đẩy đoạn lên 5 câu: sửa xong phải chạy lại công cụ đếm câu/đoạn (script mẫu đã dùng: đếm câu > 20 chữ, đoạn > 4 câu trong khối dan-da; nhãn in đậm đầu câu gây báo giả).
+- (Lượt 2) Tiêu chuẩn: chỉ ghi khi mở được trang tổ chức ban hành. ASME BPVC V Article 4/11/12/13 không xác nhận được trên asme.org nên không nêu số Article. Dải tần AE lấy theo EN 13554 (20 kHz–2 MHz).
+- (Lượt 2) Lời giải thích động trong minh hoạ (aria-live) phải rẽ nhánh theo đúng điều kiện vật lý, không dùng một câu "hoặc … hoặc" chung; QA nên thử nhiều tổ hợp tham số.
+- (Lượt 2) aria-live của hoạt hình chạy liên tục: tắt (`off`) khi đang chạy, bật lại `polite` khi dừng.

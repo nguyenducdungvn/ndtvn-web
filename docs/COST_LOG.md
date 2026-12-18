@@ -17,3 +17,4 @@ Lưu ý (anh Dũng 07/12): ngân sách là hạn mức sẵn có của phiên, k
 | 07/12/2026 23:57–08/12 01:15 (giờ VN) | Kế hoạch mở rộng nội dung; lượt 0 (khung Kiến thức nền, chia 7 nhóm PP) + lượt 1 (bài Điện hai giọng, minh hoạ 3 thẻ), QA 2 vòng Sonnet | Opus + Sonnet | ~6 (ước tính) | ~46 |
 
 Từ 08/12/2026 anh Dũng bỏ giới hạn ngân sách và thời gian: làm mỗi ngày một lượt trong hạn mức có sẵn của tài khoản, không phát sinh chi phí thêm. Sổ này vẫn ghi để theo dõi.
+| 18/12/2026 07:00–07:30 (giờ VN) | Lượt 2: 3 bài PP (PAUT, AE, IRT) + 3 minh hoạ 3 thẻ, 3 Agent triển khai song song, QA 3 vòng | Sonnet (triển khai, kiểm tra) + Opus (điều phối, sửa) | ~9 (ước tính, trong hạn mức tài khoản) | ~55 |
