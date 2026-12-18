@@ -15,15 +15,15 @@ export const coBan: MucPP[] = [UT, RT, MT, PT, VT, ET, LT];
 // Chia theo nguyên lý vật lý (tham khảo cách nhóm của nde-ed.org). "nen" = slug bài Kiến thức nền liên quan.
 export const nhomPP: NhomPP[] = [
   { ten: 'Âm học – siêu âm', id: 'am-hoc', mo: 'Sóng âm tần số cao đi vào vật, phản xạ ở khuyết tật.', nen: ['song', 'am'],
-    pp: [UT, { ten: 'Siêu âm mảng pha (PAUT)', mo: 'Nhiều phần tử phát lệch thời gian để lái và hội tụ chùm tia.' }] },
+    pp: [UT, { ten: 'Siêu âm mảng pha (PAUT)', href: '/phuong-phap/sieu-am-mang-pha-paut/', mo: 'Nhiều phần tử phát lệch thời gian để lái và hội tụ chùm tia.' }] },
   { ten: 'Phát xạ âm', id: 'phat-xa-am', mo: 'Nghe tiếng "rắc" rất nhỏ do vết nứt phát ra khi vật chịu tải.', nen: ['song', 'am'],
-    pp: [{ ten: 'Phát xạ âm (AE)', mo: 'Cảm biến nghe sóng ứng suất từ khuyết tật đang phát triển.' }] },
+    pp: [{ ten: 'Phát xạ âm (AE)', href: '/phuong-phap/phat-xa-am-ae/', mo: 'Cảm biến nghe sóng ứng suất từ khuyết tật đang phát triển.' }] },
   { ten: 'Bức xạ', id: 'buc-xa', mo: 'Tia X hoặc gamma xuyên qua vật, ghi lại bóng của khuyết tật.', nen: ['nguyen-tu-va-nguyen-to', 'tia-x-va-buc-xa'],
     pp: [RT, { ten: 'Chụp ảnh bức xạ số (DR/CR)', mo: 'Thay phim bằng tấm ghi ảnh số hoặc tấm phosphor.' }] },
   { ten: 'Điện từ', id: 'dien-tu', mo: 'Dùng dòng điện và từ trường để tìm khuyết tật trong kim loại.', nen: ['dien', 'tu'],
     pp: [MT, ET, { ten: 'Rò từ thông (MFL)', mo: 'Từ hoá mạnh thành ống, đáy bồn; cảm biến bắt từ thông rò ở chỗ ăn mòn.' }] },
   { ten: 'Nhiệt', id: 'nhiet', mo: 'Đo bức xạ hồng ngoại để thấy chênh lệch nhiệt độ do khuyết tật.', nen: ['vat-lieu-va-qua-trinh'],
-    pp: [{ ten: 'Nhiệt hồng ngoại (IRT)', mo: 'Camera nhiệt chụp phân bố nhiệt độ bề mặt.' }] },
+    pp: [{ ten: 'Nhiệt hồng ngoại (IRT)', href: '/phuong-phap/nhiet-hong-ngoai-irt/', mo: 'Camera nhiệt chụp phân bố nhiệt độ bề mặt.' }] },
   { ten: 'Bề mặt: quan sát và mao dẫn', id: 'be-mat', mo: 'Nhìn trực tiếp, hoặc dùng chất lỏng thấm vào khe hở bề mặt.', nen: ['mao-dan', 'vat-lieu-va-qua-trinh'],
     pp: [VT, PT] },
   { ten: 'Rò rỉ', id: 'ro-ri', mo: 'Tìm và đo dòng chất lỏng, khí đi qua thành chứa.', nen: ['vat-lieu-va-qua-trinh'],
