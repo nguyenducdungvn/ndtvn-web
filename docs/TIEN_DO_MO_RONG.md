@@ -10,7 +10,7 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 | 2 | 3 bài PP: PAUT (`MangPha.astro`), Phát xạ âm AE (`PhatXaAm.astro`), Nhiệt hồng ngoại IRT (`NhietHongNgoai.astro`), mỗi minh hoạ 3 thẻ | Xong 18/12, QA: PAUT đạt vòng 2, AE và IRT đạt vòng 3 |
 | 3 | 2 bài PP: DR/CR (`BucXaSo.astro`), MFL (`RoTuThong.astro`) + 3 bài nền: Từ (`TuCoBan`), Sóng (`SongCoBan`), Âm (`AmCoBan`) | Xong 18/12, QA đạt vòng 2 (MFL vòng 1 vướng 1 câu chưa có nguồn) |
 | 4 | 4 bài nền: Nguyên tử (`NguyenTu`), Tia X (`TiaXCoBan`), Vật liệu (`VatLieu`), Mao dẫn (`MaoDan`) | Xong 18/12, QA đạt vòng 2. Mục Kiến thức nền đủ 8/8 bài |
-| 5 | Bổ sung 7 bài cũ: mục "Kiến thức nền cần biết" + nợ minh hoạ (UT trường gần/xa, MT bột từ, ET ống bobbin) | Chưa làm |
+| 5 | Bổ sung 7 bài cũ: mục "Kiến thức nền cần biết" + nợ minh hoạ (UT trường gần/xa, MT bột từ, ET ống bobbin) | Xong 18/12: dòng "Kiến thức nền cần biết" ở 7 bài, đoạn AC/DC + liên quan MFL ở bài MT; minh hoạ TruongGanXa, BotTu, OngBobbin; QA vòng 1 ĐẠT |
 
 ## Cách làm một lượt (đã chạy được)
 1. Đọc file này, STYLE_GUIDE (mục 4 cho bài PP, 4b cho bài nền), CHUAN_MINH_HOA.
@@ -41,3 +41,6 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 - (Lượt 4) QA bài nền phát hiện lỗi sai chiều vật lý trong bài RT đã đăng từ trước ("nứt song song chùm tia khó thấy"; đúng là lệch nhiều so với chùm tia mới khó thấy) và lỗi này đã bị chép sang bài DR/CR. Bài mới viết dựa trên bài cũ thì QA nên soát lại cả câu chép từ bài cũ.
 - (Lượt 4) Số liệu chỉ có ở nguồn thứ cấp (năng lượng gamma Co-60, vạch K vonfram) bị đánh Nghiêm trọng A2: bỏ số, nói định tính hoặc dẫn bảng NIST; số trong minh hoạ ghi "minh hoạ" ở dòng ghi chú.
 - (Lượt 4) Lỗi canvas hay gặp: hàm vẽ phụ gọi `beginPath()` làm mất path đang dựng (cột chất lỏng thành hình nêm). Hàm phụ chỉ nên nối vào path, không mở path mới.
+- Lượt 5: bổ sung bài cũ nên làm bằng một dòng "Kiến thức nền cần biết" đặt ngay trước khối giọng, mô tả trong ngoặc phải lấy đúng ý có trong bài nền (QA bắt 3 chỗ mô tả không khớp).
+- Lượt 5: chữ trên canvas ở 380 px dễ chồng nhau khi vật thể sát mép; vẽ nền trắng mờ sau nhãn và tách dòng y cho hai nhãn cạnh nhau.
+- Lượt 5: hàm hành động (ví dụ "Phun bột") phải gọi lại hàm mô tả aria-live, không chỉ đổi biến trạng thái.
