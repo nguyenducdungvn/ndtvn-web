@@ -1,0 +1,210 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: "Mao dẫn cho người học NDT: sức căng bề mặt, góc tiếp xúc"
+description: "Kiến thức mao dẫn cho người học NDT: sức căng bề mặt, góc tiếp xúc, định luật Jurin, áp suất mao dẫn, vai trò trong PT và LT. Hai giọng văn, có minh hoạ."
+nhom: Kiến thức nền
+nhom_url: /kien-thuc-nen/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Vì sao chất lỏng tự dâng lên trong ống hẹp mà không cần bơm?
+    a: "Khi chất lỏng thấm ướt thành ống, lực bám dính giữa chất lỏng và thành ống kéo chất lỏng dâng dọc thành, còn sức căng bề mặt giữ cho mặt khum căng như một màng. Cột chất lỏng dâng đến khi trọng lượng của nó cân bằng với lực kéo ở mép. Với ống tròn thẳng đứng, độ cao cân bằng là h = 2γ·cosθ / (ρ·g·r)."
+  - q: Góc tiếp xúc lớn hơn 90 độ có nghĩa là gì?
+    a: "Chất lỏng không thấm ướt bề mặt: lực liên kết giữa các phân tử chất lỏng trội hơn lực bám dính với bề mặt rắn, nên giọt co lại và mặt khum trong ống lồi lên. Khi đó cosθ âm và mức chất lỏng trong ống hạ thấp hơn mặt thoáng bên ngoài, như thuỷ ngân trong ống thuỷ tinh."
+  - q: Vì sao kiểm tra thẩm thấu chỉ thấy khuyết tật hở ra bề mặt?
+    a: "Chất thẩm thấu chỉ vào được khe nứt nhờ mao dẫn ở miệng khe, nên khe phải hở ra bề mặt và còn sạch, không bị bịt. Khuyết tật nằm kín bên trong không có đường cho chất lỏng đi vào, vì vậy không tạo chỉ thị và cần phương pháp khác như siêu âm hoặc chụp ảnh bức xạ."
+  - q: Nhiệt độ ảnh hưởng thế nào đến sự thấm của chất thẩm thấu?
+    a: "Nhiệt độ thay đổi độ nhớt và tốc độ bay hơi của chất thẩm thấu, nên ảnh hưởng đến tốc độ thấm và đến việc chất thẩm thấu có bị khô trên bề mặt hay không. Mức ảnh hưởng và dải nhiệt độ cho phép do quy trình và nhà sản xuất quy định; bài này chỉ nêu ảnh hưởng định tính."
+lien_quan:
+  - ten: Thẩm thấu (PT)
+    href: /phuong-phap/tham-thau-pt/
+  - ten: Rò rỉ (LT)
+    href: /phuong-phap/ro-ri-lt/
+  - ten: Kiểm tra bằng mắt (VT)
+    href: /phuong-phap/kiem-tra-bang-mat-vt/
+  - ten: Vật liệu và quá trình
+    href: /kien-thuc-nen/vat-lieu-va-qua-trinh/
+nguon:
+  - ten: NDE-ED (nde-ed.org) – Physics of Nondestructive Evaluation, phần Capillary Action
+    url: "https://www.nde-ed.org/"
+  - ten: NIST – Vargaftik, Volkov, Voljak, International Tables of the Surface Tension of Water (J. Phys. Chem. Ref. Data 12, 817, 1983); bảng cho 72,75 mN/m ở 20 °C
+    url: "https://srd.nist.gov/jpcrdreprint/1.555688.pdf"
+  - ten: Đại học Texas tại Austin (J. Fitzpatrick) – Fluid Mechanics, Capillary Curves; công thức độ cao dâng h ≈ 2γcosθ/(ρga)
+    url: "https://farside.ph.utexas.edu/teaching/336L/Fluid/node45.html"
+---
+import Giong from '../../components/Giong.astro';
+import MaoDan from '../../components/interactive/MaoDan.astro';
+
+<Giong kieu="chuan-muc">
+
+Kiểm tra thẩm thấu (Penetrant Testing – PT) là phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) dựa trực tiếp vào mao dẫn (capillary action): chất lỏng tự đi vào khe hẹp mà không cần bơm. Kiểm tra rò rỉ (Leak Testing – LT) bằng bong bóng cũng dựa vào sức căng bề mặt. Bài này trình bày vật lý của hiện tượng ở mức kỹ thuật viên cấp 1–2 cần nắm, đi sâu hơn phần giải thích trong bài [Kiểm tra thẩm thấu (PT)](/phuong-phap/tham-thau-pt/).
+
+## Lực liên kết và lực bám dính
+
+Phân tử chất lỏng hút nhau; lực này gọi là lực liên kết (cohesion). Lực hút giữa phân tử chất lỏng và phân tử bề mặt rắn gọi là lực bám dính (adhesion). Hai lực này quyết định chất lỏng lan ra hay co lại trên bề mặt, và có dâng lên trong khe hẹp hay không.
+
+Phân tử nằm sâu trong chất lỏng bị hút đều mọi phía nên lực tổng gần bằng không. Phân tử ở sát mặt thoáng chỉ có hàng xóm ở bên dưới và hai bên, nên bị kéo vào trong. Chất lỏng vì thế có xu hướng thu bề mặt về nhỏ nhất, đó là lý do giọt nhỏ tròn.
+
+## Sức căng bề mặt
+
+Sức căng bề mặt (surface tension) γ là lực kéo dọc mặt thoáng trên một đơn vị chiều dài, đơn vị N/m (tương đương năng lượng trên một đơn vị diện tích, J/m²). Mặt thoáng hành xử như một màng căng, nên vật nhẹ như chiếc kim nhỏ có thể nằm trên mặt nước.
+
+Theo bảng tham chiếu của NIST, nước tinh khiết ở 20 °C có γ = 72,75 mN/m, làm tròn khoảng 0,0728 N/m. Sức căng bề mặt giảm khi nhiệt độ tăng và giảm mạnh khi có chất hoạt động bề mặt (xà phòng, chất tẩy). Chất thẩm thấu PT có γ thấp hơn nước đáng kể, nhờ công thức pha chế.
+
+## Góc tiếp xúc và độ thấm ướt
+
+Giọt chất lỏng trên bề mặt rắn tạo với bề mặt một góc tiếp xúc (contact angle) θ, đo ở phía chất lỏng, tại chỗ ba pha gặp nhau (rắn, lỏng, khí).
+
+- **θ < 90°:** chất lỏng thấm ướt (wetting) bề mặt. θ càng gần 0°, giọt càng lan thành màng mỏng.
+- **θ > 90°:** chất lỏng không thấm ướt. Giọt co lại, như nước trên bề mặt dính dầu hoặc thuỷ ngân trên thuỷ tinh.
+
+Có thể hiểu qua phương trình Young–Dupré: cosθ = W/γ − 1, với W là công bám dính trên một đơn vị diện tích giữa chất lỏng và bề mặt (cùng đơn vị với γ). Khi W lớn hơn một nửa công liên kết 2γ thì cosθ > 0, thấm ướt. Với cùng một bề mặt, chất lỏng có γ thấp dễ thấm ướt hơn. Đây là lý do chất thẩm thấu PT được pha chế để có γ thấp.
+
+## Mặt khum
+
+Trong ống hẹp, mặt chất lỏng không phẳng mà cong, gọi là mặt khum (meniscus). Chất lỏng thấm ướt thành ống (θ < 90°) có mặt khum lõm, giữa ống thấp hơn mép, như nước trong ống thuỷ tinh. Chất lỏng không thấm ướt (θ > 90°) có mặt khum lồi, như thuỷ ngân trong ống thuỷ tinh.
+
+## Định luật Jurin
+
+Xét ống tròn bán kính r nhúng thẳng đứng. Lực kéo ở chu vi ống là γ·cosθ·(2πr). Nó cân bằng trọng lượng cột chất lỏng ρ·g·h·(πr²), với ρ là khối lượng riêng và g = 9,81 m/s². Từ đó có định luật Jurin (Jurin's law) cho độ cao dâng:
+
+**h = 2γ·cosθ / (ρ·g·r)**
+
+Khe hẹp giữa hai mặt phẳng song song cách nhau w cũng cân bằng lực tương tự. Kết quả: h = 2γ·cosθ / (ρ·g·w). Cả hai công thức đều là mô hình lý tưởng: ống đủ hẹp (r nhỏ hơn nhiều so với chiều dài mao dẫn √(γ/(ρg)), khoảng 2,7 mm với nước), thành sạch, mặt khum xem như một phần cầu.
+
+Ví dụ với nước ở 20 °C (ρ ≈ 998 kg/m³), θ ≈ 0°: r = 1 mm cho h ≈ 15 mm; r = 0,1 mm cho h ≈ 150 mm. Ống hẹp hơn 10 lần thì dâng cao hơn 10 lần. Nếu θ > 90° thì cosθ < 0 và h âm: mức chất lỏng trong ống thấp hơn mặt thoáng bên ngoài.
+
+## Áp suất mao dẫn
+
+Mặt khum cong làm áp suất hai bên mặt khác nhau. Độ chênh gọi là áp suất mao dẫn (capillary pressure): **Δp = 2γ·cosθ / r**, đơn vị Pa. Đây chính là áp suất giữ cột chất lỏng nặng ở độ cao h, nên Δp = ρ·g·h. Ví dụ với nước, θ ≈ 0° và r = 0,1 mm, Δp ≈ 1,5 kPa.
+
+Điều quan trọng với PT: Δp tăng khi r giảm. Khe càng hẹp thì lực hút càng mạnh, và với khe nằm ngang hay hướng xuống thì trọng lực không còn là yếu tố quyết định.
+
+## Độ nhớt và tốc độ thấm
+
+Độ cao cân bằng h không phụ thuộc độ nhớt (viscosity). Độ nhớt chỉ quyết định thời gian đạt tới độ cao đó: chất lỏng nhớt thì chảy chậm hơn. Mô hình lý tưởng cho ống hẹp (Lucas–Washburn) cho thấy quãng đường thấm tăng chậm dần. Nó tỉ lệ với căn bậc hai của thời gian. Vì vậy một khe sâu và hẹp cần thời gian chờ thấm lâu hơn một khe nông và rộng.
+
+## Vì sao chất thẩm thấu PT thấm tốt
+
+Chất thẩm thấu cần hai điều: sức căng bề mặt thấp và góc tiếp xúc nhỏ (cosθ gần 1), để thấm ướt kim loại và đi vào khe hẹp. Độ nhớt vừa phải để vào khe đủ nhanh nhưng không chảy hết khỏi khe khi lau. Thời gian chờ thấm (dwell time) là thời gian để chất thẩm thấu đi vào khuyết tật; giá trị cụ thể do quy trình và nhà sản xuất quy định.
+
+## Mao dẫn ngược trong chất hiện
+
+Chất hiện (developer) là lớp bột mịn xốp. Các khe giữa hạt bột là những ống mao dẫn rất nhỏ nên áp suất mao dẫn của chúng lớn. Chúng hút chất thẩm thấu còn nằm trong khuyết tật ra bề mặt và làm nó loang rộng, tạo chỉ thị lớn hơn miệng khuyết tật thật.
+
+## Khe bị bịt và ảnh hưởng của nhiệt độ
+
+Dầu mỡ, sơn, gỉ, vảy hoặc nước chiếm chỗ hoặc bịt miệng khe làm chất thẩm thấu không vào được; nước còn làm thay đổi cách thấm ướt trên bề mặt. Đó là lý do phải làm sạch và làm khô kỹ trước khi phủ chất thẩm thấu.
+
+Nhiệt độ ảnh hưởng đến độ nhớt và tốc độ bay hơi của chất thẩm thấu, nên làm thay đổi tốc độ thấm và có thể làm chất thẩm thấu khô trên bề mặt. Dải nhiệt độ cho phép do quy trình và nhà sản xuất quy định.
+
+## Mao dẫn trong các phương pháp NDT
+
+- **PT:** mao dẫn là cơ chế chính. Chất thẩm thấu đi vào khuyết tật hở ra bề mặt nhờ mao dẫn, rồi chất hiện hút nó ra nhờ mao dẫn ngược. Xem bài [Kiểm tra thẩm thấu (PT)](/phuong-phap/tham-thau-pt/).
+- **LT:** trong phương pháp bong bóng, dung dịch tạo bọt bôi lên mối nối; khí rò làm xuất hiện bong bóng nhờ sức căng bề mặt giữ màng chất lỏng. Xem bài [Kiểm tra rò rỉ (LT)](/phuong-phap/ro-ri-lt/).
+- **Giới hạn:** PT chỉ thấy khuyết tật hở ra bề mặt. Khuyết tật kín bên trong cần phương pháp khác như UT hoặc RT.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Kiểm tra thẩm thấu (Penetrant Testing – PT) là một phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT). Nó chạy hoàn toàn nhờ mao dẫn (capillary action). Chất lỏng tự chui vào khe hẹp, không cần bơm. Kiểm tra rò rỉ (Leak Testing – LT) bằng bong bóng cũng nhờ sức căng bề mặt.
+
+Bài này nói về vật lý của hiện tượng, ở mức kỹ thuật viên cấp 1–2. Sâu hơn phần giải thích trong bài [Kiểm tra thẩm thấu (PT)](/phuong-phap/tham-thau-pt/).
+
+## Lực liên kết và lực bám dính
+
+Phân tử chất lỏng hút nhau. Lực này gọi là lực liên kết (cohesion). Lực hút giữa phân tử chất lỏng và bề mặt rắn gọi là lực bám dính (adhesion).
+
+Hai lực này "đấu" với nhau. Bên nào thắng thì quyết định chất lỏng lan ra hay co lại trên bề mặt. Nó cũng quyết định chất lỏng có dâng lên trong khe hẹp hay không.
+
+Phân tử nằm sâu trong chất lỏng bị hút đều mọi phía, nên lực tổng gần bằng không. Phân tử sát mặt thoáng chỉ có hàng xóm ở dưới và hai bên, nên bị kéo vào trong. Vì vậy chất lỏng muốn thu bề mặt về nhỏ nhất. Đó là lý do giọt nhỏ tròn.
+
+## Sức căng bề mặt
+
+Sức căng bề mặt (surface tension) γ là lực kéo dọc mặt thoáng trên mỗi mét, đơn vị N/m. Cũng có thể hiểu là năng lượng trên mỗi đơn vị diện tích, J/m². Mặt thoáng giống một tấm màng căng, nên chiếc kim nhỏ nằm được trên mặt nước.
+
+Bảng tham chiếu của NIST cho nước tinh khiết ở 20 °C: γ = 72,75 mN/m. Làm tròn khoảng 0,0728 N/m. Nóng lên thì γ giảm. Thêm chất hoạt động bề mặt như xà phòng hay chất tẩy thì γ giảm mạnh.
+
+Chất thẩm thấu PT có γ thấp hơn nước đáng kể, nhờ công thức pha chế.
+
+## Góc tiếp xúc và độ thấm ướt
+
+Đặt giọt lên bề mặt rắn. Mặt giọt tạo với bề mặt một góc tiếp xúc (contact angle) θ. Góc đo ở phía chất lỏng, tại chỗ ba pha gặp nhau (rắn, lỏng, khí).
+
+- **θ < 90°:** chất lỏng thấm ướt (wetting) bề mặt. θ càng gần 0°, giọt càng lan thành màng mỏng.
+- **θ > 90°:** chất lỏng không thấm ướt. Giọt co lại. Như nước trên mặt dính dầu, hay thuỷ ngân trên thuỷ tinh.
+
+Có công thức giúp hiểu: phương trình Young–Dupré, cosθ = W/γ − 1. Trong đó W là công bám dính trên mỗi đơn vị diện tích, đơn vị như γ. Khi W lớn hơn một nửa công liên kết 2γ thì cosθ > 0, tức thấm ướt.
+
+Cùng một bề mặt, chất lỏng có γ thấp dễ thấm ướt hơn. Vì thế chất thẩm thấu PT được pha để có γ thấp.
+
+## Mặt khum
+
+Trong ống hẹp, mặt chất lỏng không phẳng mà cong. Đó là mặt khum (meniscus). Chất lỏng thấm ướt (θ < 90°) có mặt khum lõm. Giữa ống thấp hơn mép, như nước trong ống thuỷ tinh.
+
+Chất lỏng không thấm ướt (θ > 90°) có mặt khum lồi. Như thuỷ ngân trong ống thuỷ tinh.
+
+## Định luật Jurin
+
+Nhúng thẳng đứng một ống tròn bán kính r. Lực kéo ở chu vi ống là γ·cosθ·(2πr). Nó cân bằng với sức nặng cột chất lỏng ρ·g·h·(πr²), với ρ là khối lượng riêng và g = 9,81 m/s². Giải ra ta có định luật Jurin (Jurin's law):
+
+**h = 2γ·cosθ / (ρ·g·r)**
+
+Khe hẹp giữa hai mặt phẳng song song cách nhau w cho h = 2γ·cosθ / (ρ·g·w), cũng từ cân bằng lực. Cả hai công thức là mô hình lý tưởng. Ống phải đủ hẹp: r nhỏ hơn nhiều so với chiều dài mao dẫn √(γ/(ρg)), khoảng 2,7 mm với nước. Thành ống sạch, mặt khum xem như một phần cầu.
+
+Ví dụ nước ở 20 °C (ρ ≈ 998 kg/m³), θ ≈ 0°. Ống r = 1 mm dâng khoảng 15 mm. Ống r = 0,1 mm dâng khoảng 150 mm. Ống hẹp hơn 10 lần thì dâng cao hơn 10 lần.
+
+Nếu θ > 90° thì cosθ < 0 và h âm. Mức trong ống thấp hơn mặt thoáng bên ngoài.
+
+## Áp suất mao dẫn
+
+Mặt khum cong nên áp suất hai bên mặt khác nhau. Độ chênh gọi là áp suất mao dẫn (capillary pressure): **Δp = 2γ·cosθ / r**, đơn vị Pa. Chính áp suất này giữ cột chất lỏng nặng ở độ cao h, nên Δp = ρ·g·h. Ví dụ nước, θ ≈ 0°, r = 0,1 mm cho Δp ≈ 1,5 kPa.
+
+Điều cần nhớ cho PT: r giảm thì Δp tăng. Khe càng hẹp thì lực hút càng mạnh. Với khe nằm ngang hay hướng xuống, trọng lực không còn là yếu tố quyết định.
+
+## Độ nhớt và tốc độ thấm
+
+Độ cao cân bằng h không phụ thuộc độ nhớt (viscosity). Độ nhớt chỉ quyết định bao lâu thì đạt tới độ cao đó. Chất lỏng nhớt chảy chậm hơn.
+
+Mô hình lý tưởng cho ống hẹp (Lucas–Washburn) cho thấy quãng đường thấm tăng chậm dần. Nó tỉ lệ với căn bậc hai của thời gian. Vì vậy khe sâu và hẹp cần thời gian chờ thấm lâu hơn khe nông và rộng.
+
+## Vì sao chất thẩm thấu PT thấm tốt
+
+Chất thẩm thấu cần hai điều. Một là sức căng bề mặt thấp. Hai là góc tiếp xúc nhỏ (cosθ gần 1). Nhờ đó nó thấm ướt kim loại và chui vào khe hẹp.
+
+Độ nhớt cũng phải vừa phải: đủ loãng để vào khe nhanh, nhưng không chảy hết ra khi lau. Thời gian chờ thấm (dwell time) là thời gian để chất thẩm thấu đi vào khuyết tật. Giá trị cụ thể do quy trình và nhà sản xuất quy định.
+
+## Mao dẫn ngược trong chất hiện
+
+Chất hiện (developer) là lớp bột mịn xốp. Khe giữa các hạt bột là những ống mao dẫn cực nhỏ, nên áp suất mao dẫn của chúng lớn. Chúng hút chất thẩm thấu còn nằm trong khuyết tật ra bề mặt và làm nó loang rộng. Chỉ thị vì thế lớn hơn miệng khuyết tật thật.
+
+## Khe bị bịt và ảnh hưởng của nhiệt độ
+
+Dầu mỡ, sơn, gỉ, vảy hay nước có thể chiếm chỗ hoặc bịt miệng khe. Chất thẩm thấu không vào được. Nước còn làm thay đổi cách thấm ướt trên bề mặt. Đó là lý do phải làm sạch và làm khô kỹ trước khi phủ chất thẩm thấu.
+
+Nhiệt độ làm đổi độ nhớt và tốc độ bay hơi của chất thẩm thấu. Nên tốc độ thấm đổi theo, và chất thẩm thấu có thể khô trên bề mặt. Dải nhiệt độ cho phép do quy trình và nhà sản xuất quy định.
+
+## Mao dẫn trong các phương pháp NDT
+
+- **PT:** mao dẫn là cơ chế chính. Chất thẩm thấu chui vào khuyết tật hở bề mặt nhờ mao dẫn. Sau đó chất hiện hút nó ra bằng mao dẫn ngược. Xem bài [Kiểm tra thẩm thấu (PT)](/phuong-phap/tham-thau-pt/).
+- **LT:** phương pháp bong bóng bôi dung dịch tạo bọt lên mối nối. Khí rò thổi ra bong bóng, nhờ sức căng bề mặt giữ màng chất lỏng. Xem bài [Kiểm tra rò rỉ (LT)](/phuong-phap/ro-ri-lt/).
+- **Giới hạn:** PT chỉ thấy khuyết tật hở ra bề mặt. Khuyết tật kín bên trong cần phương pháp khác như UT hoặc RT.
+
+</Giong>
+
+## Bảng tóm tắt đại lượng
+
+| Đại lượng | Ký hiệu | Đơn vị | Công thức, giá trị |
+|---|---|---|---|
+| Sức căng bề mặt | γ | N/m | Nước 20 °C: 0,07275 N/m (≈ 0,0728) |
+| Góc tiếp xúc | θ | độ (°) | θ < 90° thấm ướt; θ > 90° không thấm ướt |
+| Công bám dính | W | N/m (J/m²) | cosθ = W/γ − 1 |
+| Độ cao dâng (ống tròn) | h | m | h = 2γ·cosθ / (ρ·g·r) |
+| Độ cao dâng (khe hai mặt phẳng) | h | m | h = 2γ·cosθ / (ρ·g·w) |
+| Áp suất mao dẫn | Δp | Pa | Δp = 2γ·cosθ / r = ρ·g·h |
+| Chiều dài mao dẫn | lc | m | √(γ / (ρ·g)), nước ≈ 2,7 mm |
+
+## Minh hoạ tương tác
+
+<MaoDan />

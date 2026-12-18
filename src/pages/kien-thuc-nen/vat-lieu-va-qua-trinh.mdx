@@ -1,0 +1,294 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: "Vật liệu và quá trình cho người học NDT: tinh thể, hàn, mỏi"
+description: "Kiến thức vật liệu cho người học NDT: kim loại, cấu trúc tinh thể, tính chất cơ, khuyết tật chế tạo và vận hành, phương pháp NDT phù hợp. Có minh hoạ tương tác."
+nhom: Kiến thức nền
+nhom_url: /kien-thuc-nen/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Vì sao hạt thô làm khó kiểm tra siêu âm?
+    a: Mỗi hạt có hướng mạng riêng nên vận tốc và độ cứng hơi khác hạt bên cạnh. Sóng siêu âm gặp rất nhiều biên hạt và bị tán xạ một phần, nên màn hình nhiễu (nhiễu cỏ) và tín hiệu suy giảm nhanh. Vật đúc, mối hàn thép không gỉ austenit và một số hợp kim hạt thô vì thế thường cần đầu dò tần số thấp hơn hoặc kỹ thuật riêng.
+  - q: Ứng suất và biến dạng khác nhau thế nào?
+    a: Ứng suất σ = F / A là lực tác dụng trên mỗi đơn vị diện tích tiết diện, đơn vị Pa hoặc MPa. Biến dạng ε = ΔL / L0 là độ giãn tương đối của chiều dài, không có đơn vị hoặc tính theo phần trăm. Trong vùng đàn hồi hai đại lượng tỉ lệ với nhau qua mô đun đàn hồi E theo công thức σ = E · ε.
+  - q: Vì sao mỏi nguy hiểm dù tải thấp hơn giới hạn chảy?
+    a: Tải lặp lại có thể làm một vết nứt rất nhỏ ở chỗ tập trung ứng suất lớn dần sau mỗi chu kỳ, dù ứng suất danh nghĩa vẫn thấp hơn giới hạn chảy. Vết nứt không kèm biến dạng lớn nên khó nhận ra bằng mắt cho đến khi chi tiết gãy. Kiểm tra định kỳ bằng NDT nhằm bắt vết nứt ở giai đoạn sớm.
+  - q: Thép không gỉ có kiểm tra hạt từ được không?
+    a: Loại austenit phổ biến có mạng lập phương tâm mặt và không có từ tính rõ rệt, nên không thể từ hoá để làm hạt từ hay rò từ thông. Với bề mặt người ta dùng thẩm thấu chất lỏng hoặc dòng xoáy, với bên trong dùng siêu âm hoặc chụp ảnh bức xạ. Loại ferit hoặc mactenxit có từ tính thì kiểm tra từ được.
+lien_quan:
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Chụp ảnh bức xạ (RT)
+    href: /phuong-phap/chup-anh-buc-xa-rt/
+  - ten: Hạt từ (MT)
+    href: /phuong-phap/hat-tu-mt/
+  - ten: Thẩm thấu chất lỏng (PT)
+    href: /phuong-phap/tham-thau-pt/
+  - ten: Phát xạ âm (AE)
+    href: /phuong-phap/phat-xa-am-ae/
+  - ten: Âm
+    href: /kien-thuc-nen/am/
+  - ten: Mao dẫn
+    href: /kien-thuc-nen/mao-dan/
+nguon:
+  - ten: NDE-ED (nde-ed.org) – Physics of Nondestructive Evaluation, phần Materials and Processes (mục lục chung)
+    url: https://www.nde-ed.org/
+  - ten: Carnegie Mellon University – bảng tính chất vật liệu (mô đun đàn hồi thép khoảng 200 GPa, nhôm khoảng 70 GPa)
+    url: https://www.andrew.cmu.edu/course/24-261/miscel/materials.pdf
+---
+import Giong from '../../components/Giong.astro';
+import VatLieu from '../../components/interactive/VatLieu.astro';
+
+<Giong kieu="chuan-muc">
+
+Mọi phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) đều tìm khuyết tật trong một vật liệu cụ thể, và khuyết tật đó sinh ra từ một quá trình cụ thể: đúc, rèn, cán, hàn, nhiệt luyện hay vận hành lâu năm. Biết vật liệu có cấu trúc gì, khuyết tật nào hay xuất hiện ở đâu thì chọn đúng phương pháp và hiểu đúng chỉ thị. Bài này trình bày các khái niệm ở mức kỹ thuật viên cấp 1–2, tập trung vào kim loại và hợp kim. Một số ý nối với bài [Âm](/kien-thuc-nen/am/), [Từ](/kien-thuc-nen/tu/) và [Nguyên tử và nguyên tố](/kien-thuc-nen/nguyen-tu-va-nguyen-to/).
+
+Tên đầy đủ các phương pháp nhắc trong bài:
+
+- Siêu âm (Ultrasonic Testing – UT); chụp ảnh bức xạ (Radiographic Testing – RT).
+- Hạt từ (Magnetic Particle Testing – MT); rò từ thông (Magnetic Flux Leakage – MFL).
+- Thẩm thấu chất lỏng (Penetrant Testing – PT); dòng xoáy (Eddy Current Testing – ET).
+- Kiểm tra bằng mắt (Visual Testing – VT); phát xạ âm (Acoustic Emission – AE).
+- Nhiệt hồng ngoại (Infrared Thermography – IRT); rò rỉ (Leak Testing – LT).
+
+## Kim loại và hợp kim
+
+Kim loại có các electron ngoài cùng không gắn với nguyên tử nào (electron tự do), nên dẫn điện, dẫn nhiệt tốt, có ánh kim và thường dẻo, dễ gia công. Hợp kim (alloy) là kim loại pha thêm nguyên tố khác để đổi tính chất; ví dụ thép là sắt với một lượng nhỏ cacbon.
+
+## Cấu trúc tinh thể
+
+Trong chất rắn tinh thể, nguyên tử xếp thành mạng lặp lại đều đặn; phần nhỏ nhất lặp lại gọi là ô cơ sở (unit cell). Ba kiểu mạng phổ biến nhất của kim loại:
+
+- **Lập phương tâm khối (Body-Centered Cubic – BCC):** nguyên tử ở 8 đỉnh và 1 ở tâm khối. Có 2 nguyên tử mỗi ô, số phối trí 8, hệ số xếp chặt khoảng 0,68. Ví dụ: sắt alpha (ferit) ở nhiệt độ phòng, tức nền của thép cacbon.
+- **Lập phương tâm mặt (Face-Centered Cubic – FCC):** nguyên tử ở 8 đỉnh và 6 tâm mặt. Có 4 nguyên tử mỗi ô, số phối trí 12, hệ số xếp chặt khoảng 0,74. Ví dụ: nhôm, đồng, austenit (sắt gamma, có trong thép không gỉ austenit).
+- **Lục phương xếp chặt (Hexagonal Close-Packed – HCP):** các lớp nguyên tử hình lục giác xếp chồng. Có 6 nguyên tử mỗi ô, số phối trí 12, hệ số xếp chặt khoảng 0,74. Ví dụ: titan, magiê ở nhiệt độ phòng.
+
+Số phối trí (coordination number) là số nguyên tử láng giềng gần nhất; hệ số xếp chặt (atomic packing factor) là tỉ lệ thể tích ô do nguyên tử chiếm. Mạng FCC dẻo dễ biến dạng; HCP có ít mặt trượt thuận lợi hơn nên kém dẻo hơn ở nhiệt độ phòng. Sắt đổi mạng khi nung: ở nhiệt độ cao nó thành FCC (austenit), nguội đi lại về BCC, và tốc độ nguội quyết định tổ chức cuối cùng của thép.
+
+## Hạt và biên hạt
+
+Vật liệu kim loại thông thường không phải một tinh thể duy nhất mà gồm vô số tinh thể nhỏ gọi là hạt (grain). Khi kim loại lỏng đông đặc, nhiều mầm tinh thể mọc đồng thời, mỗi mầm có hướng mạng riêng; chỗ các hạt gặp nhau là biên hạt (grain boundary), nơi nguyên tử xếp kém trật tự.
+
+Kích thước hạt phụ thuộc quá trình: nguội chậm cho hạt thô, nguội nhanh hoặc gia công cơ và nhiệt luyện thích hợp cho hạt mịn. Hạt càng mịn thì vật liệu thường càng bền. Với NDT, hạt thô làm tán xạ sóng siêu âm (xem bài [Âm](/kien-thuc-nen/am/)): màn hình nhiễu, tín hiệu suy giảm, khó kiểm tra vật đúc và mối hàn thép không gỉ austenit.
+
+## Khuyết tật mạng và biến dạng dẻo
+
+Mạng thực không hoàn hảo: có chỗ trống (vacancy), nguyên tử lạ (tạp chất, nguyên tố hợp kim) và các lệch (dislocation), tức đường mà một nửa mặt phẳng nguyên tử bị thừa ra. Lệch cho phép kim loại biến dạng dẻo ở ứng suất thấp hơn nhiều so với lý thuyết: lệch trượt qua mạng giống như xê dịch từng nếp trên tấm thảm thay vì kéo cả tấm.
+
+Biến dạng dẻo làm tăng số lệch; các lệch cản nhau nên kim loại cứng và bền hơn nhưng kém dẻo hơn, gọi là hoá bền biến dạng (work hardening). Nung ở nhiệt độ thích hợp (ủ) làm giảm lệch và đưa vật liệu về trạng thái mềm hơn.
+
+## Tính chất cơ
+
+- **Ứng suất (stress):** σ = F / A, lực chia diện tích tiết diện; đơn vị pascal (Pa), thực tế dùng MPa.
+- **Biến dạng (strain):** ε = ΔL / L0, độ giãn chia chiều dài ban đầu; không có đơn vị hoặc tính theo phần trăm.
+- **Mô đun đàn hồi (Young's modulus) E:** E = σ / ε trong vùng đàn hồi, đo độ cứng của vật liệu (độ khó bị giãn đàn hồi). Thép khoảng 200 GPa, nhôm khoảng 70 GPa; giá trị chênh vài phần trăm giữa các hợp kim.
+- **Giới hạn chảy (yield strength):** ứng suất mà từ đó bắt đầu biến dạng dẻo đáng kể.
+- **Giới hạn bền (tensile strength):** ứng suất lớn nhất thanh chịu được trên đường cong.
+- **Độ dãn dài (elongation):** biến dạng khi đứt, thước đo độ dẻo.
+- **Độ dai (toughness):** năng lượng vật liệu hấp thụ trước khi gãy; vật liệu dai chịu va đập và vết nứt tốt hơn vật liệu giòn.
+- **Độ cứng (hardness):** khả năng chống bị lõm khi ấn vật cứng hơn vào, đo bằng phép thử ấn như Brinell, Rockwell hay Vickers.
+
+Đàn hồi (elastic) nghĩa là bỏ tải thì vật trở về hình dạng cũ; dẻo (plastic) nghĩa là còn biến dạng dư. Vật liệu dẻo (ductile) biến dạng nhiều trước khi đứt; vật liệu giòn (brittle) gãy gần như không báo trước.
+
+## Đường cong ứng suất–biến dạng
+
+Thử kéo (tensile test) kéo một thanh mẫu đến khi đứt và ghi σ theo ε. Đường cong điển hình có các đoạn:
+
+- **Đoạn đàn hồi:** thẳng, độ dốc là E; nhả tải thì về gốc.
+- **Điểm chảy:** từ đây biến dạng dẻo bắt đầu. Thép cacbon thấp thường có thềm chảy; nhiều hợp kim khác không có điểm chảy rõ.
+- **Đoạn dẻo đều:** ứng suất tăng chậm nhờ hoá bền biến dạng, thanh giãn đều dọc chiều dài, đến giới hạn bền.
+- **Thắt cổ chai (necking):** biến dạng dồn vào một chỗ, tiết diện giảm nhanh, ứng suất kỹ thuật giảm dần cho đến khi đứt.
+
+Nếu nhả tải trong vùng dẻo, điểm làm việc đi xuống theo đường song song đoạn đàn hồi và còn lại biến dạng dư (permanent set). Diện tích dưới đường cong gắn với độ dai.
+
+## Các vật liệu thường gặp
+
+- **Thép cacbon:** sắt với cacbon (và ít mangan, silic). Tổ chức chính là ferit BCC có từ tính, nên kiểm tra từ (hạt từ, rò từ thông) dùng được.
+- **Thép không gỉ:** có crom (và thường niken) tạo lớp oxit bảo vệ. Loại austenit (FCC) phổ biến, không từ tính rõ rệt, dẻo, nhưng hạt thô trong vật đúc và mối hàn gây khó cho siêu âm. Loại ferit và mactenxit có từ tính.
+- **Nhôm và hợp kim nhôm:** nhẹ, mạng FCC, không từ tính, dẫn điện tốt, mô đun khoảng 70 GPa. Kiểm tra bằng siêu âm, thẩm thấu, dòng xoáy.
+- **Titan:** mạng HCP ở nhiệt độ phòng. Bền so với khối lượng, chịu ăn mòn tốt, không từ tính rõ rệt.
+- **Composite:** sợi (thuỷ tinh, cacbon) bền và cứng nằm trong nền (nhựa); tính chất phụ thuộc hướng sợi và lớp xếp. Khuyết tật điển hình là tách lớp, rỗ, va đập; thường kiểm tra bằng siêu âm và nhiệt hồng ngoại.
+
+## Quá trình chế tạo và khuyết tật đặc trưng
+
+- **Đúc (casting):** rót kim loại lỏng vào khuôn. Khuyết tật: rỗ khí (porosity), co ngót (shrinkage) khi đông đặc, ngậm xỉ và tạp chất (inclusion). Hạt thô, bề mặt nhám.
+- **Rèn (forging):** tạo hình bằng lực nén khi nóng. Khuyết tật: gấp nếp (lap), nứt rèn (forging burst), nứt do rèn ở nhiệt độ không phù hợp.
+- **Cán (rolling):** ép giữa hai trục thành tấm, thanh, ống. Khuyết tật: tách lớp (lamination) dọc mặt phẳng cán, vệt tạp chất kéo dài.
+- **Hàn (welding):** nối bằng kim loại nóng chảy. Có mối hàn, vùng ảnh hưởng nhiệt (Heat-Affected Zone – HAZ) và kim loại cơ bản. Khuyết tật: rỗ khí, ngậm xỉ, thiếu ngấu (lack of fusion – kim loại hàn không dính vào thành rãnh hoặc lớp hàn trước), thiếu thấu (incomplete penetration – không hàn tới chân mối), nứt nóng (xuất hiện khi kim loại còn nóng), nứt nguội (xuất hiện sau khi nguội, thường liên quan hydro), cháy chân (undercut – rãnh lõm ở mép mối hàn).
+- **Nhiệt luyện (heat treatment):** nung và làm nguội để đổi tổ chức. Khuyết tật: nứt tôi (quench crack) khi làm nguội quá gấp, biến dạng, nứt mài.
+- **Gia công cắt gọt (machining):** vết xước, nứt do mài, tập trung ứng suất ở góc sắc.
+
+## Khuyết tật trong vận hành
+
+- **Mỏi (fatigue):** tải lặp gây vết nứt bắt đầu ở chỗ tập trung ứng suất (chân mối hàn, lỗ, góc sắc, vết xước) và nhích lên sau mỗi chu kỳ, dù ứng suất thấp hơn giới hạn chảy. Mặt gãy thường có vết bãi biển (beach marks). Phát hiện: siêu âm, hạt từ, thẩm thấu, dòng xoáy; phát xạ âm theo dõi vết nứt đang lớn.
+- **Ăn mòn (corrosion):** ăn mòn đều làm mỏng thành; ăn mòn rỗ (pitting) tạo hố cục bộ; ăn mòn dưới lớp bảo ôn (Corrosion Under Insulation – CUI) xảy ra khi nước lọt vào dưới lớp cách nhiệt; nứt ăn mòn ứng suất (Stress Corrosion Cracking – SCC) cần đồng thời ứng suất kéo, môi trường và vật liệu nhạy. Phát hiện: đo bề dày siêu âm, chụp ảnh bức xạ tiếp tuyến, dòng xoáy, kiểm tra bằng mắt; SCC cần PT, ET hoặc UT.
+- **Rão (creep):** biến dạng chậm tăng dần dưới ứng suất không đổi ở nhiệt độ cao, gặp trong ống hơi, bộ quá nhiệt nhà máy nhiệt điện. Cuối cùng xuất hiện lỗ rỗng vi mô và nứt. Phát hiện: đo đường kính, sao chép kim tương (replica), siêu âm.
+- **Mài mòn (wear):** mất vật liệu do ma sát hoặc va đập của hạt; phát hiện bằng đo kích thước, đo bề dày, kiểm tra bằng mắt.
+- **Hydro (hydrogen damage):** nguyên tử hydro khuếch tán vào thép làm giòn, gây nứt nguội, phồng rộp hoặc nứt trong; phát hiện bằng siêu âm và các phương pháp bề mặt.
+
+## Vật liệu trong các phương pháp NDT
+
+- **UT:** tìm khuyết tật thể tích (rỗ, ngậm xỉ, thiếu ngấu, tách lớp, nứt) và đo bề dày; hạt thô gây nhiễu. Bài [Siêu âm (UT)](/phuong-phap/sieu-am-ut/).
+- **RT:** thấy khuyết tật thể tích có độ dày khác vật liệu xung quanh (rỗ, xỉ, thiếu thấu); khó thấy vết nứt mảnh nếu không vuông góc chùm tia. Bài [Chụp ảnh bức xạ (RT)](/phuong-phap/chup-anh-buc-xa-rt/).
+- **MT và rò từ thông:** vật liệu sắt từ; tìm nứt, gấp nếp ở bề mặt và gần bề mặt. Không dùng cho thép austenit. Bài [Hạt từ (MT)](/phuong-phap/hat-tu-mt/) và [Rò từ thông (MFL)](/phuong-phap/ro-tu-thong-mfl/).
+- **PT:** mọi vật liệu không xốp, khuyết tật hở bề mặt; nhờ mao dẫn (xem bài [Mao dẫn](/kien-thuc-nen/mao-dan/). Bài [Thẩm thấu chất lỏng (PT)](/phuong-phap/tham-thau-pt/).
+- **ET:** vật liệu dẫn điện; vết nứt bề mặt, ăn mòn, phân loại vật liệu. Bài [Dòng xoáy (ET)](/phuong-phap/dong-xoay-et/).
+- **VT:** nhìn trực tiếp bề mặt mối hàn, cháy chân, rỗ hở, ăn mòn. Bài [Kiểm tra bằng mắt (VT)](/phuong-phap/kiem-tra-bang-mat-vt/).
+- **AE:** nghe vết nứt đang lớn, rão và ăn mòn hoạt động khi chịu tải. Bài [Phát xạ âm (AE)](/phuong-phap/phat-xa-am-ae/).
+- **Nhiệt hồng ngoại (IRT):** tìm tách lớp, nước ẩm dưới bảo ôn, composite. Bài [Nhiệt hồng ngoại (IRT)](/phuong-phap/nhiet-hong-ngoai-irt/).
+- **LT:** tìm đường rò qua thành, mối hàn rỗ xuyên. Bài [Rò rỉ (LT)](/phuong-phap/ro-ri-lt/).
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Mọi phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) đều đi tìm khuyết tật trong vật liệu. Mà khuyết tật không tự nhiên mọc ra. Nó sinh từ một quá trình: đúc, rèn, cán, hàn, nhiệt luyện hay chạy máy nhiều năm.
+
+Biết vật liệu có "ruột" thế nào và khuyết tật hay nằm đâu, bạn chọn đúng phương pháp. Bạn cũng đọc đúng chỉ thị hơn. Bài này viết cho mức kỹ thuật viên cấp 1–2, tập trung vào kim loại. Có nối sang bài [Âm](/kien-thuc-nen/am/), [Từ](/kien-thuc-nen/tu/) và [Nguyên tử và nguyên tố](/kien-thuc-nen/nguyen-tu-va-nguyen-to/).
+
+Tên đầy đủ các phương pháp nhắc trong bài:
+
+- Siêu âm (Ultrasonic Testing – UT); chụp ảnh bức xạ (Radiographic Testing – RT).
+- Hạt từ (Magnetic Particle Testing – MT); rò từ thông (Magnetic Flux Leakage – MFL).
+- Thẩm thấu chất lỏng (Penetrant Testing – PT); dòng xoáy (Eddy Current Testing – ET).
+- Kiểm tra bằng mắt (Visual Testing – VT); phát xạ âm (Acoustic Emission – AE).
+- Nhiệt hồng ngoại (Infrared Thermography – IRT); rò rỉ (Leak Testing – LT).
+
+## Kim loại và hợp kim
+
+Kim loại có electron ngoài cùng "không thuộc" nguyên tử nào, gọi là electron tự do. Nhờ vậy kim loại dẫn điện, dẫn nhiệt tốt, có ánh kim, và thường dẻo, dễ gia công.
+
+Hợp kim (alloy) là kim loại pha thêm nguyên tố khác để đổi tính chất. Ví dụ thép là sắt cộng một ít cacbon.
+
+## Cấu trúc tinh thể
+
+Trong chất rắn tinh thể, nguyên tử xếp thành mạng đều đặn, như xếp cam trong thùng. Phần nhỏ nhất cứ lặp lại mãi gọi là ô cơ sở (unit cell). Kim loại hay gặp ba kiểu mạng:
+
+- **Lập phương tâm khối (Body-Centered Cubic – BCC):** nguyên tử ở 8 đỉnh và 1 ở tâm khối. Mỗi ô có 2 nguyên tử, số phối trí 8, hệ số xếp chặt khoảng 0,68. Ví dụ: sắt alpha (ferit) ở nhiệt độ phòng, nền của thép cacbon.
+- **Lập phương tâm mặt (Face-Centered Cubic – FCC):** nguyên tử ở 8 đỉnh và 6 tâm mặt. Mỗi ô có 4 nguyên tử, số phối trí 12, hệ số xếp chặt khoảng 0,74. Ví dụ: nhôm, đồng, austenit (sắt gamma, có trong thép không gỉ austenit).
+- **Lục phương xếp chặt (Hexagonal Close-Packed – HCP):** các lớp nguyên tử hình lục giác xếp chồng lên nhau. Mỗi ô có 6 nguyên tử, số phối trí 12, hệ số xếp chặt khoảng 0,74. Ví dụ: titan, magiê ở nhiệt độ phòng.
+
+Số phối trí (coordination number) là số "hàng xóm" sát nhất của một nguyên tử. Hệ số xếp chặt (atomic packing factor) là phần thể tích ô mà nguyên tử chiếm.
+
+FCC dẻo, dễ biến dạng. HCP có ít mặt trượt thuận lợi hơn nên kém dẻo hơn ở nhiệt độ phòng. Sắt còn đổi mạng khi nung: nóng thì thành FCC (austenit), nguội về BCC. Tốc độ nguội quyết định tổ chức cuối của thép.
+
+## Hạt và biên hạt
+
+Miếng kim loại thường không phải một tinh thể to. Nó gồm vô số tinh thể nhỏ gọi là hạt (grain). Khi kim loại lỏng đông đặc, nhiều mầm tinh thể mọc cùng lúc. Mỗi mầm có hướng mạng riêng.
+
+Chỗ các hạt chạm nhau là biên hạt (grain boundary). Ở đó nguyên tử xếp kém trật tự.
+
+Nguội chậm thì hạt thô. Nguội nhanh, hoặc gia công cơ và nhiệt luyện thích hợp, thì hạt mịn. Hạt càng mịn, vật liệu thường càng bền.
+
+Với NDT, hạt thô là rắc rối cho siêu âm (xem bài [Âm](/kien-thuc-nen/am/)). Sóng đi qua quá nhiều biên hạt nên bị tán xạ. Màn hình nhiễu, tín hiệu yếu đi. Vật đúc và mối hàn thép không gỉ austenit hay gặp chuyện này.
+
+## Khuyết tật mạng và biến dạng dẻo
+
+Mạng thật không hoàn hảo. Có chỗ trống (vacancy), nguyên tử lạ (tạp chất, nguyên tố hợp kim) và các lệch (dislocation). Lệch là đường mà một nửa mặt phẳng nguyên tử bị thừa ra.
+
+Lệch giúp kim loại biến dạng dẻo ở ứng suất thấp hơn nhiều so với lý thuyết. Hình dung xê dịch tấm thảm bằng cách đẩy từng nếp nhăn thay vì kéo cả tấm. Lệch trượt qua mạng cũng "nhích từng nếp" như vậy.
+
+Càng biến dạng dẻo, số lệch càng nhiều, chúng cản nhau. Kim loại cứng và bền hơn nhưng kém dẻo hơn. Hiện tượng này gọi là hoá bền biến dạng (work hardening). Nung ủ ở nhiệt độ thích hợp thì giảm lệch, đưa vật liệu về trạng thái mềm hơn.
+
+## Tính chất cơ
+
+- **Ứng suất (stress):** σ = F / A, lực chia diện tích tiết diện. Đơn vị pascal (Pa), thực tế hay dùng MPa.
+- **Biến dạng (strain):** ε = ΔL / L0, độ giãn chia chiều dài ban đầu. Không có đơn vị, hoặc tính bằng phần trăm.
+- **Mô đun đàn hồi (Young's modulus) E:** E = σ / ε trong vùng đàn hồi. Nó đo độ "cứng" của vật liệu, tức độ khó bị giãn. Thép khoảng 200 GPa, nhôm khoảng 70 GPa; giá trị chênh vài phần trăm giữa các hợp kim.
+- **Giới hạn chảy (yield strength):** mức ứng suất bắt đầu có biến dạng dẻo đáng kể.
+- **Giới hạn bền (tensile strength):** ứng suất lớn nhất thanh chịu được trên đường cong.
+- **Độ dãn dài (elongation):** biến dạng lúc đứt. Đây là thước đo độ dẻo.
+- **Độ dai (toughness):** năng lượng vật liệu hấp thụ trước khi gãy. Dai thì chịu va đập và vết nứt tốt hơn giòn.
+- **Độ cứng (hardness):** khả năng chống bị lõm khi ấn vật cứng hơn vào. Đo bằng phép thử ấn như Brinell, Rockwell hay Vickers.
+
+Đàn hồi (elastic) là bỏ tải thì vật trở về hình cũ, như lò xo. Dẻo (plastic) là còn biến dạng dư, như bẻ cong cái kẹp giấy. Vật liệu dẻo (ductile) biến dạng nhiều rồi mới đứt. Vật liệu giòn (brittle) gãy gần như không báo trước.
+
+## Đường cong ứng suất–biến dạng
+
+Thử kéo (tensile test) là kéo một thanh mẫu đến khi đứt và ghi σ theo ε. Đường cong điển hình có các đoạn:
+
+- **Đoạn đàn hồi:** thẳng, độ dốc là E. Nhả tải thì về gốc.
+- **Điểm chảy:** từ đây bắt đầu biến dạng dẻo. Thép cacbon thấp thường có thềm chảy. Nhiều hợp kim khác không có điểm chảy rõ.
+- **Đoạn dẻo đều:** ứng suất tăng chậm nhờ hoá bền biến dạng. Thanh giãn đều dọc chiều dài, đến giới hạn bền.
+- **Thắt cổ chai (necking):** biến dạng dồn vào một chỗ, tiết diện giảm nhanh. Ứng suất kỹ thuật giảm dần cho đến khi đứt.
+
+Nhả tải giữa vùng dẻo thì điểm làm việc đi xuống theo đường song song đoạn đàn hồi. Hết tải vẫn còn biến dạng dư (permanent set). Diện tích dưới đường cong gắn với độ dai.
+
+## Các vật liệu thường gặp
+
+- **Thép cacbon:** sắt với cacbon (và ít mangan, silic). Tổ chức chính là ferit BCC, có từ tính, nên kiểm tra từ (hạt từ, rò từ thông) dùng được.
+- **Thép không gỉ:** có crom (và thường niken) tạo lớp oxit bảo vệ. Loại austenit (FCC) phổ biến, không từ tính rõ rệt, dẻo. Nhưng hạt thô trong vật đúc và mối hàn làm siêu âm khó. Loại ferit và mactenxit thì có từ tính.
+- **Nhôm và hợp kim nhôm:** nhẹ, mạng FCC, không từ tính, dẫn điện tốt, mô đun khoảng 70 GPa. Kiểm tra bằng siêu âm, thẩm thấu, dòng xoáy.
+- **Titan:** mạng HCP ở nhiệt độ phòng. Bền so với khối lượng, chịu ăn mòn tốt, không từ tính rõ rệt.
+- **Composite:** sợi (thuỷ tinh, cacbon) bền và cứng nằm trong nền (nhựa). Tính chất phụ thuộc hướng sợi và cách xếp lớp. Khuyết tật điển hình là tách lớp, rỗ, hư do va đập. Thường kiểm tra bằng siêu âm và nhiệt hồng ngoại.
+
+## Quá trình chế tạo và khuyết tật đặc trưng
+
+- **Đúc (casting):** rót kim loại lỏng vào khuôn. Khuyết tật: rỗ khí (porosity), co ngót (shrinkage) khi đông đặc, ngậm xỉ và tạp chất (inclusion). Hạt thô, bề mặt nhám.
+- **Rèn (forging):** tạo hình bằng lực nén khi nóng. Khuyết tật: gấp nếp (lap), nứt rèn (forging burst), nứt do rèn ở nhiệt độ không phù hợp.
+- **Cán (rolling):** ép giữa hai trục thành tấm, thanh, ống. Khuyết tật: tách lớp (lamination) dọc mặt phẳng cán, vệt tạp chất kéo dài.
+- **Hàn (welding):** nối bằng kim loại nóng chảy. Có mối hàn, vùng ảnh hưởng nhiệt (Heat-Affected Zone – HAZ) và kim loại cơ bản. Khuyết tật: rỗ khí, ngậm xỉ, thiếu ngấu (lack of fusion), thiếu thấu (incomplete penetration). Còn có nứt nóng, nứt nguội và cháy chân (undercut).
+- **Nhiệt luyện (heat treatment):** nung và làm nguội để đổi tổ chức. Khuyết tật: nứt tôi (quench crack) khi làm nguội quá gấp, biến dạng, nứt mài.
+- **Gia công cắt gọt (machining):** vết xước, nứt do mài, tập trung ứng suất ở góc sắc.
+
+Riêng hàn có mấy cái tên dễ nhầm:
+
+- **Thiếu ngấu:** kim loại hàn không dính vào thành rãnh hoặc lớp hàn trước.
+- **Thiếu thấu:** mối hàn không đi tới chân mối.
+- **Nứt nóng:** xuất hiện khi kim loại còn nóng.
+- **Nứt nguội:** xuất hiện sau khi nguội, thường liên quan hydro.
+- **Cháy chân:** rãnh lõm ở mép mối hàn.
+
+## Khuyết tật trong vận hành
+
+- **Mỏi (fatigue):** tải lặp đi lặp lại làm vết nứt bắt đầu ở chỗ tập trung ứng suất. Đó là chân mối hàn, lỗ, góc sắc, vết xước. Sau mỗi chu kỳ nó nhích thêm chút nữa, dù ứng suất còn thấp hơn giới hạn chảy. Mặt gãy thường có vết bãi biển (beach marks). Phát hiện: siêu âm, hạt từ, thẩm thấu, dòng xoáy. Phát xạ âm theo dõi vết nứt đang lớn.
+- **Ăn mòn (corrosion):** ăn mòn đều làm thành mỏng đi. Ăn mòn rỗ (pitting) khoét hố cục bộ. Ăn mòn dưới lớp bảo ôn (Corrosion Under Insulation – CUI) xảy ra khi nước lọt vào dưới lớp cách nhiệt. Nứt ăn mòn ứng suất (Stress Corrosion Cracking – SCC) cần đủ ba thứ cùng lúc. Đó là ứng suất kéo, môi trường và vật liệu nhạy. Phát hiện: đo bề dày siêu âm, chụp ảnh bức xạ tiếp tuyến, dòng xoáy, kiểm tra bằng mắt. SCC cần PT, ET hoặc UT.
+- **Rão (creep):** biến dạng chậm, tăng dần dưới ứng suất không đổi ở nhiệt độ cao. Gặp trong ống hơi, bộ quá nhiệt nhà máy nhiệt điện. Cuối cùng xuất hiện lỗ rỗng vi mô rồi nứt. Phát hiện: đo đường kính, sao chép kim tương (replica), siêu âm.
+- **Mài mòn (wear):** mất vật liệu do ma sát hoặc hạt va đập. Phát hiện bằng đo kích thước, đo bề dày, kiểm tra bằng mắt.
+- **Hydro (hydrogen damage):** nguyên tử hydro khuếch tán vào thép làm giòn. Gây nứt nguội, phồng rộp hoặc nứt trong. Phát hiện bằng siêu âm và các phương pháp bề mặt.
+
+## Vật liệu trong các phương pháp NDT
+
+- **UT:** tìm khuyết tật thể tích (rỗ, ngậm xỉ, thiếu ngấu, tách lớp, nứt) và đo bề dày. Hạt thô gây nhiễu. Bài [Siêu âm (UT)](/phuong-phap/sieu-am-ut/).
+- **RT:** thấy khuyết tật thể tích có độ dày khác vật liệu xung quanh (rỗ, xỉ, thiếu thấu). Khó thấy vết nứt mảnh nếu không vuông góc chùm tia. Bài [Chụp ảnh bức xạ (RT)](/phuong-phap/chup-anh-buc-xa-rt/).
+- **MT và rò từ thông:** dùng cho vật liệu sắt từ. Tìm nứt và gấp nếp ở bề mặt, gần bề mặt. Không dùng cho thép austenit. Bài [Hạt từ (MT)](/phuong-phap/hat-tu-mt/) và [Rò từ thông (MFL)](/phuong-phap/ro-tu-thong-mfl/).
+- **PT:** dùng cho mọi vật liệu không xốp, tìm khuyết tật hở bề mặt nhờ mao dẫn. Xem bài [Mao dẫn](/kien-thuc-nen/mao-dan/)). Bài [Thẩm thấu chất lỏng (PT)](/phuong-phap/tham-thau-pt/).
+- **ET:** cho vật liệu dẫn điện: nứt bề mặt, ăn mòn, phân loại vật liệu. Bài [Dòng xoáy (ET)](/phuong-phap/dong-xoay-et/).
+- **VT:** nhìn trực tiếp bề mặt mối hàn, cháy chân, rỗ hở, ăn mòn. Bài [Kiểm tra bằng mắt (VT)](/phuong-phap/kiem-tra-bang-mat-vt/).
+- **AE:** "nghe" vết nứt đang lớn, rão và ăn mòn hoạt động khi chịu tải. Bài [Phát xạ âm (AE)](/phuong-phap/phat-xa-am-ae/).
+- **Nhiệt hồng ngoại (IRT):** tìm tách lớp, nước ẩm dưới bảo ôn, composite. Bài [Nhiệt hồng ngoại (IRT)](/phuong-phap/nhiet-hong-ngoai-irt/).
+- **LT:** tìm đường rò qua thành và mối hàn rỗ xuyên. Bài [Rò rỉ (LT)](/phuong-phap/ro-ri-lt/).
+
+</Giong>
+
+## Bảng tóm tắt
+
+| Đại lượng / mạng | Ký hiệu | Đơn vị | Công thức hoặc giá trị |
+|---|---|---|---|
+| Ứng suất | σ | pascal (Pa), MPa | σ = F / A |
+| Biến dạng | ε | không đơn vị, % | ε = ΔL / L0 |
+| Mô đun đàn hồi | E | GPa | E = σ / ε (thép khoảng 200, nhôm khoảng 70) |
+| BCC | – | – | 2 nguyên tử/ô, phối trí 8, xếp chặt khoảng 0,68 |
+| FCC | – | – | 4 nguyên tử/ô, phối trí 12, xếp chặt khoảng 0,74 |
+| HCP | – | – | 6 nguyên tử/ô, phối trí 12, xếp chặt khoảng 0,74 |
+
+## Khuyết tật và phương pháp NDT phù hợp
+
+| Khuyết tật | Nguồn gốc | Phương pháp thường dùng |
+|---|---|---|
+| Rỗ khí, co ngót, ngậm xỉ | Đúc, hàn | RT, UT |
+| Gấp nếp, nứt rèn | Rèn | MT, PT, ET |
+| Tách lớp | Cán, composite | UT, IRT |
+| Thiếu ngấu, thiếu thấu | Hàn | UT, RT |
+| Nứt nóng, nứt nguội, cháy chân | Hàn | MT, PT, UT, VT |
+| Nứt tôi | Nhiệt luyện | MT, PT, ET |
+| Nứt mỏi | Vận hành | UT, MT, PT, ET, AE |
+| Ăn mòn đều, rỗ, CUI | Vận hành | UT đo bề dày, RT, IRT, VT |
+| Nứt ăn mòn ứng suất (SCC) | Vận hành | PT, ET, UT |
+| Rão | Vận hành | Đo kích thước, sao chép kim tương, UT |
+
+Các phương pháp liệt kê là lựa chọn phổ biến; việc chọn cụ thể còn phụ thuộc vật liệu (từ tính hay không), vị trí khuyết tật và quy trình áp dụng.
+
+## Minh hoạ tương tác
+
+<VatLieu />
