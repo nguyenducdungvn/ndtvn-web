@@ -44,3 +44,5 @@
 | Lượt 4 – cả 4 gói + RT, DR/CR | 2 | ĐẠT | 0/1/3 | Đoạn Dân dã RT 6 câu (Agent chủ tách); còn nhẹ: nhãn h ở thẻ 3 Mao dẫn sát ống |
 | Lượt 5 – gói A (7 bài cũ) + B1 TruongGanXa + B2 BotTu + B3 OngBobbin | 1 | ĐẠT | 0/0/8 | Agent chủ sửa: 3 mô tả ngoặc cho khớp bài nền; nhãn chồng/cắt ở 380 px (UT, MT); "Phun bột" cập nhật aria-live. Còn nhẹ, để sau: chữ "minh hoạ" trên hình thẻ 2 OngBobbin, mô tả kiểu cuộn dây khi ở đoạn ống lành |
 | Lượt 6 – TOFD, ECA, CT + link chéo | 1 | ĐẠT | 0/1/6 | TB: nguồn ISO 15708 ghi "(trang iso.org)" dù chỉ thấy tên qua tìm kiếm → Agent chủ đổi nhãn "cần kiểm chứng", bỏ năm bản. Nhẹ đã sửa: nêu tên Waygate, nguồn 50 mm, ghi chú hướng dòng ECA, chú thích chỉ số tương quan CT, thống nhất tên TOFD |
+| Lượt 7 – công cụ chọn PP | 1 | KHÔNG ĐẠT | 1/4/3 | description 168 ký tự; UT "nhôm, đồng làm được"; TOFD × không sắt từ thiếu luật; LT × ăn mòn quá chặt; RT/MT × tách lớp lý do mâu thuẫn |
+| Lượt 7 – công cụ chọn PP | 2 | KHÔNG ĐẠT | 1/1/2 | PAUT × tách lớp "tốt" không có trong bài; lý do VT "sát bề mặt"; lý do RT/CT vận hành, một phía. Agent chủ sửa cả 3, kiểm lại ví dụ 3 và build: 0 lỗi |
