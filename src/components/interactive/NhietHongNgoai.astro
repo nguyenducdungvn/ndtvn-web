@@ -1,0 +1,364 @@
+---
+// Minh hoạ phương pháp IRT, 3 thẻ (tiền tố "nh")
+// 1. Câu chuyện 6 bước: mọi vật phát hồng ngoại → camera → điểm nóng tủ điện → bề mặt bóng đọc sai → nhiệt chớp → điểm nóng hiện ra.
+// 2. Độ phát xạ: T thật, ε thật, ε đặt trên camera, nhiệt độ phản xạ → T hiển thị.
+// 3. Nhiệt chủ động bằng đèn chớp: tấm composite dày 5 mm, tách lớp ở độ sâu d.
+---
+<figure class="minh-hoa nh" data-nh data-pagefind-ignore>
+  <h3>Thử nghiệm: camera nhiệt nhìn thấy gì, đọc sai khi nào</h3>
+  <p>Ba thẻ: xem hồng ngoại đi từ vật tới camera ra sao, tự chỉnh độ phát xạ để thấy vì sao mặt bóng đọc sai, rồi chớp đèn lên tấm composite để tìm chỗ tách lớp.</p>
+  <div class="the-nh" role="tablist" aria-label="Chọn phần minh hoạ">
+    <button role="tab" aria-selected="true" data-tab="0">1. Câu chuyện</button>
+    <button role="tab" aria-selected="false" data-tab="1">2. Độ phát xạ</button>
+    <button role="tab" aria-selected="false" data-tab="2">3. Đèn chớp</button>
+  </div>
+
+  <div class="pn" data-pn="0">
+    <canvas class="cv-nh" data-cv="0" role="img" aria-label="Hoạt hình từng bước: bức xạ hồng ngoại, camera nhiệt, điểm nóng, bề mặt bóng và nhiệt chớp"></canvas>
+    <p class="buoc-nh" aria-live="polite"></p>
+    <div class="nut-nh">
+      <button data-b="truoc">◀ Bước trước</button>
+      <button data-b="chay" aria-pressed="true">⏸ Dừng</button>
+      <button data-b="sau">Bước sau ▶</button>
+    </div>
+  </div>
+
+  <div class="pn" data-pn="1" hidden>
+    <canvas class="cv-nh" data-cv="1" role="img" aria-label="Hai ảnh của cùng một vật: nhiệt độ thật và nhiệt độ camera hiển thị, kèm thang màu"></canvas>
+    <p class="mt-nh" data-mt="1" aria-live="polite"></p>
+    <label>Bề mặt thật: <select data-i="vl"><option value="0.95">Sơn đen (ε ≈ 0,95)</option><option value="0.8">Thép gỉ (ε ≈ 0,8)</option><option value="0.1" selected>Nhôm bóng (ε ≈ 0,1)</option></select></label>
+    <label>Nhiệt độ vật T_vật: <output data-o="t"></output> °C
+      <input type="range" data-i="t" min="20" max="200" step="1" value="100" /></label>
+    <label>ε đặt trên camera: <output data-o="e"></output>
+      <input type="range" data-i="e" min="0.05" max="1" step="0.01" value="0.95" /></label>
+    <label>Nhiệt độ phản xạ (môi trường): <output data-o="p"></output> °C
+      <input type="range" data-i="p" min="0" max="60" step="1" value="25" /></label>
+  </div>
+
+  <div class="pn" data-pn="2" hidden>
+    <canvas class="cv-nh" data-cv="2" role="img" aria-label="Mặt cắt tấm composite dày 5 mm có tách lớp, bản đồ nhiệt bề mặt và đồ thị nhiệt độ theo thời gian"></canvas>
+    <p class="mt-nh" data-mt="2" aria-live="polite"></p>
+    <label>Độ sâu tách lớp d (tấm dày 5 mm): <output data-o="d"></output> mm
+      <input type="range" data-i="d" min="0.5" max="4" step="0.1" value="1" /></label>
+    <div class="nut-nh"><button data-b="chop">⚡ Chớp đèn</button></div>
+  </div>
+
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: mọi vật phát bức xạ hồng ngoại, vật nóng phát mạnh hơn và đỉnh phổ dịch về bước sóng ngắn; công suất bức xạ E = εσT⁴. Camera nhiệt quy bức xạ thành màu, nên mối nối lỏng nóng hơn hiện thành điểm nóng. Bề mặt kim loại bóng có ε thấp, phản xạ môi trường nên camera đọc sai nếu đặt ε không đúng. Với kỹ thuật chủ động, đèn chớp nung bề mặt tấm composite; chỗ tách lớp chặn dòng nhiệt nên bề mặt phía trên nóng lâu hơn. Khuyết tật càng sâu thì hiện càng muộn và càng mờ.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Thẻ 1: màu và kích thước vẽ minh hoạ, các đường phổ chuẩn hoá về đỉnh. Thẻ 2: dùng mô hình bức xạ tổng (E = εσT⁴); camera thật tính trong băng phổ hẹp, nên số chỉ minh hoạ xu hướng; giá trị ε chỉ để minh hoạ, ε phụ thuộc bước sóng và nhiệt độ, cần tra bảng hoặc đo thực tế. Thẻ 3: mô hình một chiều theo chiều dày, bỏ qua lan nhiệt ngang và toả nhiệt ra môi trường; độ khuếch tán nhiệt α = 4 × 10⁻⁷ m²/s (giá trị minh hoạ cho CFRP theo chiều dày), khe tách lớp coi như lớp cản nhiệt một phần; thang màu thể hiện độ tương phản so với vùng lành.</p>
+</figure>
+
+<style>
+  .nh [hidden] { display: none !important; }
+  .nh .the-nh { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .nh button { font: inherit; font-size: .9rem; min-height: 44px; padding: .4rem .8rem; border: 1px solid var(--xanh); background: #fff; color: var(--xanh); border-radius: 8px; cursor: pointer; }
+  .nh [role=tab][aria-selected=true] { background: var(--xanh); color: #fff; }
+  .nh .nut-nh { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+  .nh select { font: inherit; min-height: 44px; margin-left: .3rem; max-width: 100%; }
+  .nh .cv-nh { aspect-ratio: 1 / 1; background: #F5F7FA; border-radius: 6px; touch-action: pan-y; }
+  .nh [data-cv="1"] { aspect-ratio: 1 / .9; }
+  .nh [data-cv="2"] { aspect-ratio: 1 / 1.8; }
+  .nh .buoc-nh { min-height: 11em; margin: .5rem 0 0; }
+  .nh .mt-nh { min-height: 5em; margin: .5rem 0 0; }
+  @media (min-width: 560px) { .nh .buoc-nh { min-height: 6em; } .nh .mt-nh { min-height: 4em; } .nh .cv-nh { aspect-ratio: 1 / .55; } .nh [data-cv="1"] { aspect-ratio: 1 / .5; } .nh [data-cv="2"] { aspect-ratio: 1 / .6; } }
+</style>
+
+<script>
+  const xanh = '#1E4E8C', cam = '#E8772E', camDam = '#B5531A', chu = '#1A1F2B', phu = '#4A5468', luoi = '#DCE2EA';
+  const so = (x: number, n = 1) => x.toFixed(n).replace('.', ',');
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SIG = 5.670374e-8, TK = 273.15;
+  // Bảng màu ironbow tự vẽ
+  const IB: [number, number, number][] = [[0, 0, 24], [58, 10, 128], [160, 30, 110], [230, 80, 30], [250, 170, 30], [255, 250, 205]];
+  function ib(x: number) {
+    x = Math.max(0, Math.min(1, x)) * (IB.length - 1); const i = Math.min(IB.length - 2, Math.floor(x)), f = x - i;
+    return `rgb(${[0, 1, 2].map((k) => Math.round(IB[i][k] + f * (IB[i + 1][k] - IB[i][k]))).join(',')})`;
+  }
+  function khung(cv: HTMLCanvasElement) {
+    const ctx = cv.getContext('2d')!, dpr = window.devicePixelRatio || 1;
+    const W = cv.clientWidth || 680, H = cv.clientHeight || Math.round(W * 0.55);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    return { ctx, W, H, doc: W < 560 };
+  }
+  function muiTen(ctx: CanvasRenderingContext2D, x1: number, y1: number, x2: number, y2: number, mau: string, day = 2) {
+    const g = Math.atan2(y2 - y1, x2 - x1), k = 8;
+    ctx.strokeStyle = mau; ctx.fillStyle = mau; ctx.lineWidth = day; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - k * Math.cos(g - 0.45), y2 - k * Math.sin(g - 0.45));
+    ctx.lineTo(x2 - k * Math.cos(g + 0.45), y2 - k * Math.sin(g + 0.45)); ctx.closePath(); ctx.fill();
+  }
+  function chuG(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, mau = chu, can: CanvasTextAlign = 'center') { ctx.fillStyle = mau; ctx.textAlign = can; ctx.fillText(s, x, y); }
+  // Ngắt dòng chữ trên canvas theo bề rộng tối đa
+  function chuDong(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, rong: number, mau = chu, can: CanvasTextAlign = 'center', cao = 16) {
+    let dong = '', yy = y;
+    for (const w of s.split(' ')) { const th = dong ? dong + ' ' + w : w; if (ctx.measureText(th).width > rong && dong) { chuG(ctx, dong, x, yy, mau, can); dong = w; yy += cao; } else dong = th; }
+    chuG(ctx, dong, x, yy, mau, can); return yy;
+  }
+  function thangMau(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) {
+    for (let i = 0; i < h; i++) { ctx.fillStyle = ib(1 - i / (h - 1)); ctx.fillRect(x, y + i, w, 1); }
+    ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(x, y, w, h);
+  }
+  const lamMuot = (a: number, b: number, x: number) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+  // ================= THẺ 1: CÂU CHUYỆN =================
+  const BUOC = [
+    'Bước 1. Mọi vật có nhiệt độ trên 0 K đều phát bức xạ hồng ngoại. Vật nóng phát mạnh hơn nhiều (E = εσT⁴, tỉ lệ với T mũ bốn) và đỉnh phổ dịch về bước sóng ngắn (định luật Wien: đỉnh ≈ 2.898 µm·K / T). Ở khoảng 300 K đỉnh quanh 9,7 µm, nằm trong dải sóng dài mà camera thường dùng. Các đường vẽ đã chuẩn hoá về đỉnh để dễ so vị trí đỉnh.',
+    'Bước 2. Camera nhiệt thu bức xạ phát ra từ bề mặt vật, đổi thành tín hiệu điện, rồi tô màu theo thang nhiệt độ (bảng màu ironbow tự vẽ ở đây: tối là lạnh, sáng là nóng). Ảnh nhiệt là bản đồ nhiệt độ bề mặt, không nhìn xuyên vào trong vật.',
+    'Bước 3. Tủ điện đang mang tải. Một mối nối bị lỏng có điện trở tiếp xúc lớn nên toả nhiệt nhiều hơn các mối khác; trong ảnh nhiệt nó hiện ra là một điểm nóng, trong khi ảnh thường nhìn không thấy gì khác lạ.',
+    'Bước 4. Bề mặt kim loại bóng có độ phát xạ ε thấp: nó tự phát ít và phản xạ nhiều bức xạ từ môi trường (đèn, thiết bị nóng gần đó). Camera thu cả hai phần, nên nếu không xử lý (dán băng, sơn có ε đã biết) số đo sẽ sai.',
+    'Bước 5. Kỹ thuật chủ động: đèn chớp nung bề mặt tấm composite trong thời gian rất ngắn. Ngay sau chớp, lớp mặt nóng lên rồi nhiệt bắt đầu khuếch tán vào chiều dày tấm (phần màu sáng lan xuống dưới).',
+    'Bước 6. Chỗ tách lớp chặn dòng nhiệt đi xuống, nên nhiệt ứ lại ở lớp mặt phía trên nó và bề mặt chỗ đó nóng lâu hơn vùng lành. Nhìn từ trên xuống, camera thấy một điểm nóng hiện ra. Chỗ tách càng sâu thì điểm nóng xuất hiện càng muộn và càng mờ.',
+  ];
+  const planck = (l: number, T: number) => { const x = 14388 / (l * T); return 1 / (l ** 5 * (Math.exp(x) - 1)); }; // l: µm, T: K (đến một hằng số)
+  function the1(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="0"]')!, chu1 = goc.querySelector('.buoc-nh')!;
+    const bChay = goc.querySelector<HTMLButtonElement>('[data-b="chay"]')!;
+    let buoc = 0, chay = !giam, t = 0, tCu = performance.now(), idRaf = 0, nhin = false;
+    function phoCanh(ctx: CanvasRenderingContext2D, W: number, H: number, doc: boolean) {
+      const x0 = 34, x1 = W - 12, y0 = 22, y1 = H - 70, lmax = 20, X = (l: number) => x0 + ((x1 - x0) * (l - 1)) / (lmax - 1);
+      ctx.fillStyle = 'rgba(30,78,140,.12)'; ctx.fillRect(X(8), y0, X(14) - X(8), y1 - y0);
+      ctx.fillStyle = 'rgba(232,119,46,.18)'; ctx.fillRect(X(3), y0, X(5) - X(3), y1 - y0);
+      chuG(ctx, 'LWIR', (X(8) + X(14)) / 2, y0 + 14, xanh); chuG(ctx, 'MWIR', (X(3) + X(5)) / 2, y0 + 14, camDam);
+      ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); ctx.lineTo(x1, y1); ctx.stroke();
+      for (const l of [2, 5, 10, 15, 20]) chuG(ctx, String(l), X(l), y1 + 14, phu);
+      chuG(ctx, 'Bước sóng λ (µm)', (x0 + x1) / 2, y1 + 29);
+      const Tv = 300 + 500 * (0.5 - 0.5 * Math.cos(t * 0.7));
+      const ve1 = (T: number, mau: string, day: number) => {
+        let pk = 0; for (let l = 1; l <= lmax; l += 0.1) pk = Math.max(pk, planck(l, T));
+        ctx.strokeStyle = mau; ctx.lineWidth = day; ctx.beginPath();
+        for (let l = 1; l <= lmax; l += 0.25) { const y = y1 - ((y1 - y0 - 24) * planck(l, T)) / pk; l === 1 ? ctx.moveTo(X(l), y) : ctx.lineTo(X(l), y); } ctx.stroke();
+      };
+      ve1(300, luoi, 1.5); ve1(500, luoi, 1.5); ve1(800, luoi, 1.5); ve1(Tv, camDam, 3);
+      const lp = 2898 / Tv; ctx.setLineDash([4, 3]); ctx.strokeStyle = camDam; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(lp), y1); ctx.lineTo(X(lp), y0 + 22); ctx.stroke(); ctx.setLineDash([]);
+      chuG(ctx, `T = ${so(Tv, 0)} K, đỉnh ≈ ${so(lp)} µm`, x0 + 6, y1 + 49, camDam, 'left');
+      chuG(ctx, `Tổng bức xạ ≈ ${so(Math.pow(Tv / 300, 4), 1)} lần so với 300 K`, x0 + 6, y1 + 64, phu, 'left');
+    }
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv);
+      if (buoc === 0) return phoCanh(ctx, W, H, doc);
+      const s = (t % 5) / 5;
+      if (buoc === 1) {
+        const ox = W * 0.2, oy = H * 0.45, rx = W * 0.09, ry = H * 0.26, cx = W * 0.62, cw = W * 0.3;
+        for (let i = 0; i < ry * 2; i++) { const f = 1 - i / (ry * 2); ctx.fillStyle = ib(0.25 + 0.7 * f); ctx.fillRect(ox - rx, oy - ry + i, rx * 2, 1); }
+        ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(ox - rx, oy - ry, rx * 2, ry * 2);
+        chuDong(ctx, 'Vật nóng phát hồng ngoại', ox, oy + ry + 22, W * 0.3);
+        for (let k = 0; k < 4; k++) { const f = (s + k / 4) % 1, x = ox + rx + 10 + f * (cx - ox - rx - 20); ctx.strokeStyle = `rgba(232,119,46,${1 - f * 0.7})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, oy, 10 + 6 * f, -0.9, 0.9); ctx.stroke(); }
+        ctx.fillStyle = '#E3E8EF'; ctx.fillRect(cx, oy - 50, cw, 100); ctx.strokeStyle = phu; ctx.strokeRect(cx, oy - 50, cw, 100);
+        ctx.fillStyle = chu; ctx.beginPath(); ctx.arc(cx - 4, oy, 14, 0, 6.283); ctx.fill();
+        const px = cx + cw * 0.28, py = oy - 38, pw = cw * 0.64, ph = 76;
+        for (let i = 0; i < ph; i++) for (let j = 0; j < 4; j++) { const f = 1 - i / ph; ctx.fillStyle = ib(0.2 + 0.75 * f); ctx.fillRect(px + (j * pw) / 4, py + i, pw / 4 + 1, 1); }
+        chuDong(ctx, 'Camera nhiệt: bức xạ thành màu', cx + cw / 2 - 12, oy + 90, W * 0.3);
+        thangMau(ctx, W - 22, oy - 50, 10, 100); chuG(ctx, 'nóng', W - 17, oy - 56, phu); chuG(ctx, 'lạnh', W - 17, oy + 64, phu);
+        return;
+      }
+      if (buoc === 2) {
+        const pw = doc ? W * 0.4 : W * 0.3, ph = H * 0.5, ys = H * 0.2;
+        [[W * 0.06, false], [W * 0.54, true]].forEach(([x, nhiet]) => {
+          const xx = x as number; ctx.fillStyle = nhiet ? ib(0.12) : '#C9D1DC'; ctx.fillRect(xx, ys, pw, ph); ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(xx, ys, pw, ph);
+          for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+            const bx = xx + pw * (0.2 + 0.3 * c), by = ys + ph * (0.18 + 0.32 * r), lo = r === 1 && c === 1;
+            if (nhiet) { const g = ctx.createRadialGradient(bx, by, 0, bx, by, lo ? pw * 0.3 : pw * 0.1); const a = lo ? 0.75 + 0.25 * Math.sin(t * 5) : 0.28 + 0.03 * c; g.addColorStop(0, ib(a)); g.addColorStop(1, 'rgba(60,10,130,0)'); ctx.fillStyle = g; ctx.fillRect(xx, ys, pw, ph); }
+            else { ctx.fillStyle = '#6B7686'; ctx.beginPath(); ctx.arc(bx, by, 7, 0, 6.283); ctx.fill(); }
+          }
+        });
+        chuG(ctx, 'Ảnh thường', W * 0.06 + pw / 2, ys + ph + 22); chuG(ctx, 'Ảnh nhiệt', W * 0.54 + pw / 2, ys + ph + 22);
+        chuDong(ctx, 'Mối nối lỏng hiện thành điểm nóng', W * 0.54 + pw / 2, ys - 22, W * 0.45, camDam);
+        thangMau(ctx, W - 20, ys, 10, ph); return;
+      }
+      if (buoc === 3) {
+        const Px = W * 0.5, Py = H * 0.66, Lx = W * 0.18, Ly = H * 0.2, Cx = W * 0.82, Cy = H * 0.2;
+        ctx.fillStyle = '#B9C2CE'; ctx.fillRect(W * 0.28, Py, W * 0.44, 12); ctx.strokeStyle = phu; ctx.strokeRect(W * 0.28, Py, W * 0.44, 12);
+        ctx.fillStyle = cam; ctx.beginPath(); ctx.arc(Lx, Ly, 14, 0, 6.283); ctx.fill();
+        chuDong(ctx, 'Nguồn nóng xung quanh', Lx + 30, Ly + 34, W * 0.3, camDam);
+        ctx.fillStyle = chu; ctx.fillRect(Cx - 14, Cy - 10, 28, 20); chuDong(ctx, 'Camera', Cx, Cy - 24, W * 0.2);
+        ctx.setLineDash([6, 5]); ctx.lineDashOffset = -t * 30; muiTen(ctx, Lx + 10, Ly + 12, Px - 8, Py - 6, cam, 3); ctx.lineDashOffset = 0;
+        muiTen(ctx, Px + 8, Py - 6, Cx - 10, Cy + 12, cam, 3);
+        muiTen(ctx, Px, Py - 4, Px, Py - 36, '#6B7686', 1.5);
+        chuDong(ctx, 'Phần phản xạ (mạnh)', W * 0.74, H * 0.5, W * 0.24, camDam);
+        chuG(ctx, 'Tự phát (yếu)', Px, Py - 46, phu);
+        chuDong(ctx, 'Tấm kim loại bóng: ε thấp', W * 0.5, Py + 36, W * 0.8); return;
+      }
+      // bước 5, 6
+      const bx = W * 0.08, bw = W * 0.84, by = H * 0.38, bh = H * 0.3, gx0 = W * 0.4, gx1 = W * 0.6, zg = by + bh * 0.4;
+      const flash = Math.max(0, 1 - s * 14);
+      if (buoc === 4) { ctx.fillStyle = `rgba(255,230,120,${0.35 + 0.65 * flash})`; ctx.beginPath(); ctx.moveTo(W * 0.35, by - 56); ctx.lineTo(W * 0.65, by - 56); ctx.lineTo(W * 0.72, by - 6); ctx.lineTo(W * 0.28, by - 6); ctx.fill(); chuG(ctx, 'Đèn chớp', W * 0.5, by - 62, camDam); }
+      const tau = Math.min(1, s * 1.2), wd = 0.08 + 0.9 * tau, am = 1 / (1 + 3 * tau);
+      const pr = (z: number) => Math.exp(-((z / wd) ** 2)) * am;
+      for (let x = 0; x < bw; x += 4) for (let y = 0; y < bh; y += 3) {
+        const z = y / bh, trong = bx + x > gx0 && bx + x < gx1; let v = pr(z);
+        if (buoc === 5 && trong) v = y + by < zg ? pr(z) + pr((zg - by) / bh * 2 - z) : 0.03;
+        ctx.fillStyle = ib(Math.min(1, 0.08 + 0.9 * v)); ctx.fillRect(bx + x, by + y, 4, 3);
+      }
+      ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(bx, by, bw, bh);
+      if (buoc === 5) { ctx.fillStyle = '#1A1F2B'; ctx.fillRect(gx0, zg, gx1 - gx0, 3); chuDong(ctx, 'Tách lớp chặn dòng nhiệt', W * 0.5, by + bh + 22, W * 0.8, chu); chuDong(ctx, 'Bề mặt phía trên chỗ tách nóng lâu hơn', W * 0.5, by - 14, W * 0.9, camDam); }
+      else chuDong(ctx, 'Mặt cắt tấm composite: nhiệt khuếch tán xuống', W * 0.5, by + bh + 22, W * 0.9);
+    }
+    function lap(now: number) {
+      const dt = Math.min(0.05, (now - tCu) / 1000); tCu = now;
+      if (chay) t += dt;
+      ve(); idRaf = chay && nhin ? requestAnimationFrame(lap) : 0;
+    }
+    const batDau = () => { if (!idRaf) { tCu = performance.now(); idRaf = requestAnimationFrame(lap); } };
+    function hienBuoc() { chu1.textContent = BUOC[buoc]; if (buoc >= 4 && !chay) t = Math.max(t, 2.5); if (!chay) ve(); }
+    goc.querySelector('[data-b="truoc"]')!.addEventListener('click', () => { buoc = (buoc + BUOC.length - 1) % BUOC.length; hienBuoc(); });
+    goc.querySelector('[data-b="sau"]')!.addEventListener('click', () => { buoc = (buoc + 1) % BUOC.length; hienBuoc(); });
+    bChay.addEventListener('click', () => { chay = !chay; bChay.textContent = chay ? '⏸ Dừng' : '▶ Chạy'; bChay.setAttribute('aria-pressed', String(chay)); if (chay) batDau(); });
+    if (!chay) { bChay.textContent = '▶ Chạy'; bChay.setAttribute('aria-pressed', 'false'); t = 2.5; }
+    new IntersectionObserver((ds) => { nhin = ds[0].isIntersecting; if (nhin && chay) batDau(); }).observe(cv);
+    hienBuoc();
+    return () => { ve(); if (chay && nhin) batDau(); };
+  }
+
+  // ================= THẺ 2: ĐỘ PHÁT XẠ =================
+  function the2(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="1"]')!, mt = goc.querySelector('[data-mt="1"]')!;
+    const inp = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!, out = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
+    const vl = goc.querySelector<HTMLSelectElement>('[data-i="vl"]')!;
+    const TMIN = 0, TMAX = 250;
+    const tinh = () => {
+      const Tv = +inp('t').value + TK, er = +vl.value, es = +inp('e').value, Tp = +inp('p').value + TK;
+      const W = er * SIG * Tv ** 4 + (1 - er) * SIG * Tp ** 4, num = (W - (1 - es) * SIG * Tp ** 4) / (es * SIG);
+      return { Tv: Tv - TK, er, es, Tp: Tp - TK, Th: num > 0 ? num ** 0.25 - TK : null };
+    };
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv), s = tinh();
+      const bw = doc ? (W - 90) / 2 : Math.min(190, (W - 140) / 2), by = 36, bh = H - 110, gx = doc ? 12 : (W - 2 * bw - 120) / 2;
+      const f = (T: number | null) => (T === null ? 0 : (T - TMIN) / (TMAX - TMIN));
+      const cvh = (x: number, T: number | null, tt: string) => {
+        ctx.fillStyle = ib(f(T)); ctx.beginPath(); ctx.roundRect(x, by, bw, bh, 10); ctx.fill(); ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.stroke();
+        chuDong(ctx, tt, x + bw / 2, by - 20, bw + 20, chu, 'center', 14);
+        chuG(ctx, T === null ? 'dưới thang' : `${so(T, 0)} °C`, x + bw / 2, by + bh / 2 + 5, f(T) > 0.55 ? chu : '#fff');
+      };
+      cvh(gx, s.Th, 'Camera hiển thị'); cvh(gx + bw + 14, s.Tv, 'Nhiệt độ thật');
+      const sx = gx + 2 * bw + 34; thangMau(ctx, sx, by, 14, bh);
+      for (const T of [0, 50, 100, 150, 200, 250]) chuG(ctx, String(T), sx + 20, by + bh * (1 - f(T)) + 4, phu, 'left');
+      chuG(ctx, '°C', sx + 7, by - 10, phu);
+      const mark = (T: number | null, mau: string, nh: string, lech: number) => { if (T === null) return; const y = by + bh * (1 - Math.max(0, Math.min(1, f(T)))); ctx.strokeStyle = mau; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(sx - 5, y); ctx.lineTo(sx + 14, y); ctx.stroke(); };
+      mark(s.Th, '#fff', '', 0); mark(s.Tv, chu, '', 0);
+      chuDong(ctx, 'Vạch trên thang: trắng = hiển thị, đen = thật', W / 2, H - 22, W - 20, phu);
+    }
+    function moTa() {
+      const s = tinh();
+      out('t').value = String(Math.round(s.Tv)); out('e').value = so(s.es, 2); out('p').value = String(Math.round(s.Tp));
+      inp('e').setAttribute('aria-valuetext', `độ phát xạ ${so(s.es, 2)}`);
+      let tx = `Vật thật ${so(s.Tv, 0)} °C, ε thật ${so(s.er, 2)}, ε đặt trên camera ${so(s.es, 2)}, nhiệt độ phản xạ ${so(s.Tp, 0)} °C. `;
+      if (s.Th === null) tx += 'Camera hiển thị dưới thang đo: ε đặt quá cao so với thực tế nên phần bù trừ làm số đo tụt xuống.';
+      else {
+        const sai = s.Th - s.Tv; tx += `Camera hiển thị ${so(s.Th, 0)} °C, sai số ${sai >= 0 ? '+' : '−'}${so(Math.abs(sai), 0)} °C. `;
+        const lechE = Math.abs(s.es - s.er) > 0.005;
+        tx += Math.abs(sai) < 1 ? (lechE ? (Math.abs(s.Tv - s.Tp) < 10 ? 'Số đọc gần đúng dù đặt sai ε, vì vật gần bằng nhiệt độ môi trường phản xạ.' : 'Số đọc gần đúng vì ε đặt chỉ lệch rất ít so với ε thật.') : 'Đặt đúng ε nên số đọc khớp nhiệt độ thật.')
+          : `Đọc ${sai < 0 ? 'thấp' : 'cao'} hơn thật vì ε đặt ${s.es > s.er ? 'lớn' : 'nhỏ'} hơn ε thật, trong khi môi trường phản xạ ${s.Tp > s.Tv ? 'nóng' : 'lạnh'} hơn vật: camera bù sai phần bức xạ phản xạ.`;
+      }
+      mt.textContent = tx; ve();
+    }
+    goc.querySelectorAll('[data-pn="1"] input, [data-pn="1"] select').forEach((e) => e.addEventListener('input', moTa));
+    moTa();
+    return ve;
+  }
+
+  // ================= THẺ 3: NHIỆT CHỦ ĐỘNG BẰNG ĐÈN CHỚP =================
+  // Sai phân hữu hạn 1 chiều theo chiều dày; Q chuẩn hoá để nhiệt độ cân bằng của tấm lành = 1.
+  const ALPHA = 4e-7, LD = 5e-3, DZ = 5e-5, NZ = 100, LAM = 0.4, NT = 120, T0 = 0.05, T1 = 100;
+  const tAt = (i: number) => T0 * Math.pow(T1 / T0, i / NT);
+  const cache = new Map<number, Float64Array>();
+  function chay1(d: number) { // d = 0: tấm lành
+    const k = Math.round(d * 1e3 * 10) / 10; if (cache.has(k)) return cache.get(k)!;
+    const T = new Float64Array(NZ), T2 = new Float64Array(NZ), c = new Float64Array(NZ - 1).fill(1), dt = (LAM * DZ * DZ) / ALPHA;
+    T[0] = LD / DZ; if (d > 0) c[Math.round(d / DZ) - 1] = 0.04;
+    const o = new Float64Array(NT + 1); let t = 0, j = 0;
+    while (j <= NT) {
+      if (t >= tAt(j)) { o[j++] = T[0]; continue; }
+      for (let i = 0; i < NZ; i++) { const l = i > 0 ? c[i - 1] * (T[i - 1] - T[i]) : 0, r = i < NZ - 1 ? c[i] * (T[i + 1] - T[i]) : 0; T2[i] = T[i] + LAM * (l + r); }
+      T.set(T2); t += dt;
+    }
+    cache.set(k, o); return o;
+  }
+  function the3(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="2"]')!, mt = goc.querySelector('[data-mt="2"]')!;
+    const inp = goc.querySelector<HTMLInputElement>('[data-i="d"]')!, od = goc.querySelector<HTMLOutputElement>('[data-o="d"]')!;
+    let d = 1, p = 0, dang = false, nhin = false, idRaf = 0, tCu = 0, tKy = 0, vung = { y0: 0, y1: 0 };
+    const sound = chay1(0);
+    let dd = chay1(d * 1e-3), tstar = 0, cmax = 0;
+    function tinh() {
+      d = +inp.value; dd = chay1(d * 1e-3); let m = 0; cmax = 0;
+      for (let i = 0; i <= NT; i++) { const x = dd[i] - sound[i]; if (x > m) { m = x; tstar = tAt(i); } cmax = Math.max(cmax, x / sound[i]); }
+    }
+    const ts = () => tAt(p * NT); const idx = () => Math.min(NT - 1, Math.floor(p * NT)), fr = () => p * NT - idx();
+    const gia = (a: Float64Array) => a[idx()] * (1 - fr()) + a[idx() + 1] * fr();
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv), t = ts(), C = (gia(dd) - gia(sound)) / gia(sound);
+      // --- mặt cắt ---
+      const sx0 = doc ? 52 : 56, sx1 = doc ? W - 14 : W * 0.46, sy0 = doc ? 32 : 40, sy1 = doc ? H * 0.15 : H * 0.34, e = (sy1 - sy0) / 5;
+      ctx.fillStyle = '#4A5468'; ctx.fillRect(sx0, sy0, sx1 - sx0, sy1 - sy0);
+      ctx.fillStyle = '#2B3345'; for (let k = 1; k < 5; k++) ctx.fillRect(sx0, sy0 + k * e, sx1 - sx0, 1);
+      const gx0 = sx0 + (sx1 - sx0) * 0.35, gx1 = sx0 + (sx1 - sx0) * 0.65, zg = sy0 + d * e;
+      ctx.fillStyle = '#F5F7FA'; ctx.fillRect(gx0, zg - 1.5, gx1 - gx0, 3); vung = { y0: sy0, y1: sy1 };
+      ctx.strokeStyle = cam; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(sx0, zg); ctx.lineTo(gx0, zg); ctx.stroke(); ctx.setLineDash([]);
+      { const nh = `d = ${so(d)} mm`, w = ctx.measureText(nh).width; ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillRect(3, zg - 19, w + 8, 17); chuG(ctx, nh, 7, zg - 6, camDam, 'left'); }
+      ctx.fillStyle = phu; ctx.textAlign = 'left'; ctx.fillText('Dày 5 mm', 6, sy1 + 14);
+      const fl = Math.max(0, 1 - p * 40);
+      if (p > 0 || dang) { ctx.fillStyle = `rgba(255,214,90,${0.25 + 0.75 * fl})`; ctx.fillRect(sx0, sy0 - 12, sx1 - sx0, 6); }
+      chuG(ctx, 'Đèn chớp', (sx0 + sx1) / 2, sy0 - 18, camDam); chuG(ctx, 'Tách lớp', (gx0 + gx1) / 2, sy1 + 16, chu);
+      muiTen(ctx, sx1 + 0, sy0 + 3, sx1 + 0, sy1 - 3, phu, 1);
+      // --- bản đồ nhiệt (nhìn từ trên) ---
+      const hx0 = sx0, hx1 = doc ? W - 14 : W * 0.46, hy0 = doc ? sy1 + 62 : sy1 + 60, hy1 = doc ? H * 0.42 : H - 18, cx = (hx0 + hx1) / 2, cy = (hy0 + hy1) / 2, R = Math.min(hx1 - hx0, hy1 - hy0) * 0.2, bm = 1 + d * 0.35 * R / 6;
+      const cz = 5; chuG(ctx, 'Bề mặt nhìn từ trên (màu = độ tương phản)', hx0, hy0 - 10, chu, 'left');
+      for (let x = hx0; x < hx1; x += cz) for (let y = hy0; y < hy1; y += cz) {
+        const r = Math.hypot(x + cz / 2 - cx, y + cz / 2 - cy), m = 1 - lamMuot(R - bm * 3, R + bm * 3, r);
+        ctx.fillStyle = ib(Math.sqrt(Math.max(0, Math.min(1, (C * m) / 0.6))) * 0.9 + 0.02); ctx.fillRect(x, y, cz + 1, cz + 1);
+      }
+      ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(hx0, hy0, hx1 - hx0, hy1 - hy0);
+      // --- đồ thị log–log ---
+      const px0 = doc ? 40 : W * 0.56, px1 = W - 14, py0 = doc ? hy1 + 44 : 40, py1 = doc ? H - 56 : H - 56;
+      const X = (tt: number) => px0 + ((px1 - px0) * Math.log(tt / T0)) / Math.log(T1 / T0), Ymin = 1, Ymax = 30, Y = (v: number) => py1 - ((py1 - py0) * Math.log(v / Ymin)) / Math.log(Ymax / Ymin);
+      ctx.strokeStyle = luoi; ctx.lineWidth = 1; ctx.fillStyle = phu; ctx.textAlign = 'center';
+      for (const tt of [0.1, 1, 10, 100]) { ctx.beginPath(); ctx.moveTo(X(tt), py0); ctx.lineTo(X(tt), py1); ctx.stroke(); ctx.fillText(so(tt, tt < 1 ? 1 : 0), X(tt), py1 + 15); }
+      ctx.textAlign = 'right'; for (const v of [1, 3, 10, 30]) { ctx.beginPath(); ctx.moveTo(px0, Y(v)); ctx.lineTo(px1, Y(v)); ctx.stroke(); ctx.fillText(String(v), px0 - 4, Y(v) + 4); }
+      chuG(ctx, 'Thời gian sau chớp (s, thang log)', (px0 + px1) / 2, py1 + 32); chuG(ctx, 'Nhiệt độ bề mặt (tỉ lệ so với tấm lành lúc cân bằng)', px0 - 30, py0 - 22, chu, 'left');
+      ctx.setLineDash([4, 3]); ctx.strokeStyle = camDam; ctx.beginPath(); ctx.moveTo(X(tstar), py0); ctx.lineTo(X(tstar), py1); ctx.stroke(); ctx.setLineDash([]); chuG(ctx, 't*', X(tstar), py0 - 4, camDam);
+      const kv = (a: Float64Array, mau: string) => { ctx.strokeStyle = mau; ctx.lineWidth = 2.2; ctx.beginPath(); for (let i = 0; i <= NT; i++) { if (tAt(i) > t * 1.0001 && p > 0 && i > idx() + 1) break; const x = X(tAt(i)), y = Y(Math.max(Ymin, a[i])); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); };
+      if (p > 0) { kv(sound, xanh); kv(dd, cam); ctx.fillStyle = chu; ctx.beginPath(); ctx.arc(X(t), Y(Math.max(1, gia(dd))), 4, 0, 6.283); ctx.fill(); }
+      ctx.fillStyle = xanh; ctx.fillRect(px0 + 6, py0 + 6, 12, 3); chuG(ctx, 'vùng lành', px0 + 22, py0 + 12, xanh, 'left');
+      ctx.fillStyle = cam; ctx.fillRect(px0 + 6, py0 + 22, 12, 3); chuG(ctx, 'trên chỗ tách', px0 + 22, py0 + 28, camDam, 'left');
+    }
+    function moTa() {
+      od.textContent = so(d); inp.setAttribute('aria-valuetext', `độ sâu ${so(d)} mm`);
+      const t = ts(), C = p > 0 ? (gia(dd) - gia(sound)) / gia(sound) : 0, dal = (d * d * 1e-6) / ALPHA;
+      let tx = `Tách lớp ở độ sâu d = ${so(d)} mm trong tấm dày 5 mm. Với α = 4 × 10⁻⁷ m²/s, d²/α ≈ ${so(dal, dal < 10 ? 1 : 0)} s. Độ tương phản lớn nhất ≈ ${so(cmax * 100, 0)} % tại t* ≈ ${so(tstar, tstar < 10 ? 1 : 0)} s. `;
+      tx += p === 0 ? 'Bấm Chớp đèn để xem bề mặt nóng lên rồi nguội dần.' : `Đang xem t = ${so(t, t < 1 ? 2 : 1)} s sau chớp, tương phản hiện tại ≈ ${so(Math.max(0, C) * 100, 0)} %.`;
+      tx += ' Khuyết tật sâu hơn thì t* muộn hơn và tương phản thấp hơn.'; mt.textContent = tx;
+    }
+    function lap(now: number) {
+      const dt = Math.min(0.05, (now - tCu) / 1000); tCu = now;
+      if (dang) { p = Math.min(1, p + dt / 9); if (p >= 1) dang = false; }
+      ve(); if (now - tKy > 250 || !dang) { tKy = now; mt.setAttribute('aria-live', dang ? 'off' : 'polite'); moTa(); }
+      idRaf = dang && nhin ? requestAnimationFrame(lap) : 0;
+    }
+    const batDau = () => { if (!idRaf) { tCu = performance.now(); idRaf = requestAnimationFrame(lap); } };
+    const dat = () => { tinh(); moTa(); ve(); };
+    inp.addEventListener('input', dat);
+    goc.querySelector('[data-b="chop"]')!.addEventListener('click', () => { p = 0.0001; if (giam) { p = Math.min(1, Math.max(0.0001, Math.log(tstar / T0) / Math.log(T1 / T0))); dang = false; dat(); } else { dang = true; batDau(); } });
+    // chạm hoặc kéo trên mặt cắt để đổi độ sâu d
+    let keo = false;
+    const chonD = (ev: PointerEvent) => { const r = cv.getBoundingClientRect(), y = ev.clientY - r.top; if (y < vung.y0 - 8 || y > vung.y1 + 8) return false; inp.value = String(Math.max(0.5, Math.min(4, Math.round(((y - vung.y0) / (vung.y1 - vung.y0)) * 50) / 10))); dat(); return true; };
+    cv.addEventListener('pointerdown', (ev) => { keo = chonD(ev); if (keo) cv.setPointerCapture(ev.pointerId); });
+    cv.addEventListener('pointermove', (ev) => { if (keo) chonD(ev); });
+    cv.addEventListener('pointerup', () => { keo = false; });
+    new IntersectionObserver((ds) => { nhin = ds[0].isIntersecting; if (nhin && dang) batDau(); }).observe(cv);
+    tinh(); moTa();
+    return () => { tinh(); moTa(); ve(); };
+  }
+
+  function khoiTao(goc: HTMLElement) {
+    const ves = [the1(goc), the2(goc), the3(goc)];
+    const tabs = [...goc.querySelectorAll<HTMLButtonElement>('[role=tab]')], pns = [...goc.querySelectorAll<HTMLElement>('.pn')];
+    let hien = 0;
+    tabs.forEach((b, k) => b.addEventListener('click', () => {
+      hien = k; tabs.forEach((x, j) => x.setAttribute('aria-selected', String(j === k))); pns.forEach((p, j) => (p.hidden = j !== k)); ves[k]();
+    }));
+    window.addEventListener('resize', () => ves[hien]());
+  }
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => { if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); } }), { rootMargin: '200px' });
+  document.querySelectorAll<HTMLElement>('[data-nh]').forEach((g) => io.observe(g));
+</script>

@@ -18,3 +18,27 @@ Kiến thức phổ quát dùng trong bài UT (không cần nguồn riêng): v�
 | BIPM – SI Brochure | https://www.bipm.org/en/publications/si-brochure | 07/12/2026 | Bài Điện | Định nghĩa ampe, điện tích nguyên tố e = 1,602 176 634 × 10⁻¹⁹ C (giá trị chính xác theo SI 2019) |
 
 Kiến thức phổ quát dùng trong bài Điện (không cần nguồn riêng): lưới điện Việt Nam 50 Hz; 100 %IACS ≈ 58 MS/m (5,8001 × 10⁷ S/m); nhôm nguyên chất ≈ 37 MS/m (≈ 64 %IACS); thép không gỉ austenit ≈ 1,4 MS/m (≈ 2,4 %IACS); RMS = đỉnh/√2.
+
+### Lượt 2 (18/12/2026): PAUT, AE, IRT
+| Nguồn | URL | Ngày xem | Dùng cho | Ghi chú |
+|---|---|---|---|---|
+| ISO 13588 | https://www.iso.org/standard/72747.html | 18/12/2026 | PAUT | ISO 13588:2019, siêu âm mối hàn bằng mảng pha tự động; ISO đang soạn bản thay thế |
+| ISO 19285 | https://www.iso.org/standard/64266.html | 18/12/2026 | PAUT | ISO 19285:2017, PAUT mối hàn, mức chấp nhận |
+| ISO 18563-3 | https://www.iso.org/standard/83174.html | 18/12/2026 | PAUT | Đặc tính và kiểm tra thiết bị mảng pha, phần 3 hệ thống hoàn chỉnh (bộ ISO 18563 nhiều phần) |
+| ASTM E2700 | https://store.astm.org/e2700-26.html | 18/12/2026 | PAUT | Siêu âm tiếp xúc mối hàn bằng mảng pha |
+| ASTM E2491 | https://store.astm.org/e2491-23.html | 18/12/2026 | PAUT | Đánh giá đặc tính thiết bị, hệ thống mảng pha (chỉ lấy tên) |
+| ASTM E569/E569M | https://www.astm.org/Standards/E569.htm | 18/12/2026 | AE | Giám sát AE kết cấu khi kích thích có kiểm soát (tải cơ, nhiệt) |
+| ASTM E976 | https://www.astm.org/Standards/E976.htm | 18/12/2026 | AE | Kiểm tra, so sánh đáp ứng cảm biến AE (không phải hiệu chuẩn tuyệt đối) |
+| ASTM E1930/E1930M | https://www.astm.org/Standards/E1930.htm | 18/12/2026 | AE | AE bồn chứa kim loại chứa chất lỏng, áp suất khí quyển và thấp |
+| ASTM E1316 | https://www.astm.org/Standards/E1316.htm | 18/12/2026 | AE | Thuật ngữ NDT, có phần AE |
+| ISO 12716:2026 (trang tóm tắt iteh.ai) | https://standards.iteh.ai/catalog/standards/sist/870ddf25-0add-4f62-9675-dd6da4e1474b/sist-en-iso-12716-2026 | 18/12/2026 | AE | Thuật ngữ AE: dB AE mốc 1 µV, Kaiser, Felicity |
+| EN 13554:2011 (trang tóm tắt iteh.ai) | https://standards.iteh.ai/catalog/standards/cen/1818c70a-d3d8-47f6-a360-e0216f2ff2b1/en-13554-2011 | 18/12/2026 | AE | Nguyên tắc chung AE; dải đo khoảng 20 kHz–2 MHz tuỳ ứng dụng |
+| ISO 22096:2007 (trang tóm tắt iteh.ai) | https://standards.iteh.ai/catalog/standards/iso/49a8821c-2776-4c9b-8817-9c7374c0ba2a/iso-22096-2007 | 18/12/2026 | AE | AE giám sát tình trạng máy |
+| ISO 18434-1 | https://www.iso.org/standard/41648.html | 18/12/2026 | IRT | Giám sát tình trạng máy bằng nhiệt hồng ngoại, quy trình chung (2008) |
+| ISO 10878 | https://www.iso.org/standard/46265.html | 18/12/2026 | IRT | Thuật ngữ nhiệt hồng ngoại (2013) |
+| ISO 10880 | https://www.iso.org/standard/61881.html | 18/12/2026 | IRT | Nguyên tắc chung kiểm tra nhiệt hồng ngoại (2017) |
+| ASTM E1934 | https://www.astm.org/Standards/E1934.htm | 18/12/2026 | IRT | Soi nhiệt thiết bị điện và cơ khí |
+| ASTM E1933 | https://www.astm.org/Standards/E1933.htm | 18/12/2026 | IRT | Đo, bù độ phát xạ bằng máy đo bức xạ ảnh hồng ngoại |
+| ASTM E2582 | https://www.astm.org/Standards/E2582.htm | 18/12/2026 | IRT | Nhiệt chớp cho tấm composite, miếng vá hàng không |
+
+Kiến thức phổ quát lượt 2 (không cần nguồn riêng): nguyên lý Huygens, luật trễ, λ = v/f (5.900 m/s, 5 MHz → 1,18 mm), điều kiện không thuỳ lưới p < λ/(1+|sin θ|); x = (L − v·Δt)/2, định vị phẳng ≥ 3 cảm biến, Felicity = tải phát xạ lại / tải cao nhất trước đó, V = 10^(dB/20) µV; σ ≈ 5,67 × 10⁻⁸ W/(m²·K⁴), Wien 2.898 µm·K, LWIR 8–14 µm, MWIR 3–5 µm, t ~ d²/α. Chưa có nguồn riêng: đầu dò mảng 2–10 MHz, 16/32/64/128 phần tử (phổ quát, nên đối chiếu khi có thư viện).

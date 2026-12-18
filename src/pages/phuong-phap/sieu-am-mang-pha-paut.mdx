@@ -1,0 +1,194 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Siêu âm mảng pha (PAUT) là gì? Nguyên lý và ứng dụng
+description: Siêu âm mảng pha (PAUT) dùng đầu dò nhiều phần tử, lái và hội tụ chùm tia bằng luật trễ để tạo ảnh S-scan. Nguyên lý, thiết bị, ưu nhược điểm, minh hoạ.
+nhom: Phương pháp NDT
+nhom_url: /phuong-phap/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Siêu âm mảng pha khác siêu âm thường ở điểm nào?
+    a: Siêu âm thường dùng đầu dò một phần tử, góc phát cố định. Mảng pha dùng nhiều phần tử kích phát lệch thời gian nên đổi được góc, đổi được độ sâu hội tụ bằng phần mềm, và cho ảnh mặt cắt (S-scan) thay vì chỉ một đường A-scan.
+  - q: Siêu âm mảng pha có thay thế được chụp ảnh bức xạ cho mối hàn ống không?
+    a: Trong nhiều trường hợp có, nhất là khi quy phạm của dự án cho phép. PAUT không dùng bức xạ ion hoá và lưu được dữ liệu quét. Tuy vậy việc thay thế phải được khách hàng và quy phạm áp dụng chấp thuận, không tự quyết.
+  - q: Vì sao dữ liệu PAUT lại lớn và cần phần mềm phân tích riêng?
+    a: Mỗi bước dịch của bộ mã hoá vị trí ghi lại cả một ảnh quạt gồm nhiều tia. Quét một mối hàn dài tạo ra lượng dữ liệu lớn. Kỹ thuật viên phải mở lại, phân tích từng lát cắt bằng phần mềm chuyên dụng.
+  - q: Cần chứng chỉ gì để làm siêu âm mảng pha?
+    a: Ngoài chứng chỉ siêu âm theo ISO 9712 hoặc chương trình của chủ sử dụng lao động, kỹ thuật viên thường cần đào tạo và chứng nhận riêng cho PAUT. Yêu cầu cụ thể tuỳ khách hàng và dự án.
+lien_quan:
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Chụp ảnh bức xạ (RT)
+    href: /phuong-phap/chup-anh-buc-xa-rt/
+  - ten: Nhiễu xạ thời gian bay (TOFD)
+nguon:
+  - ten: ISO 13588 – Siêu âm mối hàn bằng công nghệ mảng pha tự động (trang giới thiệu tiêu chuẩn)
+    url: https://www.iso.org/standard/72747.html
+  - ten: ISO 19285 – PAUT mối hàn, mức chấp nhận (trang giới thiệu tiêu chuẩn)
+    url: https://www.iso.org/standard/64266.html
+  - ten: ISO 18563 – Đặc tính và kiểm tra thiết bị siêu âm mảng pha (phần 3, hệ thống hoàn chỉnh)
+    url: https://www.iso.org/standard/83174.html
+  - ten: ASTM E2700 – Siêu âm tiếp xúc mối hàn bằng mảng pha
+    url: https://store.astm.org/e2700-26.html
+  - ten: ASTM E2491 – Hướng dẫn đánh giá đặc tính thiết bị và hệ thống mảng pha
+    url: https://store.astm.org/e2491-23.html
+  - ten: ASME – Boiler and Pressure Vessel Code (BPVC) Section V
+    url: https://www.asme.org/codes-standards/find-codes-standards/bpvc-v-bpvc-section-v-nondestructive-examination
+  - ten: NDE-ED (ndt-ed.org) – tài liệu giáo dục NDT, phần Ultrasonic Testing
+    url: https://www.nde-ed.org/
+---
+import Giong from '../../components/Giong.astro';
+import MangPha from '../../components/interactive/MangPha.astro';
+import QuetPAUT3D from '../../components/interactive/QuetPAUT3D.astro';
+
+**Kiến thức nền cần biết:** bài về sóng và âm (sắp có); bài [Siêu âm (UT)](/phuong-phap/sieu-am-ut/) cho khái niệm A-scan, sóng ngang, đầu dò góc.
+
+<Giong kieu="chuan-muc">
+
+Siêu âm mảng pha (Phased Array Ultrasonic Testing – PAUT) là kỹ thuật siêu âm dùng đầu dò gồm nhiều phần tử nhỏ, kích phát lệch thời gian để điều khiển chùm tia bằng điện tử. Một đầu dò đứng yên quét được cả dải góc hoặc cả đoạn dài, cho ảnh mặt cắt có thể lưu lại. Kỹ thuật được dùng nhiều cho mối hàn ống, bình áp lực, đo ăn mòn, và là ứng viên thay thế chụp ảnh bức xạ (Radiographic Testing – RT).
+
+## Nguyên lý
+
+Đầu dò gồm nhiều phần tử áp điện xếp thành hàng, thường 16, 32, 64 hoặc 128 phần tử. Mỗi phần tử phát một sóng gần như tròn. Theo nguyên lý Huygens, mặt sóng tổng hợp là đường bao của các sóng thành phần.
+
+Thiết bị kích phát từng phần tử với một độ trễ riêng; bảng độ trễ này gọi là luật trễ (focal law). Ba trường hợp cơ bản:
+
+- **Trễ bằng nhau:** các phần tử phát đồng thời, mặt sóng phẳng, chùm đi thẳng.
+- **Trễ tăng đều theo vị trí:** mặt sóng nghiêng, chùm lệch góc (lái chùm – beam steering).
+- **Trễ dạng cong:** phần tử ở xa tâm phát sớm hơn, các sóng gặp nhau tại một điểm (hội tụ – focusing).
+
+Khi thu, tín hiệu từng phần tử được bù trễ tương ứng rồi cộng lại. Với sóng dọc trong thép (khoảng 5.900 m/s), độ trễ giữa hai phần tử kề nhau chỉ cỡ vài chục nano giây.
+
+Hai kiểu quét chính:
+
+- **Quét quạt (sectorial scan, S-scan):** giữ một nhóm phần tử, thay đổi góc phát trong một dải, ví dụ 35°–70°.
+- **Quét tuyến tính (linear scan, E-scan hoặc L-scan):** giữ góc cố định, dịch nhóm phần tử dọc theo đầu dò (quét điện tử).
+
+Nếu bước giữa các phần tử (pitch) lớn so với bước sóng, năng lượng thoát ra thêm những chùm phụ ngoài ý muốn gọi là thuỳ lưới (grating lobes), gây chỉ thị giả. Điều kiện để không có thuỳ lưới: bước phần tử nhỏ hơn λ/(1 + |sin θ|), với θ là góc lái.
+
+## Thiết bị
+
+- **Đầu dò mảng (phased array probe):** nhiều phần tử, thường tần số 2–10 MHz.
+- **Nêm (wedge):** khối nhựa đặt dưới đầu dò để tạo sóng ngang xiên vào thép và nâng dải góc sử dụng.
+- **Máy PAUT:** nhiều kênh phát–thu, tính luật trễ, hiển thị và lưu dữ liệu.
+- **Bộ mã hoá vị trí (encoder):** gắn vào cơ cấu quét, ghi toạ độ để mỗi lát cắt gắn với một vị trí trên mối hàn.
+- **Khối chuẩn** và chất tiếp âm như trong UT thường.
+
+Các kiểu hiển thị: A-scan (biên độ theo thời gian cho từng tia), B-scan (mặt cắt), C-scan (hình chiếu bằng), S-scan (mặt cắt hình quạt của mọi góc). Nhiều thiết bị hiện cùng lúc.
+
+## Quy trình cơ bản
+
+1. Lập kế hoạch quét (scan plan): chọn đầu dò, nêm, dải góc, số lát cắt để phủ hết vùng mối hàn và vùng ảnh hưởng nhiệt.
+2. Chuẩn bị bề mặt, gắn encoder và chất tiếp âm.
+3. Hiệu chuẩn: vận tốc âm, độ trễ nêm, độ nhạy. Hai bước đặc thù mảng pha là bù biên độ theo góc (Angle Corrected Gain – ACG) và bù biên độ theo khoảng cách (Time Corrected Gain – TCG) để mọi tia cho biên độ so sánh được.
+4. Quét dọc mối hàn, ghi dữ liệu theo vị trí.
+5. Phân tích: đọc S-scan từng lát, xác định vị trí, độ sâu, chiều dài, biên độ chỉ thị.
+6. Đánh giá theo mức chấp nhận áp dụng, lập báo cáo và lưu dữ liệu gốc.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Phát hiện tốt:** nứt, thiếu ngấu, thiếu thấu, ngậm xỉ, rỗ khí trong mối hàn; bản đồ ăn mòn (corrosion mapping) trên thành ống, bình; khuyết tật trong trục và cánh tua-bin.
+
+**Hạn chế:** vẫn chịu các giới hạn vật lý của siêu âm như vùng chết, tán xạ trong vật liệu hạt thô (thép không gỉ austenit), khuyết tật phẳng song song chùm tia. Thiết bị đắt, cần kỹ thuật viên có chứng chỉ PAUT riêng, dữ liệu lớn. Chọn sai bước phần tử hoặc góc lái có thể sinh thuỳ lưới. Cần kết hợp thêm nhiễu xạ thời gian bay (Time of Flight Diffraction – TOFD) hoặc kỹ thuật khác khi quy phạm yêu cầu; bài này chỉ nhắc TOFD, không trình bày.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Bạn nhớ cảnh khán giả đứng lên, ngồi xuống thành "làn sóng" ở sân vận động không? Mỗi người chỉ đứng lên lệch nhịp nhau một chút, mà cả làn sóng chạy được thành hướng mình muốn. Siêu âm mảng pha (Phased Array Ultrasonic Testing – PAUT) làm điều tương tự với sóng siêu âm. Một đầu dò đứng yên vẫn quét được nhiều hướng, hoặc cả một đoạn dài.
+
+Kết quả là ảnh mặt cắt, lưu lại được. Hay dùng cho mối hàn ống, bình áp lực và đo ăn mòn. PAUT còn thường được xét để thay chụp ảnh bức xạ (RT).
+
+## Nguyên lý
+
+Đầu dò mảng có nhiều "loa" nhỏ xếp thành hàng. Gọi là phần tử, thường 16, 32, 64 hoặc 128 cái. Mỗi phần tử phát ra sóng toả tròn, như viên sỏi rơi xuống ao.
+
+Nhiều gợn sóng chồng lên nhau tạo thành một mặt sóng chung. Đó là nguyên lý Huygens. Máy quyết định phần tử nào phát sớm, phần tử nào phát muộn. Bảng giờ phát này gọi là luật trễ (focal law).
+
+Có ba cách chia giờ:
+
+- **Phát cùng lúc:** mặt sóng phẳng, chùm đi thẳng.
+- **Trễ tăng đều từ đầu này sang đầu kia:** mặt sóng nghiêng, chùm lệch góc. Đây là lái chùm (beam steering).
+- **Trễ theo dạng cong:** phần tử xa tâm phát sớm hơn. Các sóng đến một điểm cùng lúc nên dồn năng lượng ở đó. Đây là hội tụ (focusing).
+
+Lúc thu, máy cũng cộng tín hiệu có bù trễ. Trong thép (sóng dọc khoảng 5.900 m/s), độ trễ giữa hai phần tử kề nhau chỉ vài chục nano giây.
+
+Có hai kiểu quét chính:
+
+- **Quét quạt (sectorial scan, S-scan):** giữ nhóm phần tử, đổi góc liên tục, ví dụ từ 35° đến 70°.
+- **Quét tuyến tính (linear scan, E-scan hoặc L-scan):** giữ góc, dịch nhóm phần tử dọc đầu dò. Đó là quét điện tử, không cần nhấc tay.
+
+Cẩn thận chuyện bước phần tử (pitch). Nếu bước lớn so với bước sóng, sóng thoát ra thêm những chùm phụ ngoài ý muốn. Gọi là thuỳ lưới (grating lobes), và chúng gây chỉ thị giả.
+
+Muốn không có thuỳ lưới, bước phần tử phải nhỏ hơn λ/(1 + |sin θ|). Ở đây θ là góc lái.
+
+## Thiết bị
+
+Bộ đồ nghề gồm:
+
+- **Đầu dò mảng:** nhiều phần tử, thường tần số 2–10 MHz.
+- **Nêm (wedge):** khối nhựa đặt dưới đầu dò. Nó tạo sóng ngang xiên vào thép và mở rộng dải góc dùng được.
+- **Máy PAUT:** nhiều kênh phát–thu, tính luật trễ, hiện hình và lưu dữ liệu.
+- **Bộ mã hoá vị trí (encoder):** như bánh xe đếm quãng đường. Nó ghi mỗi lát cắt ứng với chỗ nào trên mối hàn.
+- **Khối chuẩn và chất tiếp âm:** giống UT thường.
+
+Màn hình có bốn kiểu hiển thị. A-scan là tiếng vọng theo thời gian của từng tia. B-scan là mặt cắt. C-scan là hình nhìn từ trên xuống.
+
+S-scan là mặt cắt hình quạt của mọi góc. Máy thường hiện nhiều loại cùng lúc.
+
+## Quy trình cơ bản
+
+1. Lập kế hoạch quét: chọn đầu dò, nêm, dải góc, số lát cắt. Phải phủ kín mối hàn và vùng ảnh hưởng nhiệt.
+2. Làm sạch bề mặt, gắn encoder, bôi chất tiếp âm.
+3. Chỉnh máy: vận tốc âm, độ trễ nêm, độ nhạy. Mảng pha có hai bước riêng. Một là bù biên độ theo góc (Angle Corrected Gain – ACG). Hai là bù biên độ theo khoảng cách (Time Corrected Gain – TCG). Nhờ đó mọi tia cho biên độ so sánh được với nhau.
+4. Quét dọc mối hàn, máy ghi dữ liệu theo vị trí.
+5. Phân tích: đọc S-scan từng lát. Xác định vị trí, độ sâu, chiều dài, biên độ chỉ thị.
+6. So với mức chấp nhận, viết báo cáo và lưu dữ liệu gốc.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Bắt bệnh giỏi:** nứt, thiếu ngấu, thiếu thấu, ngậm xỉ, rỗ khí trong mối hàn. Cả bản đồ ăn mòn (corrosion mapping) trên thành ống, bình. Cả khuyết tật trong trục và cánh tua-bin.
+
+**Chỗ còn yếu:** PAUT vẫn là siêu âm, nên còn vùng chết. Vật liệu hạt thô như thép không gỉ austenit gây tán xạ. Khuyết tật phẳng song song chùm tia thì phản xạ yếu.
+
+Thiết bị đắt. Kỹ thuật viên cần chứng chỉ PAUT riêng. Dữ liệu rất lớn. Chọn sai bước phần tử hay góc lái có thể sinh thuỳ lưới.
+
+Khi quy phạm yêu cầu, người ta kết hợp thêm kỹ thuật khác. Một ví dụ là nhiễu xạ thời gian bay (Time of Flight Diffraction – TOFD). Bài này chỉ nhắc TOFD, không trình bày.
+
+</Giong>
+
+## Ưu điểm và nhược điểm
+
+| Ưu điểm | Nhược điểm |
+|---|---|
+| Không dùng bức xạ ion hoá | Thiết bị và đầu dò đắt hơn UT thường |
+| Một đầu dò quét được dải góc, lái và hội tụ bằng phần mềm | Cần kỹ thuật viên có chứng chỉ PAUT riêng, kế hoạch quét kỹ |
+| Cho ảnh mặt cắt (S-scan) dễ đọc vị trí và độ sâu | Dữ liệu lớn, cần phần mềm phân tích |
+| Mã hoá vị trí, lưu được dữ liệu để xem lại | Thuỳ lưới khi bước phần tử lớn so với bước sóng |
+| Quét nhanh, có thể thay RT trong nhiều trường hợp mối hàn ống | Vẫn bị giới hạn bởi vật liệu hạt thô, vùng chết, khuyết tật phẳng song song chùm tia |
+
+## Tiêu chuẩn tham chiếu
+
+- **ISO 13588:** siêu âm mối hàn bằng công nghệ mảng pha tự động.
+- **ISO 19285:** PAUT mối hàn, mức chấp nhận.
+- **ISO 18563:** đặc tính và kiểm tra thiết bị siêu âm mảng pha (nhiều phần).
+- **ASTM E2700:** thực hành siêu âm tiếp xúc mối hàn bằng mảng pha.
+- **ASTM E2491:** hướng dẫn đánh giá đặc tính thiết bị và hệ thống mảng pha.
+- **ASME BPVC Section V:** các phương pháp NDT, gồm siêu âm mối hàn, dùng cho bình chịu áp lực và nồi hơi.
+- **ISO 9712:** chứng nhận nhân sự NDT.
+
+Tiêu chuẩn áp dụng cụ thể do hợp đồng, quy phạm của dự án hoặc khách hàng quy định.
+
+## Ứng dụng
+
+- **Dầu khí:** kiểm tra mối hàn đường ống (thay RT khi được phép); bản đồ ăn mòn thành ống, bồn, bình.
+- **Nhiệt điện:** mối hàn ống lò hơi và đường ống hơi; cánh tua-bin khi bảo dưỡng.
+- **Cơ khí chế tạo:** mối hàn bình áp lực, kiểm tra trục, chi tiết rèn.
+
+## Minh hoạ tương tác
+
+<MangPha />
+
+### Quét quạt 3D
+
+<QuetPAUT3D />

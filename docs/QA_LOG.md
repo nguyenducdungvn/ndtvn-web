@@ -25,3 +25,11 @@
 | Lượt 0–1 (khung Kiến thức nền, chia nhóm PP, bài Điện + minh hoạ DienCoBan 3 thẻ) | 1 | KHÔNG ĐẠT | 0/3/10 | Nguồn chưa ghi SOURCES; nhãn trục I khi Imax=3; chữ canvas bị cắt ở 360 px; hai giọng lệch 7 ý nhỏ; nhôm 65→64 %IACS; thuật ngữ thiếu tiếng Anh; ngày, title dài |
 | Lượt 0–1 | 2 | KHÔNG ĐẠT | 0/1/1 + 1 lỗi mới | Lỗi mới do sửa: dòng chữ bước 1 hiện ở mọi bước (thiếu ngoặc if); đoạn Dân dã 5 câu |
 | Lượt 0–1 | 3 | ĐẠT (Agent chủ kiểm qua build + ảnh chụp 1200 px và 380 px) | 0/0/0 | Mục liên quan "Từ (sắp có)" giữ theo cách làm chung của dự án |
+| Lượt 2 – PAUT + MangPha | 1 | KHÔNG ĐẠT | 0/4/4 | Đoạn Dân dã 5 và 7 câu; mở bài Dân dã thiếu ý ứng dụng; select < 44 px; nhãn A-scan đè |
+| Lượt 2 – PAUT + MangPha | 2 | ĐẠT | 0/0/0 | |
+| Lượt 2 – AE + PhatXaAm | 1 | KHÔNG ĐẠT | 0/3/4 | Câu Dân dã > 20 chữ; dải tần 20 kHz–2 MHz chưa ghi SOURCES (nguồn EN 13554); Dân dã thiếu biến dạng dẻo, cọ xát |
+| Lượt 2 – AE + PhatXaAm | 2 | KHÔNG ĐẠT | 0/1/1 | Tách câu sinh 2 đoạn 5 câu; "hit" chưa giải nghĩa ở Dân dã |
+| Lượt 2 – AE + PhatXaAm | 3 | ĐẠT | 0/0/0 | |
+| Lượt 2 – IRT + NhietHongNgoai | 1 | ĐẠT | 0/2/5 | Agent chủ vẫn sửa: câu Dân dã dài; giải thích sai chiều ε ở thẻ 2; LWIR/MWIR tiếng Anh; nhãn d; aria-live đọc liên tục |
+| Lượt 2 – IRT + NhietHongNgoai | 2 | KHÔNG ĐẠT | 0/1/1 | 2 đoạn Dân dã 5 câu; lý do khi sai số < 1 °C |
+| Lượt 2 – IRT + NhietHongNgoai | 3 | ĐẠT | 0/0/0 | Cả 3 trang: 0 lỗi console, không tràn ngang 380 px, không link gãy, gói 2D 5,9–7,3 KB nén |

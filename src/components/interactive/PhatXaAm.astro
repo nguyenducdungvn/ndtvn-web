@@ -1,0 +1,337 @@
+---
+// Minh hoạ phát xạ âm (AE), 3 thẻ
+// 1. Câu chuyện từng bước: tăng áp → nứt nhích thêm → sóng lan → cảm biến nhận lần lượt → máy đếm hit → Kaiser / Felicity.
+// 2. Định vị tuyến tính: thanh dài 2 m, 2 cảm biến, kéo nguồn, Δt, x = (L − v·Δt)/2, thanh sai số vận tốc.
+// 3. Dạng sóng hit: ngưỡng và biên độ nguồn (dB AE) → counts, duration, rise time.
+---
+<figure class="minh-hoa pa" data-pa data-pagefind-ignore>
+  <h3>Thử nghiệm: lắng nghe vết nứt "lên tiếng"</h3>
+  <p>Ba thẻ: xem câu chuyện từ lúc tăng áp đến lúc máy ghi một hit, tự kéo nguồn để định vị trên thanh dài 2 m, rồi chỉnh ngưỡng và biên độ để xem các thông số của một hit thay đổi.</p>
+  <div class="the-pa" role="tablist" aria-label="Chọn phần minh hoạ">
+    <button role="tab" aria-selected="true" data-tab="0">1. Câu chuyện</button>
+    <button role="tab" aria-selected="false" data-tab="1">2. Định vị nguồn</button>
+    <button role="tab" aria-selected="false" data-tab="2">3. Dạng sóng hit</button>
+  </div>
+
+  <div class="pn" data-pn="0">
+    <canvas class="cv-pa" data-cv="0" role="img" aria-label="Hoạt hình sóng ứng suất phát ra từ vết nứt trên thành bình, lan tới ba cảm biến"></canvas>
+    <p class="buoc-pa" aria-live="polite"></p>
+    <div class="nut-pa">
+      <button data-b="truoc">◀ Bước trước</button>
+      <button data-b="chay" aria-pressed="true">⏸ Dừng</button>
+      <button data-b="sau">Bước sau ▶</button>
+    </div>
+  </div>
+
+  <div class="pn" data-pn="1" hidden>
+    <canvas class="cv-pa" data-cv="1" role="img" aria-label="Thanh dài 2 mét có hai cảm biến ở hai đầu và một nguồn phát xạ âm kéo được"></canvas>
+    <p class="mt-pa" data-mt="1" aria-live="polite"></p>
+    <label>Vị trí nguồn tính từ cảm biến 1 (kéo trên hình hoặc dùng thanh này): <output data-o="x"></output> m
+      <input type="range" data-i="x" min="0" max="2" step="0.01" value="0.6" /></label>
+    <label>Vận tốc dùng để tính (giả định): <output data-o="v"></output> m/s
+      <input type="range" data-i="v" min="2000" max="4000" step="50" value="3000" /></label>
+  </div>
+
+  <div class="pn" data-pn="2" hidden>
+    <canvas class="cv-pa" data-cv="2" role="img" aria-label="Dạng sóng tắt dần của một hit phát xạ âm, đường ngưỡng và các đỉnh vượt ngưỡng"></canvas>
+    <p class="mt-pa" data-mt="2" aria-live="polite"></p>
+    <label>Ngưỡng phát hiện: <output data-o="n"></output> dB AE
+      <input type="range" data-i="n" min="30" max="80" step="1" value="45" /></label>
+    <label>Biên độ tín hiệu tại cảm biến: <output data-o="a"></output> dB AE
+      <input type="range" data-i="a" min="30" max="100" step="1" value="70" /></label>
+  </div>
+
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: khi tải tăng, vết nứt nhích thêm một chút và phát ra sóng ứng suất lan hình tròn; cảm biến gần nhận sóng trước. Từ hiệu thời gian đến Δt giữa hai cảm biến ở hai đầu thanh dài L, vị trí nguồn tính từ cảm biến 1 là x = (L − v·Δt)/2. Một hit được ghi khi biên độ vượt ngưỡng; ngưỡng càng cao thì số đếm (counts) và thời gian kéo dài (duration) càng nhỏ. Xả áp rồi tăng lại: dưới mức tải cũ vật liệu gần như im lặng (hiệu ứng Kaiser); khuyết tật nguy hiểm phát xạ sớm hơn (tỉ số Felicity nhỏ hơn 1).</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Thẻ 1: hình thành bình vẽ phẳng, vị trí và tốc độ sóng không theo tỉ lệ thật. Thẻ 2: thanh dài L = 2 m, một chiều, vận tốc dùng trong minh hoạ là 3.000 m/s (giá trị giả định, cần chỉnh theo vật liệu và dạng sóng thực tế); bỏ qua suy giảm, phản xạ và nhiều dạng sóng. Thẻ 3: dạng sóng sin tắt dần tần số 150 kHz là giá trị minh hoạ, trục biên độ tuyến tính theo biên độ nguồn; quy ước 0 dB AE tương ứng 1 µV tại đầu ra cảm biến, nên biên độ V = 10^(dB/20) µV.</p>
+</figure>
+
+<style>
+  .pa [hidden] { display: none !important; }
+  .pa .the-pa { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .pa button { font: inherit; font-size: .9rem; min-height: 44px; padding: .4rem .8rem; border: 1px solid var(--xanh); background: #fff; color: var(--xanh); border-radius: 8px; cursor: pointer; }
+  .pa [role=tab][aria-selected=true] { background: var(--xanh); color: #fff; }
+  .pa .nut-pa { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+  .pa .cv-pa { aspect-ratio: 1 / 1.1; background: #F5F7FA; border-radius: 6px; width: 100%; display: block; }
+  .pa [data-cv="1"] { aspect-ratio: 1 / .95; touch-action: pan-y; cursor: ew-resize; }
+  .pa [data-cv="2"] { aspect-ratio: 1 / .9; }
+  .pa .buoc-pa { min-height: 10em; margin: .5rem 0 0; }
+  .pa .mt-pa { min-height: 6em; margin: .5rem 0 0; }
+  @media (min-width: 560px) { .pa .buoc-pa { min-height: 6em; } .pa .mt-pa { min-height: 4em; } .pa .cv-pa { aspect-ratio: 1 / .55; } .pa [data-cv="1"] { aspect-ratio: 1 / .5; } .pa [data-cv="2"] { aspect-ratio: 1 / .5; } }
+</style>
+
+<script>
+  const xanh = '#1E4E8C', cam = '#E8772E', camDam = '#B5531A', chu = '#1A1F2B', phu = '#4A5468', luoi = '#DCE2EA';
+  const so = (x: number, n = 1) => x.toFixed(n).replace('.', ',');
+  const nghin = (x: number) => String(x).replace(/\B(?=(\d{3})+$)/g, '.');
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function khung(cv: HTMLCanvasElement) {
+    const ctx = cv.getContext('2d')!, dpr = window.devicePixelRatio || 1;
+    const W = cv.clientWidth || 680, H = cv.clientHeight || Math.round(W * 0.55);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    return { ctx, W, H, doc: W < 560 };
+  }
+  // Viết chữ, tự ngắt dòng theo bề rộng tối đa; trả về y dòng kế tiếp
+  function chuNgat(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, rong: number, mau = chu, can: CanvasTextAlign = 'left', cao = 16) {
+    ctx.fillStyle = mau; ctx.textAlign = can; let dong = '';
+    for (const tu of s.split(' ')) {
+      const thu = dong ? dong + ' ' + tu : tu;
+      if (ctx.measureText(thu).width > rong && dong) { ctx.fillText(dong, x, y); y += cao; dong = tu; } else dong = thu;
+    }
+    if (dong) { ctx.fillText(dong, x, y); y += cao; }
+    return y;
+  }
+  const cb = (ctx: CanvasRenderingContext2D, x: number, y: number, sang: number, nhan: string, dy = 13) => {
+    ctx.fillStyle = sang > 0.05 ? `rgba(232,119,46,${0.45 + 0.55 * sang})` : xanh; ctx.beginPath(); ctx.arc(x, y, 8 + 3 * sang, 0, 6.283); ctx.fill();
+    ctx.fillStyle = chu; ctx.textAlign = 'center'; ctx.fillText(nhan, x, y - dy);
+  };
+
+  // Dạng sóng một hit: sin 150 kHz, bao dạng tăng nhanh rồi tắt dần, chuẩn hoá đỉnh = 1
+  const F = 150e3, TR = 8e-6, TD = 45e-6, TMAX = 400e-6, N = 4000;
+  const dang = (() => {
+    const a: number[] = []; let m = 0;
+    for (let k = 0; k < N; k++) { const t = (k / N) * TMAX; const v = Math.sin(2 * Math.PI * F * t) * (1 - Math.exp(-t / TR)) * Math.exp(-t / TD); a.push(v); m = Math.max(m, Math.abs(v)); }
+    return a.map((v) => v / m);
+  })();
+  // Đo các thông số hit với ngưỡng tương đối r = 10^((ngưỡng − biên độ)/20)
+  function doHit(r: number) {
+    let counts = 0, dau = -1, cuoi = -1, dinh = 0, tDinh = 0;
+    for (let k = 0; k < N; k++) { const v = dang[k]; if (Math.abs(v) > dinh) { dinh = Math.abs(v); tDinh = k; } }
+    for (let k = 1; k < N; k++) {
+      const v = dang[k], u = dang[k - 1];
+      if (v >= r && u < r) counts++;
+      if (Math.abs(v) >= r) { if (dau < 0) dau = k; cuoi = k; }
+    }
+    const dt = TMAX / N * 1e6;
+    return { counts, duration: dau < 0 ? 0 : (cuoi - dau) * dt, rise: dau < 0 ? 0 : Math.max(0, (tDinh - dau) * dt), dau };
+  }
+  // Vẽ dạng sóng + ngưỡng vào hộp (x0,y0)-(x1,y1); tien = phần thời gian đã vẽ (0..1)
+  function veSong(ctx: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, r: number, tien: number, danhDau: boolean) {
+    const ym = (y0 + y1) / 2, A = (y1 - y0) / 2 - 4, rong = x1 - x0;
+    ctx.strokeStyle = luoi; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, ym); ctx.lineTo(x1, ym); ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); ctx.stroke();
+    ctx.strokeStyle = xanh; ctx.lineWidth = 1.6; ctx.beginPath();
+    const kmax = Math.floor(N * tien);
+    for (let k = 0; k < kmax; k++) { const x = x0 + (rong * k) / N, y = ym - A * dang[k]; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+    if (r < 1) {
+      ctx.strokeStyle = camDam; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]); ctx.beginPath();
+      ctx.moveTo(x0, ym - A * r); ctx.lineTo(x1, ym - A * r); ctx.moveTo(x0, ym + A * r); ctx.lineTo(x1, ym + A * r); ctx.stroke(); ctx.setLineDash([]);
+    }
+    if (danhDau && r < 1) {
+      ctx.fillStyle = cam;
+      for (let k = 1; k < kmax - 1; k++) if (dang[k] > dang[k - 1] && dang[k] >= dang[k + 1] && dang[k] >= r) { ctx.beginPath(); ctx.arc(x0 + (rong * k) / N, ym - A * dang[k], 3.4, 0, 6.283); ctx.fill(); }
+    }
+  }
+
+  // ================= THẺ 1: CÂU CHUYỆN =================
+  const BUOC = [
+    'Bước 1. Bình chịu tải: áp suất bên trong tăng dần (thanh dưới cùng). Phát xạ âm là phương pháp thụ động: thiết bị không phát gì vào vật, chỉ lắp cảm biến và "nghe". Thành bình có một vết nứt nhỏ (vạch cam); khi áp còn thấp, vết nứt nằm yên và chưa có tín hiệu.',
+    'Bước 2. Áp tăng thêm, ứng suất ở đầu vết nứt vượt mức chịu của vật liệu, vết nứt nhích thêm một chút. Phần năng lượng đàn hồi tích trong vật liệu được giải phóng đột ngột (đốm sáng) dưới dạng sóng ứng suất.',
+    'Bước 3. Sóng ứng suất lan ra từ nguồn theo mọi hướng trong thành bình; trên hình phẳng này, đó là các vòng tròn mở rộng dần. Sóng đi càng xa càng yếu.',
+    'Bước 4. Ba cảm biến áp điện gắn trên thành bình lần lượt nhận sóng: cảm biến gần nguồn nhận trước, xa hơn nhận sau (số 1, 2, 3). Chính hiệu thời gian đến này dùng để định vị nguồn (thẻ 2).',
+    'Bước 5. Tín hiệu được tiền khuếch đại rồi so với ngưỡng (đường cam đứt). Khi biên độ vượt ngưỡng, máy ghi một hit cùng các thông số của nó; ở đây số hit tăng thêm một sau mỗi lần nứt nhích.',
+    'Bước 6. Xả áp rồi tăng lại. Vật liệu bình thường gần như im lặng cho đến khi tải vượt mức cao nhất đã đạt trước đó (hiệu ứng Kaiser). Nếu phát xạ lại xuất hiện sớm hơn, tức tỉ số Felicity nhỏ hơn 1 (vòng tròn cam ở mức 0,8 · P1), đó là dấu hiệu hư hại đáng lo.',
+  ];
+  function the1(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="0"]')!, chu1 = goc.querySelector('.buoc-pa')!;
+    const bChay = goc.querySelector<HTMLButtonElement>('[data-b="chay"]')!;
+    let buoc = 0, chay = !giam, t = 0, tCu = performance.now(), idRaf = 0, nhin = false;
+    const NGUON = [0.38, 0.62], CB = [[0.12, 0.28], [0.86, 0.32], [0.62, 0.8]];
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv);
+      const gr = buoc === 4 || buoc === 5;
+      const px0 = 14, px1 = W - 14, py0 = 28, py1 = doc ? H * 0.6 : H * 0.7, pw = px1 - px0, ph = py1 - py0;
+      const chuKyT = (buoc === 1 ? 3 : 4.5), u = giam ? chuKyT * 0.7 : t % chuKyT; // thời gian trong vòng lặp
+      if (!gr) {
+        ctx.fillStyle = '#E3E8EF'; ctx.fillRect(px0, py0, pw, ph); ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(px0, py0, pw, ph);
+        ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('Thành bình (vẽ phẳng)', px0, py0 - 8);
+        const nx = px0 + pw * NGUON[0], ny = py0 + ph * NGUON[1];
+        // vết nứt
+        const dai = buoc >= 1 && u > 0.4 ? 24 : 18; ctx.strokeStyle = camDam; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(nx - dai / 2, ny + 3); ctx.lineTo(nx + dai / 2, ny - 3); ctx.stroke();
+        // sóng
+        const toc = pw * 0.22; let r = 0;
+        if (buoc === 1) { const s = Math.max(0, 1 - Math.abs(u - 0.9) / 0.6); ctx.fillStyle = `rgba(232,119,46,${0.7 * s})`; ctx.beginPath(); ctx.arc(nx, ny, 10 + 18 * s, 0, 6.283); ctx.fill(); }
+        if (buoc >= 2) r = Math.max(0, (giam ? 2.2 : u - 0.3)) * toc;
+        if (buoc >= 2) for (let k = 0; k < 3; k++) { const rr = r - k * 22; if (rr > 4) { ctx.strokeStyle = `rgba(30,78,140,${Math.max(0.12, 0.8 - rr / (pw * 1.1)) - k * 0.15})`; ctx.lineWidth = 2; ctx.save(); ctx.beginPath(); ctx.rect(px0, py0, pw, ph); ctx.clip(); ctx.beginPath(); ctx.arc(nx, ny, rr, 0, 6.283); ctx.stroke(); ctx.restore(); } }
+        // cảm biến
+        const ds = CB.map((c) => Math.hypot(pw * (c[0] - NGUON[0]), ph * (c[1] - NGUON[1])));
+        const thuTu = ds.map((d, k) => ({ d, k })).sort((a, b) => a.d - b.d).map((o) => o.k);
+        CB.forEach((c, k) => {
+          const cx = px0 + pw * c[0], cy = py0 + ph * c[1];
+          const nhan = buoc >= 3 && r >= ds[k] ? Math.max(0, 1 - (r - ds[k]) / 60) : 0;
+          cb(ctx, cx, cy, nhan, `CB${k + 1}`);
+          if (buoc === 3 && r >= ds[k]) { ctx.fillStyle = camDam; ctx.textAlign = 'center'; ctx.fillText(`nhận thứ ${thuTu.indexOf(k) + 1}`, cx, cy + 25); }
+        });
+        // thanh áp suất
+        const ap = buoc === 0 ? 0.25 + 0.5 * Math.min(1, u / 4) : buoc === 1 ? 0.78 : 0.8;
+        const by = H - 30, bw = pw - 80;
+        ctx.fillStyle = luoi; ctx.fillRect(px0 + 80, by, bw, 14); ctx.fillStyle = xanh; ctx.fillRect(px0 + 80, by, bw * ap, 14);
+        ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('Áp suất', px0, by + 12);
+        if (buoc === 0) chuNgat(ctx, 'Chưa có tín hiệu: vết nứt đứng yên', px0, py1 + 20, pw, phu);
+        if (buoc === 1) chuNgat(ctx, 'Nứt nhích thêm: giải phóng năng lượng', px0, py1 + 20, pw, camDam);
+        if (buoc === 2) chuNgat(ctx, 'Sóng lan hình tròn từ nguồn', px0, py1 + 20, pw, xanh);
+        if (buoc === 3) chuNgat(ctx, 'Cảm biến gần nguồn nhận trước', px0, py1 + 20, pw, camDam);
+      } else if (buoc === 4) {
+        const prog = giam ? 1 : Math.min(1, u / 2.4), hit = giam ? 1 : Math.min(99, Math.floor(t / chuKyT) + 1);
+        const r = Math.pow(10, (45 - 70) / 20);
+        ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('Tín hiệu sau tiền khuếch đại', px0, py0 - 8);
+        veSong(ctx, px0 + 6, py0, px1, py1, r, prog, true);
+        ctx.fillStyle = camDam; ctx.textAlign = 'right'; ctx.fillText('ngưỡng', px1, py0 + ph / 2 - (ph / 2 - 4) * r - 5);
+        const y = chuNgat(ctx, 'Biên độ vượt ngưỡng → ghi một hit', px0, py1 + 22, pw, camDam);
+        ctx.fillStyle = chu; ctx.font = `bold ${W < 480 ? 16 : 18}px 'Be Vietnam Pro', sans-serif`; ctx.textAlign = 'left'; ctx.fillText(`Số hit đã ghi: ${hit}`, px0, y + 12);
+      } else {
+        // Kaiser / Felicity: đồ thị tải theo thời gian
+        const gx0 = px0 + 30, gx1 = px1 - 6, gy0 = py0 + 4, gy1 = py1;
+        const P1 = 0.85; // mức tải cao nhất lần 1, so với trục
+        const pts: [number, number][] = [[0, 0], [0.38, P1], [0.55, 0], [1, 0.9]];
+        const tai = (x: number) => { for (let k = 1; k < pts.length; k++) if (x <= pts[k][0]) { const a = pts[k - 1], b = pts[k]; return a[1] + ((x - a[0]) / (b[0] - a[0])) * (b[1] - a[1]); } return 0.9; };
+        const gx = (x: number) => gx0 + (gx1 - gx0) * x, gy = (p: number) => gy1 - (gy1 - gy0) * p;
+        ctx.strokeStyle = luoi; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy1); ctx.lineTo(gx1, gy1); ctx.stroke();
+        ctx.fillStyle = phu; ctx.textAlign = 'left'; ctx.fillText('Tải', px0, gy0 + 4); ctx.textAlign = 'right'; ctx.fillText('thời gian →', gx1, gy1 + 16);
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = phu; ctx.beginPath(); ctx.moveTo(gx0, gy(P1)); ctx.lineTo(gx1, gy(P1)); ctx.stroke();
+        ctx.beginPath(); ctx.strokeStyle = camDam; ctx.moveTo(gx0, gy(0.8 * P1)); ctx.lineTo(gx1, gy(0.8 * P1)); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = phu; ctx.textAlign = 'left'; ctx.fillText('P1', gx0 + 4, gy(P1) - 4); ctx.fillStyle = camDam; ctx.fillText('0,8 · P1', gx0 + 4, gy(0.8 * P1) + 14);
+        const pr = giam ? 1 : Math.min(1, u / 3.6);
+        ctx.strokeStyle = xanh; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let k = 0; k <= 100 * pr; k++) { const x = k / 100; k ? ctx.lineTo(gx(x), gy(tai(x))) : ctx.moveTo(gx(x), gy(tai(x))); } ctx.stroke();
+        // hit: lần tăng tải đầu (liên tục khi đang tăng), lần tăng lại chỉ từ mức P1 trở lên
+        ctx.fillStyle = cam;
+        for (let k = 3; k <= 100 * pr; k += 3) { const x = k / 100; const lanDau = x < 0.38, lai = x > 0.55 && tai(x) >= P1; if (lanDau || lai) { ctx.beginPath(); ctx.arc(gx(x), gy(tai(x)) - 9, 3.5, 0, 6.283); ctx.fill(); } }
+        const xa = gx(Math.min(1, pr)), ya = gy(tai(Math.min(1, pr))); ctx.fillStyle = xanh; ctx.beginPath(); ctx.arc(xa, ya, 5, 0, 6.283); ctx.fill();
+        const xf = gx(0.55 + (0.8 * P1 / 0.9) * 0.45); ctx.strokeStyle = camDam; ctx.fillStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(xf, gy(0.8 * P1), 5, 0, 6.283); ctx.fill(); ctx.stroke();
+        let y2 = py1 + 40;
+        y2 = chuNgat(ctx, 'Chấm cam: hit. Lần tăng lại: im cho đến P1 (Kaiser).', px0, y2, pw, chu, 'left', 15);
+        chuNgat(ctx, 'Vòng tròn cam: nếu phát xạ từ 0,8 · P1, Felicity < 1.', px0, y2, pw, camDam, 'left', 15);
+      }
+    }
+    function lap(now: number) {
+      const dt = Math.min(0.05, (now - tCu) / 1000); tCu = now; if (chay) t += dt;
+      ve(); idRaf = chay && nhin ? requestAnimationFrame(lap) : 0;
+    }
+    const batDau = () => { if (!idRaf) { tCu = performance.now(); idRaf = requestAnimationFrame(lap); } };
+    function hienBuoc() { chu1.textContent = BUOC[buoc]; t = 0; ve(); if (chay) batDau(); }
+    goc.querySelector('[data-b="truoc"]')!.addEventListener('click', () => { buoc = (buoc + BUOC.length - 1) % BUOC.length; hienBuoc(); });
+    goc.querySelector('[data-b="sau"]')!.addEventListener('click', () => { buoc = (buoc + 1) % BUOC.length; hienBuoc(); });
+    bChay.addEventListener('click', () => { chay = !chay; bChay.textContent = chay ? '⏸ Dừng' : '▶ Chạy'; bChay.setAttribute('aria-pressed', String(chay)); if (chay) batDau(); else ve(); });
+    if (!chay) { bChay.textContent = '▶ Chạy'; bChay.setAttribute('aria-pressed', 'false'); }
+    new IntersectionObserver((ds) => { nhin = ds[0].isIntersecting; if (nhin && chay) batDau(); }).observe(cv);
+    hienBuoc();
+    return ve;
+  }
+
+  // ================= THẺ 2: ĐỊNH VỊ TUYẾN TÍNH =================
+  const L = 2, V = 3000; // m, m/s (vận tốc giả định của minh hoạ)
+  function the2(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="1"]')!, mt = goc.querySelector('[data-mt="1"]')!;
+    const inp = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!, out = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
+    let tq = 0, tCu = 0, idRaf = 0, nhin = false, ctrai = 0;
+    const tinh = () => {
+      const x = +inp('x').value, vt = +inp('v').value, t1 = (x / V) * 1e6, t2 = ((L - x) / V) * 1e6, dt = t2 - t1;
+      return { x, vt, t1, t2, dt, xt: (L - (vt * dt) / 1e6) / 2 };
+    };
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv), s = tinh();
+      const bx0 = 40, bx1 = W - 40, bw = bx1 - bx0, yb = H * 0.3, bh = 26, X = (m: number) => bx0 + (bw * m) / L;
+      ctx.fillStyle = '#C9D2DE'; ctx.fillRect(bx0, yb - bh / 2, bw, bh); ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(bx0, yb - bh / 2, bw, bh);
+      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('Thanh dài L = 2 m', bx0, yb - bh / 2 - 34);
+      // thước
+      ctx.fillStyle = phu; ctx.textAlign = 'center';
+      for (let k = 0; k <= 4; k++) { const m = k * 0.5; ctx.fillRect(X(m) - 0.5, yb + bh / 2, 1, 5); ctx.fillText(so(m, 1), X(m), yb + bh / 2 + 18); }
+      ctx.textAlign = 'right'; ctx.fillText('m', bx1 + 24, yb + bh / 2 + 18);
+      // sóng: thời gian mô phỏng 1 giây thật = 300 µs
+      const tmax = Math.max(s.t1, s.t2), chuKyUs = 900, tus = giam ? tmax : (tq * 300) % chuKyUs, r = (V * tus) / 1e6;
+      ctx.save(); ctx.beginPath(); ctx.rect(bx0, yb - bh / 2 - 12, bw, bh + 24); ctx.clip();
+      ctx.strokeStyle = cam; ctx.lineWidth = 2.5;
+      if (r > 0 && r < L * 1.1) for (const sg of [-1, 1]) { const xx = X(s.x + sg * r); ctx.beginPath(); ctx.moveTo(xx, yb - bh / 2 - 8); ctx.lineTo(xx, yb + bh / 2 + 8); ctx.stroke(); }
+      ctx.restore();
+      cb(ctx, bx0, yb, tus >= s.t1 ? 1 : 0, 'CB1', 24); cb(ctx, bx1, yb, tus >= s.t2 ? 1 : 0, 'CB2', 24);
+      // nguồn thật (xanh) và vị trí tính (cam)
+      const xtv = Math.max(0, Math.min(L, s.xt));
+      ctx.fillStyle = xanh; ctx.beginPath(); ctx.arc(X(s.x), yb, 8, 0, 6.283); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('✦', X(s.x), yb + 4);
+      ctx.strokeStyle = camDam; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(X(xtv), yb + bh / 2 + 24); ctx.lineTo(X(xtv), yb + bh / 2 + 40); ctx.lineTo(X(xtv) - 6, yb + bh / 2 + 32); ctx.moveTo(X(xtv), yb + bh / 2 + 40); ctx.lineTo(X(xtv) + 6, yb + bh / 2 + 32); ctx.stroke();
+      // trục thời gian đến
+      const ty = H * 0.66, tx0 = bx0, tx1 = bx1, TM = 700, T = (u: number) => tx0 + ((tx1 - tx0) * u) / TM;
+      ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(tx0, ty); ctx.lineTo(tx1, ty); ctx.stroke();
+      ctx.fillStyle = phu; ctx.textAlign = 'center'; for (const u of [0, 200, 400, 600]) { ctx.fillRect(T(u) - 0.5, ty, 1, 5); ctx.fillText(String(u), T(u), ty + 18); }
+      ctx.textAlign = 'right'; ctx.fillText('µs', tx1 + 28, ty + 18);
+      ctx.textAlign = 'left'; ctx.fillStyle = chu; ctx.fillText('Thời gian đến các cảm biến (µs)', tx0, ty - 44);
+      const [a, b] = s.t1 <= s.t2 ? [s.t1, s.t2] : [s.t2, s.t1], ta = s.t1 <= s.t2 ? 'CB1' : 'CB2', tb = s.t1 <= s.t2 ? 'CB2' : 'CB1';
+      ctx.fillStyle = xanh; ctx.beginPath(); ctx.arc(T(a), ty, 5, 0, 6.283); ctx.arc(T(b), ty, 5, 0, 6.283); ctx.fill();
+      ctx.textAlign = 'center'; ctx.fillText(ta, T(a), ty - 10); ctx.fillText(tb, T(b), ty - 10);
+      ctx.strokeStyle = camDam; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(T(a), ty + 28); ctx.lineTo(T(b), ty + 28); ctx.stroke();
+      ctx.fillStyle = camDam; ctx.fillText(`|Δt| = ${so(Math.abs(s.dt), 0)} µs`, (T(a) + T(b)) / 2, ty + 46);
+      let y = ty + 70; ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`;
+      y = chuNgat(ctx, 'Xanh: nguồn thật. Mũi tên cam: vị trí tính ra.', 14, y, W - 28, chu, 'left', 15);
+      if (s.xt < 0 || s.xt > L) chuNgat(ctx, 'Vị trí tính ra nằm ngoài thanh: vận tốc đặt sai nhiều.', 14, y, W - 28, camDam, 'left', 15);
+      void doc;
+    }
+    function moTa() {
+      const s = tinh(); out('x').value = so(s.x, 2); out('v').value = nghin(s.vt); inp('v').setAttribute('aria-valuetext', nghin(s.vt) + ' mét trên giây');
+      const lech = Math.abs(s.xt - s.x) * 100;
+      const dau = s.dt >= 0 ? 'cảm biến 1 nhận trước (nguồn gần CB1 hơn)' : 'cảm biến 2 nhận trước (nguồn gần CB2 hơn)';
+      mt.textContent = `Nguồn thật cách CB1 ${so(s.x, 2)} m. Sóng đến CB1 lúc t1 = ${so(s.t1, 0)} µs, đến CB2 lúc t2 = ${so(s.t2, 0)} µs, Δt = t2 − t1 = ${so(s.dt, 0).replace('-', '−')} µs: ${s.dt === 0 ? 'hai cảm biến nhận cùng lúc, nguồn ở chính giữa' : dau}. Tính ngược: x = (L − v·Δt)/2 = (2 − ${nghin(s.vt)} × (${so(s.dt, 0).replace('-', '−')}·10⁻⁶))/2 = ${so(s.xt, 2)} m từ CB1. ${lech < 0.5 ? 'Khớp vị trí thật.' : `Lệch ${so(lech, 0)} cm so với vị trí thật vì vận tốc tính (${nghin(s.vt)} m/s) khác vận tốc thật (3.000 m/s).`}`;
+      ve();
+    }
+    // kéo/chạm trên canvas
+    let keo = false;
+    const dat = (e: PointerEvent) => { const rc = cv.getBoundingClientRect(), bx0 = 40, bw = rc.width - 80; const m = Math.max(0, Math.min(L, ((e.clientX - rc.left - bx0) / bw) * L)); inp('x').value = String(Math.round(m * 100) / 100); tq = 0; moTa(); };
+    cv.addEventListener('pointerdown', (e) => { keo = true; cv.setPointerCapture(e.pointerId); dat(e); });
+    cv.addEventListener('pointermove', (e) => { if (keo) dat(e); });
+    cv.addEventListener('pointerup', () => { keo = false; });
+    cv.addEventListener('pointercancel', () => { keo = false; });
+    goc.querySelectorAll('[data-pn="1"] input').forEach((e) => e.addEventListener('input', () => { tq = 0; moTa(); }));
+    function lap(now: number) { const dt = Math.min(0.05, (now - tCu) / 1000); tCu = now; tq += dt; ve(); idRaf = nhin && !cv.closest('.pn')!.hasAttribute('hidden') ? requestAnimationFrame(lap) : 0; }
+    const batDau = () => { if (!giam && !idRaf) { tCu = performance.now(); idRaf = requestAnimationFrame(lap); } };
+    new IntersectionObserver((ds) => { nhin = ds[0].isIntersecting; if (nhin) batDau(); }).observe(cv);
+    void ctrai;
+    moTa();
+    return () => { ve(); batDau(); };
+  }
+
+  // ================= THẺ 3: DẠNG SÓNG HIT =================
+  function the3(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="2"]')!, mt = goc.querySelector('[data-mt="2"]')!;
+    const inp = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!, out = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
+    const tinh = () => { const n = +inp('n').value, a = +inp('a').value, r = Math.pow(10, (n - a) / 20); return { n, a, r, h: a > n ? doHit(r) : null }; };
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv), s = tinh();
+      const x0 = 46, x1 = W - 14, y0 = 40, y1 = doc ? H * 0.62 : H - 70;
+      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText(`Dạng sóng, đỉnh = ${s.a} dB AE (${so(Math.pow(10, s.a / 20), 0)} µV)`, x0, y0 - 14);
+      veSong(ctx, x0, y0, x1, y1, s.r, 1, !!s.h);
+      ctx.fillStyle = phu; ctx.textAlign = 'center';
+      for (const u of [0, 100, 200, 300, 400]) { const x = x0 + ((x1 - x0) * u) / 400; ctx.fillRect(x - 0.5, y1, 1, 5); ctx.fillText(String(u), x, y1 + 18); }
+      ctx.textAlign = 'right'; ctx.fillText('µs', x1, y1 + 34);
+      ctx.save(); ctx.translate(14, (y0 + y1) / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillStyle = phu; ctx.fillText('điện áp (tuyến tính)', 0, 0); ctx.restore();
+      ctx.fillStyle = camDam; ctx.textAlign = 'left'; ctx.fillText(`Ngưỡng ${s.n} dB AE`, x0 + 4, y1 + 34 > H - 4 ? y1 : y1 + 34);
+      const yt = y1 + 52;
+      if (doc) {
+        if (s.h) chuNgat(ctx, `Counts ${s.h.counts} · duration ${so(s.h.duration, 0)} µs · rise time ${so(s.h.rise, 0)} µs · biên độ ${s.a} dB`, 14, yt, W - 28, chu, 'left', 17);
+        else chuNgat(ctx, 'Biên độ không vượt ngưỡng: không ghi hit.', 14, yt, W - 28, camDam, 'left', 17);
+      }
+    }
+    function moTa() {
+      const s = tinh(); out('n').value = String(s.n); out('a').value = String(s.a);
+      mt.textContent = s.h
+        ? `Hit được ghi. Biên độ (đỉnh) = ${s.a} dB AE. Số đếm (counts) = ${s.h.counts} lần sóng vượt ngưỡng theo chiều dương. Thời gian kéo dài (duration) = ${so(s.h.duration, 0)} µs, từ lần vượt ngưỡng đầu tiên đến lần cuối cùng. Thời gian tăng (rise time) = ${so(s.h.rise, 0)} µs, từ lần vượt đầu tiên đến đỉnh. Ngưỡng cao hơn thì counts, duration và rise time đều giảm.`
+        : `Không ghi hit: biên độ ${s.a} dB AE không vượt ngưỡng ${s.n} dB AE, nên máy coi như không có tín hiệu. Hạ ngưỡng xuống dưới biên độ hoặc tăng biên độ nguồn để thấy hit.`;
+      ve();
+    }
+    goc.querySelectorAll('[data-pn="2"] input').forEach((e) => e.addEventListener('input', moTa));
+    moTa();
+    return () => ve();
+  }
+
+  function khoiTao(goc: HTMLElement) {
+    const ves = [the1(goc), the2(goc), the3(goc)];
+    const tabs = [...goc.querySelectorAll<HTMLButtonElement>('[role=tab]')], pns = [...goc.querySelectorAll<HTMLElement>('.pn')];
+    let hien = 0;
+    tabs.forEach((b, k) => b.addEventListener('click', () => {
+      hien = k; tabs.forEach((x, j) => x.setAttribute('aria-selected', String(j === k))); pns.forEach((p, j) => (p.hidden = j !== k)); ves[k]();
+    }));
+    window.addEventListener('resize', () => ves[hien]());
+  }
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => { if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); } }), { rootMargin: '200px' });
+  document.querySelectorAll<HTMLElement>('[data-pa]').forEach((g) => io.observe(g));
+</script>
