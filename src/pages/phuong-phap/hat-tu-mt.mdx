@@ -24,6 +24,8 @@ lien_quan:
     href: /phuong-phap/chup-anh-buc-xa-rt/
   - ten: Dòng xoáy (ET)
     href: /phuong-phap/dong-xoay-et/
+  - ten: Rò từ thông (MFL)
+    href: /phuong-phap/ro-tu-thong-mfl/
 nguon:
   - ten: NDE-ED (ndt-ed.org) – tài liệu giáo dục NDT, phần Magnetic Particle Testing
     url: https://www.nde-ed.org/
@@ -42,6 +44,9 @@ nguon:
 ---
 import Giong from '../../components/Giong.astro';
 import TuThongRo from '../../components/interactive/TuThongRo.astro';
+import BotTu from '../../components/interactive/BotTu.astro';
+
+**Kiến thức nền cần biết:** [Từ](/kien-thuc-nen/tu/) (đường sức, độ từ thẩm, vòng từ trễ, từ thông rò, khử từ), [Điện](/kien-thuc-nen/dien/) (dòng xoay chiều và một chiều khi từ hoá), [Vật liệu và quá trình](/kien-thuc-nen/vat-lieu-va-qua-trinh/) (vết nứt mỏi, nứt hàn).
 
 <Giong kieu="chuan-muc">
 
@@ -64,6 +69,8 @@ MT không dùng được cho vật liệu không nhiễm từ như thép không 
 - **Gông từ (yoke):** nam châm điện có hai chân đặt lên bề mặt; từ trường chạy giữa hai chân. Gọn, di động, phổ biến khi kiểm tra mối hàn tại hiện trường.
 - **Dòng điện chạy qua chi tiết:** dùng hai đầu tiếp điện (prod) áp lên bề mặt hoặc kẹp hai đầu chi tiết; dòng điện sinh từ trường vòng quanh đường dòng. Cần tiếp xúc điện tốt để tránh cháy xước bề mặt.
 - **Cuộn dây (coil):** chi tiết đặt trong hoặc quấn cuộn dây; từ trường dọc theo trục cuộn.
+
+Dòng từ hoá có thể là xoay chiều (AC) hoặc một chiều, chỉnh lưu (DC, rectified current). Từ trường xoay chiều dồn ở lớp bề mặt nên hợp tìm vết nứt hở bề mặt; dòng một chiều hoặc chỉnh lưu từ hoá sâu hơn, giúp phát hiện khuyết tật nằm gần bề mặt (xem bài [Điện](/kien-thuc-nen/dien/)).
 
 **Hạt từ:**
 
@@ -119,6 +126,8 @@ Có ba cách tạo từ trường:
 - **Gông từ (yoke):** nam châm điện hai chân, đặt lên mặt thép. Từ trường chạy giữa hai chân. Nhẹ, gọn, mang ra hiện trường dễ.
 - **Dòng điện qua chi tiết:** áp hai đầu tiếp điện (prod) lên mặt thép. Dòng điện chạy qua, quanh nó sinh ra từ trường. Tiếp xúc kém sẽ làm cháy xước bề mặt.
 - **Cuộn dây (coil):** đặt chi tiết trong cuộn dây. Từ trường chạy dọc theo trục cuộn.
+
+Dòng từ hoá có hai loại. Dòng xoay chiều (AC) dồn ở lớp mặt, hợp tìm vết nứt hở bề mặt. Dòng một chiều hoặc chỉnh lưu (DC, rectified current) từ hoá sâu hơn. Nó giúp thấy khuyết tật nằm ngay dưới bề mặt.
 
 Về hạt từ, bạn chọn theo bốn kiểu:
 
@@ -179,3 +188,7 @@ Tiêu chuẩn áp dụng cụ thể do hợp đồng, quy phạm của dự án 
 ## Minh hoạ tương tác
 
 <TuThongRo />
+
+### Bột từ tụ lại ở vết nứt
+
+<BotTu />

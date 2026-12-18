@@ -1,0 +1,357 @@
+---
+// Minh hoạ MT: bột từ tụ ở vết nứt, 3 thẻ
+// 1. Câu chuyện 6 bước: chi tiết → gông từ, từ hoá → phun bột → hạt bị hút → vuông góc / song song → đổi hướng gông, khử từ.
+// 2. Tự tay: xoay hướng từ trường, đổi cường độ, phun bột lên ba vết nứt ở ba góc.
+// 3. Tự tay: khuyết tật dưới bề mặt, dòng AC / DC, vệt bột mờ và rộng dần.
+---
+<figure class="minh-hoa bt" data-bottu data-pagefind-ignore>
+  <h3>Thử nghiệm: bột từ tụ lại ở vết nứt</h3>
+  <p>Ba thẻ: xem từng bước kiểm tra bằng gông từ, tự xoay hướng từ trường rồi phun bột lên ba vết nứt, và xem khuyết tật nằm dưới bề mặt cho vệt bột ra sao.</p>
+  <div class="bt-the" role="tablist" aria-label="Chọn phần minh hoạ">
+    <button type="button" role="tab" aria-selected="true" data-tab="0">1. Câu chuyện</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="1">2. Phun bột, xoay gông</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="2">3. Sâu dưới bề mặt</button>
+  </div>
+
+  <div class="bt-pn" data-pn="0">
+    <canvas class="bt-cv" data-cv="0" role="img" aria-label="Hoạt hình tấm thép nhìn từ trên, gông từ, hạt bột từ tụ ở vết nứt"></canvas>
+    <p class="bt-buoc" aria-live="off"></p>
+    <div class="bt-nut">
+      <button type="button" data-b="truoc">◀ Bước trước</button>
+      <button type="button" data-b="chay" aria-pressed="true">⏸ Dừng</button>
+      <button type="button" data-b="sau">Bước sau ▶</button>
+    </div>
+  </div>
+
+  <div class="bt-pn" data-pn="1" hidden>
+    <canvas class="bt-cv" data-cv="1" role="img" aria-label="Tấm thép có ba vết nứt ở ba góc, gông từ và bột từ tụ lại"></canvas>
+    <p class="bt-mt" data-mt="1" aria-live="polite"></p>
+    <div class="bt-nut">
+      <button type="button" data-b="phun">Phun bột</button>
+      <button type="button" data-b="xoa">Xoá bột</button>
+      <button type="button" data-b="uv" aria-pressed="false">Hạt huỳnh quang (đèn UV-A)</button>
+    </div>
+    <label>Góc từ trường (hướng đường sức): <output data-o="g"></output>
+      <input type="range" data-i="g" min="0" max="180" step="1" value="0" /></label>
+    <label>Cường độ từ hoá (tương đối): <output data-o="m"></output>
+      <input type="range" data-i="m" min="0" max="100" step="1" value="50" /></label>
+  </div>
+
+  <div class="bt-pn" data-pn="2" hidden>
+    <canvas class="bt-cv" data-cv="2" role="img" aria-label="Mặt cắt tấm thép có khuyết tật ở độ sâu thay đổi và vệt bột trên bề mặt"></canvas>
+    <p class="bt-mt" data-mt="2" aria-live="polite"></p>
+    <label>Dòng từ hoá: <select data-i="dong"><option value="ac">Xoay chiều (AC)</option><option value="dc">Một chiều hoặc chỉnh lưu (DC)</option></select></label>
+    <label>Độ sâu của khuyết tật dưới bề mặt: <output data-o="d"></output>
+      <input type="range" data-i="d" min="0" max="5" step="0.1" value="0" /></label>
+  </div>
+
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: gông từ đặt lên tấm thép tạo đường sức trong thép; hạt bột từ phun lên bị từ thông rò hút về mép vết nứt và tụ thành vệt. Vết nứt vuông góc với đường sức tụ bột rõ nhất, vết nứt song song với đường sức gần như không tụ, nên phải kiểm hai hướng vuông góc nhau. Từ hoá quá yếu thì bột không tụ, quá mạnh thì bột bám khắp bề mặt. Khuyết tật càng nằm sâu dưới bề mặt thì vệt bột càng mờ và rộng; dòng xoay chiều dồn ở bề mặt nên giảm nhanh hơn dòng một chiều.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Thẻ 1 và 2: hướng đường sức coi là đều trong vùng giữa hai chân gông; lực hút lên hạt tỉ lệ với |sin(góc giữa vết nứt và đường sức)| và cường độ từ hoá; ngưỡng không tụ (khoảng 0,2), ngưỡng nền nhiễu (cường độ trên khoảng 80 %), tốc độ hút và thời gian phun (khoảng 5 giây) đều là giá trị minh hoạ. Thẻ 3: từ thông rò lên bề mặt giảm theo hàm mũ của độ sâu, với độ dài suy giảm minh hoạ 1,2 mm (AC) và 2,5 mm (DC); mức này không đo từ thực tế. Khuyết tật vẽ cao 1,2 mm.</p>
+</figure>
+
+<style>
+  .bt [hidden] { display: none !important; }
+  .bt .bt-the { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .bt button { font: inherit; font-size: .9rem; min-height: 44px; min-width: 44px; padding: .4rem .8rem; border: 1px solid var(--xanh); background: #fff; color: var(--xanh); border-radius: 8px; cursor: pointer; }
+  .bt [role=tab][aria-selected=true], .bt button[aria-pressed=true]:not([data-b=chay]) { background: var(--xanh); color: #fff; }
+  .bt .bt-nut { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+  .bt select { font: inherit; min-height: 44px; max-width: 100%; margin-left: .3rem; }
+  .bt input[type=range] { width: 100%; min-height: 44px; }
+  .bt .bt-cv { display: block; width: 100%; aspect-ratio: 1 / 1.1; background: #F5F7FA; border-radius: 6px; }
+  .bt .bt-buoc { min-height: 11em; margin: .5rem 0 0; }
+  .bt .bt-mt { min-height: 9em; margin: .5rem 0 0; }
+  @media (min-width: 560px) { .bt .bt-cv { aspect-ratio: 1 / .6; } .bt .bt-buoc { min-height: 6em; } .bt .bt-mt { min-height: 6em; } }
+</style>
+
+<script>
+  const xanh = '#1E4E8C', cam = '#E8772E', camDam = '#B5531A', chu = '#1A1F2B', phu = '#4A5468';
+  const so = (x: number, n = 1) => x.toFixed(n).replace('.', ',');
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RAD = Math.PI / 180;
+
+  function khung(cv: HTMLCanvasElement) {
+    const ctx = cv.getContext('2d')!, dpr = window.devicePixelRatio || 1;
+    const W = cv.clientWidth || 680, H = cv.clientHeight || Math.round(W * 0.6);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    return { ctx, W, H, doc: W < 560 };
+  }
+
+  // ===== Mô hình dùng chung cho thẻ 1 và 2: tấm thép nhìn từ trên, gông từ, hạt bột =====
+  type C = { u: number; v: number; g: number; dai: number; n: string }; // vết nứt: tâm (đơn vị r), góc (độ, ngược chiều kim đồng hồ từ trục x), dài, tên
+  type P = { u: number; v: number; z: number; t: number; s: number }; // hạt: s=0 đang rơi, s=1 nằm trên mặt
+  type D = { u: number; v: number };
+  const NGUONG = 0.22, TRAN_NHIEU = 1.6; // minh hoạ
+  function hinh(W: number, H: number) {
+    const pX = 8, pY = 26, pW = W - 16, pH = H - 40, cx = pX + pW / 2, cy = pY + pH / 2, r = Math.min(pH * 0.36, pW * 0.4);
+    return { pX, pY, pW, pH, cx, cy, r };
+  }
+  const gocGiua = (th: number, g: number) => { const d = (((th - g) % 180) + 180) % 180; return d > 90 ? 180 - d : d; }; // 0..90
+  function doan(c: C) { const a = c.g * RAD, h = c.dai / 2; return { x1: c.u - Math.cos(a) * h, y1: c.v + Math.sin(a) * h, x2: c.u + Math.cos(a) * h, y2: c.v - Math.sin(a) * h }; }
+
+  function taoSim() {
+    let ps: P[] = [], dinh: D[] = [], tich = 0, phun = 0;
+    const sim = {
+      get dinh() { return dinh; }, get ps() { return ps; }, get phun() { return phun; },
+      xoa() { ps = []; dinh = []; tich = 0; phun = 0; },
+      batPhun(giay: number) { phun = Math.max(phun, giay); },
+      hoatDong() { return phun > 0 || ps.length > 0; },
+      buoc(dt: number, g: ReturnType<typeof hinh>, cs: C[], th: number, m: number, hut: boolean) {
+        const hw = g.pW / 2 / g.r, hh = g.pH / 2 / g.r, pn = m > TRAN_NHIEU ? Math.min(0.5, ((m - TRAN_NHIEU) / 0.4) * 0.5) : 0;
+        if (phun > 0) { tich += 700 * dt; phun -= dt; if (phun < 0) phun = 0; }
+        for (; tich >= 1; tich--) ps.push({ u: (Math.random() * 2 - 1) * hw, v: (Math.random() * 2 - 1) * hh, z: 1, t: 0, s: 0 });
+        const seg = cs.map(doan), sn = cs.map((c) => Math.sin(gocGiua(th, c.g) * RAD) * m);
+        const con: P[] = [];
+        for (const p of ps) {
+          if (p.s === 0) { p.z -= dt * 2.2; if (p.z <= 0) { p.s = 1; if (Math.random() < pn && dinh.length < 3200) { dinh.push({ u: p.u, v: p.v }); continue; } } con.push(p); continue; }
+          p.t += dt; p.u += (Math.random() - 0.5) * 0.5 * dt; p.v += (Math.random() - 0.5) * 0.5 * dt;
+          let dung = false;
+          if (hut) {
+            let tot = -1, tx = 0, ty = 0, kc = 1;
+            for (let i = 0; i < cs.length; i++) {
+              const e = sn[i]; if (e < NGUONG) continue;
+              const s = seg[i], ex = s.x2 - s.x1, ey = s.y2 - s.y1, k = Math.max(0, Math.min(1, ((p.u - s.x1) * ex + (p.v - s.y1) * ey) / (ex * ex + ey * ey)));
+              const nx = s.x1 + k * ex, ny = s.y1 + k * ey, dd = Math.hypot(nx - p.u, ny - p.v), R = 0.33 * Math.min(e, 1.3);
+              if (dd < R && e > tot) { tot = e; tx = nx; ty = ny; kc = dd; }
+            }
+            if (tot > 0) {
+              if (kc < 0.02) { if (dinh.length < 3200) dinh.push({ u: tx + (Math.random() - 0.5) * 0.05, v: ty + (Math.random() - 0.5) * 0.05 }); dung = true; }
+              else { const sp = Math.min(kc, 1.1 * Math.min(tot, 1.3) * dt); p.u += ((tx - p.u) / kc) * sp; p.v += ((ty - p.v) / kc) * sp; }
+            }
+          }
+          if (!dung && p.t < 1.5) con.push(p);
+        }
+        ps = con;
+      },
+      nhanh(g: ReturnType<typeof hinh>, cs: C[], th: number, m: number, hut: boolean, giay = 5, du = 2) { phun = giay; for (let i = 0; i < Math.round((giay + du) / 0.05); i++) sim.buoc(0.05, g, cs, th, m, hut); },
+    };
+    return sim;
+  }
+
+  type Ve = { uv?: boolean; th: number | null; pha: number; cs: C[]; sim: ReturnType<typeof taoSim>; nhan?: (c: C, phi: number) => string; goc?: boolean };
+  function veTam(cv: HTMLCanvasElement, o: Ve) {
+    const { ctx, W, H } = khung(cv), g = hinh(W, H), { cx, cy, r, pX, pY, pW, pH } = g, uv = !!o.uv;
+    const mc = uv ? '#E6E9F2' : chu, mp = uv ? '#9AA5B4' : phu;
+    ctx.fillStyle = uv ? '#05060C' : '#F5F7FA'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = uv ? '#10142A' : '#E3E8EF'; ctx.fillRect(pX, pY, pW, pH);
+    ctx.strokeStyle = uv ? '#4A5468' : '#8A93A5'; ctx.lineWidth = 1.5; ctx.strokeRect(pX, pY, pW, pH);
+    ctx.fillStyle = mc; ctx.textAlign = 'left'; ctx.fillText('Tấm thép nhìn từ trên', pX + 2, 16);
+    if (o.sim.phun > 0) { ctx.textAlign = 'right'; ctx.fillStyle = uv ? '#9BFF4A' : camDam; ctx.fillText('Đang phun bột ↓', pX + pW - 2, 16); }
+    const px = (u: number) => cx + u * r, py = (v: number) => cy + v * r;
+    // đường sức và hai chân gông
+    if (o.th !== null) {
+      const a = o.th * RAD, dx = Math.cos(a), dy = -Math.sin(a), nx = -dy, ny = dx, L = r - 12;
+      ctx.strokeStyle = uv ? '#8FA8D8' : xanh; ctx.lineWidth = 1.3; ctx.setLineDash([7, 6]); ctx.lineDashOffset = -o.pha;
+      ctx.beginPath();
+      for (let k = -3; k <= 3; k++) { const off = k * 0.22 * r; ctx.moveTo(cx - L * dx + off * nx, cy - L * dy + off * ny); ctx.lineTo(cx + L * dx + off * nx, cy + L * dy + off * ny); }
+      ctx.stroke(); ctx.setLineDash([]);
+      for (const sg of [-1, 1]) {
+        ctx.save(); ctx.translate(cx + sg * r * dx, cy + sg * r * dy); ctx.rotate(-a);
+        ctx.fillStyle = sg < 0 ? camDam : xanh; ctx.fillRect(-12, -0.8 * r, 24, 1.6 * r); ctx.restore();
+        ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(sg < 0 ? 'N' : 'S', cx + sg * r * dx, cy + sg * r * dy + 4);
+      }
+    }
+    // vết nứt
+    ctx.strokeStyle = uv ? '#000' : '#2B2F3A'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); for (const c of o.cs) { const s = doan(c); ctx.moveTo(px(s.x1), py(s.y1)); ctx.lineTo(px(s.x2), py(s.y2)); } ctx.stroke();
+    // hạt bột
+    ctx.fillStyle = uv ? '#9BFF4A' : '#2B2F3A';
+    ctx.beginPath(); for (const d of o.sim.dinh) ctx.rect(px(d.u) - 1, py(d.v) - 1, 2.2, 2.2); ctx.fill();
+    ctx.fillStyle = uv ? 'rgba(155,255,74,.6)' : 'rgba(43,47,58,.55)';
+    ctx.beginPath(); for (const p of o.sim.ps) { if (p.s === 0) { ctx.moveTo(px(p.u) + 2.4, py(p.v) - p.z * 38); ctx.arc(px(p.u), py(p.v) - p.z * 38, 2.4, 0, 6.283); } else ctx.rect(px(p.u) - 1, py(p.v) - 1, 2, 2); } ctx.fill();
+    // nhãn vết nứt
+    ctx.textAlign = 'center';
+    for (const c of o.cs) {
+      const s = doan(c), phi = o.th === null ? 0 : gocGiua(o.th, c.g), mau = uv ? '#FFD27A' : camDam;
+      const t = o.nhan && o.th !== null ? o.nhan(c, phi) : c.n;
+      ctx.fillStyle = mau;
+      const ls = t.split('\n'), top = Math.min(s.y1, s.y2), x = (s.x1 + s.x2) / 2;
+      ls.forEach((l, i) => ctx.fillText(l, Math.max(pX + 30, Math.min(pX + pW - 30, px(x))), py(top) - 8 - (ls.length - 1 - i) * 14));
+    }
+    ctx.fillStyle = mp; ctx.textAlign = 'left';
+    return g;
+  }
+
+  // ===== THẺ 1: CÂU CHUYỆN =====
+  const BUOC = [
+    'Bước 1. Một chi tiết thép có hai vết nứt hở bề mặt, A đặt dọc và B đặt ngang. Vết nứt rất mảnh nên mắt thường gần như không thấy. Thép là vật liệu sắt từ, nên kiểm tra hạt từ (MT) dùng được.',
+    'Bước 2. Đặt gông từ lên chi tiết rồi bật điện: gông là nam châm điện hai chân (N và S). Thép bị từ hoá, các đường sức (nét đứt xanh) chạy trong thép từ chân này sang chân kia. Ở đây đường sức nằm ngang.',
+    'Bước 3. Phun bột từ lên mặt thép. Có thể dùng hạt khô, hoặc hạt lơ lửng trong chất lỏng (huyền phù ướt). Hạt huỳnh quang được soi dưới đèn UV-A; hạt thường có màu, nhìn trên nền sơn trắng tương phản. Hạt rơi xuống ngẫu nhiên khắp bề mặt.',
+    'Bước 4. Hạt trôi trên bề mặt. Ở chỗ có vết nứt, một phần từ thông bị đẩy ra ngoài thép (từ thông rò) và hút hạt về mép vết nứt. Hạt tụ dần thành vệt, rộng và dễ thấy hơn nhiều so với bề rộng thật của vết nứt. Hạt ở xa vết nứt không bị hút nên trôi đi.',
+    'Bước 5. So hai vết nứt. A nằm vuông góc với đường sức nên từ thông rò mạnh và bột tụ rõ. B nằm song song với đường sức, gần như không cắt ngang đường sức nào, nên gần như không tụ bột. Chỉ từ hoá một hướng sẽ bỏ sót B.',
+    'Bước 6. Lau sạch bột, đổi hướng gông 90° rồi phun lại: đường sức nay chạy dọc, B vuông góc với đường sức nên hiện rõ, còn A thì mờ. Kiểm hai hướng vuông góc nhau mới bắt được cả hai vết. Xong việc, khử từ (nếu quy trình yêu cầu) và làm sạch chi tiết.',
+  ];
+  const ST = [
+    { th: null as number | null, phun: false, hut: false },
+    { th: 0, phun: false, hut: false },
+    { th: 0, phun: true, hut: false },
+    { th: 0, phun: true, hut: true },
+    { th: 0, phun: false, hut: true },
+    { th: 90, phun: true, hut: true },
+  ];
+  const CS1: C[] = [{ u: -0.4, v: -0.08, g: 90, dai: 0.6, n: 'A' }, { u: 0.35, v: 0.3, g: 0, dai: 0.6, n: 'B' }];
+  const nhan1 = (c: C, phi: number) => `${c.n}\n${phi >= 75 ? 'tụ rõ' : phi < 15 ? 'không tụ' : 'tụ yếu'}`;
+
+  function the1(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="0"]')!, chu1 = goc.querySelector<HTMLElement>('.bt-buoc')!;
+    const bChay = goc.querySelector<HTMLButtonElement>('[data-b="chay"]')!;
+    let buoc = 0, chay = !giam, tCu = performance.now(), idRaf = 0, nhin = false, pha = 0, thH = 0, thDich = 0, hut = false;
+    const sim = taoSim();
+    const geo = () => hinh(cv.clientWidth || 680, cv.clientHeight || 400);
+    function vaoBuoc(k: number) {
+      const b = ST[k], thMoi = b.th === null ? 0 : b.th, doiHuong = b.th !== null && thMoi !== thDich;
+      buoc = k; hut = b.hut;
+      if (b.th === null || k === 1) sim.xoa();
+      else if (k === 2 || k === 5 || doiHuong || (k >= 3 && !chay) || (k === 4 && sim.dinh.length < 40)) {
+        sim.xoa();
+        if (!chay || k === 4) { thH = thMoi; thDich = thMoi; sim.nhanh(geo(), CS1, thMoi, 1, b.hut, 5, k === 2 ? -0.5 : 2); } else sim.batPhun(5);
+      } else if (b.phun) sim.batPhun(5);
+      if (b.th !== null) thDich = thMoi;
+      if (!chay) thH = thDich;
+      chu1.textContent = BUOC[k]; ve();
+    }
+    function ve() { veTam(cv, { th: ST[buoc].th === null ? null : thH, pha, cs: CS1, sim, nhan: buoc >= 4 ? nhan1 : undefined }); }
+    function lap(now: number) {
+      const dt = Math.min(0.05, (now - tCu) / 1000); tCu = now;
+      if (chay) { pha += dt * 22; thH += (thDich - thH) * Math.min(1, dt * 4); sim.buoc(dt, geo(), CS1, thH, 1, hut); }
+      ve(); idRaf = chay && nhin ? requestAnimationFrame(lap) : 0;
+    }
+    const batDau = () => { if (!idRaf) { tCu = performance.now(); idRaf = requestAnimationFrame(lap); } };
+    const dongBo = () => { chu1.setAttribute('aria-live', chay ? 'off' : 'polite'); bChay.textContent = chay ? '⏸ Dừng' : '▶ Chạy'; bChay.setAttribute('aria-pressed', String(chay)); };
+    goc.querySelector('[data-b="truoc"]')!.addEventListener('click', () => vaoBuoc((buoc + BUOC.length - 1) % BUOC.length));
+    goc.querySelector('[data-b="sau"]')!.addEventListener('click', () => vaoBuoc((buoc + 1) % BUOC.length));
+    bChay.addEventListener('click', () => { chay = !chay; dongBo(); if (chay) batDau(); else ve(); });
+    new IntersectionObserver((ds) => { nhin = ds[0].isIntersecting; if (nhin && chay) batDau(); }).observe(cv);
+    dongBo(); vaoBuoc(0);
+    return () => { ve(); if (chay) batDau(); };
+  }
+
+  // ===== THẺ 2: PHUN BỘT, XOAY GÔNG =====
+  const CS2: C[] = [{ u: -0.4, v: -0.12, g: 90, dai: 0.55, n: 'A' }, { u: 0.35, v: -0.3, g: 45, dai: 0.55, n: 'B' }, { u: 0.05, v: 0.4, g: 15, dai: 0.55, n: 'C' }];
+  function the2(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="1"]')!, mt = goc.querySelector<HTMLElement>('[data-mt="1"]')!;
+    const inp = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!, out = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
+    const bUv = goc.querySelector<HTMLButtonElement>('[data-b="uv"]')!;
+    const sim = taoSim();
+    let uv = false, idRaf = 0, tCu = 0, nhin = false, daPhun = false, hen = 0, pha = 0;
+    const th = () => +inp('g').value, m = () => +inp('m').value / 50;
+    const geo = () => hinh(cv.clientWidth || 680, cv.clientHeight || 400);
+    const nhan2 = (c: C, phi: number) => `${c.n}: ${so(phi, 0)}°`;
+    function ve() { veTam(cv, { uv, th: th(), pha, cs: CS2, sim, nhan: nhan2 }); }
+    function lap(now: number) {
+      const dt = Math.min(0.05, (now - tCu) / 1000); tCu = now; pha += dt * 22;
+      sim.buoc(dt, geo(), CS2, th(), m(), true); ve();
+      idRaf = nhin && !cv.closest('.bt-pn')!.hasAttribute('hidden') && sim.hoatDong() ? requestAnimationFrame(lap) : 0;
+    }
+    const batDau = () => { if (!idRaf && sim.hoatDong()) { tCu = performance.now(); idRaf = requestAnimationFrame(lap); } };
+    function phun() {
+      sim.xoa(); daPhun = true;
+      if (giam) { sim.nhanh(geo(), CS2, th(), m(), true, 5); ve(); } else { sim.batPhun(5); batDau(); }
+    }
+    function moTa() {
+      const t = th(), mm = m(), v = +inp('m').value;
+      out('g').value = `${t}°`; inp('g').setAttribute('aria-valuetext', `${t} độ`);
+      const mucS = v < 25 ? 'yếu' : v > 80 ? 'mạnh' : 'vừa';
+      out('m').value = `${v} % (${mucS})`; inp('m').setAttribute('aria-valuetext', `${v} phần trăm tương đối, ${mucS}`);
+      const es = CS2.map((c) => { const phi = gocGiua(t, c.g); return { c, phi, e: Math.sin(phi * RAD) * mm }; });
+      let tx = `Đường sức nằm ở góc ${t}°. `;
+      if (v === 0) tx += 'Cường độ từ hoá bằng 0: không có đường sức nên không có từ thông rò. Hạt rơi xuống rồi trôi đi, không tụ ở vết nứt nào.';
+      else if (Math.max(...es.map((x) => x.e)) < NGUONG) tx += mm < 0.6 ? 'Từ hoá quá yếu: từ thông rò không đủ hút hạt, nên không vết nứt nào tụ bột, kể cả vết vuông góc với đường sức.' : 'Cả ba vết đều gần song song với đường sức nên không tụ bột.';
+      else {
+        tx += es.map((x) => `Vết ${x.c.n}: góc với đường sức ${so(x.phi, 0)}°, ${x.e >= 0.8 ? 'tụ rõ' : x.e >= 0.5 ? 'tụ vừa' : x.e >= NGUONG ? 'tụ yếu, vệt mờ' : x.phi < 45 || mm >= 0.6 ? 'gần như không tụ' : 'không tụ vì từ hoá yếu'}.`).join(' ');
+        if (mm > TRAN_NHIEU) tx += ' Từ hoá quá mạnh: bột bám khắp bề mặt tạo nền nhiễu, vệt ở vết nứt khó phân biệt; cần cường độ vừa đủ.';
+        else if (es.some((x) => x.phi < 45)) tx += ' Vết lệch dưới khoảng 45° so với đường sức cho vệt yếu, nên quy trình thường yêu cầu kiểm hai hướng vuông góc nhau: xoay gông rồi phun lại.';
+        else tx += ' Hướng này cắt ngang các vết khá tốt; quy trình vẫn thường yêu cầu kiểm thêm hướng vuông góc.';
+      }
+      mt.textContent = (daPhun ? '' : 'Bấm “Phun bột” để thấy bột tụ. ') + tx;
+    }
+    function doi() { moTa(); sim.xoa(); if (daPhun) { clearTimeout(hen); hen = window.setTimeout(phun, 250); } ve(); }
+    goc.querySelectorAll('[data-pn="1"] input').forEach((e) => e.addEventListener('input', doi));
+    goc.querySelector('[data-b="phun"]')!.addEventListener('click', phun);
+    goc.querySelector('[data-b="xoa"]')!.addEventListener('click', () => { clearTimeout(hen); sim.xoa(); daPhun = false; moTa(); ve(); });
+    bUv.addEventListener('click', () => { uv = !uv; bUv.setAttribute('aria-pressed', String(uv)); ve(); });
+    new IntersectionObserver((ds) => { nhin = ds[0].isIntersecting; if (nhin) batDau(); }).observe(cv);
+    moTa();
+    return () => { ve(); batDau(); };
+  }
+
+  // ===== THẺ 3: KHUYẾT TẬT SÂU DƯỚI BỀ MẶT =====
+  const LAM = { ac: 1.2, dc: 2.5 }; // độ dài suy giảm (mm), minh hoạ
+  function the3(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="2"]')!, mt = goc.querySelector<HTMLElement>('[data-mt="2"]')!;
+    const inp = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!, out = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
+    let idRaf = 0, tCu = 0, nhin = false, tq = 0;
+    const tinh = () => { const d = +inp('d').value, ac = inp('dong').value === 'ac'; return { d, ac, L: Math.exp(-d / (ac ? LAM.ac : LAM.dc)), La: Math.exp(-d / LAM.ac), Ld: Math.exp(-d / LAM.dc) }; };
+    function ve() {
+      const { ctx, W, H } = khung(cv), s = tinh();
+      const x0 = 10, x1 = W - 10, y0 = 74, sh = H * 0.33, mm = sh / 7, fx = W / 2;
+      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('Mặt cắt tấm thép (nhìn ngang)', x0, 18);
+      ctx.fillStyle = '#D5DCE6'; ctx.fillRect(x0, y0, x1 - x0, sh); ctx.strokeStyle = '#8A93A5'; ctx.lineWidth = 1.5; ctx.strokeRect(x0, y0, x1 - x0, sh);
+      // khuyết tật: khe đứng cao 1,2 mm, đỉnh ở độ sâu d
+      const fy = y0 + s.d * mm, fh = 1.2 * mm, fm = fy + fh / 2;
+      // đường sức: AC dồn lên sát bề mặt, DC phân bố đều hơn
+      ctx.strokeStyle = xanh; ctx.lineWidth = 1.4; ctx.setLineDash([8, 6]);
+      ctx.lineDashOffset = s.ac ? -26 * Math.sin(tq * 3) : -tq * 26;
+      ctx.beginPath();
+      for (let k = 0; k < 7; k++) {
+        const f = (k + 0.5) / 7, yk = y0 + sh * (s.ac ? Math.pow(f, 2.3) : f) * 0.94 + 3;
+        for (let x = x0 + 2; x <= x1 - 2; x += 4) {
+          const b = Math.exp(-(((x - fx) / (mm * 3)) ** 2)), y = yk + (yk < fm ? -1 : 1) * Math.min(10, mm * 1.4) * b * (Math.abs(yk - fm) < 3 * mm ? 1 : 0.4);
+          x === x0 + 2 ? ctx.moveTo(x, Math.max(y0 + 1, y)) : ctx.lineTo(x, Math.max(y0 + 1, y));
+        }
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#F5F7FA'; ctx.fillRect(fx - 2, fy, 4, fh); ctx.strokeStyle = '#2B2F3A'; ctx.lineWidth = 1.2; ctx.strokeRect(fx - 2, fy, 4, fh);
+      // từ thông rò ló lên khỏi bề mặt
+      if (s.L > 0.02) {
+        ctx.strokeStyle = `rgba(232,119,46,${0.25 + 0.7 * s.L})`; ctx.lineWidth = 2;
+        ctx.beginPath(); for (let k = 1; k <= 3; k++) { const h = (6 + 8 * k) * (0.2 + 0.8 * s.L), w = 6 + 9 * k; ctx.moveTo(fx - w, y0); ctx.quadraticCurveTo(fx, y0 - 2 * h, fx + w, y0); } ctx.stroke();
+      }
+      ctx.fillStyle = camDam; ctx.textAlign = 'right'; ctx.fillText('từ thông rò lên bề mặt', x1 - 2, 34);
+      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText(s.ac ? 'AC: đường sức dồn sát bề mặt' : 'DC: đường sức phân bố sâu hơn', x0 + 4, y0 + sh + 16);
+      // đo độ sâu
+      if (s.d > 0.05) { ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(fx + 14, y0); ctx.lineTo(fx + 14, fy); ctx.stroke(); const ty = y0 + Math.max(12, (fy - y0) / 2 + 4), tt = `d = ${so(s.d)} mm`; ctx.fillStyle = '#D5DCE6'; ctx.fillRect(fx + 18, ty - 12, ctx.measureText(tt).width + 6, 16); ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText(tt, fx + 21, ty); }
+      // vệt bột trên bề mặt (nhìn từ trên): mờ và rộng dần theo độ sâu
+      const ys = y0 + sh + 56, hs = H * 0.13;
+      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('Vệt bột trên mặt thép (nhìn từ trên)', x0, ys - 8);
+      ctx.fillStyle = '#E3E8EF'; ctx.fillRect(x0, ys, x1 - x0, hs); ctx.strokeStyle = '#8A93A5'; ctx.strokeRect(x0, ys, x1 - x0, hs);
+      const w = 5 + 11 * s.d, a = Math.min(0.95, s.L * 1.05), gr = ctx.createLinearGradient(fx - w, 0, fx + w, 0);
+      gr.addColorStop(0, 'rgba(43,47,58,0)'); gr.addColorStop(0.5, `rgba(43,47,58,${a})`); gr.addColorStop(1, 'rgba(43,47,58,0)');
+      ctx.fillStyle = gr; ctx.fillRect(fx - w, ys + 3, 2 * w, hs - 6);
+      ctx.fillStyle = chu; ctx.textAlign = 'center'; ctx.fillText(`Từ thông rò lên bề mặt: ${so(s.L * 100, 0)} %`, W / 2, ys + hs + 18); ctx.fillStyle = phu; ctx.fillText('(so với khuyết tật hở bề mặt, cùng loại dòng)', W / 2, ys + hs + 34);
+    }
+    function moTa() {
+      const s = tinh(), mucDo = s.d < 0.05 ? 0 : s.L >= 0.6 ? 1 : s.L >= 0.25 ? 2 : 3;
+      out('d').value = `${so(s.d)} mm`; inp('d').setAttribute('aria-valuetext', `${so(s.d)} milimét dưới bề mặt`);
+      let tx = `${s.ac ? 'Dòng xoay chiều' : 'Dòng một chiều hoặc chỉnh lưu'}, khuyết tật ${s.d < 0.05 ? 'hở ra bề mặt' : `nằm dưới bề mặt ${so(s.d)} mm`}. `;
+      tx += [
+        'Từ thông rò mạnh nhất, vệt bột đậm và hẹp, bám sát vết nứt.',
+        'Khuyết tật sát dưới bề mặt vẫn cho từ thông rò khá mạnh: vệt bột còn rõ nhưng đã nhạt và rộng hơn.',
+        'Từ thông rò lên bề mặt yếu: vệt bột mờ và rộng, dễ bị bỏ sót hoặc lẫn với chỉ thị giả.',
+        'Từ thông rò lên bề mặt gần như không còn: vệt bột rất mờ, không đáng tin. Khuyết tật nằm quá sâu so với tầm của MT, cần phương pháp khác như siêu âm hoặc chụp bức xạ.',
+      ][mucDo];
+      tx += s.ac ? ' Dòng xoay chiều dồn ở lớp sát bề mặt (hiệu ứng bề mặt), nên từ thông rò giảm nhanh theo độ sâu; hợp để tìm nứt hở bề mặt.' : ' Dòng một chiều hoặc chỉnh lưu từ hoá sâu hơn, nên khuyết tật gần bề mặt còn cho từ thông rò lớn hơn so với dòng xoay chiều.';
+      if (s.d >= 0.05) tx += ` Cùng độ sâu này, mô hình minh hoạ cho ${so(s.La * 100, 0)} % với AC và ${so(s.Ld * 100, 0)} % với DC.`;
+      mt.textContent = tx; ve();
+    }
+    goc.querySelectorAll('[data-pn="2"] input, [data-pn="2"] select').forEach((e) => e.addEventListener('input', moTa));
+    function lap(now: number) { const dt = Math.min(0.05, (now - tCu) / 1000); tCu = now; tq += dt; ve(); idRaf = nhin && !cv.closest('.bt-pn')!.hasAttribute('hidden') ? requestAnimationFrame(lap) : 0; }
+    const batDau = () => { if (!giam && !idRaf) { tCu = performance.now(); idRaf = requestAnimationFrame(lap); } };
+    new IntersectionObserver((ds) => { nhin = ds[0].isIntersecting; if (nhin) batDau(); }).observe(cv);
+    moTa();
+    return () => { ve(); batDau(); };
+  }
+
+  function khoiTao(goc: HTMLElement) {
+    const ves = [the1(goc), the2(goc), the3(goc)];
+    const tabs = [...goc.querySelectorAll<HTMLButtonElement>('[role=tab]')], pns = [...goc.querySelectorAll<HTMLElement>('.bt-pn')];
+    let hien = 0;
+    tabs.forEach((b, k) => b.addEventListener('click', () => {
+      hien = k; tabs.forEach((x, j) => x.setAttribute('aria-selected', String(j === k))); pns.forEach((p, j) => (p.hidden = j !== k)); ves[k]();
+    }));
+    window.addEventListener('resize', () => ves[hien]());
+  }
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => { if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); } }), { rootMargin: '200px' });
+  document.querySelectorAll<HTMLElement>('[data-bottu]').forEach((g) => io.observe(g));
+</script>
