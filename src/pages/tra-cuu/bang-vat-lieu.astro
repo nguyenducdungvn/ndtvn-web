@@ -1,0 +1,200 @@
+---
+import Base from '../../layouts/Base.astro';
+const so = (n: number, d = 0) => n.toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+// Siêu âm: [tên, v dọc m/s, v ngang m/s hoặc null, Z MRayl (Olympus)]
+const sieuAm: [string, number, number | null, number][] = [
+  ['Thép cacbon 1020', 5890, 3240, 45.63],
+  ['Thép không gỉ austenit 347', 5740, 3090, 45.40],
+  ['Gang (chậm)', 3500, 2200, 25.00],
+  ['Gang (nhanh)', 5600, 3220, 40.00],
+  ['Nhôm', 6320, 3130, 17.06],
+  ['Đồng', 4660, 2260, 41.61],
+  ['Đồng thau hải quân', 4430, 2120, 37.30],
+  ['Titan Ti 150A', 6100, 3120, 27.69],
+  ['Niken nguyên chất', 5630, 2960, 49.99],
+  ['Inconel', 5820, 3020, 49.47],
+  ['Chì', 2160, 700, 24.49],
+  ['Vonfram', 5180, 2870, 99.72],
+  ['Kẽm', 4170, 2410, 29.61],
+  ['Acrylic (Perspex)', 2730, 1430, 3.22],
+  ['Nylon (polyamit, nhanh)', 2600, 1200, 3.10],
+  ['PVC cứng', 2395, 1060, 3.35],
+  ['Nước (20 °C)', 1480, null, 1.48],
+  ['Glycerin', 1920, null, 2.42],
+  ['Dầu động cơ (SAE 20/30)', 1740, null, 1.51],
+];
+const kk = { v: 343, rho: 1.2 }; // phổ quát, chưa có nguồn riêng
+const zKK = (kk.v * kk.rho) / 1e6;
+const Z: Record<string, number> = Object.fromEntries(sieuAm.map((r) => [r[0], r[3]]));
+Z['Không khí'] = zKK;
+const cap: [string, string][] = [
+  ['Thép cacbon 1020', 'Nước (20 °C)'],
+  ['Thép cacbon 1020', 'Không khí'],
+  ['Thép cacbon 1020', 'Dầu động cơ (SAE 20/30)'],
+  ['Thép cacbon 1020', 'Glycerin'],
+  ['Acrylic (Perspex)', 'Thép cacbon 1020'],
+  ['Nước (20 °C)', 'Nhôm'],
+  ['Nhôm', 'Thép cacbon 1020'],
+  ['Đồng', 'Thép cacbon 1020'],
+  ['Nhôm', 'Không khí'],
+  ['Acrylic (Perspex)', 'Không khí'],
+];
+const phanXa = cap.map(([a, b]) => {
+  const R = ((Z[b] - Z[a]) / (Z[b] + Z[a])) ** 2;
+  return [a, b, Z[a], Z[b], R * 100, (1 - R) * 100] as const;
+});
+
+// Dòng xoáy: [tên, %IACS thấp, cao, sắt từ?, ghi chú μr, nguồn %IACS]
+const mu0 = 4e-7 * Math.PI;
+const IACS = 58.0; // MS/m ứng với 100 %IACS
+type Dong = { ten: string; lo: number; hi: number; mu: string; ft?: boolean; ms?: number; nguon: string };
+const dx: Dong[] = [
+  { ten: 'Bạc', lo: 0, hi: 0, ms: 63, mu: '≈ 1', nguon: 'B' },
+  { ten: 'Đồng (99,9 %, ủ)', lo: 100, hi: 100, mu: '≈ 1', nguon: 'A' },
+  { ten: 'Vàng', lo: 0, hi: 0, ms: 45.2, mu: '≈ 1', nguon: 'B' },
+  { ten: 'Nhôm 1060-O (gần nguyên chất)', lo: 62, hi: 62, mu: '≈ 1', nguon: 'A' },
+  { ten: 'Nhôm 6061-T6', lo: 40, hi: 48, mu: '≈ 1', nguon: 'A' },
+  { ten: 'Nhôm 7075-T6', lo: 30.5, hi: 36, mu: '≈ 1', nguon: 'A' },
+  { ten: 'Nhôm 2024-T3', lo: 28.5, hi: 32.5, mu: '≈ 1', nguon: 'A' },
+  { ten: 'Kẽm', lo: 0, hi: 0, ms: 16.6, mu: '≈ 1', nguon: 'B' },
+  { ten: 'Đồng thau (cartridge, ủ)', lo: 28, hi: 28, mu: '≈ 1', nguon: 'A' },
+  { ten: 'Titan Ti-55A (kỹ thuật)', lo: 3.1, hi: 3.1, mu: '≈ 1', nguon: 'A' },
+  { ten: 'Titan Ti-6Al-4V', lo: 1.0, hi: 1.0, mu: '≈ 1', nguon: 'A' },
+  { ten: 'Thép không gỉ 304', lo: 2.4, hi: 2.4, mu: '≈ 1 (có thể hơi từ tính sau gia công nguội; cần kiểm chứng)', nguon: 'A' },
+  { ten: 'Inconel 600', lo: 1.7, hi: 1.7, mu: '≈ 1 (cần kiểm chứng theo mác, nhiệt độ)', nguon: 'A' },
+  { ten: 'Sắt nguyên chất', lo: 0, hi: 0, ms: 9.93, mu: 'lớn, thay đổi mạnh theo mác, trạng thái, từ trường', ft: true, nguon: 'B' },
+];
+const hang = dx.map((d) => {
+  let ms0: number, ms1: number, iacs0: number, iacs1: number;
+  if (d.ms) { ms0 = ms1 = d.ms; iacs0 = iacs1 = (d.ms / IACS) * 100; }
+  else { iacs0 = d.lo; iacs1 = d.hi; ms0 = (d.lo / 100) * IACS; ms1 = (d.hi / 100) * IACS; }
+  const dai = iacs0 !== iacs1;
+  const sigma = ((ms0 + ms1) / 2) * 1e6;
+  const delta = (f: number) => (1 / Math.sqrt(Math.PI * f * mu0 * sigma)) * 1000; // mm, mu_r = 1
+  const rho = (1 / sigma) * 1e8; // 10^-8 ohm.m
+  const f = (a: number, b: number, dd: number) => (dai ? `${so(a, dd)} – ${so(b, dd)}` : so(a, dd));
+  return {
+    ten: d.ten,
+    iacs: d.ms ? '≈ ' + so(iacs0, iacs0 < 10 ? 1 : 0) : f(iacs0, iacs1, iacs0 < 10 && !dai ? 1 : 1).replace(/,0( |$)/g, '$1'),
+    ms: f(ms0, ms1, ms0 < 10 ? 2 : 1),
+    rho: so(rho, rho < 10 ? 2 : 1),
+    mu: d.mu,
+    ft: !!d.ft,
+    d: d.ft ? null : [delta(1e3), delta(1e4), delta(1e5)],
+    dai,
+    nguon: d.nguon,
+  };
+});
+const dm = (x: number) => so(x, x < 1 ? 2 : 1);
+
+const phong = [
+  ['Ir-192', '73,829 ngày', '0,2 – 1,4 MeV', '10 – 70 mm', '12 – 63 mm'],
+  ['Se-75', '119,78 ngày', '0,12 – 0,97 MeV', '4 – 28 mm', '3 – 29 mm'],
+  ['Co-60', '1.925,28 ngày (≈ 5,27 năm)', '1,17 và 1,33 MeV', '50 – 150 mm', '50 – 150 mm'],
+];
+const faq = [
+  ['Vì sao vận tốc trong thép ghi 5.890 m/s mà tài liệu khác ghi 5.900 hay 5.850 m/s?', 'Vận tốc phụ thuộc mác thép, thành phần, xử lý nhiệt và nhiệt độ. Các bảng chỉ cho giá trị điển hình nên khi đo chiều dày hay định vị khuyết tật thật phải hiệu chuẩn trên mẫu chuẩn cùng vật liệu.'],
+  ['Hệ số phản xạ 99,9 % ở mặt phân cách thép–không khí có nghĩa là gì?', 'Gần như toàn bộ năng lượng sóng âm bị phản xạ trở lại, nên sóng không đi qua khe không khí. Vì vậy cần chất tiếp âm (nước, gel, dầu) giữa đầu dò và vật, và vì vậy khe hở rất mỏng như nứt phẳng cũng phản xạ mạnh.'],
+  ['Độ sâu thấm chuẩn δ trong dòng xoáy là gì và vì sao thép không có số?', 'δ là độ sâu mà tại đó dòng xoáy còn khoảng 37 % giá trị bề mặt. Công thức dùng cho μr ≈ 1. Với thép sắt từ, μr lớn và thay đổi nên δ rất nhỏ và không có một số duy nhất; cần giá trị đo cho vật cụ thể.'],
+  ['Có dùng bảng này để quyết định chụp bức xạ thật được không?', 'Không. Bảng chỉ để học và ước lượng nhanh. Chọn nguồn, thời gian phơi sáng và an toàn bức xạ phải theo quy trình, tiêu chuẩn áp dụng và người có chứng chỉ.'],
+];
+---
+<Base title="Bảng tính chất vật liệu cho NDT" description="Bảng vận tốc, trở kháng âm, hệ số phản xạ, độ dẫn điện, độ sâu thấm dòng xoáy và nguồn gamma Ir-192, Co-60, Se-75, có nguồn và công thức tự tính.">
+  <nav class="duong-dan" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › <a href="/tra-cuu/">Tra cứu</a> › Bảng tính chất vật liệu</nav>
+  <h1>Bảng tra cứu tính chất vật liệu cho NDT</h1>
+  <p class="mo-ta">Bốn bảng gom những số liệu hay dùng khi học kiểm tra không phá huỷ (Nondestructive Testing – NDT): vận tốc và trở kháng âm cho siêu âm, hệ số phản xạ tại mặt phân cách, độ dẫn điện cho dòng xoáy, và nguồn gamma cho chụp ảnh bức xạ. Cột nào tự tính từ số khác thì có ghi công thức. Muốn thử với số của bạn, dùng <a href="/tra-cuu/cong-cu-tinh/">công cụ tính</a>.</p>
+  <p class="bv-ghi" role="note"><strong>Lưu ý:</strong> đây là giá trị điển hình, thay đổi theo mác vật liệu và nhiệt độ. Khi đo thật phải hiệu chuẩn trên mẫu chuẩn.</p>
+  <ul class="bv-muc">
+    <li><a href="#sieu-am">1. Siêu âm: vận tốc, trở kháng</a></li>
+    <li><a href="#phan-xa">2. Hệ số phản xạ năng lượng</a></li>
+    <li><a href="#dong-xoay">3. Dòng xoáy: độ dẫn điện, độ sâu thấm</a></li>
+    <li><a href="#buc-xa">4. Bức xạ: nguồn gamma</a></li>
+  </ul>
+
+  <h2 id="sieu-am">1. Siêu âm: vận tốc và trở kháng âm</h2>
+  <p><strong>Dùng để làm gì:</strong> đổi thời gian bay của xung thành chiều dày hoặc độ sâu khuyết tật (d = v·t/2), tính góc khúc xạ của đầu dò góc, và chọn chất tiếp âm. Xem <a href="/phuong-phap/sieu-am-ut/">Siêu âm (UT)</a> và <a href="/kien-thuc-nen/am/">bài nền về âm</a>; thử tính ở <a href="/tra-cuu/cong-cu-tinh/">công cụ tính</a>.</p>
+  <div class="bv-cuon" tabindex="0" role="region" aria-label="Bảng vận tốc và trở kháng âm (cuộn ngang được)">
+    <table class="bv-bang">
+      <caption>Vận tốc sóng, trở kháng âm Z (MRayl = 10⁶ kg/(m²·s)) và khối lượng riêng suy ra</caption>
+      <thead><tr><th scope="col">Vật liệu</th><th scope="col">Sóng dọc (m/s)</th><th scope="col">Sóng ngang (m/s)</th><th scope="col">Z (MRayl)</th><th scope="col">ρ suy ra = Z/v (kg/m³)</th></tr></thead>
+      <tbody>
+        {sieuAm.map(([t, vl, vt, z]) => <tr><th scope="row">{t}</th><td>{so(vl)}</td><td>{vt ? so(vt) : '–'}</td><td>{so(z, 2)}</td><td>{so((z * 1e6) / vl, 0)}</td></tr>)}
+        <tr><th scope="row">Không khí (20 °C)</th><td>≈ {so(kk.v)}</td><td>–</td><td>≈ {so(zKK, 4)}</td><td>≈ {so(kk.rho, 1)} (giá trị phổ quát)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="bv-chu">Vận tốc dọc và ngang, Z: bảng của Evident/Olympus (cột Z in sẵn trong tài liệu). Cột ρ không in trong nguồn mà suy từ Z/v nên chỉ là ước lượng. Không khí: Z tính từ ρ·v với ρ ≈ 1,2 kg/m³, v ≈ 343 m/s. Không có hàng bê tông vì chưa có nguồn đáng tin. Nguồn ghi hai nhãn khác nhau cho thép không gỉ ở 5.740 m/s (302 và 347); ở đây theo bảng Olympus, hàng 347.</p>
+
+  <h2 id="phan-xa">2. Hệ số phản xạ năng lượng giữa hai môi trường</h2>
+  <p><strong>Dùng để làm gì:</strong> biết bao nhiêu năng lượng âm đi qua hoặc bị bật lại ở mặt phân cách, từ đó hiểu vì sao cần chất tiếp âm, vì sao khe nứt phẳng hiện rõ, vì sao nêm acrylic truyền được vào thép. Xem <a href="/phuong-phap/sieu-am-ut/">Siêu âm (UT)</a>, <a href="/kien-thuc-nen/am/">bài nền về âm</a> và <a href="/tra-cuu/cong-cu-tinh/">công cụ tính</a>.</p>
+  <p class="bv-ct">Công thức (tới vuông góc): <strong>R = ((Z₂ − Z₁)/(Z₂ + Z₁))²</strong>, phần truyền qua T = 1 − R. Các số dưới đây do trang này tự tính từ cột Z ở bảng 1.</p>
+  <div class="bv-cuon" tabindex="0" role="region" aria-label="Bảng hệ số phản xạ (cuộn ngang được)">
+    <table class="bv-bang">
+      <caption>Hệ số phản xạ năng lượng R và truyền qua T (tới vuông góc, từ môi trường 1 sang 2)</caption>
+      <thead><tr><th scope="col">Môi trường 1</th><th scope="col">Môi trường 2</th><th scope="col">Z₁ (MRayl)</th><th scope="col">Z₂ (MRayl)</th><th scope="col">R (%)</th><th scope="col">T (%)</th></tr></thead>
+      <tbody>
+        {phanXa.map(([a, b, z1, z2, r, t]) => <tr><th scope="row">{a}</th><td>{b}</td><td>{so(z1, z1 < 0.01 ? 4 : 2)}</td><td>{so(z2, z2 < 0.01 ? 4 : 2)}</td><td>{so(r, r > 99.9 ? 3 : 1)}</td><td>{so(t, t < 0.1 ? 3 : 1)}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p class="bv-chu">R không phụ thuộc chiều truyền (đổi chỗ hai môi trường vẫn cùng R). Mô hình đơn giản: sóng phẳng, tới vuông góc, mặt phân cách phẳng, không tính suy giảm hay lớp mỏng.</p>
+
+  <h2 id="dong-xoay">3. Dòng xoáy: độ dẫn điện và độ sâu thấm</h2>
+  <p><strong>Dùng để làm gì:</strong> chọn tần số kiểm tra dòng xoáy (ET), phân loại hợp kim và trạng thái nhiệt luyện bằng độ dẫn điện, ước lượng độ sâu phát hiện được. Xem <a href="/phuong-phap/dong-xoay-et/">Dòng xoáy (ET)</a>, <a href="/kien-thuc-nen/dien/">bài nền về điện</a> và <a href="/tra-cuu/cong-cu-tinh/">công cụ tính</a>.</p>
+  <p class="bv-ct">Công thức: <strong>δ = 1/√(π·f·μ·σ)</strong>, với μ = μ₀μr, μ₀ = 4π×10⁻⁷ H/m, σ là độ dẫn điện (S/m). 100 %IACS ≈ 58 MS/m. Trang này tự tính mọi cột MS/m, điện trở suất ρ = 1/σ và δ; δ chỉ tính cho vật không sắt từ (μr = 1), với hợp kim ghi khoảng %IACS thì ρ và δ tính ở giá trị giữa khoảng.</p>
+  <div class="bv-cuon" tabindex="0" role="region" aria-label="Bảng dòng xoáy (cuộn ngang được)">
+    <table class="bv-bang">
+      <caption>Độ dẫn điện, điện trở suất, độ từ thẩm tương đối và độ sâu thấm chuẩn δ (mm)</caption>
+      <thead><tr><th scope="col">Kim loại</th><th scope="col">%IACS</th><th scope="col">σ (MS/m)</th><th scope="col">ρ (10⁻⁸ Ω·m)</th><th scope="col">μr</th><th scope="col">δ 1 kHz</th><th scope="col">δ 10 kHz</th><th scope="col">δ 100 kHz</th></tr></thead>
+      <tbody>
+        {hang.map((h) => <tr><th scope="row">{h.ten}</th><td>{h.iacs}</td><td>{h.ms}</td><td>{h.rho}</td><td class="bv-mu">{h.mu}</td>{h.d ? h.d.map((x) => <td>{dm(x)}</td>) : <td colspan="3" class="bv-mu">không có một số duy nhất; δ rất nhỏ, cần giá trị đo</td>}</tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p class="bv-chu">%IACS: bảng T.O. 33B-1-1 (nhôm, đồng, đồng thau, thép không gỉ 304, titan, Inconel 600). Bạc, vàng, kẽm, sắt: độ dẫn S/m từ trang Engineering ToolBox, %IACS tính ngược (σ/58). Độ từ thẩm: nhận định định tính, cần kiểm chứng cho mác cụ thể. Thép cacbon không có hàng riêng vì chưa tra được độ dẫn điện đáng tin; thép sắt từ có μr lớn, nên δ nhỏ hơn nhiều so với kim loại không sắt từ.</p>
+
+  <h2 id="buc-xa">4. Bức xạ: nguồn gamma chụp ảnh công nghiệp</h2>
+  <p><strong>Dùng để làm gì:</strong> chọn nguồn phù hợp chiều dày thép và hiểu vì sao nguồn phải thay theo chu kỳ bán rã. Xem <a href="/phuong-phap/chup-anh-buc-xa-rt/">Chụp ảnh bức xạ (RT)</a>, <a href="/kien-thuc-nen/tia-x-va-buc-xa/">bài nền về tia X và bức xạ</a> và <a href="/tra-cuu/cong-cu-tinh/">công cụ tính</a>.</p>
+  <div class="bv-cuon" tabindex="0" role="region" aria-label="Bảng nguồn gamma (cuộn ngang được)">
+    <table class="bv-bang">
+      <caption>Nguồn gamma phổ biến trong chụp ảnh bức xạ</caption>
+      <thead><tr><th scope="col">Nguồn</th><th scope="col">Chu kỳ bán rã</th><th scope="col">Năng lượng gamma</th><th scope="col">Chiều dày thép (tài liệu IAEA)</th><th scope="col">Chiều dày thép (tài liệu NAS)</th></tr></thead>
+      <tbody>{phong.map((r) => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <p class="bv-chu">Chu kỳ bán rã: isotopes.gov. Năng lượng và chiều dày: slide IAEA 2021; cột cuối: báo cáo Radioactive Sources của Viện Hàn lâm Khoa học Mỹ (Ir-192 trong bảng đó 1,2–6,3 cm). Hai nguồn lệch nhau, chưa rõ lý do; nên xem khoảng chiều dày là tham khảo. Không có hàng Cs-137 (không dùng phổ biến cho chụp ảnh công nghiệp trong nguồn đã đọc) và không có lớp làm yếu một nửa (HVL) vì chưa tra được nguồn tin cậy.</p>
+
+  <h2>Hỏi đáp ngắn</h2>
+  {faq.map(([q, a]) => <details class="bv-hd"><summary>{q}</summary><p>{a}</p></details>)}
+
+  <section class="bv-nguon" aria-labelledby="nguon">
+    <h2 id="nguon">Nguồn tham khảo (xem 18/12/2026)</h2>
+    <ul>
+      <li>Evident – Material Sound Velocities: <a href="https://ims.evidentscientific.com/en/learn/ndt-tutorials/thickness-gauge/appendices-velocities">ims.evidentscientific.com</a></li>
+      <li>Olympus – Ultrasonic Transducers Technical Notes (Z, vận tốc dọc và ngang): <a href="https://electronics.physics.helsinki.fi/wp-content/uploads/2019/10/UT-technotes.pdf">UT-technotes.pdf</a></li>
+      <li>T.O. 33B-1-1, bảng độ dẫn %IACS: <a href="https://chemical-biological.tpub.com/TM-1-1500-335-23/css/TM-1-1500-335-23_335.htm">chemical-biological.tpub.com</a></li>
+      <li>Engineering ToolBox – Electrical Conductivity: <a href="https://engineeringtoolbox.com/conductors-d_1381.html">engineeringtoolbox.com</a></li>
+      <li>IAEA 2021 – Industrial radiography: <a href="https://iaea.org/sites/default/files/22/05/iaea_2021_4.1_industrial_radiography_rf.pdf">iaea.org</a></li>
+      <li>National Academies – Radioactive Sources: Applications and Alternative Technologies, chương 9: <a href="https://www.nationalacademies.org/read/26121/chapter/9">nationalacademies.org</a></li>
+      <li>isotopes.gov (DOE) – chu kỳ bán rã Ir-192, Co-60, Se-75: <a href="https://isotopes.gov/sites/default/files/2023-07/Ir-192.pdf">Ir-192</a>, <a href="https://isotopes.gov/sites/default/files/2019-09/Co-60.pdf">Co-60</a>, <a href="https://www.isotopes.gov/sites/default/files/2023-07/Se-75.pdf">Se-75</a></li>
+    </ul>
+  </section>
+</Base>
+<style>
+  .bv-ghi { border-left: 4px solid var(--chu-phu, #666); padding: .5rem .8rem; background: rgba(127,127,127,.1); }
+  .bv-muc { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1rem 0; }
+  .bv-muc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .8rem; border: 1px solid currentColor; border-radius: 8px; }
+  .bv-cuon { max-width: 100%; overflow-x: auto; margin: 1rem 0; -webkit-overflow-scrolling: touch; }
+  .bv-bang { border-collapse: collapse; min-width: 100%; font-size: .92rem; }
+  .bv-bang caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .bv-bang th, .bv-bang td { border: 1px solid rgba(127,127,127,.4); padding: .4rem .6rem; text-align: right; vertical-align: top; }
+  .bv-bang thead th, .bv-bang tbody th { text-align: left; }
+  .bv-bang tbody th { white-space: nowrap; font-weight: 600; }
+  .bv-bang td.bv-mu { text-align: left; min-width: 11rem; font-size: .85rem; }
+  .bv-chu { font-size: .88rem; color: var(--chu-phu, inherit); }
+  .bv-ct { overflow-wrap: anywhere; }
+  .bv-hd { margin: .5rem 0; }
+  .bv-hd summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+  .bv-nguon li { overflow-wrap: anywhere; }
+</style>

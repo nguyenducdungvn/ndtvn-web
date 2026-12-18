@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+const muc = [
+  { href: '/tra-cuu/bang-vat-lieu/', ten: 'Bảng tra cứu tính chất vật liệu', mo: 'Vận tốc âm, trở kháng âm, hệ số phản xạ, độ dẫn điện, độ sâu thấm dòng xoáy, nguồn gamma công nghiệp. Mỗi số đều ghi nguồn.' },
+  { href: '/tra-cuu/cong-cu-tinh/', ten: 'Công cụ tính nhanh', mo: 'Sáu máy tính: bước sóng, trường gần và độ loe chùm tia, góc khúc xạ Snell, decibel, độ sâu thấm dòng xoáy, phân rã nguồn và luật bình phương nghịch đảo.' },
+];
+---
+<Base title="Tra cứu và công cụ tính cho NDT" description="Bảng tính chất vật liệu và máy tính nhanh cho kiểm tra không phá huỷ: siêu âm, dòng xoáy, chụp ảnh bức xạ. Dùng để học và ôn thi, có ghi nguồn.">
+  <nav class="duong-dan" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › Tra cứu</nav>
+  <h1>Tra cứu và công cụ tính</h1>
+  <p class="mo-ta">Khi học và làm kiểm tra không phá huỷ (Nondestructive Testing – NDT), bạn hay cần một con số: vận tốc âm trong thép, độ dẫn điện của nhôm, chu kỳ bán rã của nguồn Ir-192. Bạn cũng hay phải tính nhanh góc khúc xạ hay độ sâu thấm. Hai trang dưới đây gom những thứ đó lại. Giá trị là điển hình, dùng để học; khi đo thật vẫn phải hiệu chuẩn trên mẫu chuẩn theo quy trình.</p>
+  <div class="the">{muc.map((b) => <a href={b.href}><strong>{b.ten}</strong>{b.mo}</a>)}</div>
+</Base>
