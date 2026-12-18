@@ -1,0 +1,317 @@
+---
+// Minh hoạ y tế: Cộng hưởng từ (MRI) nhìn từ góc người làm NDT, 3 thẻ
+// 1. Câu chuyện: spin hydro → từ trường B0 → tiến động Larmor → xung RF lật từ hoá → hồi phục T1/T2 → gradient mã hoá vị trí.
+// 2. Kéo B0 (0,5–3 T): tần số Larmor f = γ̄·B0 (γ̄ = 42,577 MHz/T), đặt cạnh dải tần ET và UT.
+// 3. Kéo TR, TE: đường hồi phục T1, suy giảm T2 của hai "mô" giả định; độ tương phản đảo chiều giữa ảnh trọng T1 và trọng T2.
+---
+<figure class="minh-hoa mr" data-mr data-pagefind-ignore>
+  <h3>Thử nghiệm: cộng hưởng từ hạt nhân hydro và độ tương phản T1, T2</h3>
+  <p>Ba thẻ đi từ dễ đến khó: xem từng bước tín hiệu MRI hình thành, kéo từ trường B0 để thấy tần số Larmor đổi, rồi kéo TR và TE để thấy độ tương phản giữa hai mô giả định đảo chiều. Hình người và mô chỉ là sơ đồ minh hoạ.</p>
+  <div class="the-mr" role="tablist" aria-label="Chọn phần minh hoạ">
+    <button role="tab" aria-selected="true" data-tab="0">1. Câu chuyện</button>
+    <button role="tab" aria-selected="false" data-tab="1">2. Tần số Larmor</button>
+    <button role="tab" aria-selected="false" data-tab="2">3. T1, T2, TR, TE</button>
+  </div>
+
+  <div class="pn" data-pn="0">
+    <canvas class="cv-mr" data-cv="0" role="img" aria-label="Hoạt hình spin hạt nhân hydro trong từ trường: sắp hàng, tiến động, bị xung vô tuyến lật, hồi phục và mã hoá vị trí"></canvas>
+    <p class="buoc-mr" aria-live="off"></p>
+    <div class="nut-mr">
+      <button data-b="truoc">◀ Bước trước</button>
+      <button data-b="chay" aria-pressed="true">⏸ Dừng</button>
+      <button data-b="sau">Bước sau ▶</button>
+    </div>
+  </div>
+
+  <div class="pn" data-pn="1" hidden>
+    <canvas class="cv-mr" data-cv="1" role="img" aria-label="Tần số Larmor theo từ trường B0, đặt cạnh dải tần của dòng xoáy và siêu âm NDT trên thang logarit"></canvas>
+    <p class="mt-mr" data-mt="1" aria-live="polite"></p>
+    <label>Từ trường B0: <output data-o="b0"></output>
+      <input type="range" data-i="b0" min="0.5" max="3" step="0.1" value="1.5" /></label>
+  </div>
+
+  <div class="pn" data-pn="2" hidden>
+    <canvas class="cv-mr" data-cv="2" role="img" aria-label="Đường hồi phục T1 và suy giảm T2 của hai mô giả định, cùng độ sáng của chúng theo TR và TE"></canvas>
+    <p class="mt-mr" data-mt="2" aria-live="polite"></p>
+    <label>Thời gian lặp TR: <output data-o="tr"></output>
+      <input type="range" data-i="tr" min="50" max="5000" step="50" value="500" /></label>
+    <label>Thời gian tạo tiếng vang TE: <output data-o="te"></output>
+      <input type="range" data-i="te" min="5" max="200" step="5" value="15" /></label>
+    <div class="nut-mr">
+      <button data-p="t1">Trọng T1</button>
+      <button data-p="t2">Trọng T2</button>
+      <button data-p="pd">TR dài, TE ngắn</button>
+    </div>
+  </div>
+
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: trong từ trường mạnh B0, spin hạt nhân hydro sắp hàng và tiến động ở tần số Larmor f = γ̄·B0, với γ̄ ≈ 42,577 MHz/T cho proton. Xung vô tuyến đúng tần số đó lật từ hoá; khi hồi phục (T1) và mất pha (T2), cuộn thu nhận tín hiệu; gradient từ trường làm tần số phụ thuộc vị trí để dựng ảnh. TR ngắn và TE ngắn cho ảnh trọng T1; TR dài và TE dài cho ảnh trọng T2, và độ sáng tương đối của hai mô có thể đảo chiều.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Thẻ 1: số spin, độ chênh sắp hàng (thực tế rất nhỏ) và tốc độ quay là phóng đại, quay chậm hơn thật cỡ trăm triệu lần; T1 = 0,8 s, T2 = 0,1 s chỉ để vẽ. Thẻ 2: γ̄ = 42,577 MHz/T chỉ áp dụng cho proton; dải tần ET và UT là phạm vi thường gặp, vẽ theo thang logarit. Thẻ 3: hai mô giả định có cùng mật độ proton (A: T1 = 300 ms, T2 = 60 ms; B: T1 = 1.500 ms, T2 = 200 ms), mô hình chuỗi xung echo spin lý tưởng, tín hiệu S = (1 − e^(−TR/T1)) · e^(−TE/T2); không phải giá trị của mô thật.</p>
+</figure>
+
+<style>
+  .mr [hidden] { display: none !important; }
+  .mr .the-mr { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .mr button { font: inherit; font-size: .9rem; min-height: 44px; min-width: 44px; padding: .4rem .8rem; border: 1px solid var(--xanh); background: #fff; color: var(--xanh); border-radius: 8px; cursor: pointer; }
+  .mr [role=tab][aria-selected=true] { background: var(--xanh); color: #fff; }
+  .mr .nut-mr { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+  .mr label { display: block; margin-top: .4rem; }
+  .mr input[type=range] { width: 100%; min-height: 44px; }
+  .mr .cv-mr { display: block; width: 100%; aspect-ratio: 1 / 1.1; background: #F5F7FA; border-radius: 6px; }
+  .mr [data-cv="1"] { aspect-ratio: 1 / 1.05; }
+  .mr [data-cv="2"] { aspect-ratio: 1 / 1.5; }
+  .mr .buoc-mr { min-height: 11em; margin: .5rem 0 0; }
+  .mr .mt-mr { min-height: 6em; margin: .5rem 0 0; }
+  @media (min-width: 560px) { .mr .buoc-mr { min-height: 6em; } .mr .mt-mr { min-height: 4em; } .mr .cv-mr, .mr [data-cv="1"] { aspect-ratio: 1 / .58; } .mr [data-cv="2"] { aspect-ratio: 1 / .6; } }
+</style>
+
+<script>
+  const xanh = '#1E4E8C', cam = '#E8772E', camDam = '#B5531A', chu = '#1A1F2B', phu = '#4A5468', luoi = '#DCE2EA';
+  const so = (x: number, n = 1) => x.toFixed(n).replace('.', ',');
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const GAMMA = 42.577; // MHz/T, proton (CODATA 2022: 42,577 478 461 MHz/T)
+  const T1A = 300, T2A = 60, T1B = 1500, T2B = 200; // ms, giá trị minh hoạ
+
+  function khung(cv: HTMLCanvasElement) {
+    const ctx = cv.getContext('2d')!, dpr = window.devicePixelRatio || 1;
+    const W = cv.clientWidth || 680, H = cv.clientHeight || Math.round(W * 0.58);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    return { ctx, W, H, doc: W < 560 };
+  }
+  function muiTen(ctx: CanvasRenderingContext2D, x1: number, y1: number, x2: number, y2: number, mau: string, day = 2, k = 8) {
+    const g = Math.atan2(y2 - y1, x2 - x1);
+    ctx.strokeStyle = mau; ctx.fillStyle = mau; ctx.lineWidth = day;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - k * Math.cos(g - 0.45), y2 - k * Math.sin(g - 0.45));
+    ctx.lineTo(x2 - k * Math.cos(g + 0.45), y2 - k * Math.sin(g + 0.45)); ctx.closePath(); ctx.fill();
+  }
+  // Chữ ngắt dòng theo bề rộng, nền trắng mờ; trả về y dòng cuối
+  function nhan(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, rong: number, mau = chu, can: CanvasTextAlign = 'left') {
+    const ts = s.split(' '), dong: string[] = []; let cur = '';
+    for (const t of ts) { const th = cur ? cur + ' ' + t : t; if (ctx.measureText(th).width > rong && cur) { dong.push(cur); cur = t; } else cur = th; }
+    dong.push(cur);
+    dong.forEach((d, i) => {
+      const w = ctx.measureText(d).width, x0 = can === 'center' ? x - w / 2 : can === 'right' ? x - w : x;
+      ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillRect(x0 - 2, y + i * 16 - 12, w + 4, 16);
+      ctx.fillStyle = mau; ctx.textAlign = 'left'; ctx.fillText(d, x0, y + i * 16);
+    });
+    return y + (dong.length - 1) * 16;
+  }
+  const tinhB = (B: number) => GAMMA * B;
+
+  // ================= THẺ 1: CÂU CHUYỆN =================
+  const BUOC = [
+    'Bước 1. Cơ thể chứa nhiều nước và mỡ nên có rất nhiều hạt nhân hydro, mỗi hạt nhân là một proton có tính chất như nam châm nhỏ (spin). Khi chưa có từ trường mạnh, các "nam châm" này hướng ngẫu nhiên, nên cộng lại không tạo ra từ hoá tổng.',
+    'Bước 2. Đặt vào từ trường tĩnh rất mạnh B0 (mũi tên xanh). Các spin sắp hàng theo B0, hơi nghiêng về phía cùng chiều (hình vẽ phóng đại độ chênh; thực tế chỉ một phần rất nhỏ). Phần chênh đó cộng lại thành từ hoá tổng M dọc theo B0. Không có bức xạ ion hoá nào tham gia.',
+    'Bước 3. Spin không đứng yên mà tiến động (quay quanh trục B0, giống con quay nghiêng) với tần số Larmor f = γ̄·B0. Với proton, γ̄ ≈ 42,577 MHz/T, nên ở 1,5 T tần số khoảng 63,9 MHz. Tần số tỉ lệ thuận với từ trường. Hình quay chậm hơn thật cỡ trăm triệu lần.',
+    'Bước 4. Một xung vô tuyến (RF) đúng tần số Larmor làm cộng hưởng: nó lật từ hoá ra khỏi trục B0 về phía mặt phẳng ngang. Xung lệch tần số thì gần như không tác dụng. Đây là cùng khái niệm cộng hưởng như hệ dao động được kích đúng tần số riêng của nó.',
+    'Bước 5. Hết xung, từ hoá tự trở về trạng thái cũ. Thành phần dọc (Mz) hồi phục với hằng số thời gian T1 (đường xanh). Thành phần ngang (Mxy) mất dần với hằng số T2 (đường cam), thường nhanh hơn. Phần ngang quay làm cuộn thu cảm ứng ra tín hiệu điện. Mô khác nhau có T1, T2 khác nhau nên tín hiệu khác nhau.',
+    'Bước 6. Để biết tín hiệu đến từ đâu, máy thêm gradient: từ trường biến thiên đều theo vị trí. Vì f = γ̄·B nên spin ở chỗ từ trường lớn hơn có tần số cao hơn: tần số mã hoá vị trí. Làm vậy theo các hướng khác nhau và xử lý toán học (biến đổi Fourier) thì dựng được ảnh cắt lớp.',
+  ];
+  const TS = [0, 0, 0.9, 2.1, 0.5, 0.8]; // thời điểm đứng hình cho chế độ giảm chuyển động
+  function the1(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="0"]')!, chu1 = goc.querySelector('.buoc-mr')!;
+    const bChay = goc.querySelector<HTMLButtonElement>('[data-b="chay"]')!;
+    let buoc = 0, chay = !giam, t = 0, tCu = performance.now(), idRaf = 0, nhin = false, tDoi = 0;
+    const N = 18, ang: number[] = [], dich: number[] = [], pha: number[] = [];
+    for (let i = 0; i < N; i++) { ang.push(Math.random() * 6.283); dich.push(Math.random() * 6.283); pha.push(Math.random() * 6.283); }
+    const LEN = -Math.PI / 2; // hướng lên
+    function capNhat(dt: number) {
+      tDoi -= dt;
+      for (let i = 0; i < N; i++) {
+        let mt: number;
+        if (buoc === 0) { if (tDoi <= 0) dich[i] = Math.random() * 6.283; mt = dich[i]; }
+        else mt = (i % 3 === 2 ? LEN + Math.PI : LEN) + 0.18 * Math.sin(t * 3 + pha[i]);
+        let d = mt - ang[i]; d = Math.atan2(Math.sin(d), Math.cos(d)); ang[i] += d * Math.min(1, dt * 3);
+      }
+      if (tDoi <= 0) tDoi = 1.6;
+    }
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv), cx = W / 2, rong = W - 24;
+      if (buoc <= 1) {
+        const cols = doc ? 6 : 9, rows = 3, gx = (W - 100) / cols, gy = H * 0.15, y0 = H * 0.22;
+        for (let i = 0; i < cols * rows; i++) {
+          const c = i % cols, r = Math.floor(i / cols), k = i % N, x = 70 + gx * (c + 0.5), y = y0 + gy * r + 20, a = ang[k], L = doc ? 14 : 18;
+          ctx.fillStyle = '#9AA5B4'; ctx.beginPath(); ctx.arc(x, y, 3, 0, 6.283); ctx.fill();
+          muiTen(ctx, x - Math.cos(a) * L / 2, y - Math.sin(a) * L / 2, x + Math.cos(a) * L / 2, y + Math.sin(a) * L / 2, k % 3 === 2 && buoc === 1 ? camDam : xanh, 2, 6);
+        }
+        if (buoc === 1) { muiTen(ctx, 30, H * 0.62, 30, H * 0.2, xanh, 4, 12); ctx.fillStyle = xanh; ctx.textAlign = 'left'; ctx.fillText('B0', 38, H * 0.2 + 12);
+          muiTen(ctx, cx, H * 0.88, cx, H * 0.74, camDam, 4, 12); nhan(ctx, 'Từ hoá tổng M (nhỏ, vẽ phóng đại)', cx + 14, H * 0.82, rong / 2 - 14, camDam); }
+        nhan(ctx, buoc === 0 ? 'Chưa có từ trường mạnh: spin hydro hướng ngẫu nhiên, M = 0' : 'Spin sắp hàng quanh B0; số cùng chiều nhỉnh hơn số ngược chiều', 12, H * 0.08, rong, phu);
+      } else if (buoc <= 4) {
+        const nuaTrai = !doc && buoc === 4, bx = nuaTrai ? W * 0.2 : doc ? W / 2 : W * 0.5, by = buoc === 4 && doc ? H * 0.34 : H * 0.62, L = buoc === 4 ? Math.min(doc ? H * 0.2 : H * 0.36, W * 0.2) : Math.min(H * 0.3, W * 0.28);
+        ctx.strokeStyle = luoi; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(bx - L * 1.3, by); ctx.lineTo(bx + L * 1.3, by); ctx.moveTo(bx, by + L * 0.6); ctx.lineTo(bx, by - L * 1.4); ctx.stroke();
+        muiTen(ctx, bx, by + L * 0.55, bx, by - L * 1.45, xanh, 2, 8); ctx.fillStyle = xanh; ctx.textAlign = 'left'; ctx.fillText('B0', bx + 6, by - L * 1.4);
+        let al = 0.5, phi = t * 3.5, Mz = 1, Mxy = 0.5, dai = 1;
+        if (buoc === 3) { const u = (t % 4) / 2.4; al = Math.min(1, u) * Math.PI / 2; Mz = Math.cos(al); Mxy = Math.sin(al); phi = t * 7; }
+        if (buoc === 4) { const tau = (t % 7) * 0.5; Mz = 1 - Math.exp(-tau / 0.8); Mxy = Math.exp(-tau / 0.1); phi = t * 7; }
+        if (buoc === 2) { Mz = Math.cos(al); Mxy = Math.sin(al); }
+        const tip = (m: number) => [bx + L * m * Mxy * Math.cos(phi), by - L * m * Mz + L * 0.3 * m * Mxy * Math.sin(phi)];
+        if (buoc <= 3) { ctx.strokeStyle = 'rgba(30,78,140,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(bx, by - L * Mz, L * Mxy, L * 0.3 * Mxy, 0, 0, 6.283); ctx.stroke(); }
+        const [tx, ty] = tip(dai); muiTen(ctx, bx, by, tx, ty, camDam, 3.5, 10);
+        ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('Mz', bx + 8, by - L * 1.12 + (buoc === 4 ? 14 : 0));
+        if (buoc === 2) nhan(ctx, 'Tiến động quanh B0 với f = γ̄·B0; ví dụ ở 1,5 T: f ≈ 63,9 MHz', 12, H * 0.08, rong, phu);
+        if (buoc === 3) {
+          nhan(ctx, 'Xung RF đúng tần số Larmor lật M xuống mặt phẳng ngang', 12, H * 0.08, rong, phu);
+          if (al < Math.PI / 2 - 0.01) { ctx.strokeStyle = cam; ctx.lineWidth = 2; ctx.beginPath(); for (let k = 0; k <= 60; k++) { const x = 20 + ((W * 0.28) * k) / 60, y = H * 0.84 + 12 * Math.sin(k * 0.9 + t * 20); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
+          nhan(ctx, al < Math.PI / 2 - 0.01 ? 'Xung RF đang phát' : 'Đã lật 90°: M nằm trong mặt phẳng ngang', al < Math.PI / 2 - 0.01 ? 20 : 12, H * 0.94, rong, camDam);
+        }
+        if (buoc === 4) {
+          const px0 = nuaTrai ? W * 0.42 : 40, px1 = W - 14, py0 = doc ? H * 0.58 : H * 0.14, py1 = H - 40, tmax = 3.5;
+          nhan(ctx, 'Mz hồi phục theo T1, Mxy tắt dần theo T2', 12, H * 0.07, rong, phu);
+          ctx.strokeStyle = luoi; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px0, py1); ctx.lineTo(px1, py1); ctx.moveTo(px0, py0); ctx.lineTo(px0, py1); ctx.stroke();
+          const dd = (fn: (u: number) => number, mau: string) => { ctx.strokeStyle = mau; ctx.lineWidth = 2.5; ctx.beginPath(); for (let k = 0; k <= 100; k++) { const u = (tmax * k) / 100, x = px0 + ((px1 - px0) * k) / 100, y = py1 - (py1 - py0) * fn(u); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); };
+          dd((u) => 1 - Math.exp(-u / 0.8), xanh); dd((u) => Math.exp(-u / 0.1), cam);
+          const tau = (t % 7) * 0.5, xc = px0 + ((px1 - px0) * tau) / tmax; ctx.strokeStyle = phu; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(xc, py0); ctx.lineTo(xc, py1); ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle = phu; ctx.textAlign = 'center'; ctx.fillText('thời gian sau xung →', (px0 + px1) / 2, py1 + 16);
+          const ym2 = (py0 + py1) / 2; ctx.fillStyle = xanh; ctx.textAlign = 'right'; ctx.fillText('Mz (T1)', px1, ym2); ctx.fillStyle = camDam; ctx.fillText('Mxy (T2)', px1, ym2 + 16);
+        }
+      } else {
+        const n = 5, x0 = 40, x1 = W - 40, yb = H * 0.38, hb = H * 0.14;
+        const g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, '#9DB7DA'); g.addColorStop(1, '#F2B88F');
+        ctx.fillStyle = g; ctx.fillRect(x0, yb, x1 - x0, hb); ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(x0, yb, x1 - x0, hb);
+        nhan(ctx, 'B0 + gradient: từ trường tăng dần theo vị trí', 12, H * 0.1, rong, phu);
+        muiTen(ctx, x0, yb - 10, x1, yb - 10, phu, 2, 8); ctx.fillStyle = phu; ctx.textAlign = 'center'; ctx.fillText('vị trí x →', cx, yb - 18);
+        for (let i = 0; i < n; i++) {
+          const x = x0 + ((x1 - x0) * (i + 0.5)) / n, y = yb + hb / 2, w = 1 + 0.45 * (i - 2) * 0.8, a = t * 3.5 * w + i, r = doc ? 14 : 18;
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); ctx.strokeStyle = phu; ctx.stroke();
+          muiTen(ctx, x, y, x + r * 0.8 * Math.cos(a), y + r * 0.8 * Math.sin(a), xanh, 2, 6);
+          ctx.fillStyle = chu; ctx.textAlign = 'center'; ctx.fillText(`f${i + 1}`, x, yb + hb + 20);
+        }
+        nhan(ctx, 'Mỗi vị trí có một tần số riêng: f1 < f2 < f3 < f4 < f5', cx, H * 0.78, rong, camDam, 'center');
+        nhan(ctx, 'Đo tần số, suy ra vị trí', cx, H * 0.92, rong, phu, 'center');
+      }
+    }
+    function lap(now: number) {
+      const dt = Math.min(0.05, (now - tCu) / 1000); tCu = now;
+      if (chay) { t += dt; capNhat(dt); }
+      ve(); idRaf = chay && nhin ? requestAnimationFrame(lap) : 0;
+    }
+    const batDau = () => { if (!idRaf) { tCu = performance.now(); idRaf = requestAnimationFrame(lap); } };
+    const capAria = () => chu1.setAttribute('aria-live', chay ? 'off' : 'polite');
+    function hienBuoc(bao: boolean) {
+      if (bao) chu1.setAttribute('aria-live', 'polite');
+      chu1.textContent = BUOC[buoc];
+      if (!chay) { t = TS[buoc]; capNhat(0.6); ve(); }
+      if (bao) setTimeout(capAria, 400);
+    }
+    goc.querySelector('[data-b="truoc"]')!.addEventListener('click', () => { buoc = (buoc + BUOC.length - 1) % BUOC.length; hienBuoc(true); });
+    goc.querySelector('[data-b="sau"]')!.addEventListener('click', () => { buoc = (buoc + 1) % BUOC.length; hienBuoc(true); });
+    bChay.addEventListener('click', () => { chay = !chay; bChay.textContent = chay ? '⏸ Dừng' : '▶ Chạy'; bChay.setAttribute('aria-pressed', String(chay)); capAria(); if (chay) batDau(); });
+    if (!chay) { bChay.textContent = '▶ Chạy'; bChay.setAttribute('aria-pressed', 'false'); }
+    new IntersectionObserver((ds) => { nhin = ds[0].isIntersecting; if (nhin && chay) batDau(); }).observe(cv);
+    capAria(); hienBuoc(false);
+    return () => { ve(); if (chay) batDau(); };
+  }
+
+  // ================= THẺ 2: TẦN SỐ LARMOR =================
+  function the2(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="1"]')!, mt = goc.querySelector('[data-mt="1"]')!;
+    const inp = goc.querySelector<HTMLInputElement>('[data-i="b0"]')!, out = goc.querySelector<HTMLOutputElement>('[data-o="b0"]')!;
+    let ph = 0, tCu = 0, idRaf = 0, nhin = false;
+    const B = () => +inp.value;
+    const fmt = (f: number) => f >= 100 ? so(f, 0) : so(f, 1);
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv), b = B(), f = tinhB(b), rong = W - 24;
+      nhan(ctx, `B0 = ${so(b)} T  →  f = γ̄·B0 = ${so(GAMMA, 3)} × ${so(b)} = ${fmt(f)} MHz`, W / 2, 22, rong, xanh, 'center');
+      // sóng: số chu kỳ hiển thị tỉ lệ f (quy ước hình)
+      const sy0 = 56, sy1 = H * 0.3, ym = (sy0 + sy1) / 2, A = (sy1 - sy0) / 2 - 4, ncy = f / 8, x0 = 14, x1 = W - 14;
+      ctx.strokeStyle = luoi; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, ym); ctx.lineTo(x1, ym); ctx.stroke();
+      ctx.strokeStyle = cam; ctx.lineWidth = 2; ctx.beginPath();
+      for (let k = 0; k <= 400; k++) { const x = x0 + ((x1 - x0) * k) / 400, y = ym - A * Math.sin(2 * Math.PI * (ncy * k / 400) - ph); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+      nhan(ctx, 'Tín hiệu vô tuyến ở tần số Larmor (số chu kỳ vẽ tỉ lệ f)', x0, sy1 + 14, rong, phu);
+      // thang logarit 0,1 – 200 MHz
+      const ax0 = 30, ax1 = W - 20, ay = H - 40, lo = Math.log10(0.1), hi = Math.log10(200), X = (m: number) => ax0 + ((ax1 - ax0) * (Math.log10(m) - lo)) / (hi - lo);
+      const hang = (nh: string, a: number, bb: number, y: number, mau: string, tieu = false) => {
+        ctx.fillStyle = mau; ctx.globalAlpha = 0.85; ctx.fillRect(X(a), y, X(bb) - X(a), 22); ctx.globalAlpha = 1;
+        ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText(nh, Math.max(ax0, X(a)) + 4, y - 5 + (tieu ? 0 : 0));
+      };
+      const y1 = H * 0.52, y2 = y1 + 46, y3 = y2 + 46;
+      hang('ET: tới vài MHz', 0.1, 3, y1, '#B9CCE6'); hang('UT NDT: 0,5–10 MHz', 0.5, 10, y2, '#F7D2B6');
+      hang('MRI 0,5–3 T', tinhB(0.5), tinhB(3), y3, '#C9E3CF');
+      ctx.strokeStyle = phu; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(ax0, ay); ctx.lineTo(ax1, ay); ctx.stroke();
+      ctx.fillStyle = phu; ctx.textAlign = 'center';
+      [0.1, 1, 10, 100].forEach((m) => { ctx.beginPath(); ctx.moveTo(X(m), ay); ctx.lineTo(X(m), ay + 5); ctx.stroke(); ctx.fillText(`${so(m, m < 1 ? 1 : 0)}`, X(m), ay + 18); });
+      ctx.fillText('tần số (MHz, thang logarit)', W / 2, ay + 34);
+      const xf = X(f); ctx.strokeStyle = camDam; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xf, y1 - 6); ctx.lineTo(xf, ay); ctx.stroke();
+      ctx.fillStyle = camDam; ctx.beginPath(); ctx.arc(xf, y3 + 11, 5, 0, 6.283); ctx.fill();
+    }
+    function moTa() {
+      const b = B(), f = tinhB(b), ti = f / 10;
+      out.value = `${so(b)} T`; inp.setAttribute('aria-valuetext', `${so(b)} tesla, tần số Larmor ${fmt(f)} megahertz`);
+      const sosanh = b < 1.5 ? `Thấp hơn mức 1,5 T (63,9 MHz): từ trường nhỏ hơn thì tần số nhỏ hơn theo cùng tỉ lệ.` : b > 1.5 ? `Cao hơn mức 1,5 T (63,9 MHz): từ trường lớn hơn thì tần số lớn hơn theo cùng tỉ lệ.` : `Đây là mức 1,5 T dùng làm mốc so sánh.`;
+      mt.textContent = `Từ trường B0 = ${so(b)} T cho tần số Larmor của proton f = ${so(GAMMA, 3)} × ${so(b)} = ${fmt(f)} MHz. ${sosanh} Tần số này cao hơn đầu của dải siêu âm NDT (10 MHz) khoảng ${so(ti, 1)} lần. Cộng hưởng là khái niệm chung, nhưng ở MRI đó là sóng vô tuyến cộng hưởng với spin hạt nhân, còn ở siêu âm là sóng cơ cộng hưởng với phiến áp điện.`;
+      ve();
+    }
+    inp.addEventListener('input', moTa);
+    function lap(now: number) { const dt = Math.min(0.05, (now - tCu) / 1000); tCu = now; ph += dt * 4; ve(); idRaf = nhin && !cv.closest('.pn')!.hasAttribute('hidden') ? requestAnimationFrame(lap) : 0; }
+    const batDau = () => { if (!giam && !idRaf) { tCu = performance.now(); idRaf = requestAnimationFrame(lap); } };
+    new IntersectionObserver((ds) => { nhin = ds[0].isIntersecting; if (nhin) batDau(); }).observe(cv);
+    moTa();
+    return () => { ve(); batDau(); };
+  }
+
+  // ================= THẺ 3: T1, T2, TR, TE =================
+  const sig = (tr: number, te: number, t1: number, t2: number) => (1 - Math.exp(-tr / t1)) * Math.exp(-te / t2);
+  function the3(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="2"]')!, mt = goc.querySelector('[data-mt="2"]')!;
+    const iTR = goc.querySelector<HTMLInputElement>('[data-i="tr"]')!, iTE = goc.querySelector<HTMLInputElement>('[data-i="te"]')!;
+    const oTR = goc.querySelector<HTMLOutputElement>('[data-o="tr"]')!, oTE = goc.querySelector<HTMLOutputElement>('[data-o="te"]')!;
+    const val = () => { const tr = +iTR.value, te = +iTE.value; return { tr, te, sa: sig(tr, te, T1A, T2A), sb: sig(tr, te, T1B, T2B) }; };
+    function bieuDo(ctx: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, xmax: number, fa: (u: number) => number, fb: (u: number) => number, dau: number, tieuDe: string, nhanX: string) {
+      ctx.strokeStyle = luoi; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x1, y1); ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); ctx.stroke();
+      const dd = (fn: (u: number) => number, mau: string) => { ctx.strokeStyle = mau; ctx.lineWidth = 2.5; ctx.beginPath(); for (let k = 0; k <= 100; k++) { const u = (xmax * k) / 100, x = x0 + ((x1 - x0) * k) / 100, y = y1 - (y1 - y0) * fn(u); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); };
+      dd(fa, xanh); dd(fb, cam);
+      const xm = x0 + ((x1 - x0) * Math.min(dau, xmax)) / xmax; ctx.strokeStyle = phu; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(xm, y0); ctx.lineTo(xm, y1); ctx.stroke(); ctx.setLineDash([]);
+      [[fa, xanh], [fb, camDam]].forEach(([fn, mau]) => { ctx.fillStyle = mau as string; ctx.beginPath(); ctx.arc(xm, y1 - (y1 - y0) * (fn as (u: number) => number)(dau), 4.5, 0, 6.283); ctx.fill(); });
+      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText(tieuDe, x0, y0 - 6);
+      ctx.fillStyle = phu; ctx.textAlign = 'right'; ctx.fillText(nhanX, x1, y1 + 15);
+    }
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv), s = val();
+      const t1f = (t1: number) => (u: number) => 1 - Math.exp(-u / t1), t2f = (t2: number) => (u: number) => Math.exp(-u / t2);
+      if (doc) { bieuDo(ctx, 44, H * 0.07, W - 14, H * 0.3, 5000, t1f(T1A), t1f(T1B), s.tr, 'Hồi phục T1: Mz (xanh: mô A, cam: mô B)', 'ms'); bieuDo(ctx, 44, H * 0.39, W - 14, H * 0.6, 200, t2f(T2A), t2f(T2B), s.te, 'Suy giảm T2: Mxy theo thời gian', 'ms'); }
+      else { bieuDo(ctx, 44, 30, W / 2 - 20, H * 0.62, 5000, t1f(T1A), t1f(T1B), s.tr, 'Hồi phục T1 (xanh: mô A, cam: mô B)', 'ms'); bieuDo(ctx, W / 2 + 30, 30, W - 14, H * 0.62, 200, t2f(T2A), t2f(T2B), s.te, 'Suy giảm T2 (Mxy)', 'ms'); }
+      // hai ô "mô" với độ sáng theo tín hiệu
+      const ty = doc ? H * 0.69 : H * 0.72, tw = doc ? (W - 50) / 2 : Math.min(150, W * 0.2), th = doc ? H * 0.2 : H * 0.2, gx = doc ? 20 : W / 2 - tw - 20;
+      [[s.sa, 'Mô A', xanh, gx], [s.sb, 'Mô B', camDam, gx + tw + (doc ? 10 : 40)]].forEach(([S, tn, mau, x]) => {
+        const g = Math.round(255 * Math.min(1, S as number)); ctx.fillStyle = `rgb(${g},${g},${g})`; ctx.fillRect(x as number, ty, tw, th); ctx.strokeStyle = mau as string; ctx.lineWidth = 2; ctx.strokeRect(x as number, ty, tw, th);
+        ctx.fillStyle = mau as string; ctx.textAlign = 'center'; ctx.fillText(`${tn}: S = ${so(S as number, 2)}`, (x as number) + tw / 2, ty + th + 16);
+      });
+      ctx.fillStyle = phu; ctx.textAlign = 'center'; ctx.fillText('Độ sáng ô = tín hiệu tương đối (đen 0 – trắng 1)', W / 2, ty - 8);
+    }
+    function moTa() {
+      const s = val(); oTR.value = `${s.tr} ms`; oTE.value = `${s.te} ms`;
+      iTR.setAttribute('aria-valuetext', `${s.tr} mili giây`); iTE.setAttribute('aria-valuetext', `${s.te} mili giây`);
+      const ngTR = s.tr <= 1000, dTR = s.tr >= 3000, ngTE = s.te <= 30, dTE = s.te >= 80;
+      const loai = ngTR && ngTE ? 'Cả TR và TE đều ngắn: ảnh thiên về trọng T1, mô có T1 ngắn hồi phục nhanh nên sáng hơn.'
+        : dTR && dTE ? 'Cả TR và TE đều dài: ảnh thiên về trọng T2, mô có T2 dài còn tín hiệu lâu nên sáng hơn.'
+        : dTR && ngTE ? 'TR dài, TE ngắn: cả hai hiệu ứng yếu, và vì hai mô giả định có cùng mật độ proton nên tương phản thấp (kiểu trọng mật độ proton).'
+        : ngTR && dTE ? 'TR ngắn, TE dài: cả hai mô đều tối vì T1 chưa hồi phục và T2 đã tàn; tín hiệu yếu nên ảnh nhiễu, chiều tương phản theo T2.'
+        : 'Giá trị trung gian: ảnh pha trộn cả hai hiệu ứng T1 và T2.';
+      const d = s.sa - s.sb, tb = Math.abs(d) / Math.max(1e-9, s.sa + s.sb);
+      const kq = tb < 0.06 ? 'Hai mô gần như cùng độ sáng.' : d > 0 ? `Mô A sáng hơn mô B (tương phản ${so(tb * 100, 0)} %).` : `Mô B sáng hơn mô A (tương phản ${so(tb * 100, 0)} %), tức đảo chiều so với ảnh trọng T1.`;
+      mt.textContent = `TR = ${s.tr} ms, TE = ${s.te} ms. Tín hiệu mô A = ${so(s.sa, 2)}, mô B = ${so(s.sb, 2)}. ${kq} ${loai}`;
+      ve();
+    }
+    [iTR, iTE].forEach((e) => e.addEventListener('input', moTa));
+    goc.querySelectorAll<HTMLButtonElement>('[data-p]').forEach((b) => b.addEventListener('click', () => {
+      const p = b.dataset.p; [iTR.value, iTE.value] = p === 't1' ? ['500', '15'] : p === 't2' ? ['4000', '100'] : ['4000', '15']; moTa();
+    }));
+    moTa();
+    return ve;
+  }
+
+  function khoiTao(goc: HTMLElement) {
+    const ves = [the1(goc), the2(goc), the3(goc)];
+    const tabs = [...goc.querySelectorAll<HTMLButtonElement>('[role=tab]')], pns = [...goc.querySelectorAll<HTMLElement>('.pn')];
+    let hien = 0;
+    tabs.forEach((b, k) => b.addEventListener('click', () => {
+      hien = k; tabs.forEach((x, j) => x.setAttribute('aria-selected', String(j === k))); pns.forEach((p, j) => (p.hidden = j !== k)); ves[k]();
+    }));
+    window.addEventListener('resize', () => ves[hien]());
+  }
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => { if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); } }), { rootMargin: '200px' });
+  document.querySelectorAll<HTMLElement>('[data-mr]').forEach((g) => io.observe(g));
+</script>

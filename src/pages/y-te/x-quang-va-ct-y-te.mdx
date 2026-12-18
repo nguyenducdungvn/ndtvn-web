@@ -1,0 +1,180 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: X-quang và CT y tế nhìn từ góc người làm NDT
+description: X-quang và CT y tế dùng cùng vật lý suy giảm tia với chụp ảnh bức xạ công nghiệp. Nguyên lý, số CT (HU), nguyên tắc an toàn, điểm giống và khác với NDT.
+nhom: NDT và y tế
+nhom_url: /y-te/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Vì sao X-quang thấy xương rõ hơn các mô khác?
+    a: Xương chứa canxi, nguyên tố có số hiệu nguyên tử cao hơn các thành phần chính của mô mềm, nên hấp thụ tia X mạnh hơn. Mỡ, cơ và phổi chứa khí cho tia đi qua dễ hơn. Chênh lệch này tạo độ tương phản trên ảnh.
+  - q: CT khác X-quang thường ở điểm nào?
+    a: X-quang thường cho một ảnh chiếu hai chiều, nên các lớp chồng lên nhau. CT chụp ở nhiều góc rồi máy tính tái dựng các lát cắt, nhờ đó tách được lớp. Đổi lại, CT cần nhiều dữ liệu hơn nên cũng cần cân nhắc kỹ về phơi nhiễm.
+  - q: Số CT (đơn vị Hounsfield) có ý nghĩa gì?
+    a: Đó là thang chuẩn hoá hệ số suy giảm tia X theo nước. Nước có số CT bằng 0, không khí bằng −1000, mô đặc hơn nước có giá trị dương. Số CT cho biết mô suy giảm tia nhiều hay ít so với nước.
+  - q: Bài này có dùng để tự chẩn đoán được không?
+    a: Không. Bài chỉ giải thích nguyên lý ở mức giáo dục và so sánh với NDT công nghiệp. Việc có cần chụp hay không, chụp gì, đọc ảnh ra sao đều thuộc về bác sĩ.
+lien_quan:
+  - ten: Chụp ảnh bức xạ (RT)
+    href: /phuong-phap/chup-anh-buc-xa-rt/
+  - ten: Chụp ảnh bức xạ số (DR/CR)
+    href: /phuong-phap/chup-anh-buc-xa-so-dr-cr/
+  - ten: Chụp cắt lớp (CT) công nghiệp
+    href: /phuong-phap/chup-cat-lop-ct/
+  - ten: NDT và chẩn đoán hình ảnh y tế
+    href: /y-te/ndt-va-chan-doan-hinh-anh/
+  - ten: Tia X và bức xạ
+    href: /kien-thuc-nen/tia-x-va-buc-xa/
+  - ten: Nguyên tử và nguyên tố
+    href: /kien-thuc-nen/nguyen-tu-va-nguyen-to/
+nguon:
+  - ten: NIBIB (NIH) - X-rays (cách tạo ảnh, so sánh X-quang và CT, rủi ro bức xạ)
+    url: https://www.nibib.nih.gov/science-education/science-topics/x-rays
+  - ten: WHO - Justification of medical exposure (biện minh và tối ưu hoá)
+    url: https://www.who.int/teams/environment-climate-change-and-health/radiation-and-health/medical-exposure/justification
+  - ten: IAEA - Justification and optimization (nguyên tắc an toàn quốc tế; chưa mở được trang, cần kiểm chứng)
+    url: https://www.iaea.org/resources/rpop/resources/international-safety-standards/justification-and-optimization
+  - ten: Nobel Prize - Giải Nobel Sinh lý học hoặc Y học 1979 (Cormack và Hounsfield, chụp cắt lớp vi tính)
+    url: https://www.nobelprize.org/prizes/medicine/1979/summary/
+  - ten: Nobel Prize - Wilhelm Conrad Röntgen, giải Nobel Vật lý 1901
+    url: https://www.nobelprize.org/prizes/physics/1901/rontgen/facts/
+  - ten: Radiopaedia - Hounsfield unit (định nghĩa thang số CT; chưa mở được trang, cần kiểm chứng)
+    url: https://radiopaedia.org/articles/hounsfield-unit
+---
+import Giong from '../../components/Giong.astro';
+import XQuangYTe from '../../components/interactive/XQuangYTe.astro';
+
+<p class="hop"><strong>Lưu ý:</strong> Nội dung chỉ nhằm mục đích giáo dục, không thay thế chẩn đoán hay tư vấn của bác sĩ.</p>
+
+**Kiến thức nền cần biết:** [Tia X và bức xạ](/kien-thuc-nen/tia-x-va-buc-xa/) (ống tia X, điện áp kV, suy giảm tia theo hàm mũ và hệ số μ, an toàn bức xạ), [Nguyên tử và nguyên tố](/kien-thuc-nen/nguyen-tu-va-nguyen-to/) (số hiệu nguyên tử, mật độ và khả năng hấp thụ tia X).
+
+<Giong kieu="chuan-muc">
+
+X-quang (radiography) và chụp cắt lớp vi tính (Computed Tomography – CT) là hai kỹ thuật chẩn đoán hình ảnh y tế dùng tia X. Với người làm kiểm tra không phá huỷ (Nondestructive Testing – NDT), đây là người anh em gần nhất của chụp ảnh bức xạ (Radiographic Testing – RT) và CT công nghiệp: cùng vật lý, khác đối tượng và khác ràng buộc an toàn. X-quang thường cho một ảnh chiếu hai chiều, còn CT cho các lát cắt.
+
+## Nguyên lý vật lý
+
+Tia X đi qua cơ thể bị suy giảm theo định luật hàm mũ I = I₀ · e^(−Σμ·d). Hệ số suy giảm tuyến tính μ (linear attenuation coefficient) tăng theo mật độ và số hiệu nguyên tử của mô. Xương chứa canxi nên hấp thụ mạnh; mỡ, cơ và phổi chứa khí cho tia đi qua dễ hơn. Chênh lệch này tạo độ tương phản trên ảnh.
+
+Ảnh X-quang là hình chiếu: mọi cấu trúc nằm trên cùng một đường tia cộng dồn suy giảm vào cùng một điểm ảnh. Vì vậy hai vật nằm nông sâu khác nhau có thể chồng thành một vết. CT khắc phục bằng cách chụp ở nhiều góc rồi tái dựng μ của từng điểm ảnh trong lát cắt.
+
+Điện áp ống (kV) quyết định năng lượng tối đa của photon. kV thấp cho độ tương phản giữa xương và mô mềm lớn hơn nhưng tia xuyên ít; kV cao cho tia xuyên nhiều hơn nhưng tương phản giảm. RT công nghiệp cũng đánh đổi như vậy, chỉ khác là kV chọn theo chiều dày thép, còn y tế chọn theo bộ phận cơ thể và mục tiêu ảnh.
+
+CT báo giá trị theo thang số CT (đơn vị Hounsfield – HU): HU = 1000 · (μ − μ_nước) / (μ_nước − μ_không khí). Theo định nghĩa, nước bằng 0 và không khí bằng −1000; mô đặc hơn nước có số dương. Vì hình có dải số rất rộng mà mắt chỉ phân biệt được một số mức xám, người đọc đặt cửa sổ hiển thị (window level – tâm, window width – độ rộng): giá trị dưới cửa sổ hiện đen, trên cửa sổ hiện trắng. Cùng một lát cắt, cửa sổ mô mềm và cửa sổ xương cho hai hình rất khác nhau.
+
+## Thiết bị và cách tạo ảnh
+
+- **Ống tia X:** gia tốc electron bằng kV rồi cho đập vào bia, như trong RT.
+- **Bộ phận thu:** phim hoặc đầu thu số đặt sau cơ thể, ghi cường độ tia tới từng điểm.
+- **CT:** ống và đầu thu quay quanh người nằm trên bàn, thu hình chiếu ở nhiều góc.
+- **Máy tính tái dựng:** từ các hình chiếu tính ra μ của từng điểm ảnh bằng thuật toán tái dựng (ví dụ lọc rồi chiếu ngược như trong CT công nghiệp), rồi đổi sang số CT để hiển thị.
+- **Phần mềm:** đặt cửa sổ, xem lát cắt nhiều hướng, dựng khối 3D.
+
+## Dùng để làm gì trong y tế
+
+Ở mức chung, X-quang thường dùng để quan sát xương và các cấu trúc có độ tương phản tự nhiên cao như ngực. CT cho hình chi tiết hơn và xem được từ nhiều hướng, nên dùng khi cần thấy cấu trúc theo từng lớp. Bài này không hướng dẫn chỉ định chụp; việc chọn kỹ thuật nào cho ai do bác sĩ quyết định.
+
+## An toàn
+
+Tia X là bức xạ ion hoá nên có thể gây hại cho mô sống; nguy cơ tăng theo phơi nhiễm tích luỹ, số lần chụp và khi tuổi lúc chụp càng nhỏ. Hai trụ cột bảo vệ bức xạ trong y tế do WHO và IAEA nêu là biện minh (justification) và tối ưu hoá (optimization). Biện minh nghĩa là mỗi lần chụp phải đem lại lợi ích chẩn đoán lớn hơn nguy cơ. Tối ưu hoá nghĩa là dùng mức bức xạ thấp nhất vẫn cho ảnh đủ để chẩn đoán, tinh thần của ALARA (As Low As Reasonably Achievable). WHO nhấn mạnh hai nguyên tắc này đặc biệt quan trọng với trẻ em. Bài này không đưa liều cụ thể.
+
+Ở NDT, người vận hành được bảo vệ bằng thời gian, khoảng cách và che chắn; người "bị chụp" là chi tiết máy nên không có liều cho bệnh nhân.
+
+## Giống và khác so với NDT công nghiệp
+
+- **Giống về vật lý:** cùng định luật suy giảm, cùng ống tia X, cùng khái niệm μ, kV, tương phản, cùng ảnh chiếu và CT tái dựng.
+- **Khác về mục tiêu:** y tế tìm bất thường của mô sống; NDT tìm khuyết tật như nứt, rỗ, thiếu ngấu trong vật liệu kỹ thuật.
+- **Khác về an toàn:** y tế phải biện minh và tối ưu phơi nhiễm của người được chụp; NDT bảo vệ người vận hành.
+- **Khác về chọn kV:** y tế theo bộ phận cơ thể; RT theo chiều dày thép. Thép có μ lớn hơn nước nhiều lần nên số CT của thép sẽ vượt xa thang HU quen dùng.
+- **Khác về đối tượng:** cơ thể thở, tim đập nên cần chụp nhanh; chi tiết NDT thường đứng yên hoặc quay trên bàn quay.
+- **Giống về hiển thị:** chỉnh dải xám để thấy chi tiết cần xem, như đọc ảnh bức xạ số (Digital Radiography – DR) trong NDT.
+- **Người đọc kết quả:** bác sĩ chẩn đoán hình ảnh và kỹ thuật viên y tế làm theo quy định ngành y; NDT theo cấp 1, 2, 3 chứng nhận như ISO 9712.
+
+## Lịch sử ngắn
+
+Wilhelm Röntgen công bố phát hiện tia X năm 1895 và nhận giải Nobel Vật lý năm 1901. CT được phát triển bởi Allan Cormack và Godfrey Hounsfield; hai ông chia nhau giải Nobel Sinh lý học hoặc Y học năm 1979 "vì sự phát triển của chụp cắt lớp vi tính".
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Mình hay nói vui: X-quang và CT là "RT của bệnh viện". Cùng dùng tia X (X-ray), chỉ khác là vật được chụp là người.
+
+X-quang (radiography) thường cho một ảnh phẳng. Chụp cắt lớp vi tính (Computed Tomography – CT) cho các lát cắt.
+
+Với người làm kiểm tra không phá huỷ (Nondestructive Testing – NDT), nó rất quen. Nó gần với chụp ảnh bức xạ (Radiographic Testing – RT) và CT công nghiệp.
+
+## Nguyên lý vật lý
+
+Tia X đi qua cơ thể thì yếu dần. Công thức là I = I₀ · e^(−Σμ·d). Hệ số suy giảm tuyến tính (linear attenuation coefficient) μ càng lớn thì tia càng bị chặn nhiều. μ tăng theo mật độ và số hiệu nguyên tử của mô.
+
+Xương có canxi nên chặn tia rất tốt. Mỡ, cơ và phổi chứa khí để tia lọt qua dễ hơn. Nhờ chênh lệch đó mới có độ tương phản trên ảnh.
+
+Ảnh X-quang giống cái bóng. Mọi thứ nằm trên cùng đường tia bị cộng vào một điểm. Một ổ nhỏ nông và một xương sâu có thể chồng thành một vết. CT chụp nhiều góc rồi máy tính tính ra μ của từng điểm trong lát cắt, nên tách được lớp.
+
+Điện áp ống (kV) quyết định năng lượng tối đa của tia. kV thấp thì xương và mô mềm khác nhau rõ hơn, nhưng tia xuyên ít. kV cao thì tia xuyên nhiều, nhưng tương phản giảm. RT cũng đánh đổi y hệt.
+
+Chỉ khác là RT chọn kV theo chiều dày thép. Y tế chọn theo bộ phận cơ thể và mục tiêu ảnh.
+
+CT dùng thang số CT (đơn vị Hounsfield – HU). Công thức: HU = 1000 · (μ − μ_nước) / (μ_nước − μ_không khí). Nước bằng 0, không khí bằng −1000. Mô đặc hơn nước thì ra số dương.
+
+Dải số rất rộng, mà mắt chỉ phân biệt được vài mức xám. Nên người đọc đặt cửa sổ hiển thị, gồm tâm (window level) và độ rộng (window width). Dưới cửa sổ thì đen, trên thì trắng. Cùng một lát cắt, cửa sổ mô mềm và cửa sổ xương cho hai hình khác hẳn.
+
+## Thiết bị và cách tạo ảnh
+
+- **Ống tia X:** tăng tốc electron bằng kV rồi đập vào bia, y như trong RT.
+- **Bộ phận thu:** phim hoặc đầu thu số sau cơ thể, ghi lượng tia tới từng điểm.
+- **CT:** ống và đầu thu quay quanh người nằm trên bàn, chụp ở nhiều góc.
+- **Máy tính tái dựng:** tính μ từng điểm từ hình chiếu, ví dụ lọc rồi chiếu ngược. Sau đó đổi sang số CT.
+- **Phần mềm:** đặt cửa sổ, xem lát cắt nhiều hướng, dựng khối 3D.
+
+## Dùng để làm gì trong y tế
+
+Nói chung, X-quang hay dùng để nhìn xương và những chỗ vốn có tương phản cao, như ngực. CT cho hình chi tiết hơn, xem được từ nhiều hướng, dùng khi cần thấy cấu trúc theo từng lớp. Bài này không hướng dẫn nên chụp gì. Chuyện đó do bác sĩ quyết định.
+
+## An toàn
+
+Tia X là bức xạ ion hoá nên có thể làm hại mô sống. Nguy cơ tăng khi phơi nhiễm tích luỹ nhiều, chụp nhiều lần, hoặc chụp lúc nhỏ tuổi. WHO và IAEA nêu hai trụ cột: biện minh (justification) và tối ưu hoá (optimization).
+
+Biện minh là mỗi lần chụp phải mang lại lợi ích chẩn đoán lớn hơn nguy cơ. Tối ưu hoá là dùng mức bức xạ thấp nhất mà ảnh vẫn đủ để chẩn đoán. Đó là tinh thần của ALARA (As Low As Reasonably Achievable).
+
+Theo WHO, trẻ em càng cần hai điều này. Bài không đưa liều cụ thể.
+
+Bên NDT thì khác. Người được bảo vệ là người vận hành, bằng thời gian, khoảng cách và che chắn. Chi tiết máy thì không có "liều bệnh nhân".
+
+## Giống và khác so với NDT công nghiệp
+
+- **Giống về vật lý:** cùng định luật suy giảm, cùng ống tia X, cùng μ, kV và tương phản. Cùng có ảnh chiếu và CT tái dựng.
+- **Khác về mục tiêu:** y tế tìm bất thường của mô sống. NDT tìm nứt, rỗ, thiếu ngấu trong vật liệu kỹ thuật.
+- **Khác về an toàn:** y tế phải biện minh và tối ưu phơi nhiễm cho người được chụp. NDT bảo vệ người vận hành.
+- **Khác về chọn kV:** y tế chọn theo bộ phận cơ thể. RT chọn theo chiều dày thép. Thép có μ lớn hơn nước nhiều lần, nên số CT của thép vượt xa thang HU quen dùng.
+- **Khác về đối tượng:** cơ thể thở, tim đập nên phải chụp nhanh. Chi tiết NDT thường đứng yên hoặc quay trên bàn quay.
+- **Giống về hiển thị:** chỉnh dải xám để thấy chi tiết cần xem. Đọc ảnh bức xạ số (Digital Radiography – DR) bên NDT cũng làm thế.
+- **Người đọc kết quả:** bác sĩ chẩn đoán hình ảnh và kỹ thuật viên y tế. NDT theo cấp 1, 2, 3 như ISO 9712.
+
+## Lịch sử ngắn
+
+Wilhelm Röntgen công bố tia X năm 1895. Ông nhận giải Nobel Vật lý năm 1901. CT do Allan Cormack và Godfrey Hounsfield phát triển.
+
+Hai ông chia nhau giải Nobel Sinh lý học hoặc Y học năm 1979. Lý do ghi là "vì sự phát triển của chụp cắt lớp vi tính".
+
+</Giong>
+
+## So sánh y tế và NDT
+
+| Nội dung | X-quang và CT y tế | NDT tương ứng |
+|---|---|---|
+| Đối tượng | Cơ thể người sống | Vật liệu kỹ thuật: thép, vật đúc, mối hàn |
+| Vật lý | Suy giảm tia X, I = I₀ · e^(−Σμ·d) | Giống hệt, xem [RT](/phuong-phap/chup-anh-buc-xa-rt/) |
+| Ảnh chiếu | X-quang thường | RT, [DR/CR](/phuong-phap/chup-anh-buc-xa-so-dr-cr/) |
+| Lát cắt | CT, số CT (HU) theo nước | [CT công nghiệp](/phuong-phap/chup-cat-lop-ct/) |
+| Chọn kV | Theo bộ phận cơ thể, mục tiêu ảnh | Theo chiều dày thép |
+| An toàn | Biện minh và tối ưu phơi nhiễm của người được chụp | Che chắn, khoảng cách, thời gian để bảo vệ người vận hành |
+| Người đọc | Bác sĩ chẩn đoán hình ảnh | Kỹ thuật viên cấp 1, 2, 3 (ISO 9712) |
+
+## Minh hoạ tương tác
+
+<XQuangYTe />
+
+<p class="hop"><strong>Lưu ý:</strong> Nội dung chỉ nhằm mục đích giáo dục, không thay thế chẩn đoán hay tư vấn của bác sĩ.</p>

@@ -94,3 +94,25 @@ Lượt 5 (18/12/2026): N = D²/(4λ), áp suất trên trục p/p₀ = 2|sin(π
 | ISO 15708-2/-3/-4 | https://www.iso.org/standard/87454.html (…455, …456) | 18/12/2026 | CT | CHỈ TÊN qua kết quả tìm kiếm, chưa mở được trang; cần kiểm chứng |
 
 Không dùng: ISO 20669 (là dòng xoáy xung đo bề dày, không phải ECA); ASME Code Case 2235 (chưa xác nhận trên asme.org). Công thức phổ quát: d = √((c·t/2)² − S²); FBP lọc Ram-Lak; M = SDD/SOD, voxel ≈ điểm ảnh/M, nhoè tiêu điểm F(M−1)/M. Giá trị minh hoạ (số cuộn ECA, SDD 800 mm, điểm ảnh 0,1 mm…) ghi ở ghi chú từng minh hoạ.
+
+## Lượt 8 (18/12/2026): NDT và y tế – siêu âm, X-quang/CT, MRI
+| Nguồn | URL | Ngày | Dùng cho | Ghi chú |
+|---|---|---|---|---|
+| FDA – Ultrasound Imaging | https://www.fda.gov/radiation-emitting-products/medical-imaging/ultrasound-imaging | 18/12/2026 | Siêu âm y tế | Gel, không bức xạ ion hoá, nhiệt và cavitation, ALARA, TI/MI |
+| NIBIB – Ultrasound Fact Sheet | https://www.nibib.nih.gov/sites/default/files/2022-05/Fact-Sheet-Ultrasound.pdf | 18/12/2026 | Siêu âm y tế | MHz, Doppler, elastography, HIFU, giới hạn xương/khí |
+| RadiologyInfo – General Ultrasound | https://www.radiologyinfo.org/info/genus | 18/12/2026 | Siêu âm y tế | Doppler màu/năng lượng/phổ, ứng dụng, giới hạn |
+| Stanford RAD 225 Class 3 | https://web.stanford.edu/class/rad225/subdir/Class3.pdf | 18/12/2026 | Siêu âm y tế | c = 1.540 m/s; 0,5 dB/cm/MHz; Z các mô (Z xương 5,69 cần đối chiếu lại) |
+| PMC3183956 | https://pmc.ncbi.nlm.nih.gov/articles/PMC3183956 | 18/12/2026 | Siêu âm y tế | 1.540 m/s, lệch 2–3 %, 0,54 dB/cm/MHz |
+| PMC3987368 – A short history of sonography | https://pmc.ncbi.nlm.nih.gov/articles/PMC3987368 | 18/12/2026 | Lịch sử siêu âm | 1842, 1880, 1949, 1952, 1958 (nguồn ghi "Read"; bài dùng tên phổ biến John Reid) |
+| NIBIB – X-rays | https://www.nibib.nih.gov/science-education/science-topics/x-rays | 18/12/2026 | X-quang/CT | Xương hấp thụ tốt; CT cho lát cắt; rủi ro tích luỹ, trẻ em nhạy hơn |
+| WHO – Justification of medical exposure | https://www.who.int/teams/environment-climate-change-and-health/radiation-and-health/medical-exposure/justification | 18/12/2026 | An toàn bức xạ y tế | Biện minh và tối ưu hoá |
+| IAEA – Justification and optimization | https://www.iaea.org/resources/rpop/resources/international-safety-standards/justification-and-optimization | 18/12/2026 | An toàn | CHỈ thấy qua tìm kiếm, cần kiểm chứng |
+| Radiopaedia – Hounsfield unit | https://radiopaedia.org/articles/hounsfield-unit | 18/12/2026 | Thang HU | CHỈ thấy qua tìm kiếm, cần kiểm chứng; HU nước 0, khí −1000 là phổ quát |
+| Nobel – Y học 1979 | https://www.nobelprize.org/prizes/medicine/1979/summary/ | 18/12/2026 | Lịch sử CT | Cormack, Hounsfield |
+| FDA – MRI Benefits and Risks | https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks | 18/12/2026 | An toàn MRI | Vật bay, RF làm nóng, ồn, MR Safe/Conditional, gadolinium |
+| NIBIB – MRI | https://www.nibib.nih.gov/science-education/science-topics/magnetic-resonance-imaging-mri | 18/12/2026 | Nguyên lý MRI | Proton của nước, xung RF, gadolinium |
+| RadiologyInfo – MRI Safety | https://www.radiologyinfo.org/en/info/safety-mr | 18/12/2026 | An toàn MRI | Nam châm luôn bật, sàng lọc vật cấy ghép |
+| Nobel – Y học 2003 | https://www.nobelprize.org/prizes/medicine/2003/press-release/ | 18/12/2026 | Lịch sử MRI | Lauterbur 1973, Mansfield |
+| NIST CODATA 2022 | https://physics.nist.gov/cuu/pdf/wall_2022.pdf | 18/12/2026 | Tần số Larmor | γ̄ proton = 42,577 MHz/T |
+
+Giá trị minh hoạ (ghi ở ghi chú từng minh hoạ): số HU điển hình phổi −800, mỡ −100, mô mềm 40, xương 700–800 và các cửa sổ; hệ số μ, ngưỡng "đủ tia" ở X-quang; T1/T2 hai mô giả định ở MRI.

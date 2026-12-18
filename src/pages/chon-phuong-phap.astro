@@ -1,0 +1,229 @@
+---
+import Base from '../layouts/Base.astro';
+const vatLieu = [
+  ['sat-tu', 'Thép cacbon, thép hợp kim thấp', 'sắt từ'],
+  ['khong-sat-tu', 'Thép không gỉ austenit, nhôm, đồng', 'dẫn điện, không sắt từ'],
+  ['composite', 'Composite, nhựa', ''],
+  ['be-tong', 'Bê tông', 'ngoài phạm vi site'],
+];
+const khuyetTat = [
+  ['nut', 'Nứt'],
+  ['moi-han', 'Rỗ khí, xỉ, không ngấu (mối hàn)'],
+  ['an-mon', 'Ăn mòn, mỏng thành'],
+  ['tach-lop', 'Tách lớp'],
+  ['ro-ri', 'Rò rỉ'],
+];
+const viTri = [
+  ['be-mat', 'Hở ra bề mặt'],
+  ['gan-be-mat', 'Gần bề mặt (trong vài mm)'],
+  ['ben-trong', 'Bên trong'],
+];
+const dieuKien = [
+  ['motPhia', 'Chỉ tiếp cận được một phía'],
+  ['nong', 'Bề mặt nóng'],
+  ['anh', 'Cần ảnh lưu hồ sơ'],
+  ['vanHanh', 'Vật đang vận hành, chịu tải'],
+];
+const viDu = [
+  ['Mối hàn ống thép, tìm nứt bên trong', 'sat-tu', 'nut', 'ben-trong'],
+  ['Ống trao đổi nhiệt đồng thau, ăn mòn', 'khong-sat-tu', 'an-mon', 'be-mat'],
+  ['Tấm composite, tách lớp', 'composite', 'tach-lop', 'gan-be-mat'],
+];
+const bangTinh = [
+  ['Siêu âm (UT), siêu âm mảng pha (PAUT)', 'Khuyết tật bên trong, đo chiều dày, tách lớp; kim loại.'],
+  ['Nhiễu xạ thời gian bay (TOFD)', 'Nứt và khuyết tật phẳng bên trong mối hàn kim loại.'],
+  ['Phát xạ âm (AE)', 'Khuyết tật đang phát triển khi vật chịu tải.'],
+  ['Chụp ảnh bức xạ (RT, DR/CR), cắt lớp (CT)', 'Rỗ khí, xỉ bên trong; cần tiếp cận hai phía; CT cần đưa vật vào máy.'],
+  ['Hạt từ (MT), rò từ thông (MFL)', 'Chỉ thép sắt từ: MT tìm nứt bề mặt và sát bề mặt; MFL tìm ăn mòn.'],
+  ['Dòng xoáy (ET), dòng xoáy mảng (ECA)', 'Vật liệu dẫn điện: nứt bề mặt, gần bề mặt, ăn mòn ống.'],
+  ['Nhiệt hồng ngoại (IRT)', 'Tách lớp gần bề mặt trong composite, mất cách nhiệt.'],
+  ['Kiểm tra bằng mắt (VT), thẩm thấu (PT)', 'Khuyết tật hở bề mặt.'],
+  ['Rò rỉ (LT)', 'Chỗ rò xuyên thành bình, ống, mối hàn.'],
+];
+---
+<Base title="Chọn phương pháp NDT" description="Chọn vật liệu, khuyết tật, vị trí và điều kiện để nhận gợi ý phương pháp NDT nên cân nhắc, có lý do và link tới bài. Chỉ để tham khảo khi học." coGiong>
+  <div class="thanh-giong" slot="truoc" data-pagefind-ignore>
+    <div class="khung">
+      <span id="nhan-giong">Giọng văn:</span>
+      <div class="chon-giong" role="group" aria-labelledby="nhan-giong">
+        <button type="button" data-chon="chuan-muc" aria-pressed="true">Chuẩn mực</button>
+        <button type="button" data-chon="dan-da" aria-pressed="false">Dân dã</button>
+      </div>
+    </div>
+  </div>
+  <nav class="duong-dan" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › Chọn phương pháp NDT</nav>
+  <h1>Chọn phương pháp NDT</h1>
+  <p class="mo-ta">Trả lời vài câu hỏi về vật liệu, khuyết tật cần tìm, vị trí và điều kiện hiện trường. Công cụ sẽ xếp các phương pháp kiểm tra không phá huỷ (NDT) đã có bài trên trang này thành ba nhóm, kèm lý do và liên kết tới bài. Mọi thứ chạy ngay trên trình duyệt của bạn, không lưu gì.</p>
+  <p class="cpp-canh-bao" role="note"><strong>Lưu ý:</strong> Chỉ để tham khảo khi học. Chọn phương pháp thật phải theo tiêu chuẩn, quy phạm áp dụng và người có chứng chỉ phù hợp.</p>
+
+  <p class="cpp-vd-nhan" id="nhan-vd">Thử nhanh một ví dụ:</p>
+  <div class="cpp-vd" role="group" aria-labelledby="nhan-vd">
+    {viDu.map((v) => <button type="button" class="cpp-nut-vd" data-vd={v.slice(1).join('|')}>{v[0]}</button>)}
+  </div>
+
+  <form id="cpp-form" class="cpp-form" onsubmit="return false">
+    <fieldset>
+      <legend>1. Vật liệu</legend>
+      <div class="cpp-lc">
+        {vatLieu.map(([v, t, g]) => <label class="cpp-lua"><input type="radio" name="vatLieu" value={v} /><span><strong>{t}</strong>{g && <small>{g}</small>}</span></label>)}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>2. Khuyết tật cần tìm</legend>
+      <div class="cpp-lc">
+        {khuyetTat.map(([v, t]) => <label class="cpp-lua"><input type="radio" name="khuyetTat" value={v} /><span><strong>{t}</strong></span></label>)}
+      </div>
+    </fieldset>
+    <fieldset id="cpp-vt">
+      <legend>3. Vị trí khuyết tật <small>(với rò rỉ không cần chọn)</small></legend>
+      <div class="cpp-lc">
+        {viTri.map(([v, t]) => <label class="cpp-lua"><input type="radio" name="viTri" value={v} /><span><strong>{t}</strong></span></label>)}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>4. Điều kiện <small>(chọn nếu đúng)</small></legend>
+      <div class="cpp-lc">
+        {dieuKien.map(([v, t]) => <label class="cpp-lua"><input type="checkbox" name={v} value="1" /><span><strong>{t}</strong></span></label>)}
+      </div>
+    </fieldset>
+  </form>
+
+  <section class="cpp-kq" aria-labelledby="cpp-h-kq">
+    <h2 id="cpp-h-kq">Kết quả</h2>
+    <p id="cpp-tom-tat" class="cpp-tom-tat" aria-live="polite" role="status">Hãy chọn vật liệu, khuyết tật và vị trí để xem kết quả.</p>
+    <div id="cpp-nhom"></div>
+    <p id="cpp-nong" class="cpp-ngoai" hidden></p>
+    <p class="cpp-tu-van"><a class="nut" href="/can-ndt-hoac-dao-tao/">Cần tư vấn thực tế</a></p>
+  </section>
+
+  <noscript>
+    <h2>Tóm tắt (khi tắt JavaScript)</h2>
+    <p>Công cụ chọn tương tác cần JavaScript. Dưới đây là bảng tóm tắt ngắn; chi tiết xem từng bài trong <a href="/phuong-phap/">mục Phương pháp</a>.</p>
+    <table>
+      <thead><tr><th>Phương pháp</th><th>Hợp với</th></tr></thead>
+      <tbody>{bangTinh.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody>
+    </table>
+  </noscript>
+</Base>
+
+<script>
+  import { danhGia } from '../data/chon-phuong-phap';
+  import type { LuaChon } from '../data/chon-phuong-phap';
+
+  const html = document.documentElement;
+  const nutGiong = document.querySelectorAll<HTMLButtonElement>('.chon-giong button');
+  const form = document.getElementById('cpp-form') as HTMLFormElement;
+  const tomTat = document.getElementById('cpp-tom-tat')!;
+  const vung = document.getElementById('cpp-nhom')!;
+  const ghiNong = document.getElementById('cpp-nong')!;
+  const GHI_NONG = { cm: 'Bài mới nêu giới hạn nhiệt cho PT và TOFD; các phương pháp khác cần xem quy trình áp dụng.', dd: 'Bài mới nói giới hạn nhiệt của PT và TOFD. Phương pháp khác phải xem quy trình áp dụng.' };
+  let giong: 'cm' | 'dd' = html.dataset.giong === 'dan-da' ? 'dd' : 'cm';
+
+  function datGiong(g: string) {
+    giong = g === 'dan-da' ? 'dd' : 'cm';
+    if (g === 'dan-da') html.dataset.giong = 'dan-da'; else delete html.dataset.giong;
+    nutGiong.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.chon === g)));
+    try { localStorage.setItem('giong', g); } catch {}
+    veKetQua();
+  }
+  nutGiong.forEach((b) => b.addEventListener('click', () => datGiong(b.dataset.chon!)));
+
+  const val = (ten: string) => (form.querySelector<HTMLInputElement>(`input[name="${ten}"]:checked`)?.value ?? '');
+  const tick = (ten: string) => !!form.querySelector<HTMLInputElement>(`input[name="${ten}"]:checked`);
+
+  function nhom(tieuDe: string, ds: ReturnType<typeof danhGia>['tot'], lop: string) {
+    const s = document.createElement('section');
+    s.className = `cpp-nhom ${lop}`;
+    const h = document.createElement('h3');
+    h.textContent = `${tieuDe} (${ds.length})`;
+    s.append(h);
+    if (!ds.length) {
+      const p = document.createElement('p'); p.className = 'cpp-rong'; p.textContent = 'Không có phương pháp nào trong nhóm này.'; s.append(p);
+      return s;
+    }
+    const ul = document.createElement('ul');
+    ds.forEach((x) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a'); a.href = x.href; a.textContent = x.ten;
+      const p = document.createElement('p'); p.textContent = x.lyDo[giong];
+      li.append(a, p); ul.append(li);
+    });
+    s.append(ul);
+    return s;
+  }
+
+  function veKetQua() {
+    vung.replaceChildren();
+    ghiNong.hidden = true;
+    const vl = val('vatLieu'), kt = val('khuyetTat'), vt = val('viTri');
+    if (vl === 'be-tong') {
+      tomTat.textContent = 'Bê tông nằm ngoài phạm vi của site này, nên công cụ không xếp hạng phương pháp.';
+      const p = document.createElement('p');
+      p.className = 'cpp-ngoai';
+      p.textContent = 'Bê tông ngoài phạm vi site: các bài hiện có chủ yếu nói về kim loại và vật liệu kỹ thuật. Với kết cấu bê tông, hãy theo tiêu chuẩn chuyên ngành và người có chứng chỉ phù hợp.';
+      vung.append(p);
+      return;
+    }
+    if (!vl || !kt || (!vt && kt !== 'ro-ri')) {
+      const thieu = [!vl && 'vật liệu', !kt && 'khuyết tật', (!vt && kt !== 'ro-ri') && 'vị trí'].filter(Boolean).join(', ');
+      tomTat.textContent = `Còn thiếu: ${thieu}. Chọn đủ để xem kết quả.`;
+      return;
+    }
+    const x = { vatLieu: vl, khuyetTat: kt, viTri: vt || 'ben-trong', motPhia: tick('motPhia'), nong: tick('nong'), anh: tick('anh'), vanHanh: tick('vanHanh') } as LuaChon;
+    const kq = danhGia(x);
+    const ten3 = kq.tot.slice(0, 3).map((p) => p.ten);
+    let tt = kq.tot.length
+      ? `${Math.min(3, kq.tot.length)} phương pháp phù hợp nhất: ${ten3.join(', ')}.`
+      : 'Không có phương pháp nào phù hợp nhất.';
+    if (kq.tot.length > 3) tt = `${kq.tot.length} phương pháp phù hợp, đầu danh sách: ${ten3.join(', ')}.`;
+    tt += ` ${kq.hanChe.length} phương pháp dùng được có hạn chế, ${kq.khong.length} không phù hợp.`;
+    tomTat.textContent = tt;
+    ghiNong.hidden = !x.nong;
+    ghiNong.textContent = x.nong ? GHI_NONG[giong] : '';
+    vung.append(nhom('Phù hợp nhất', kq.tot, 'cpp-tot'), nhom('Dùng được, có hạn chế', kq.hanChe, 'cpp-han'), nhom('Không phù hợp (vì sao)', kq.khong, 'cpp-khong'));
+  }
+
+  form.addEventListener('change', veKetQua);
+  document.querySelectorAll<HTMLButtonElement>('.cpp-nut-vd').forEach((b) => b.addEventListener('click', () => {
+    const [v, k, p] = b.dataset.vd!.split('|');
+    form.reset();
+    ([['vatLieu', v], ['khuyetTat', k], ['viTri', p]] as const).forEach(([n, g]) => {
+      const el = form.querySelector<HTMLInputElement>(`input[name="${n}"][value="${g}"]`); if (el) el.checked = true;
+    });
+    veKetQua();
+  }));
+
+  datGiong(html.dataset.giong === 'dan-da' ? 'dan-da' : 'chuan-muc');
+</script>
+
+<style is:global>
+  .cpp-canh-bao { background: #FFF6E5; border-left: 4px solid var(--cam); padding: .7rem 1rem; border-radius: 6px; margin: 1rem 0; }
+  .cpp-vd-nhan { margin: 1rem 0 .3rem; font-weight: 600; }
+  .cpp-vd { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+  .cpp-nut-vd { font: inherit; font-size: .95rem; min-height: 44px; padding: .5rem .9rem; border: 1px solid var(--xanh); background: #fff; color: var(--xanh); border-radius: 999px; cursor: pointer; text-align: left; }
+  .cpp-nut-vd:hover { background: var(--nen-2); }
+  .cpp-form fieldset { border: 1px solid var(--vien); border-radius: 12px; margin: 0 0 1rem; padding: .6rem .9rem 1rem; min-width: 0; }
+  .cpp-form legend { font-weight: 600; padding: 0 .4rem; }
+  .cpp-form legend small { font-weight: 400; color: var(--chu-phu); }
+  .cpp-lc { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .cpp-lua { position: relative; display: block; }
+  .cpp-lua input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .cpp-lua span { display: flex; flex-direction: column; justify-content: center; min-height: 48px; padding: .5rem .8rem; border: 2px solid var(--vien); border-radius: 10px; background: #fff; line-height: 1.35; }
+  .cpp-lua strong { font-weight: 600; font-size: .95rem; }
+  .cpp-lua small { color: var(--chu-phu); font-size: .85rem; }
+  .cpp-lua input:checked + span { border-color: var(--xanh); background: var(--xanh); color: #fff; }
+  .cpp-lua input:checked + span small { color: #fff; }
+  .cpp-lua input:focus-visible + span { outline: 3px solid var(--cam); outline-offset: 2px; }
+  .cpp-kq h3 { font-size: 1.15rem; margin: 1.4rem 0 .4rem; }
+  .cpp-tom-tat { background: var(--nen-2); padding: .7rem 1rem; border-radius: 8px; font-weight: 600; }
+  .cpp-nhom ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  .cpp-nhom li { border: 1px solid var(--vien); border-left-width: 6px; border-radius: 8px; padding: .5rem .9rem; }
+  .cpp-nhom li a { font-weight: 600; }
+  .cpp-nhom li p { margin: .2rem 0 0; font-size: .95rem; }
+  .cpp-tot li { border-left-color: #1B7F4B; }
+  .cpp-han li { border-left-color: var(--cam); }
+  .cpp-khong li { border-left-color: #8A93A5; }
+  .cpp-rong { color: var(--chu-phu); font-size: .95rem; }
+  .cpp-ngoai { border: 1px solid var(--vien); background: var(--nen-2); padding: .8rem 1rem; border-radius: 8px; }
+  .cpp-tu-van { margin-top: 1.6rem; }
+</style>

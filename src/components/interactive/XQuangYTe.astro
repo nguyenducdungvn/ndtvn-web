@@ -1,0 +1,351 @@
+---
+// Minh hoạ y tế: X-quang và CT, 3 thẻ (tiền tố CSS "xq")
+// 1. Câu chuyện: ống tia X → suy giảm qua mô → ảnh chiếu chồng lớp → xoay góc → CT tách lớp.
+// 2. Kéo kV: độ chênh xương/mô mềm (hoặc rãnh mỏng trên thép) và lượng tia xuyên qua.
+// 3. Thang Hounsfield và cửa sổ hiển thị (window level/width).
+---
+<figure class="minh-hoa xq" data-xq data-pagefind-ignore>
+  <h3>Thử nghiệm: từ ảnh chiếu X-quang đến lát cắt CT</h3>
+  <p>Ba thẻ đi từ dễ đến khó: xem tia X đi qua mặt cắt cơ thể (vẽ sơ đồ) và vì sao cần CT, kéo điện áp ống để thấy độ tương phản đổi, rồi kéo cửa sổ hiển thị trên thang số CT.</p>
+  <div class="the-xq" role="tablist" aria-label="Chọn phần minh hoạ">
+    <button role="tab" aria-selected="true" data-tab="0">1. Câu chuyện</button>
+    <button role="tab" aria-selected="false" data-tab="1">2. Điện áp ống (kV)</button>
+    <button role="tab" aria-selected="false" data-tab="2">3. Số CT, cửa sổ</button>
+  </div>
+
+  <div class="pn-xq" data-pn="0">
+    <canvas class="cv-xq" data-cv="0" role="img" aria-label="Sơ đồ mặt cắt cơ thể, ống tia X, detector và đồ thị suy giảm"></canvas>
+    <p class="buoc-xq" aria-live="off"></p>
+    <div class="nut-xq">
+      <button data-b="truoc">◀ Bước trước</button>
+      <button data-b="chay" aria-pressed="true">⏸ Dừng</button>
+      <button data-b="sau">Bước sau ▶</button>
+    </div>
+  </div>
+
+  <div class="pn-xq" data-pn="1" hidden>
+    <canvas class="cv-xq" data-cv="1" role="img" aria-label="Tấm vật liệu có vùng khác thường, hai ô xám minh hoạ và đồ thị độ chênh theo kV"></canvas>
+    <p class="mt-xq" data-mt="1" aria-live="polite"></p>
+    <label>Đối tượng: <select data-i="kieu"><option value="body">Cơ thể: xương trong mô mềm</option><option value="steel">Thép: rãnh mỏng 10 % bề dày</option></select></label>
+    <label>Điện áp ống: <output data-o="kv"></output>
+      <input type="range" data-i="kv" min="40" max="150" step="1" value="80" /></label>
+    <label><span data-t="dd"></span>: <output data-o="dd"></output>
+      <input type="range" data-i="dd" min="10" max="30" step="1" value="20" /></label>
+  </div>
+
+  <div class="pn-xq" data-pn="2" hidden>
+    <canvas class="cv-xq" data-cv="2" role="img" aria-label="Lát cắt minh hoạ hiển thị theo cửa sổ và thang xám theo số CT"></canvas>
+    <p class="mt-xq" data-mt="2" aria-live="polite"></p>
+    <div class="nut-xq" role="group" aria-label="Cửa sổ có sẵn">
+      <button data-p="40,400">Mô mềm</button><button data-p="-600,1500">Phổi</button><button data-p="400,1800">Xương</button><button data-p="50,80">Rất hẹp</button>
+    </div>
+    <label>Tâm cửa sổ (level): <output data-o="l"></output>
+      <input type="range" data-i="l" min="-1000" max="1000" step="10" value="40" /></label>
+    <label>Độ rộng cửa sổ (width): <output data-o="w"></output>
+      <input type="range" data-i="w" min="40" max="2500" step="10" value="400" /></label>
+    <label>Điểm đo (hoặc chạm vào hình): <select data-i="diem"></select></label>
+  </div>
+
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: tia X đi qua cơ thể bị suy giảm theo I = I₀ · e^(−Σμ·d); xương suy giảm mạnh hơn mô mềm, phổi chứa khí suy giảm ít. Ảnh X-quang là hình chiếu nên các lớp chồng lên nhau; CT chụp nhiều góc rồi tái dựng lát cắt để tách lớp. Số CT: HU = 1000 · (μ − μ_nước) / (μ_nước − μ_không khí), nước bằng 0 và không khí bằng −1000; cửa sổ (tâm, độ rộng) quyết định khoảng số CT được hiển thị từ đen đến trắng.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Hình người vẽ giản lược kiểu sơ đồ, không phải giải phẫu thật. Thẻ 1: chùm song song, hệ số suy giảm là số minh hoạ (một năng lượng), độ mờ chấm được phóng đại; lát cắt ở bước 6 vẽ từ mô hình chứ không tính ngược từ các hình chiếu. Thẻ 2: năng lượng hiệu dụng lấy bằng 0,4 lần kV và các hệ số là số minh hoạ chỉ đúng về xu hướng; ngưỡng "đủ tia" 0,1 % là giả định. Thẻ 3: số CT của từng mô là giá trị điển hình làm tròn, thực tế khác nhau theo máy và người; nhiễu là giả lập.</p>
+</figure>
+
+<style>
+  .xq [hidden] { display: none !important; }
+  .xq .the-xq { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .xq button { font: inherit; font-size: .9rem; min-height: 44px; min-width: 44px; padding: .4rem .8rem; border: 1px solid var(--xanh); background: #fff; color: var(--xanh); border-radius: 8px; cursor: pointer; }
+  .xq [role=tab][aria-selected=true] { background: var(--xanh); color: #fff; }
+  .xq .nut-xq { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+  .xq select { font: inherit; min-height: 44px; min-width: 44px; max-width: 100%; margin-left: .3rem; }
+  .xq label { display: block; margin: .3rem 0; }
+  .xq input[type=range] { display: block; width: 100%; min-height: 44px; }
+  .xq .cv-xq { width: 100%; display: block; background: #F5F7FA; border-radius: 6px; aspect-ratio: 1 / 1.3; touch-action: pan-y; }
+  .xq .buoc-xq { min-height: 11em; margin: .5rem 0 0; }
+  .xq .mt-xq { min-height: 6em; margin: .5rem 0 0; }
+  .xq .cv-xq[data-cv="2"] { aspect-ratio: 1 / 1.5; }
+  @media (min-width: 560px) { .xq .cv-xq, .xq .cv-xq[data-cv="2"] { aspect-ratio: 1 / .55; } .xq .buoc-xq { min-height: 6em; } .xq .mt-xq { min-height: 4em; } }
+</style>
+
+<script>
+  const xanh = '#1E4E8C', cam = '#E8772E', camDam = '#B5531A', chu = '#1A1F2B', phu = '#4A5468', luoi = '#DCE2EA';
+  const so = (x: number, n = 1) => x.toFixed(n).replace('.', ',');
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const kep = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
+  const R2 = 6.283185307;
+
+  function khung(cv: HTMLCanvasElement) {
+    const ctx = cv.getContext('2d')!, dpr = window.devicePixelRatio || 1;
+    const W = cv.clientWidth || 680, H = cv.clientHeight || Math.round(W * 0.55);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    return { ctx, W, H, doc: W < 560 };
+  }
+  // Nhãn có nền trắng mờ để không bị lẫn với hình phía sau
+  function nhan(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, al: CanvasTextAlign = 'left', mau = chu) {
+    ctx.textAlign = al; const w = ctx.measureText(s).width, x0 = al === 'center' ? x - w / 2 : al === 'right' ? x - w : x;
+    ctx.fillStyle = 'rgba(255,255,255,.82)'; ctx.fillRect(x0 - 2, y - 11, w + 4, 15); ctx.fillStyle = mau; ctx.fillText(s, x, y);
+  }
+  // Ngắt dòng cho chữ dài (> ~ 40 ký tự)
+  function nhieuDong(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, maxW: number, al: CanvasTextAlign = 'left', mau = phu, lh = 16) {
+    const tu = s.split(' '); let dong = '', yy = y; ctx.fillStyle = mau; ctx.textAlign = al;
+    for (const t of tu) { const thu = dong ? dong + ' ' + t : t; if (ctx.measureText(thu).width > maxW && dong) { ctx.fillText(dong, x, yy); yy += lh; dong = t; } else dong = thu; }
+    if (dong) ctx.fillText(dong, x, yy); return yy + lh;
+  }
+  function elip(ctx: CanvasRenderingContext2D, x: number, y: number, a: number, b: number) { ctx.beginPath(); ctx.ellipse(x, y, a, b, 0, 0, R2); }
+
+  // ====== Mô hình mặt cắt ngang (đơn vị cm; x sang phải, y xuống dưới, phía trước cơ thể ở trên) ======
+  type Sh = { n: string; cx: number; cy: number; a: number; b: number; p: number; mu: number; hu: number; mau: string };
+  const SH: Sh[] = [
+    { n: 'lớp mỡ dưới da', cx: 0, cy: 0, a: 15, b: 10.5, p: -1, mu: 0.18, hu: -100, mau: '#F6E7C1' },
+    { n: 'mô mềm', cx: 0, cy: 0, a: 13.8, b: 9.3, p: 0, mu: 0.2, hu: 40, mau: '#E9C9C0' },
+    { n: 'phổi', cx: -6.2, cy: -0.8, a: 5.2, b: 6.6, p: 1, mu: 0.05, hu: -800, mau: '#DCEBF5' },
+    { n: 'phổi', cx: 6.2, cy: -0.8, a: 5.2, b: 6.6, p: 1, mu: 0.05, hu: -800, mau: '#DCEBF5' },
+    { n: 'xương (cột sống)', cx: 0, cy: 6.2, a: 2.4, b: 2.4, p: 1, mu: 0.5, hu: 700, mau: '#8A93A3' },
+    { n: 'xương sườn', cx: 12.2, cy: 2, a: 1, b: 1, p: 1, mu: 0.5, hu: 800, mau: '#8A93A3' },
+    { n: 'xương sườn', cx: -12.2, cy: -2, a: 1, b: 1, p: 1, mu: 0.5, hu: 800, mau: '#8A93A3' },
+    { n: 'vùng bất thường nhỏ trong mô mềm', cx: 0, cy: 0.5, a: 1, b: 1, p: 1, mu: 0.21, hu: 60, mau: '#C98F86' },
+    { n: 'ổ nhỏ trong phổi', cx: -7.5, cy: 2, a: 1.2, b: 1.2, p: 2, mu: 0.2, hu: 30, mau: cam },
+  ];
+  const I_RIB = 5, I_NOD = 8;
+  // Bản đồ số CT danh nghĩa + nhiễu giả lập, lưới 136 x 100 ô, mỗi ô 0,25 cm
+  const MW = 136, MH = 100, CELL = 0.25;
+  const nom = new Float32Array(MW * MH), huMap = new Float32Array(MW * MH);
+  function nomTai(x: number, y: number) { let k = -1; for (let i = 0; i < SH.length; i++) { const h = SH[i]; if (((x - h.cx) / h.a) ** 2 + ((y - h.cy) / h.b) ** 2 <= 1) k = i; } return k; }
+  (function () {
+    for (let j = 0; j < MH; j++) for (let i = 0; i < MW; i++) {
+      const k = nomTai(-17 + (i + 0.5) * CELL, -12.5 + (j + 0.5) * CELL), v = k < 0 ? -1000 : SH[k].hu;
+      let h = (i * 73856093) ^ (j * 19349663); h = (h ^ (h >>> 13)) * 1274126177; h ^= h >>> 16; const r1 = ((h & 1023) / 1023), r2 = (((h >>> 10) & 1023) / 1023);
+      nom[j * MW + i] = v; huMap[j * MW + i] = k < 0 ? -1000 : v + 8 * (r1 + r2 - 1) * 2;
+    }
+  })();
+  function veLat(L: number, Wd: number) {
+    const oc = document.createElement('canvas'); oc.width = MW; oc.height = MH; const c = oc.getContext('2d')!, im = c.createImageData(MW, MH), lo = L - Wd / 2;
+    for (let k = 0; k < MW * MH; k++) { const g = Math.round(255 * kep((huMap[k] - lo) / Wd, 0, 1)); im.data[k * 4] = g; im.data[k * 4 + 1] = g; im.data[k * 4 + 2] = g; im.data[k * 4 + 3] = 255; }
+    c.putImageData(im, 0, 0); return oc;
+  }
+  const latRong = veLat(-200, 1800);
+
+  // Các đoạn tia cắt từng hình: [t1, t2, hiệu μ so với vùng bao ngoài]
+  function doan(s: number, th: number) {
+    const dx = Math.cos(th), dy = Math.sin(th), px = -Math.sin(th) * s, py = Math.cos(th) * s, out: number[][] = [];
+    for (const h of SH) {
+      const Px = (px - h.cx) / h.a, Py = (py - h.cy) / h.b, Dx = dx / h.a, Dy = dy / h.b, A = Dx * Dx + Dy * Dy, B = Px * Dx + Py * Dy, C = Px * Px + Py * Py - 1, D = B * B - A * C;
+      if (D > 0) { const r = Math.sqrt(D); out.push([(-B - r) / A, (-B + r) / A, h.mu - (h.p < 0 ? 0 : SH[h.p].mu)]); }
+    }
+    return out;
+  }
+  const suyGiam = (ch: number[][], u = 1e9) => ch.reduce((a, c) => a + c[2] * Math.max(0, Math.min(u, c[1]) - c[0]), 0);
+  let AM = 1; for (let d = 0; d <= 180; d += 10) for (let s = -16; s <= 16; s += 0.5) AM = Math.max(AM, suyGiam(doan(s, (d * Math.PI) / 180)));
+
+  // ================= THẺ 1: CÂU CHUYỆN =================
+  const BUOC = [
+    'Bước 1. Ống tia X (X-ray tube) gia tốc electron bằng điện áp ống (kV) rồi cho đập vào bia kim loại. Một phần nhỏ năng lượng thành photon tia X, phần lớn toả thành nhiệt. Chùm tia (vẽ song song cho đơn giản, chấm cam là photon) đi về phía mặt cắt ngang cơ thể, bên kia là bộ phận thu (detector).',
+    'Bước 2. Xuyên qua mô, mỗi tia bị suy giảm theo I = I₀ · e^(−Σμ·d). Xương có μ lớn nên giảm mạnh nhất, mô mềm vừa, phổi chứa khí nên giảm ít. Chấm càng mờ là tia càng yếu (độ mờ được phóng đại để dễ nhìn). Mỗi tia đi qua vật liệu khác nhau nên tới detector với cường độ khác nhau.',
+    'Bước 3. Detector ghi cường độ tia tại từng vị trí. Đồ thị là tổng suy giảm Σμ·d; dải xám bên dưới là ảnh chiếu, trắng nghĩa là tia bị chặn nhiều. Cột sống và xương sườn nổi rõ, phổi tối hơn mô mềm. Nhưng đây là ảnh 2D của một khối 3D: mọi thứ nằm trên cùng đường tia bị cộng dồn.',
+    'Bước 4. Hạn chế của ảnh chiếu: ổ nhỏ trong phổi và xương sườn bên phải (viền cam) nằm trên cùng một đường tia, nên suy giảm của chúng cộng thành một vết duy nhất trên đồ thị. Từ một hướng nhìn, ta không biết hai vật đó nông hay sâu, tách rời hay chồng nhau.',
+    'Bước 5. Xoay ống và detector. Khi góc đạt 90°, hai vật nằm trên hai đường tia khác nhau và hiện thành hai vết tách rời. Mỗi góc cho một đồ thị khác nhau; đối chiếu nhiều góc mới cho biết vị trí.',
+    'Bước 6. CT (Computed Tomography): ống và detector quay quanh người, thu đồ thị ở rất nhiều góc; máy tính tái dựng giá trị μ của từng điểm ảnh thành lát cắt, nên không còn chồng lớp. Hình bên phải là lát cắt vẽ từ mô hình, không phải tính ngược thật.',
+  ];
+  function layout(W: number, H: number, doc: boolean) {
+    return doc ? { g: { x: 0, y: 0, w: W, h: Math.min(W, H * 0.6) }, p: { x: 0, y: Math.min(W, H * 0.6) + 4, w: W, h: H - Math.min(W, H * 0.6) - 4 } }
+      : { g: { x: 0, y: 0, w: H, h: H - 26 }, p: { x: H + 6, y: 6, w: W - H - 10, h: H - 12 } };
+  }
+  function the1(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="0"]')!, chu1 = goc.querySelector<HTMLElement>('.buoc-xq')!;
+    const bChay = goc.querySelector<HTMLButtonElement>('[data-b="chay"]')!;
+    let buoc = 0, chay = !giam, t = 0, tCu = performance.now(), idRaf = 0, nhin = false;
+    const goc0 = () => buoc === 4 ? (chay ? 45 - 45 * Math.cos(t * 0.8) : 90) : buoc === 5 ? (chay ? (t * 30) % 360 : 30) : 0;
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv), Ly = layout(W, H, doc), g = Ly.g, p = Ly.p;
+      const thD = goc0(), th = (thD * Math.PI) / 180, sc = Math.min(g.w, g.h - 6) / 52, ox = g.x + g.w / 2, oy = g.y + (g.h - 6) / 2;
+      const dx = Math.cos(th), dy = Math.sin(th), nx = -Math.sin(th), ny = Math.cos(th);
+      const X = (x: number, y: number): [number, number] => [ox + x * sc, oy + y * sc];
+      const noi = buoc === 3 || buoc === 4;
+      for (let i = 0; i < SH.length; i++) { const h = SH[i], [px, py] = X(h.cx, h.cy); elip(ctx, px, py, h.a * sc, h.b * sc); ctx.fillStyle = h.mau; ctx.fill(); ctx.strokeStyle = noi && (i === I_RIB || i === I_NOD) ? cam : 'rgba(74,84,104,.35)'; ctx.lineWidth = noi && (i === I_RIB || i === I_NOD) ? 3 : 1; ctx.stroke(); }
+      // detector và ống
+      const [d0x, d0y] = X(dx * 19 - nx * 17, dy * 19 - ny * 17), [d1x, d1y] = X(dx * 19 + nx * 17, dy * 19 + ny * 17);
+      ctx.strokeStyle = chu; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(d0x, d0y); ctx.lineTo(d1x, d1y); ctx.stroke();
+      const [sx, sy] = X(-dx * 19, -dy * 19); ctx.save(); ctx.translate(sx, sy); ctx.rotate(th); ctx.fillStyle = camDam; ctx.fillRect(-3.5 * sc, -3 * sc, 3.5 * sc, 6 * sc); ctx.fillStyle = cam; ctx.beginPath(); ctx.moveTo(0, -3 * sc); ctx.lineTo(1.5 * sc, -1 * sc); ctx.lineTo(1.5 * sc, 1 * sc); ctx.lineTo(0, 3 * sc); ctx.fill(); ctx.restore();
+      // tia và photon
+      const sN = -Math.sin(th) * SH[I_NOD].cx + Math.cos(th) * SH[I_NOD].cy, sR = -Math.sin(th) * SH[I_RIB].cx + Math.cos(th) * SH[I_RIB].cy;
+      const tia = (s: number, day: number, mau: string) => { const [a, b] = X(-dx * 19 + nx * s, -dy * 19 + ny * s), [c, d] = X(dx * 19 + nx * s, dy * 19 + ny * s); ctx.strokeStyle = mau; ctx.lineWidth = day; ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); };
+      for (let k = -8; k <= 8; k++) tia(k * 2, 1, 'rgba(232,119,46,.22)');
+      if (noi) { tia(sN, 2.5, 'rgba(232,119,46,.75)'); if (Math.abs(sN - sR) > 0.3) tia(sR, 2.5, 'rgba(232,119,46,.75)'); }
+      const ss: number[] = []; for (let k = -8; k <= 8; k++) ss.push(k * 2);
+      for (const s of ss) {
+        const ch = doan(s, th);
+        for (let m = 0; m < 8; m++) {
+          const u = ((t * 12 + m * 5 + (s + 16) * 0.37) % 38) - 19, a = buoc === 0 ? 1 : Math.exp(-suyGiam(ch, u)) ** 0.3, [qx, qy] = X(nx * s + dx * u, ny * s + dy * u);
+          ctx.fillStyle = `rgba(181,83,26,${0.12 + 0.88 * a})`; ctx.beginPath(); ctx.arc(qx, qy, 2.1, 0, R2); ctx.fill();
+        }
+      }
+      // chú giải
+      const ly = g.y + g.h - 8; let lx = g.x + 8; ctx.font = `${W < 480 ? 11 : 12}px 'Be Vietnam Pro', sans-serif`;
+      for (const [m, tx] of [['#E9C9C0', 'mô mềm'], ['#DCEBF5', 'phổi'], ['#8A93A3', 'xương'], [cam, 'ổ nhỏ']] as [string, string][]) { ctx.fillStyle = m; ctx.fillRect(lx, ly - 9, 11, 11); ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(lx, ly - 9, 11, 11); ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText(tx, lx + 15, ly); lx += 21 + ctx.measureText(tx).width; }
+      ctx.fillStyle = phu; ctx.textAlign = 'right'; ctx.fillText('minh hoạ, giản lược', g.x + g.w - 6, g.y + 14);
+      ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`;
+      if (buoc < 2) { nhieuDong(ctx, buoc === 0 ? 'Đồ thị detector sẽ hiện ở bước 3.' : 'Cường độ tới detector khác nhau theo từng tia. Xem đồ thị ở bước 3.', p.x + p.w / 2, p.y + p.h / 2 - 10, Math.min(p.w - 30, 260), 'center'); return; }
+      if (buoc === 5) {
+        const w = Math.min(p.w - 12, (p.h - 78) * 34 / 25), h = w * 25 / 34, x0 = p.x + (p.w - w) / 2, y0 = p.y + 22;
+        ctx.textAlign = 'center'; ctx.fillStyle = chu; ctx.fillText('Lát cắt tái dựng (minh hoạ)', p.x + p.w / 2, p.y + 14);
+        ctx.imageSmoothingEnabled = true; ctx.drawImage(latRong, x0, y0, w, h); ctx.strokeStyle = phu; ctx.strokeRect(x0, y0, w, h);
+        ctx.fillStyle = phu; nhieuDong(ctx, `Góc chiếu hiện tại ${so(thD, 0)}°. Nhiều góc ghép lại thì hết chồng lớp.`, p.x + p.w / 2, y0 + h + 16, p.w - 12, 'center');
+        return;
+      }
+      // đồ thị suy giảm theo vị trí detector
+      const px0 = p.x + 34, px1 = p.x + p.w - 10, py0 = p.y + 22, py1 = p.y + p.h - 58, XS = (s: number) => px0 + ((s + 16) / 32) * (px1 - px0), N = 64;
+      const at: number[] = []; for (let k = 0; k < N; k++) at.push(suyGiam(doan(-16 + (32 * (k + 0.5)) / N, th)));
+      ctx.strokeStyle = luoi; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px0, py0); ctx.lineTo(px0, py1); ctx.lineTo(px1, py1); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(px0, py1);
+      for (let k = 0; k < N; k++) ctx.lineTo(XS(-16 + (32 * (k + 0.5)) / N), py1 - (at[k] / AM) * (py1 - py0));
+      ctx.lineTo(px1, py1); ctx.closePath(); ctx.fillStyle = 'rgba(30,78,140,.15)'; ctx.fill();
+      ctx.strokeStyle = xanh; ctx.lineWidth = 2; ctx.beginPath(); for (let k = 0; k < N; k++) { const x = XS(-16 + (32 * (k + 0.5)) / N), y = py1 - (at[k] / AM) * (py1 - py0); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+      for (let k = 0; k < N; k++) { const gr = Math.round(255 * kep(at[k] / AM, 0, 1)); ctx.fillStyle = `rgb(${gr},${gr},${gr})`; ctx.fillRect(px0 + (k * (px1 - px0)) / N, py1 + 4, (px1 - px0) / N + 0.6, 14); }
+      ctx.strokeStyle = phu; ctx.strokeRect(px0, py1 + 4, px1 - px0, 14);
+      ctx.textAlign = 'left'; ctx.fillStyle = xanh; ctx.fillText('Tổng suy giảm Σμ·d (cao = tia yếu)', p.x + 6, p.y + 12);
+      ctx.fillStyle = phu; ctx.textAlign = 'center'; ctx.fillText(`vị trí trên detector (góc chiếu ${so(thD, 0)}°)`, (px0 + px1) / 2, py1 + 34);
+      if (noi) {
+        if (Math.abs(sN - sR) < 3) nhan(ctx, 'ổ nhỏ + xương sườn chồng nhau', XS(sN), py1 + 52, 'center', camDam);
+        else { nhan(ctx, 'ổ nhỏ', XS(sN), py1 + 52, 'center', camDam); nhan(ctx, 'xương sườn', XS(sR), py1 + 52, 'center', camDam); }
+        for (const s of [sN, sR]) { ctx.strokeStyle = cam; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(XS(s), py1 + 18); ctx.lineTo(XS(s), py1 + 40); ctx.stroke(); }
+      }
+    }
+    function lap(now: number) { const dt = Math.min(0.05, (now - tCu) / 1000); tCu = now; if (chay) t += dt; ve(); idRaf = chay && nhin ? requestAnimationFrame(lap) : 0; }
+    const batDau = () => { if (!idRaf) { tCu = performance.now(); idRaf = requestAnimationFrame(lap); } };
+    function hienBuoc() { chu1.textContent = BUOC[buoc]; chu1.setAttribute('aria-live', chay ? 'off' : 'polite'); if (!chay) ve(); }
+    goc.querySelector('[data-b="truoc"]')!.addEventListener('click', () => { buoc = (buoc + BUOC.length - 1) % BUOC.length; hienBuoc(); });
+    goc.querySelector('[data-b="sau"]')!.addEventListener('click', () => { buoc = (buoc + 1) % BUOC.length; hienBuoc(); });
+    bChay.addEventListener('click', () => { chay = !chay; bChay.textContent = chay ? '⏸ Dừng' : '▶ Chạy'; bChay.setAttribute('aria-pressed', String(chay)); chu1.setAttribute('aria-live', chay ? 'off' : 'polite'); if (chay) batDau(); else ve(); });
+    if (!chay) { bChay.textContent = '▶ Chạy'; bChay.setAttribute('aria-pressed', 'false'); }
+    new IntersectionObserver((ds) => { nhin = ds[0].isIntersecting; if (nhin && chay) batDau(); }).observe(cv);
+    hienBuoc();
+    return () => { ve(); if (chay) batDau(); };
+  }
+
+  // ================= THẺ 2: ĐIỆN ÁP ỐNG =================
+  type Che = 'body' | 'steel';
+  const CFG = { body: { kmin: 40, kmax: 150, kv: 80, dmin: 10, dmax: 30, d: 20, dv: 'cm', nd: 'Bề dày cơ thể' }, steel: { kmin: 100, kmax: 400, kv: 200, dmin: 5, dmax: 50, d: 20, dv: 'mm', nd: 'Bề dày thép' } };
+  // Hệ số minh hoạ; năng lượng hiệu dụng ≈ 0,4 kV
+  function mo(kv: number, che: Che, d: number) {
+    const E = 0.4 * kv;
+    if (che === 'body') { const x = (25 / E) ** 3, ms = 0.17 * (1 + x), mb = 0.306 * (1 + 6.5 * x); return { T0: Math.exp(-ms * d), C: 1 - Math.exp(-(mb - ms) * 2) }; }
+    const mu = 2.9 * (100 / E) ** 2.5, dc = d / 10; return { T0: Math.exp(-mu * dc), C: 1 - Math.exp(-mu * 0.1 * dc) };
+  }
+  function the2(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="1"]')!, mt = goc.querySelector('[data-mt="1"]')!;
+    const sel = goc.querySelector<HTMLSelectElement>('[data-i="kieu"]')!, kvI = goc.querySelector<HTMLInputElement>('[data-i="kv"]')!, ddI = goc.querySelector<HTMLInputElement>('[data-i="dd"]')!;
+    const oKv = goc.querySelector<HTMLOutputElement>('[data-o="kv"]')!, oDd = goc.querySelector<HTMLOutputElement>('[data-o="dd"]')!, tDd = goc.querySelector('[data-t="dd"]')!;
+    const che = () => sel.value as Che;
+    const kvMin = (c: Che, d: number) => { const f = CFG[c]; for (let k = f.kmin; k <= f.kmax; k++) if (mo(k, c, d).T0 >= 1e-3) return k; return 0; };
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv), c = che(), f = CFG[c], kv = +kvI.value, d = +ddI.value, s = mo(kv, c, d);
+      const D = doc ? { x: 0, y: 0, w: W, h: H * 0.5 } : { x: 0, y: 0, w: W * 0.46, h: H }, P = doc ? { x: 0, y: H * 0.5, w: W, h: H * 0.5 } : { x: W * 0.48, y: 0, w: W * 0.52, h: H };
+      // --- sơ đồ tấm vật liệu ---
+      const sx0 = D.x + 26, sx1 = D.x + D.w - 26, yT = D.y + 56, hs = 24 + ((d - f.dmin) / (f.dmax - f.dmin)) * 34, yB = yT + hs, xA = sx0 + (sx1 - sx0) * 0.2, xB = (sx0 + sx1) / 2;
+      ctx.fillStyle = c === 'body' ? '#E9C9C0' : '#B8C0CC'; ctx.fillRect(sx0, yT, sx1 - sx0, hs);
+      if (c === 'body') { ctx.fillStyle = '#8A93A3'; ctx.fillRect(xB - 18, yT, 36, hs); } else { ctx.fillStyle = '#F5F7FA'; ctx.fillRect(xB - 18, yT, 36, hs * 0.25); }
+      ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(sx0, yT, sx1 - sx0, hs);
+      ctx.strokeStyle = 'rgba(232,119,46,.8)'; ctx.lineWidth = 2.5; for (const x of [xA, xB]) { ctx.beginPath(); ctx.moveTo(x, D.y + 30); ctx.lineTo(x, yB + 22); ctx.stroke(); }
+      ctx.fillStyle = camDam; ctx.fillRect(sx0, D.y + 22, sx1 - sx0, 8); ctx.fillStyle = chu; ctx.fillRect(sx0, yB + 22, sx1 - sx0, 4);
+      nhan(ctx, 'Ống tia X', sx0, D.y + 16, 'left', camDam); nhan(ctx, 'detector', sx1, yB + 40, 'right', chu);
+      nhan(ctx, `${c === 'body' ? 'Mô mềm' : 'Thép'} dày ${d} ${f.dv}`, sx0 + 2, yT - 8, 'left', chu); nhan(ctx, c === 'body' ? 'xương 2 cm' : 'rãnh', xB + 22, yT - 8, 'left', phu);
+      const g1 = 0.5, g2 = c === 'body' ? 0.5 + 0.5 * s.C : 0.5 - 0.5 * s.C;
+      [[xA, g1, 'vùng nền'], [xB, g2, c === 'body' ? 'vùng xương' : 'vùng rãnh mỏng']].forEach(([x, gg, tx]) => { const v = Math.round(255 * (gg as number)); ctx.fillStyle = `rgb(${v},${v},${v})`; ctx.fillRect((x as number) - 20, yB + 38, 40, 26); ctx.strokeStyle = phu; ctx.strokeRect((x as number) - 20, yB + 38, 40, 26); ctx.fillStyle = chu; ctx.textAlign = 'center'; ctx.fillText(tx as string, x as number, yB + 80); });
+      ctx.fillStyle = phu; ctx.textAlign = 'center'; ctx.fillText(`độ xám minh hoạ (trắng = tia yếu hơn)`, (sx0 + sx1) / 2, yB + 98);
+      // --- đồ thị độ chênh theo kV ---
+      const px0 = P.x + 40, px1 = P.x + P.w - 14, py0 = P.y + 44, py1 = P.y + P.h - 40, XK = (k: number) => px0 + ((k - f.kmin) / (f.kmax - f.kmin)) * (px1 - px0), YC = (v: number) => py1 - v * (py1 - py0);
+      const kmn = kvMin(c, d);
+      if (kmn > f.kmin) { ctx.fillStyle = 'rgba(74,84,104,.16)'; ctx.fillRect(px0, py0, XK(kmn) - px0, py1 - py0); nhieuDong(ctx, 'quá ít tia', px0 + 4, py0 + 14, Math.max(40, XK(kmn) - px0 - 6), 'left', phu, 14); }
+      else if (kmn === 0) { ctx.fillStyle = 'rgba(74,84,104,.16)'; ctx.fillRect(px0, py0, px1 - px0, py1 - py0); nhan(ctx, 'không đủ tia ở mọi kV', (px0 + px1) / 2, py0 + 20, 'center', phu); }
+      ctx.strokeStyle = luoi; ctx.lineWidth = 1; ctx.beginPath(); for (const v of [0, 0.25, 0.5, 0.75, 1]) { ctx.moveTo(px0, YC(v)); ctx.lineTo(px1, YC(v)); } ctx.stroke();
+      ctx.fillStyle = phu; ctx.textAlign = 'right'; for (const v of [0, 0.5, 1]) ctx.fillText(`${v * 100}`, px0 - 5, YC(v) + 4);
+      ctx.textAlign = 'center'; for (const k of [f.kmin, (f.kmin + f.kmax) / 2, f.kmax]) ctx.fillText(String(k), XK(k), py1 + 16);
+      ctx.fillStyle = chu; ctx.fillText('điện áp ống (kV)', (px0 + px1) / 2, py1 + 34); ctx.textAlign = 'left'; ctx.fillText('độ chênh giữa hai vùng (%)', P.x + 6, P.y + 18);
+      ctx.strokeStyle = cam; ctx.lineWidth = 2.5; ctx.beginPath(); for (let k = f.kmin; k <= f.kmax; k += (f.kmax - f.kmin) / 80) { const x = XK(k), y = YC(mo(k, c, d).C); k > f.kmin ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+      ctx.fillStyle = camDam; ctx.beginPath(); ctx.arc(XK(kv), YC(s.C), 6, 0, R2); ctx.fill();
+      nhan(ctx, `${so(s.C * 100, 0)} %`, kep(XK(kv), px0 + 22, px1 - 22), YC(s.C) - 12, 'center', camDam);
+    }
+    function moTa() {
+      const c = che(), f = CFG[c], kv = +kvI.value, d = +ddI.value, s = mo(kv, c, d), kmn = kvMin(c, d), lg = Math.log10(s.T0);
+      oKv.value = `${kv} kV`; oDd.value = `${d} ${f.dv}`; ddI.setAttribute('aria-valuetext', `${d} ${f.dv}`); kvI.setAttribute('aria-valuetext', `${kv} kV`);
+      const tg = s.C >= 0.5 ? 'mạnh' : s.C >= 0.15 ? 'vừa' : 'yếu';
+      let tx = `${c === 'body' ? 'Cơ thể' : 'Thép'} dày ${d} ${f.dv}, ${kv} kV: lượng tia qua phần nền còn ${lg < -6 ? 'dưới 10 mũ −6' : 'khoảng 10 mũ ' + so(lg, 1).replace('-', '−')} cường độ ban đầu. Độ chênh giữa ${c === 'body' ? 'vùng xương và mô mềm' : 'vùng rãnh mỏng và vùng nền'} là ${so(s.C * 100, 0)} %, tức tương phản ${tg}. `;
+      if (s.T0 < 1e-3) tx += kmn ? `Quá ít tia (dưới ngưỡng minh hoạ 0,1 %): ảnh sẽ nhiễu. Cần tăng kV, kV thấp nhất còn đủ tia ở bề dày này khoảng ${kmn} kV (giá trị minh hoạ, không dùng để chọn kV thật), hoặc giảm bề dày.` : 'Quá ít tia ở mọi kV trong thang này: không chụp được bề dày đó.';
+      else tx += `Đủ tia. kV thấp nhất còn đủ tia ở bề dày này khoảng ${kmn} kV (minh hoạ)${kv > kmn + 0.25 * (f.kmax - f.kmin) ? '; bạn đang dùng cao hơn nhiều nên tương phản bị giảm không cần thiết' : ''}.`;
+      tx += c === 'body' ? ' Tăng kV thì xương và mô mềm hấp thụ gần nhau hơn nên tương phản giảm, đổi lại tia xuyên nhiều hơn.' : ' Trong RT công nghiệp, chiều dày thép lớn buộc phải dùng kV cao hơn; thường chọn kV thấp nhất còn đủ tia để giữ tương phản.';
+      mt.textContent = tx; ve();
+    }
+    function doiChe() { const f = CFG[che()]; kvI.min = String(f.kmin); kvI.max = String(f.kmax); kvI.value = String(f.kv); ddI.min = String(f.dmin); ddI.max = String(f.dmax); ddI.value = String(f.d); tDd.textContent = f.nd; moTa(); }
+    sel.addEventListener('input', doiChe); kvI.addEventListener('input', moTa); ddI.addEventListener('input', moTa);
+    doiChe();
+    return ve;
+  }
+
+  // ================= THẺ 3: SỐ CT, CỬA SỔ =================
+  const DIEM: [string, number, number][] = [['Mô mềm', 0, 2.8], ['Mỡ dưới da', 0, -9.9], ['Phổi', 6.2, -0.8], ['Ổ nhỏ trong phổi', -7.5, 2], ['Vùng bất thường nhỏ (60)', 0, 0.5], ['Xương cột sống', 0, 6.2], ['Xương sườn', 12.2, 2], ['Không khí ngoài cơ thể', 15.8, -9.5]];
+  const TG = [['không khí', -1000], ['phổi', -800], ['mỡ', -100], ['ổ nhỏ trong phổi', 30], ['mô mềm', 40], ['vùng bất thường nhỏ', 60], ['xương', 700]] as [string, number][];
+  function the3(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="2"]')!, mt = goc.querySelector('[data-mt="2"]')!;
+    const iL = goc.querySelector<HTMLInputElement>('[data-i="l"]')!, iW = goc.querySelector<HTMLInputElement>('[data-i="w"]')!, sel = goc.querySelector<HTMLSelectElement>('[data-i="diem"]')!;
+    const oL = goc.querySelector<HTMLOutputElement>('[data-o="l"]')!, oW = goc.querySelector<HTMLOutputElement>('[data-o="w"]')!;
+    DIEM.forEach((d, k) => { const o = document.createElement('option'); o.value = String(k); o.textContent = d[0]; sel.appendChild(o); });
+    let px = DIEM[0][1], py = DIEM[0][2], img = veLat(40, 400), geo = { ix: 0, iy: 0, iw: 1, ih: 1 };
+    const hu = () => { const k = nomTai(px, py); return k < 0 ? -1000 : SH[k].hu; }, ten = () => { const k = nomTai(px, py); return k < 0 ? 'không khí' : SH[k].n; };
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv), L = +iL.value, Wd = +iW.value, lo = L - Wd / 2, hi = L + Wd / 2;
+      const iw = doc ? W - 12 : Math.min(W * 0.56, (H - 12) * 34 / 25), ih = (iw * 25) / 34, ix = 6, iy = 6; geo = { ix, iy, iw, ih };
+      ctx.imageSmoothingEnabled = true; ctx.drawImage(img, ix, iy, iw, ih); ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(ix, iy, iw, ih);
+      const qx = ix + ((px + 17) / 34) * iw, qy = iy + ((py + 12.5) / 25) * ih;
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(qx, qy, 8, 0, R2); ctx.stroke(); ctx.strokeStyle = cam; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(qx, qy, 8, 0, R2); ctx.stroke();
+      nhan(ctx, 'lát cắt minh hoạ, phía trước ở trên', ix + 4, iy + ih - 6, 'left', phu);
+      // thang xám theo số CT
+      const bx0 = doc ? 20 : ix + iw + 26, bx1 = doc ? W - 20 : W - 20, by = doc ? iy + ih + 64 : iy + 118, XH = (v: number) => bx0 + ((v + 1000) / 2000) * (bx1 - bx0);
+      const gr = ctx.createLinearGradient(bx0, 0, bx1, 0); gr.addColorStop(0, '#000');
+      const a = kep((lo + 1000) / 2000, 0, 1), b = kep((hi + 1000) / 2000, 0, 1); gr.addColorStop(a, '#000'); gr.addColorStop(b, '#fff'); gr.addColorStop(1, '#fff');
+      ctx.fillStyle = gr; ctx.fillRect(bx0, by, bx1 - bx0, 22); ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(bx0, by, bx1 - bx0, 22);
+      ctx.strokeStyle = cam; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(XH(kep(lo, -1000, 1000)), by + 28); ctx.lineTo(XH(kep(hi, -1000, 1000)), by + 28); ctx.stroke();
+      ctx.fillStyle = phu; ctx.textAlign = 'left'; ctx.fillText('−1000', bx0, by + 44); ctx.textAlign = 'center'; ctx.fillText('0', XH(0), by + 44); ctx.textAlign = 'right'; ctx.fillText('1000 HU', bx1, by + 44);
+      for (const [, v] of TG) { ctx.strokeStyle = chu; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(XH(v), by); ctx.lineTo(XH(v), by - 7); ctx.stroke(); }
+      ([['không khí', -1000, 0, 'left'], ['phổi', -800, 1, 'left'], ['mỡ', -100, 0, 'right'], ['mô mềm, ổ nhỏ, bất thường (30 đến 60)', 45, 1, 'center'], ['xương', 700, 0, 'center']] as [string, number, number, CanvasTextAlign][]).forEach(([n, v, lv, al]) => { const yy = by - 12 - lv * 16, w = ctx.measureText(n).width, xx = kep(XH(v), bx0 + (al === 'center' ? w / 2 : 0), bx1 - (al === 'center' ? w / 2 : 0)); nhan(ctx, n, xx, yy, al, chu); });
+      nhieuDong(ctx, `Cửa sổ: từ ${lo} đến ${hi} HU (cam). Dưới thì đen, trên thì trắng.`, bx0, by + 66, bx1 - bx0, 'left', chu);
+      const xp = XH(kep(hu(), -1000, 1000)); ctx.fillStyle = camDam; ctx.beginPath(); ctx.moveTo(xp, by + 22); ctx.lineTo(xp - 6, by + 33); ctx.lineTo(xp + 6, by + 33); ctx.fill();
+      const h0 = hu(); nhieuDong(ctx, `Điểm đo: ${ten()}, ${h0} HU, μ ≈ ${so(1 + h0 / 1000, 2)} μ_nước`, bx0, by + 100 + (doc ? 6 : 0), bx1 - bx0, 'left', camDam);
+    }
+    function moTa() {
+      const L = +iL.value, Wd = +iW.value, lo = L - Wd / 2, hi = L + Wd / 2;
+      oL.value = `${String(L).replace('-', '−')} HU`; oW.value = `${Wd} HU`; img = veLat(L, Wd);
+      const den: string[] = [], xam: string[] = [], trang: string[] = [];
+      for (const [n, v] of TG) (v <= lo ? den : v >= hi ? trang : xam).push(n);
+      const gs = (v: number) => kep((v - lo) / Wd, 0, 1);
+      let tx = `Cửa sổ tâm ${String(L).replace('-', '−')}, rộng ${Wd}: hiện số CT từ ${String(lo).replace('-', '−')} đến ${String(hi).replace('-', '−')} HU. `;
+      tx += `Đen: ${den.join(', ') || 'không có'}. Xám: ${xam.join(', ') || 'không có'}. Trắng: ${trang.join(', ') || 'không có'}. `;
+      const d1 = gs(60) - gs(40);
+      if (40 <= lo || 60 >= hi || (lo >= 60) || (hi <= 40)) tx += 'Vùng bất thường nhỏ và mô mềm cùng đen hoặc cùng trắng nên không thấy khác biệt.';
+      else if (d1 < 0.08) tx += `Hai vùng mô mềm chỉ lệch ${so(d1 * 100, 1)} % độ xám nên khó phân biệt, nhất là khi có nhiễu.`;
+      else tx += `Vùng bất thường nhỏ (60 HU) lệch mô mềm (40 HU) ${so(d1 * 100, 0)} % độ xám: phân biệt được.`;
+      if (Wd <= 100) tx += ' Cửa sổ hẹp phóng đại cả nhiễu nên hình lốm đốm.';
+      if (xam.includes('xương') && xam.includes('phổi')) tx += ' Cửa sổ rộng nên thấy cả phổi và xương nhưng các mô mềm gần như cùng một xám.';
+      tx += ` Điểm đo hiện tại: ${ten()}, ${hu()} HU, tức μ khoảng ${so(1 + hu() / 1000, 2)} lần μ của nước.`;
+      mt.textContent = tx; ve();
+    }
+    goc.querySelectorAll<HTMLButtonElement>('[data-p]').forEach((b) => b.addEventListener('click', () => { const [l, w] = b.dataset.p!.split(',').map(Number); iL.value = String(l); iW.value = String(w); moTa(); }));
+    iL.addEventListener('input', moTa); iW.addEventListener('input', moTa);
+    sel.addEventListener('input', () => { const d = DIEM[+sel.value]; px = d[1]; py = d[2]; moTa(); });
+    const chon = (e: PointerEvent) => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (x < geo.ix || x > geo.ix + geo.iw || y < geo.iy || y > geo.iy + geo.ih) return; px = ((x - geo.ix) / geo.iw) * 34 - 17; py = ((y - geo.iy) / geo.ih) * 25 - 12.5; moTa(); };
+    cv.addEventListener('pointerdown', (e) => { chon(e); cv.setPointerCapture?.(e.pointerId); });
+    cv.addEventListener('pointermove', (e) => { if (e.buttons) chon(e); });
+    moTa();
+    return ve;
+  }
+
+  function khoiTao(goc: HTMLElement) {
+    const ves = [the1(goc), the2(goc), the3(goc)];
+    const tabs = [...goc.querySelectorAll<HTMLButtonElement>('[role=tab]')], pns = [...goc.querySelectorAll<HTMLElement>('.pn-xq')];
+    let hien = 0;
+    tabs.forEach((b, k) => b.addEventListener('click', () => { hien = k; tabs.forEach((x, j) => x.setAttribute('aria-selected', String(j === k))); pns.forEach((p, j) => (p.hidden = j !== k)); ves[k](); }));
+    window.addEventListener('resize', () => ves[hien]());
+  }
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => { if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); } }), { rootMargin: '200px' });
+  document.querySelectorAll<HTMLElement>('[data-xq]').forEach((g) => io.observe(g));
+</script>
