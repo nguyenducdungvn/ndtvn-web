@@ -90,13 +90,17 @@ Biên độ tính bằng dB AE: 0 dB AE ứng với 1 µV ở đầu ra cảm bi
 
 <Giong kieu="dan-da">
 
-Bạn từng áp tai vào cây cột gỗ cũ, nghe nó kêu "rắc" khi bị đè nặng chưa? Phát xạ âm (Acoustic Emission – AE) cũng là nghe vật liệu "kêu". Mình thu sóng ứng suất do chính vật liệu phát ra. Sóng sinh ra khi vật biến dạng, hoặc khi khuyết tật lớn thêm dưới tải. Đây là một phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT).
+Bạn từng áp tai vào cây cột gỗ cũ, nghe nó kêu "rắc" khi bị đè nặng chưa? Phát xạ âm (Acoustic Emission – AE) cũng là nghe vật liệu "kêu".
+
+Mình thu sóng ứng suất do chính vật liệu phát ra. Sóng sinh ra khi vật biến dạng, hoặc khi khuyết tật lớn thêm dưới tải. Đây là một phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT).
 
 Khác siêu âm, AE không "hét" vào vật. Nó chỉ nghe. Nên nó tìm được khuyết tật đang hoạt động, nhưng không đo được khuyết tật to bao nhiêu.
 
 ## Nguyên lý
 
-Khi vật chịu tải, vết nứt nhích thêm một chút. Năng lượng đàn hồi tích trong vật liệu bị giải phóng đột ngột và lan đi thành sóng ứng suất. Cảm biến áp điện trên bề mặt đổi rung động đó thành tín hiệu điện. Mỗi lần "rắc" là một sự kiện phát xạ. Vật biến dạng dẻo, hay hai bề mặt cọ nhau, cũng "kêu" như vậy.
+Khi vật chịu tải, vết nứt nhích thêm một chút. Năng lượng đàn hồi tích trong vật liệu bị giải phóng đột ngột và lan đi thành sóng ứng suất. Cảm biến áp điện trên bề mặt đổi rung động đó thành tín hiệu điện. Mỗi lần "rắc" là một sự kiện phát xạ.
+
+Vật biến dạng dẻo, hay hai bề mặt cọ nhau, cũng "kêu" như vậy.
 
 Phương pháp nghe trong dải khoảng 20 kHz đến 2 MHz, tuỳ ứng dụng.
 
@@ -116,7 +120,7 @@ Bộ đồ nghề gồm:
 
 - **Cảm biến áp điện:** loại cộng hưởng nhạy ở một dải hẹp quanh tần số cộng hưởng. Loại băng rộng nghe được dải rộng hơn nhưng kém nhạy hơn. Gắn bằng chất tiếp âm, giữ bằng kẹp hoặc nam châm.
 - **Tiền khuếch đại (preamplifier):** đặt gần cảm biến, làm tiếng yếu to lên và lọc bớt tần số không cần.
-- **Hệ thu nhiều kênh:** so tín hiệu với ngưỡng (threshold), ghi thông số mỗi hit và tính vị trí.
+- **Hệ thu nhiều kênh:** so tín hiệu với ngưỡng (threshold), ghi thông số mỗi hit và tính vị trí. Mỗi hit là một lần tín hiệu vượt ngưỡng.
 
 Biên độ tính bằng dB AE. 0 dB AE ứng với 1 µV ở đầu ra cảm biến, nên V = 10^(dB/20) µV.
 

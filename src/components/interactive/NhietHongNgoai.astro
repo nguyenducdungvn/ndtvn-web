@@ -247,7 +247,7 @@
       else {
         const sai = s.Th - s.Tv; tx += `Camera hiển thị ${so(s.Th, 0)} °C, sai số ${sai >= 0 ? '+' : '−'}${so(Math.abs(sai), 0)} °C. `;
         const lechE = Math.abs(s.es - s.er) > 0.005;
-        tx += Math.abs(sai) < 1 ? (lechE ? 'Số đọc gần đúng dù đặt sai ε, vì vật gần bằng nhiệt độ môi trường phản xạ.' : 'Đặt đúng ε nên số đọc khớp nhiệt độ thật.')
+        tx += Math.abs(sai) < 1 ? (lechE ? (Math.abs(s.Tv - s.Tp) < 10 ? 'Số đọc gần đúng dù đặt sai ε, vì vật gần bằng nhiệt độ môi trường phản xạ.' : 'Số đọc gần đúng vì ε đặt chỉ lệch rất ít so với ε thật.') : 'Đặt đúng ε nên số đọc khớp nhiệt độ thật.')
           : `Đọc ${sai < 0 ? 'thấp' : 'cao'} hơn thật vì ε đặt ${s.es > s.er ? 'lớn' : 'nhỏ'} hơn ε thật, trong khi môi trường phản xạ ${s.Tp > s.Tv ? 'nóng' : 'lạnh'} hơn vật: camera bù sai phần bức xạ phản xạ.`;
       }
       mt.textContent = tx; ve();
