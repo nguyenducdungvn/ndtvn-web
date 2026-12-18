@@ -37,3 +37,8 @@
 | Lượt 3 – MFL + RoTuThong | 1 | KHÔNG ĐẠT | 1/1/5 | "Cảm biến phụ, ví dụ ET" chưa có nguồn (bỏ ví dụ); lời giải thích khoảng nhấc sai với mặt trên |
 | Lượt 3 – Từ, Sóng, Âm (nền) | 1 | ĐẠT | 0/1/13 | Sóng: câu PAUT đặt sau ý phách (sai ý); các lời giải thích minh hoạ Từ, Âm; cacbon/carbon |
 | Lượt 3 – cả 5 gói | 2 | ĐẠT | 0/0/2 | Agent chủ sửa thêm chữ "vài milimét" (MFL); 0 lỗi console, không tràn ngang 380 px |
+| Lượt 4 – Nguyên tử + NguyenTu | 1 | KHÔNG ĐẠT | 1/0/5 | Co-60 1,17/1,33 MeV chỉ có nguồn thứ cấp (bỏ số) |
+| Lượt 4 – Tia X + TiaXCoBan | 1 | KHÔNG ĐẠT | 1/0/6 | Vạch K vonfram 60–70 keV chưa có nguồn (bỏ số, dẫn bảng NIST) |
+| Lượt 4 – Vật liệu + VatLieu | 1 | KHÔNG ĐẠT | 1/1/6 | Câu RT vết nứt sai chiều; chữ canvas bước 2 bị cắt ở 380 px. Phát hiện kèm: bài RT và DR/CR đã đăng có cùng lỗi sai chiều, Agent chủ đã sửa |
+| Lượt 4 – Mao dẫn + MaoDan | 1 | ĐẠT | 0/1/4 | Cột chất lỏng vẽ thành hình nêm (beginPath trong khum()) |
+| Lượt 4 – cả 4 gói + RT, DR/CR | 2 | ĐẠT | 0/1/3 | Đoạn Dân dã RT 6 câu (Agent chủ tách); còn nhẹ: nhãn h ở thẻ 3 Mao dẫn sát ống |

@@ -276,7 +276,7 @@
       duong((d) => 100 / (d * d), '#8794A8', 2, s.n > 0); if (s.n > 0) duong((d) => (100 / (d * d)) * Math.pow(0.5, s.n), xanh, 2.5, false);
       ctx.fillStyle = cam; ctx.beginPath(); ctx.arc(X(s.d), Y(s.ch), 6, 0, TAU); ctx.fill();
       ctx.textAlign = 'right'; ctx.fillStyle = camDam; ctx.fillText(`${pc(s.ch)} tại ${so(s.d, s.d % 1 ? 1 : 0)} m`, x1 - 4, y0 + 14);
-      ngat(ctx, s.n > 0 ? 'Xám nét đứt: không che; xanh: có tấm chắn' : 'Đường xám: không che', x1 - 4, y0 + 30, (x1 - x0) * 0.55, phu, 'right', 14);
+      ngat(ctx, s.n > 0 ? 'Xám: không che; xanh: có chắn' : 'Đường xám: không che', x1 - 4, y0 + 30, (x1 - x0) * 0.55, phu, 'right', 14);
     }
     function moTa() {
       const s = tinh();
