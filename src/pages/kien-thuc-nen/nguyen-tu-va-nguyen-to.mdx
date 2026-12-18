@@ -1,0 +1,290 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Nguyên tử, nguyên tố, đồng vị và phóng xạ cho người học NDT
+description: "Kiến thức nền cho người học NDT: proton, neutron, electron, đồng vị, phóng xạ, hoạt độ, chu kỳ bán rã và nguồn gamma Ir-192, Co-60, Se-75. Có minh hoạ."
+nhom: Kiến thức nền
+nhom_url: /kien-thuc-nen/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Một curie bằng bao nhiêu becquerel?
+    a: Một curie (Ci) bằng 3,7 × 10¹⁰ Bq, tức 37 GBq. Ngược lại 1 TBq (10¹² Bq) xấp xỉ 27 Ci. Becquerel là đơn vị SI của hoạt độ, bằng một phân rã mỗi giây; curie là đơn vị cũ vẫn còn gặp trên nhãn nguồn và tài liệu.
+  - q: Sau hai chu kỳ bán rã thì nguồn phóng xạ hết sạch phải không?
+    a: Không. Sau mỗi chu kỳ bán rã hoạt độ giảm còn một nửa lượng trước đó, nên sau hai chu kỳ còn 1/4, sau ba chu kỳ còn 1/8 và sau mười chu kỳ còn khoảng 0,1 %. Hoạt độ giảm dần theo hàm mũ chứ không về không ở một thời điểm nhất định.
+  - q: Vì sao nguồn Ir-192 yếu đi thì phải chiếu lâu hơn?
+    a: Hoạt độ là số phân rã mỗi giây, tức số photon gamma phát ra mỗi giây tỉ lệ theo. Nguồn yếu đi thì mỗi giây chỉ có ít photon hơn tới phim hoặc bộ thu, nên muốn đủ lượng bức xạ phải chiếu lâu hơn, xấp xỉ tỉ lệ nghịch với hoạt độ khi khoảng cách, năng lượng và các điều kiện khác giữ nguyên.
+  - q: Đồng vị khác nhau ở điểm nào?
+    a: Các đồng vị của một nguyên tố có cùng số proton Z, nên cùng số electron và tính chất hoá học gần như giống nhau, nhưng khác số neutron N nên khác số khối A. Có đồng vị bền, có đồng vị không bền; Ir-191 và Ir-193 có trong tự nhiên, còn Ir-192 phóng xạ được tạo nhân tạo.
+lien_quan:
+  - ten: Chụp ảnh bức xạ (RT)
+    href: /phuong-phap/chup-anh-buc-xa-rt/
+  - ten: Chụp ảnh bức xạ số (DR/CR)
+    href: /phuong-phap/chup-anh-buc-xa-so-dr-cr/
+  - ten: Tia X và bức xạ
+    href: /kien-thuc-nen/tia-x-va-buc-xa/
+  - ten: Điện cơ bản
+    href: /kien-thuc-nen/dien/
+  - ten: Từ
+    href: /kien-thuc-nen/tu/
+  - ten: Vật liệu và quá trình
+    href: /kien-thuc-nen/vat-lieu-va-qua-trinh/
+nguon:
+  - ten: NDE-ED (nde-ed.org) – Physics of Nondestructive Evaluation, phần Atomic Elements (trang mục lục chung)
+    url: https://www.nde-ed.org/
+  - ten: NIST – Atomic Weights and Isotopic Compositions (thành phần đồng vị tự nhiên của Al, Ti, Cr, Fe, Co, Ni, Cu, Se, W, Ir, Pb)
+    url: https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Ir
+  - ten: Chương trình Isotope của Bộ Năng lượng Hoa Kỳ (isotopes.gov) – Ir-192, chu kỳ bán rã 73,829 ngày
+    url: https://isotopes.gov/sites/default/files/2023-07/Ir-192.pdf
+  - ten: isotopes.gov – Co-60, chu kỳ bán rã 1.925,28 ngày
+    url: https://isotopes.gov/sites/default/files/2019-09/Co-60.pdf
+  - ten: isotopes.gov – Se-75, chu kỳ bán rã 119,78 ngày
+    url: https://www.isotopes.gov/sites/default/files/2023-07/Se-75.pdf
+  - ten: OSHA – Principal Isotopes in Sealed Sources (Ir-192, Co-60 dùng trong chụp ảnh bức xạ)
+    url: https://www.osha.gov/ionizing-radiation/introduction/principal-isotopes
+  - ten: Waygate Technologies – What are radioactive sources in industrial NDT (so sánh mức năng lượng của ba nguồn)
+    url: https://www.waygatetechnologies.com/blog/what-are-radioactive-sources-industrial-ndt
+---
+import Giong from '../../components/Giong.astro';
+import NguyenTu from '../../components/interactive/NguyenTu.astro';
+
+<Giong kieu="chuan-muc">
+
+Chụp ảnh bức xạ (Radiographic Testing – RT) dùng bức xạ phát ra từ nguyên tử: tia X sinh ra khi electron va vào anốt, tia gamma phát ra từ hạt nhân của nguồn đồng vị phóng xạ. Muốn hiểu vì sao nguồn Ir-192 yếu đi theo thời gian, vì sao chì che chắn tốt hơn nhôm, hoặc vì sao thép dẫn điện và nhiễm từ, cần biết nguyên tử cấu tạo ra sao. Dòng xoáy (Eddy Current Testing – ET) và hạt từ (Magnetic Particle Testing – MT) cũng dựa vào hành vi của electron trong kim loại. Bài này trình bày kiến thức nguyên tử và phóng xạ ở mức kỹ thuật viên cấp 1–2 cần nắm; tia X và sự suy giảm bức xạ nằm ở bài [Tia X và bức xạ](/kien-thuc-nen/tia-x-va-buc-xa/).
+
+## Nguyên tử: hạt nhân và electron
+
+Vật chất gồm các nguyên tử (atom) có đường kính cỡ 10⁻¹⁰ m. Ở giữa là hạt nhân (nucleus) nhỏ hơn nhiều, cỡ 10⁻¹⁵ m, chứa gần như toàn bộ khối lượng. Quanh hạt nhân là các electron.
+
+- **Proton:** mang điện tích dương +e, với e = 1,602 × 10⁻¹⁹ C (xem bài [Điện cơ bản](/kien-thuc-nen/dien/)).
+- **Neutron:** không mang điện, khối lượng xấp xỉ proton.
+- **Electron:** mang điện tích âm −e, khối lượng nhỏ hơn proton khoảng 1.836 lần.
+
+Proton và neutron gọi chung là hạt nhân tử (nucleon). Nguyên tử trung hoà có số electron bằng số proton. Electron sắp xếp thành các lớp (shell) quanh hạt nhân, ký hiệu K, L, M, N…, mỗi lớp chứa tối đa 2n² electron (2, 8, 18, 32…). Hình hành tinh – mô hình Bohr – chỉ là cách vẽ đơn giản; electron thật không đi trên quỹ đạo tròn, nhưng cách đếm electron theo lớp vẫn hữu ích. Electron ở lớp ngoài cùng quyết định tính chất hoá học và việc nguyên tử liên kết với nhau thế nào.
+
+## Số hiệu nguyên tử, số khối và ký hiệu
+
+- **Số hiệu nguyên tử (atomic number) Z:** số proton trong hạt nhân. Z quyết định nguyên tố.
+- **Số neutron N.**
+- **Số khối (mass number) A:** A = Z + N, tức tổng số nucleon.
+
+Hạt nhân viết bằng tên nguyên tố kèm số khối, ví dụ Fe-56 (Z = 26, N = 30, A = 56), hoặc ký hiệu ᴬ_Z X. Số khối là số nguyên, còn khối lượng nguyên tử trung bình trong bảng tuần hoàn (ví dụ sắt 55,845) không nguyên vì là trung bình theo thành phần các đồng vị.
+
+## Nguyên tố và bảng tuần hoàn
+
+Nguyên tố (chemical element) là loại nguyên tử có cùng Z. Bảng tuần hoàn xếp các nguyên tố theo Z tăng dần; các nguyên tố cùng cột có cách sắp xếp electron lớp ngoài tương tự nên tính chất tương tự. Một số nguyên tố quen thuộc trong NDT:
+
+- **Nhôm (Al, Z = 13), titan (Ti, 22), crom (Cr, 24), sắt (Fe, 26), coban (Co, 27), niken (Ni, 28):** thành phần của hợp kim và thép; sắt, coban, niken là các kim loại sắt từ.
+- **Đồng (Cu, 29):** dẫn điện tốt, vật liệu thường gặp trong kiểm tra dòng xoáy.
+- **Chì (Pb, 82), vonfram (W, 74):** nguyên tử nặng, dùng che chắn bức xạ; vonfram còn là vật liệu anốt của ống tia X.
+- **Iridi (Ir, 77), coban (Co) và selen (Se, 34):** là gốc của ba nguồn gamma Ir-192, Co-60, Se-75 dùng trong RT.
+
+Mô hình lớp electron của vài nguyên tố (số electron lần lượt ở lớp K, L, M…): nhôm 2·8·3, sắt 2·8·14·2, đồng 2·8·18·1, chì 2·8·18·32·18·4. Thẻ 2 của minh hoạ cho xem các nguyên tố này.
+
+## Đồng vị
+
+Các đồng vị (isotope) của một nguyên tố có cùng Z nhưng khác N, do đó khác A. Vì cùng số electron nên tính chất hoá học gần như như nhau; điểm khác nằm ở khối lượng và độ bền hạt nhân.
+
+Thành phần đồng vị tự nhiên (theo bảng của NIST): sắt gồm Fe-54 (5,845 %), Fe-56 (91,754 %), Fe-57 (2,119 %) và Fe-58 (0,282 %). Iridi gồm Ir-191 (37,3 %) và Ir-193 (62,7 %). Chì gồm Pb-204, 206, 207 và 208, trong đó Pb-208 chiếm 52,4 %. Nhôm chỉ có Al-27 và coban chỉ có Co-59 trong tự nhiên (100 %).
+
+Ir-192 không có trong tự nhiên. Nguồn Ir-192 thường tạo bằng cách đặt iridi vào lò phản ứng, nơi hạt nhân bắt thêm neutron (Ir-191 cộng một neutron thành Ir-192); tương tự Co-60 tạo từ Co-59. Số neutron nhiều hơn hay ít hơn tổ hợp bền thì hạt nhân có xu hướng không bền.
+
+## Liên kết hoá học cơ bản
+
+Nguyên tử liên kết với nhau bằng electron lớp ngoài, theo ba kiểu chính.
+
+- **Liên kết ion (ionic bond):** một nguyên tử nhường electron cho nguyên tử khác, hai ion trái dấu hút nhau (ví dụ muối ăn).
+- **Liên kết cộng hoá trị (covalent bond):** các nguyên tử dùng chung electron (ví dụ nhiều hợp chất hữu cơ, gốm).
+- **Liên kết kim loại (metallic bond):** các ion dương xếp trong mạng tinh thể, bao quanh là các electron tự do chung cho cả khối kim loại.
+
+Electron tự do là lý do kim loại dẫn điện và dẫn nhiệt tốt (xem bài [Điện cơ bản](/kien-thuc-nen/dien/)) và là nền tảng của cảm ứng dòng xoáy trong ET. Cách các nguyên tử xếp thành mạng tinh thể và liên kết với nhau còn ảnh hưởng tới độ bền, độ dẻo và tính chất vật liệu, trình bày ở bài [Vật liệu và quá trình](/kien-thuc-nen/vat-lieu-va-qua-trinh/).
+
+## Hạt nhân không bền và phóng xạ
+
+Hạt nhân có quá nhiều hoặc quá ít neutron so với proton thường không bền và tự biến đổi, phát ra bức xạ. Hiện tượng này gọi là phóng xạ (radioactivity). Ba loại bức xạ chính:
+
+- **Alpha (α):** hạt nhân heli (2 proton, 2 neutron). Hạt nhân mất 2 proton và 2 neutron: Z giảm 2, A giảm 4. Xuyên yếu, một tờ giấy đã chặn được.
+- **Beta (β):** electron (hoặc positron) phát ra từ hạt nhân. Với beta trừ, một neutron biến thành proton: Z tăng 1, A giữ nguyên. Xuyên mạnh hơn alpha, tấm nhôm mỏng chặn được.
+- **Gamma (γ):** photon điện từ năng lượng cao, phát ra khi hạt nhân sau phân rã chuyển từ trạng thái kích thích về trạng thái thấp hơn; Z và A không đổi. Rất xuyên; vật liệu đặc, dày như chì làm yếu dần chứ không chặn tuyệt đối.
+
+Gamma có cùng bản chất điện từ với tia X; khác biệt là nguồn gốc (hạt nhân so với quá trình ngoài hạt nhân) và gamma của mỗi đồng vị có năng lượng đặc trưng. Ví dụ Co-60 phân rã thành Ni-60 (Z từ 27 lên 28) và Ir-192 chủ yếu thành Pt-192 (Z từ 77 lên 78) theo nguồn isotopes.gov; sản phẩm của Se-75 là As-75 (Z giảm từ 34 xuống 33).
+
+## Hoạt độ và chu kỳ bán rã
+
+Hoạt độ (activity) A là số phân rã hạt nhân mỗi giây của một nguồn. Đơn vị SI là becquerel (Bq): 1 Bq = 1 phân rã/s. Đơn vị cũ curie (Ci): 1 Ci = 3,7 × 10¹⁰ Bq = 37 GBq, nên 1 TBq (10¹² Bq) xấp xỉ 27 Ci. Hoạt độ cho biết nguồn "mạnh" cỡ nào, không phải mức nguy hại: tác dụng lên cơ thể phụ thuộc loại bức xạ, năng lượng, khoảng cách và thời gian.
+
+Hạt nhân phân rã ngẫu nhiên, nhưng với số lượng rất lớn thì quy luật rất đều. Thời gian để hoạt độ giảm còn một nửa gọi là chu kỳ bán rã (half-life) T½. Định luật phân rã:
+
+**A = A₀ · (1/2)^(t / T½) = A₀ · e^(−λt), với λ = ln 2 / T½ ≈ 0,693 / T½**
+
+Sau 1, 2, 3 chu kỳ hoạt độ còn 1/2, 1/4, 1/8; sau 10 chu kỳ còn khoảng 0,1 %. Hoạt độ giảm dần chứ không về không ở một thời điểm cố định. Thẻ 3 của minh hoạ so sánh đường lý thuyết với mô phỏng ngẫu nhiên 400 hạt nhân.
+
+## Nguồn gamma dùng trong RT
+
+Ba đồng vị thường dùng cho chụp ảnh bức xạ công nghiệp là Ir-192, Co-60 và Se-75 (OSHA nêu Ir-192 và Co-60 trong danh sách nguồn kín dùng chụp ảnh bức xạ).
+
+| Nguồn | Chu kỳ bán rã T½ | Mức năng lượng gamma |
+|---|---|---|
+| Ir-192 | 73,83 ngày | trung bình |
+| Co-60 | 5,27 năm (1.925,28 ngày) | cao (cao hơn Ir-192) |
+| Se-75 | 119,78 ngày | thấp hơn Ir-192 |
+
+Ví dụ: nguồn Ir-192 sau 73,83 ngày còn 50 % hoạt độ ban đầu, sau 147,66 ngày còn 25 %. Nguồn Co-60 mất hết nửa hoạt độ sau 5,27 năm.
+
+Hệ quả thực tế: thời gian chiếu cần cho một lần chụp xấp xỉ tỉ lệ nghịch với hoạt độ, khi khoảng cách, năng lượng và bộ thu giữ nguyên. Nguồn yếu đi một nửa thì phải chiếu lâu gấp đôi. Vì thế nguồn được theo dõi hoạt độ theo ngày và thay khi không còn phù hợp.
+
+## Số hiệu nguyên tử, mật độ và hấp thụ tia X
+
+Tia X và gamma bị vật liệu hấp thụ khi tương tác với electron của nguyên tử. Vật liệu càng nhiều nguyên tử trên một đơn vị thể tích (mật độ cao) và nguyên tử có Z càng lớn thì càng hấp thụ mạnh. Chì (Z = 82, khối lượng riêng 11,34 g/cm³) hấp thụ mạnh hơn nhiều so với thép (chủ yếu sắt, Z = 26, 7,87 g/cm³) và nhôm (Z = 13, 2,70 g/cm³). Đó là lý do chì và vonfram dùng làm vỏ che chắn, còn nhôm "trong suốt" hơn với tia X. Chi tiết định lượng (hệ số suy giảm, lớp giảm một nửa) có ở bài [Tia X và bức xạ](/kien-thuc-nen/tia-x-va-buc-xa/).
+
+## Nguyên tử trong các phương pháp NDT
+
+- **RT và chụp ảnh bức xạ số (Digital Radiography – DR, Computed Radiography – CR):** nguồn gamma là các đồng vị Ir-192, Co-60, Se-75; hoạt độ giảm theo định luật phân rã nên thời gian chiếu phải điều chỉnh. Độ tương phản trên phim hoặc bộ thu phản ánh khác biệt hấp thụ theo Z và mật độ. Xem [RT](/phuong-phap/chup-anh-buc-xa-rt/) và [DR/CR](/phuong-phap/chup-anh-buc-xa-so-dr-cr/).
+- **ET:** electron tự do trong kim loại chuyển động dưới tác dụng của trường biến thiên và tạo dòng xoáy (xem [Dòng xoáy](/phuong-phap/dong-xoay-et/)).
+- **MT:** sắt, coban, niken có electron chưa ghép cặp tạo từ tính; cấu trúc từ của sắt cho phép từ hoá và hút hạt từ (xem [Từ](/kien-thuc-nen/tu/) và [Hạt từ](/phuong-phap/hat-tu-mt/)).
+- **Vật liệu:** kiểu liên kết và mạng tinh thể quyết định tính chất cơ, điện, từ của kim loại và hợp kim ([Vật liệu và quá trình](/kien-thuc-nen/vat-lieu-va-qua-trinh/)).
+
+**An toàn:** nguồn phóng xạ do người có giấy phép quản lý, vận chuyển và sử dụng. Không tự ý chạm hoặc mang nguồn; luôn tuân thủ thời gian – khoảng cách – che chắn và quy định pháp luật về an toàn bức xạ của Việt Nam. Bài này không đưa mức liều cho cá nhân; nguyên tắc an toàn chi tiết có ở bài [Tia X và bức xạ](/kien-thuc-nen/tia-x-va-buc-xa/).
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Chụp ảnh bức xạ (Radiographic Testing – RT) dùng bức xạ từ nguyên tử. Tia X sinh ra khi electron đập vào anốt. Tia gamma thì bay ra từ hạt nhân của nguồn đồng vị phóng xạ.
+
+Vì sao nguồn Ir-192 yếu dần? Vì sao chì chắn tốt hơn nhôm? Muốn trả lời, bạn cần biết nguyên tử làm bằng gì.
+
+Thép dẫn điện và hút nam châm cũng nhờ electron. Dòng xoáy (Eddy Current Testing – ET) và hạt từ (Magnetic Particle Testing – MT) đều dựa vào đó.
+
+Bài viết cho mức kỹ thuật viên cấp 1–2. Phần tia X và sự suy giảm bức xạ nằm ở bài [Tia X và bức xạ](/kien-thuc-nen/tia-x-va-buc-xa/).
+
+## Nguyên tử: hạt nhân và electron
+
+Mọi vật làm từ nguyên tử (atom), đường kính cỡ 10⁻¹⁰ m. Ở giữa là hạt nhân (nucleus) cực nhỏ, cỡ 10⁻¹⁵ m, chứa gần hết khối lượng. Xung quanh là các electron.
+
+- **Proton:** điện tích dương +e, với e = 1,602 × 10⁻¹⁹ C (xem bài [Điện cơ bản](/kien-thuc-nen/dien/)).
+- **Neutron:** không mang điện, nặng xấp xỉ proton.
+- **Electron:** điện tích âm −e, nhẹ hơn proton khoảng 1.836 lần.
+
+Proton và neutron gọi chung là hạt nhân tử (nucleon). Nguyên tử trung hoà có số electron đúng bằng số proton. Electron xếp thành các lớp (shell) tên K, L, M, N… Mỗi lớp chứa tối đa 2n² electron. Tức là 2, 8, 18, 32…
+
+Hình hành tinh quay quanh mặt trời, gọi là mô hình Bohr, chỉ là hình vẽ cho dễ hiểu. Electron thật không chạy theo quỹ đạo tròn. Nhưng cách đếm electron theo lớp vẫn rất tiện. Electron lớp ngoài cùng quyết định tính chất hoá học và cách nguyên tử bắt tay với nhau.
+
+## Số hiệu nguyên tử, số khối và ký hiệu
+
+- **Số hiệu nguyên tử (atomic number) Z:** số proton trong hạt nhân. Z chính là "chứng minh thư" của nguyên tố.
+- **Số neutron N:** đếm neutron trong hạt nhân.
+- **Số khối (mass number) A:** A = Z + N, tức tổng số nucleon.
+
+Hạt nhân viết bằng tên nguyên tố cộng số khối. Ví dụ Fe-56: Z = 26, N = 30, A = 56. Cũng có thể viết ký hiệu ᴬ_Z X.
+
+Số khối luôn là số nguyên. Khối lượng nguyên tử trong bảng tuần hoàn thì không nguyên, ví dụ sắt là 55,845. Đó là giá trị trung bình theo tỉ lệ các đồng vị.
+
+## Nguyên tố và bảng tuần hoàn
+
+Nguyên tố (chemical element) là loại nguyên tử có cùng Z. Bảng tuần hoàn xếp nguyên tố theo Z tăng dần. Các nguyên tố cùng cột có electron lớp ngoài xếp giống nhau nên tính chất cũng giống nhau. Vài cái tên quen thuộc trong NDT:
+
+- **Nhôm (Al, Z = 13), titan (Ti, 22), crom (Cr, 24), sắt (Fe, 26), coban (Co, 27), niken (Ni, 28):** có trong thép và hợp kim. Sắt, coban, niken là kim loại sắt từ.
+- **Đồng (Cu, 29):** dẫn điện tốt, hay gặp khi kiểm tra dòng xoáy.
+- **Chì (Pb, 82), vonfram (W, 74):** nguyên tử nặng, dùng để che chắn bức xạ. Vonfram còn là vật liệu anốt của ống tia X.
+- **Iridi (Ir, 77), coban (Co) và selen (Se, 34):** là "gốc" của ba nguồn gamma Ir-192, Co-60, Se-75 trong RT.
+
+Đếm electron theo lớp K, L, M… cho vài nguyên tố: nhôm 2·8·3, sắt 2·8·14·2, đồng 2·8·18·1, chì 2·8·18·32·18·4. Thẻ 2 của minh hoạ vẽ sẵn cho bạn xem.
+
+## Đồng vị
+
+Đồng vị (isotope) của một nguyên tố có cùng Z nhưng khác N, nên khác A. Cùng số electron nên tính chất hoá học gần như y hệt. Khác nhau ở khối lượng và độ bền của hạt nhân.
+
+Thành phần đồng vị tự nhiên theo bảng của NIST. Sắt có Fe-54 (5,845 %), Fe-56 (91,754 %), Fe-57 (2,119 %) và Fe-58 (0,282 %).
+
+Iridi có Ir-191 (37,3 %) và Ir-193 (62,7 %). Chì có Pb-204, 206, 207 và 208, trong đó Pb-208 chiếm 52,4 %. Nhôm chỉ có Al-27, coban chỉ có Co-59 trong tự nhiên (100 %).
+
+Ir-192 thì không có sẵn trong tự nhiên. Nguồn Ir-192 thường làm bằng cách đặt iridi vào lò phản ứng. Hạt nhân Ir-191 bắt thêm một neutron là thành Ir-192. Co-60 làm tương tự từ Co-59.
+
+Neutron nhiều hay ít hơn tổ hợp bền thì hạt nhân có xu hướng không bền.
+
+## Liên kết hoá học cơ bản
+
+Nguyên tử "nắm tay" nhau bằng electron lớp ngoài. Có ba kiểu chính.
+
+- **Liên kết ion (ionic bond):** một nguyên tử nhường electron cho nguyên tử khác. Hai ion trái dấu hút nhau, như muối ăn.
+- **Liên kết cộng hoá trị (covalent bond):** các nguyên tử góp chung electron. Như nhiều hợp chất hữu cơ và gốm.
+- **Liên kết kim loại (metallic bond):** các ion dương xếp thành mạng tinh thể. Quanh chúng là "biển" electron tự do dùng chung cho cả khối.
+
+Nhờ electron tự do mà kim loại dẫn điện và dẫn nhiệt tốt (xem bài [Điện cơ bản](/kien-thuc-nen/dien/)). Đó cũng là nền của dòng xoáy trong ET. Cách nguyên tử xếp mạng và liên kết còn quyết định độ bền, độ dẻo của vật liệu. Phần đó nằm ở bài [Vật liệu và quá trình](/kien-thuc-nen/vat-lieu-va-qua-trinh/).
+
+## Hạt nhân không bền và phóng xạ
+
+Hạt nhân có quá nhiều hoặc quá ít neutron so với proton thường không bền. Nó tự biến đổi và phát ra bức xạ. Hiện tượng đó gọi là phóng xạ (radioactivity). Có ba loại chính:
+
+- **Alpha (α):** là hạt nhân heli, gồm 2 proton và 2 neutron. Hạt nhân mất 2 proton và 2 neutron, nên Z giảm 2, A giảm 4. Alpha xuyên yếu, tờ giấy là chặn được.
+- **Beta (β):** là electron (hoặc positron) bay ra từ hạt nhân. Với beta trừ, một neutron biến thành proton: Z tăng 1, A giữ nguyên. Beta xuyên mạnh hơn alpha, tấm nhôm mỏng chặn được.
+- **Gamma (γ):** là photon điện từ năng lượng cao. Nó phát ra khi hạt nhân đang "kích thích" hạ về trạng thái thấp hơn, Z và A không đổi. Gamma rất xuyên. Vật đặc và dày như chì làm nó yếu dần chứ không chặn tuyệt đối.
+
+Gamma cùng bản chất điện từ với tia X. Khác ở nguồn gốc: gamma từ hạt nhân, tia X từ quá trình ngoài hạt nhân. Mỗi đồng vị phát gamma với năng lượng đặc trưng riêng.
+
+Ví dụ theo isotopes.gov: Co-60 phân rã thành Ni-60, Z từ 27 lên 28. Ir-192 chủ yếu thành Pt-192, Z từ 77 lên 78. Se-75 thành As-75, Z giảm từ 34 xuống 33.
+
+## Hoạt độ và chu kỳ bán rã
+
+Hoạt độ (activity) A là số hạt nhân phân rã mỗi giây của một nguồn. Đơn vị SI là becquerel (Bq): 1 Bq = 1 phân rã mỗi giây. Đơn vị cũ là curie (Ci): 1 Ci = 3,7 × 10¹⁰ Bq = 37 GBq. Vậy 1 TBq (10¹² Bq) xấp xỉ 27 Ci.
+
+Hoạt độ cho biết nguồn "mạnh" cỡ nào. Nó không đo mức nguy hại. Tác hại lên cơ thể còn tuỳ loại bức xạ, năng lượng, khoảng cách và thời gian.
+
+Từng hạt nhân phân rã ngẫu nhiên, như tung đồng xu. Nhưng cả khối rất nhiều hạt nhân thì giảm rất đều. Thời gian để hoạt độ giảm còn một nửa gọi là chu kỳ bán rã (half-life) T½. Định luật phân rã viết là:
+
+**A = A₀ · (1/2)^(t / T½) = A₀ · e^(−λt)**
+
+Trong đó λ = ln 2 / T½, xấp xỉ 0,693 / T½. Sau 1, 2, 3 chu kỳ, hoạt độ còn 1/2, 1/4, 1/8. Sau 10 chu kỳ còn khoảng 0,1 %.
+
+Hoạt độ giảm dần chứ không về không ở một mốc nhất định. Thẻ 3 của minh hoạ đặt đường lý thuyết cạnh mô phỏng ngẫu nhiên 400 hạt nhân.
+
+## Nguồn gamma dùng trong RT
+
+Chụp ảnh bức xạ công nghiệp hay dùng ba đồng vị: Ir-192, Co-60 và Se-75. OSHA nêu Ir-192 và Co-60 trong danh sách nguồn kín dùng chụp ảnh bức xạ.
+
+| Nguồn | Chu kỳ bán rã T½ | Mức năng lượng gamma |
+|---|---|---|
+| Ir-192 | 73,83 ngày | trung bình |
+| Co-60 | 5,27 năm (1.925,28 ngày) | cao (cao hơn Ir-192) |
+| Se-75 | 119,78 ngày | thấp hơn Ir-192 |
+
+Ví dụ: nguồn Ir-192 sau 73,83 ngày còn 50 % hoạt độ ban đầu. Sau 147,66 ngày còn 25 %. Còn Co-60 phải mất 5,27 năm mới giảm một nửa.
+
+Hệ quả thực tế: thời gian chiếu cho một lần chụp xấp xỉ tỉ lệ nghịch với hoạt độ. Điều này đúng khi khoảng cách, năng lượng và bộ thu giữ nguyên. Nguồn yếu đi một nửa thì chiếu lâu gấp đôi. Vì vậy hoạt độ nguồn được theo dõi theo ngày, và nguồn được thay khi không còn phù hợp.
+
+## Số hiệu nguyên tử, mật độ và hấp thụ tia X
+
+Tia X và gamma bị hấp thụ khi tương tác với electron của nguyên tử. Càng nhiều nguyên tử trong mỗi đơn vị thể tích (mật độ cao) thì càng hấp thụ nhiều. Nguyên tử có Z càng lớn thì cũng hấp thụ càng mạnh.
+
+Chì có Z = 82, khối lượng riêng 11,34 g/cm³. Thép chủ yếu là sắt, Z = 26, khối lượng riêng 7,87 g/cm³. Nhôm có Z = 13 và 2,70 g/cm³. Chì chặn bức xạ mạnh hơn hẳn, còn nhôm gần như "trong suốt" hơn với tia X.
+
+Đó là lý do chì và vonfram làm vỏ che chắn. Phần tính toán (hệ số suy giảm, lớp giảm một nửa) nằm ở bài [Tia X và bức xạ](/kien-thuc-nen/tia-x-va-buc-xa/).
+
+## Nguyên tử trong các phương pháp NDT
+
+- **RT và chụp ảnh bức xạ số (Digital Radiography – DR, Computed Radiography – CR):** nguồn gamma là Ir-192, Co-60, Se-75. Hoạt độ giảm theo định luật phân rã nên phải chỉnh thời gian chiếu. Độ tương phản trên phim hoặc bộ thu đến từ khác biệt hấp thụ theo Z và mật độ. Xem [RT](/phuong-phap/chup-anh-buc-xa-rt/) và [DR/CR](/phuong-phap/chup-anh-buc-xa-so-dr-cr/).
+- **ET:** electron tự do trong kim loại chạy theo trường biến thiên và tạo dòng xoáy (xem [Dòng xoáy](/phuong-phap/dong-xoay-et/)).
+- **MT:** sắt, coban, niken có electron chưa ghép cặp nên có từ tính. Cấu trúc từ của sắt cho phép từ hoá và hút hạt từ (xem [Từ](/kien-thuc-nen/tu/) và [Hạt từ](/phuong-phap/hat-tu-mt/)).
+- **Vật liệu:** liên kết và mạng tinh thể quyết định tính chất cơ, điện, từ của kim loại ([Vật liệu và quá trình](/kien-thuc-nen/vat-lieu-va-qua-trinh/)).
+
+**An toàn:** nguồn phóng xạ do người có giấy phép quản lý, vận chuyển và dùng. Đừng tự ý chạm hay mang nguồn đi. Luôn giữ nguyên tắc thời gian – khoảng cách – che chắn.
+
+Hãy tuân thủ quy định pháp luật về an toàn bức xạ của Việt Nam. Bài này không đưa mức liều cho cá nhân. Nguyên tắc chi tiết nằm ở bài [Tia X và bức xạ](/kien-thuc-nen/tia-x-va-buc-xa/).
+
+</Giong>
+
+## Bảng tóm tắt đại lượng
+
+| Đại lượng | Ký hiệu | Đơn vị | Công thức chính |
+|---|---|---|---|
+| Số hiệu nguyên tử | Z | không có | số proton |
+| Số neutron | N | không có | N = A − Z |
+| Số khối | A | không có | A = Z + N |
+| Hoạt độ | A | becquerel (Bq); curie (Ci) | 1 Bq = 1 phân rã/s; 1 Ci = 3,7 × 10¹⁰ Bq |
+| Chu kỳ bán rã | T½ | giây, ngày, năm | λ = ln 2 / T½ |
+| Định luật phân rã | A(t) | Bq hoặc Ci | A = A₀ · (1/2)^(t / T½) |
+| Thời gian chiếu (xấp xỉ) | t_chiếu | giây, phút | tỉ lệ nghịch với A |
+
+## Minh hoạ tương tác
+
+<NguyenTu />

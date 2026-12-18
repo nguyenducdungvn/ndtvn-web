@@ -1,0 +1,274 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: "Tia X và bức xạ: ống tia X, suy giảm, an toàn"
+description: "Kiến thức tia X cho người học NDT: phổ điện từ, ống tia X, bức xạ hãm, suy giảm tia, bình phương nghịch đảo, gray, sievert, an toàn. Hai giọng văn, có minh hoạ."
+nhom: Kiến thức nền
+nhom_url: /kien-thuc-nen/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Tia X và tia gamma khác nhau ở đâu?
+    a: Cả hai là bức xạ điện từ gồm các photon, cùng bản chất. Khác biệt nằm ở nguồn gốc. Tia X sinh ra từ electron bị hãm lại hoặc chuyển mức trong lớp vỏ nguyên tử, ví dụ trong ống tia X. Tia gamma phát ra từ hạt nhân khi hạt nhân chuyển mức hoặc phân rã. Hai tên không phân chia theo năng lượng một cách cứng nhắc.
+  - q: Điện áp kV và dòng mA của ống tia X khác nhau thế nào?
+    a: Điện áp ống quyết định năng lượng tối đa của photon. Đặt 150 kV thì năng lượng lớn nhất là 150 keV. Dòng ống quyết định số electron đập vào bia mỗi giây nên quyết định số photon, tức cường độ chùm. Tăng mA làm đồ thị phổ cao lên nhưng không đổi hình dạng.
+  - q: Vì sao đứng xa nguồn lại giảm liều nhanh như vậy?
+    a: Với nguồn nhỏ, tia toả ra mọi hướng nên cùng một lượng photon phải phủ lên mặt cầu có diện tích tăng theo bình phương bán kính. Khoảng cách tăng gấp đôi thì cường độ còn một phần tư. Đó là định luật bình phương nghịch đảo, đúng khi bỏ qua hấp thụ của không khí và tán xạ.
+  - q: Gray và sievert khác nhau thế nào?
+    a: Gray (Gy) đo liều hấp thụ, là năng lượng bức xạ truyền cho mỗi kilôgam vật chất, 1 Gy = 1 J/kg. Sievert (Sv) đo liều tương đương hoặc liều hiệu dụng, đưa vào hệ số phản ánh mức gây hại sinh học của loại bức xạ và mô bị chiếu. Với tia X và tia gamma, hệ số trọng số bức xạ bằng 1.
+lien_quan:
+  - ten: Chụp ảnh bức xạ (RT)
+    href: /phuong-phap/chup-anh-buc-xa-rt/
+  - ten: Chụp ảnh số DR/CR
+    href: /phuong-phap/chup-anh-buc-xa-so-dr-cr/
+  - ten: Nguyên tử và nguyên tố
+    href: /kien-thuc-nen/nguyen-tu-va-nguyen-to/
+  - ten: Điện
+    href: /kien-thuc-nen/dien/
+  - ten: Sóng
+    href: /kien-thuc-nen/song/
+nguon:
+  - ten: NDE-ED (nde-ed.org) – Physics of Nondestructive Evaluation, phần X-Rays (trang mục lục chung)
+    url: https://www.nde-ed.org/
+  - ten: NIST – X-Ray Transition Energies Database (cơ sở dữ liệu năng lượng vạch tia X các nguyên tố)
+    url: https://nist.gov/pml/x-ray-transition-energies-database
+  - ten: NRC (Hoa Kỳ) – Bảng thuật ngữ, mục gray (Gy)
+    url: https://www.nrc.gov/education-regulatory-research/glossary/gray-gy
+  - ten: NIST – Radiation Quantities and Units (bản lưu)
+    url: https://webarchive.library.unt.edu/eot2008/20080916010513/http://physics.nist.gov/Divisions/Div846/tab3b.html
+  - ten: BIPM – Khuyến nghị 1 của CIPM lần thứ 73 (1984), đơn vị sievert
+    url: https://www.bipm.org/en/-/committees/ci/cipm/73-1984/resolution-1
+---
+import Giong from '../../components/Giong.astro';
+import TiaXCoBan from '../../components/interactive/TiaXCoBan.astro';
+
+<Giong kieu="chuan-muc">
+
+Chụp ảnh bức xạ (Radiographic Testing – RT) và chụp ảnh bức xạ số (Digital Radiography – DR, Computed Radiography – CR) dựa trên tia X và tia gamma. Chụp cắt lớp công nghiệp (Computed Tomography – CT) dùng cùng loại bức xạ. Huỳnh quang tia X (X-ray Fluorescence – XRF) nhận diện vật liệu bằng chính các vạch tia X. Bài này trình bày những khái niệm vật lý nền tảng, từ phổ điện từ và ống tia X đến suy giảm tia và an toàn bức xạ, ở mức kỹ thuật viên cấp 1–2 cần nắm. Cấu tạo nguyên tử, đồng vị và phân rã phóng xạ được trình bày ở bài [Nguyên tử và nguyên tố](/kien-thuc-nen/nguyen-tu-va-nguyen-to/).
+
+## Phổ điện từ
+
+Sóng điện từ (electromagnetic wave) gồm điện trường và từ trường dao động, lan truyền được cả trong chân không với tốc độ ánh sáng. Xếp theo năng lượng tăng dần (tần số tăng, bước sóng giảm), phổ điện từ gồm sóng vô tuyến, hồng ngoại, ánh sáng nhìn thấy, tử ngoại, tia X và tia gamma. Các dải liền nhau và không có ranh giới tuyệt đối.
+
+Ở bước sóng ngắn, sóng điện từ biểu hiện như dòng hạt gọi là photon. Năng lượng của một photon tỉ lệ với tần số: **E = h · f**, với h là hằng số Planck. Vì bước sóng λ = c / f nên E cũng tỉ lệ nghịch với λ. Trong thực hành, năng lượng photon tính bằng kiloelectronvôn (keV): E (keV) ≈ 1,24 / λ (nm). Tia X dùng trong NDT có bước sóng cỡ phần mười nanômét trở xuống; sóng quá ngắn như vậy khiến chúng xuyên được vật liệu mà ánh sáng thường không xuyên được.
+
+Một electronvôn (eV) là năng lượng electron thu được khi đi qua hiệu điện thế 1 V. Do đó electron được gia tốc bằng điện áp U kilôvôn có động năng U keV; điều này sẽ cần ở phần ống tia X.
+
+## Tia X và tia gamma: khác nhau ở nguồn gốc
+
+Tia X (X-ray) và tia gamma (gamma ray) đều là photon, không khác nhau về bản chất. Khác biệt là nguồn gốc:
+
+- **Tia X** sinh ra từ ngoài hạt nhân: electron bị hãm lại trong vật chất (bức xạ hãm) hoặc electron lớp vỏ chuyển mức (bức xạ đặc trưng). Ống tia X tạo ra tia theo cách này và tắt được khi cắt điện.
+- **Tia gamma** phát ra từ hạt nhân của đồng vị phóng xạ khi hạt nhân chuyển từ mức năng lượng cao xuống thấp. Nguồn phát liên tục theo quy luật phân rã, không tắt được, nên phải cất trong thiết bị che chắn.
+
+Năng lượng không phải tiêu chí để phân biệt. Cùng một năng lượng, photon từ ống tia X và photon từ hạt nhân tương tác với vật chất giống hệt nhau.
+
+## Ống tia X
+
+Ống tia X (X-ray tube) là bình thuỷ tinh hoặc kim loại hút chân không, bên trong có hai điện cực:
+
+- **Catốt (cathode):** có sợi đốt, thường bằng vonfram. Dòng điện nung sợi đốt, làm electron thoát ra khỏi bề mặt.
+- **Anốt (anode):** có bia (target) làm bằng kim loại số nguyên tử cao, phổ biến là vonfram, chịu nhiệt tốt.
+
+Điện áp cao đặt giữa catốt và anốt gia tốc electron về phía bia. Hai thông số điều khiển ống:
+
+- **Điện áp ống (kV):** quyết định động năng của electron khi đến bia. Photon sinh ra có năng lượng tối đa E_max (keV) bằng đúng số kV. Ví dụ ống 200 kV cho photon tối đa 200 keV. Bước sóng ngắn nhất của phổ tương ứng λ_min ≈ 1,24 / kV (nm).
+- **Dòng ống (mA):** quyết định số electron đập vào bia mỗi giây, tức số photon. Tăng mA chỉ làm chùm tia mạnh lên, không đổi năng lượng tối đa.
+
+Phần lớn năng lượng của electron biến thành nhiệt trong bia; chỉ phần nhỏ thành tia X, nên hiệu suất của ống thấp. Vì vậy anốt cần làm mát và ống có giới hạn công suất, thời gian chiếu liên tục.
+
+## Phổ tia X: bức xạ hãm và bức xạ đặc trưng
+
+Phổ (spectrum) cho biết số photon ở mỗi mức năng lượng. Phổ của ống tia X có hai thành phần chồng lên nhau:
+
+- **Bức xạ hãm (bremsstrahlung, tiếng Đức nghĩa là "bức xạ phanh"):** khi electron bay gần hạt nhân nguyên tử của bia, nó bị lệch hướng, chậm lại và phát photon. Mức năng lượng mất đi tuỳ lần, nên phổ liên tục từ gần 0 đến E_max. Phổ liên tục có hình dốc xuống về phía năng lượng cao và bị lọc cắt ở năng lượng thấp bởi cửa sổ ống và vật liệu lọc.
+- **Bức xạ đặc trưng (characteristic radiation):** nếu electron đủ năng lượng đánh bật electron lớp trong của nguyên tử bia, electron lớp ngoài nhảy vào lấp chỗ trống và phát photon có năng lượng đúng bằng hiệu hai mức. Mức này là đặc trưng của nguyên tố nên tạo ra các vạch hẹp (đỉnh nhọn) nhô lên trên phổ liên tục. Các vạch K của vonfram chỉ xuất hiện khi điện áp ống vượt ngưỡng kích thích lớp K; năng lượng chính xác của từng vạch tra trong bảng năng lượng chuyển mức tia X của NIST.
+
+Tăng kV làm phổ kéo dài sang năng lượng cao và cao hơn; tăng mA chỉ nhân cường độ. Thẻ 2 trong phần minh hoạ cho phép tự kéo và quan sát. Năng lượng cao hơn cho chùm xuyên sâu hơn, nhưng tương phản ảnh kém đi (xem RT).
+
+## Tiêu điểm và độ nhoè hình học
+
+Vùng bia mà electron đập vào là tiêu điểm (focal spot); từ đó tia X toả ra. Tiêu điểm có kích thước hữu hạn nên bóng của vật không có biên sắc nét, mà có một vùng bán dạ (penumbra). Độ nhoè hình học (geometric unsharpness) tăng khi tiêu điểm lớn, khi vật cách bộ thu xa, và giảm khi khoảng cách từ tiêu điểm đến vật lớn. Muốn ảnh sắc nét: dùng tiêu điểm nhỏ, đặt bộ thu sát vật, tăng khoảng cách nguồn – vật trong giới hạn cho phép. Tiêu điểm nhỏ lại chịu nhiệt kém hơn nên giới hạn dòng ống.
+
+## Tương tác của photon với vật chất
+
+Khi đi qua vật chất, mỗi photon có thể xuyên qua không tương tác, hoặc tương tác theo một trong ba cơ chế chính:
+
+- **Hấp thụ quang điện (photoelectric absorption):** photon bị hấp thụ hoàn toàn, truyền toàn bộ năng lượng cho một electron lớp trong và bật nó ra khỏi nguyên tử. Cơ chế này mạnh ở năng lượng thấp và ở vật liệu có số nguyên tử cao, và giảm nhanh khi năng lượng tăng. Đây là lý do chì chắn tia tốt và vì sao ảnh năng lượng thấp có tương phản cao.
+- **Tán xạ Compton (Compton scattering):** photon va chạm với electron ngoài cùng gần như tự do, truyền một phần năng lượng và đổi hướng. Photon tán xạ có năng lượng thấp hơn, đi theo hướng mới. Đây là cơ chế chiếm ưu thế ở dải năng lượng trung bình và là nguồn chính của bức xạ tán xạ làm giảm chất lượng ảnh và gây liều cho người ở ngoài chùm.
+- **Tạo cặp (pair production):** photon đi gần hạt nhân biến thành một electron và một positron. Cần năng lượng photon tối thiểu bằng hai lần năng lượng nghỉ của electron: 1,022 MeV. Do đó chỉ xảy ra với tia gamma năng lượng cao hoặc tia X từ máy gia tốc.
+
+Với dải năng lượng của ống tia X công nghiệp thông thường, hai cơ chế đầu quyết định. Tạo cặp chỉ trở nên đáng kể ở năng lượng cao hơn ngưỡng nói trên.
+
+## Suy giảm tia và lớp giá trị một nửa
+
+Chùm hẹp, một năng lượng, đi qua lớp vật liệu đồng nhất dày x giảm cường độ theo hàm mũ:
+
+**I = I₀ · e^(−μx)**
+
+với I₀ là cường độ tới, I là cường độ sau lớp vật, μ là hệ số suy giảm tuyến tính (linear attenuation coefficient, đơn vị 1/m hoặc 1/cm). μ tăng theo mật độ và số nguyên tử của vật liệu, và thường giảm khi năng lượng photon tăng (có thể tăng đột ngột tại các ngưỡng hấp thụ của nguyên tố).
+
+Lớp giá trị một nửa (Half-Value Layer – HVL) là chiều dày làm cường độ giảm còn một nửa: **HVL = ln 2 / μ ≈ 0,693 / μ**. Sau n lớp HVL, cường độ còn (1/2)ⁿ cường độ ban đầu. Cùng vật liệu, năng lượng cao hơn thì HVL lớn hơn. Trong thực tế chùm rộng có tán xạ, nên cường độ thật lớn hơn so với công thức chùm hẹp; khi tính che chắn thật phải dùng dữ liệu và quy trình được phê duyệt. Bài này không nêu số HVL cụ thể; muốn dữ liệu tin cậy, tra bảng hệ số suy giảm khối của NIST. Thẻ minh hoạ dùng số lớp HVL thay cho độ dày.
+
+## Định luật bình phương nghịch đảo
+
+Với nguồn điểm trong môi trường không hấp thụ, cùng một lượng photon phải phủ lên mặt cầu diện tích 4πd². Do đó cường độ tỉ lệ nghịch với bình phương khoảng cách: **I₂ / I₁ = (d₁ / d₂)²**. Khoảng cách gấp đôi thì cường độ còn một phần tư; gấp ba còn một phần chín. Che chắn và khoảng cách tác dụng nhân với nhau. Thẻ 3 trong minh hoạ cho thấy hai tác dụng này cùng lúc.
+
+## Ion hoá và tác hại sinh học
+
+Tia X và tia gamma là bức xạ ion hoá (ionizing radiation): sau tương tác, các electron bị bật ra mang đủ năng lượng để làm ion hoá nguyên tử khác dọc đường đi. Trong mô sống, quá trình này có thể làm hỏng phân tử, trong đó có DNA. Nhẹ thì tế bào tự sửa; nặng hoặc tích luỹ thì gây tác hại sức khoẻ, và tác hại tăng khi liều tăng. Bức xạ ion hoá không nhìn thấy, không ngửi thấy, không cảm nhận được, nên phải dựa vào thiết bị đo.
+
+## Đơn vị đo bức xạ
+
+- **Gray (Gy):** đơn vị liều hấp thụ (absorbed dose), là năng lượng bức xạ truyền cho vật chất trên mỗi kilôgam: 1 Gy = 1 J/kg.
+- **Sievert (Sv):** đơn vị liều tương đương (equivalent dose) và liều hiệu dụng (effective dose). Liều hấp thụ được nhân với hệ số trọng số bức xạ và hệ số trọng số mô để phản ánh mức gây hại sinh học. Với tia X và tia gamma, hệ số trọng số bức xạ bằng 1, nên 1 Gy tương ứng 1 Sv về liều tương đương. Sievert cũng có thứ nguyên J/kg.
+- **Hiện suất liều (dose rate):** liều trong một đơn vị thời gian, ví dụ µSv/h; đây là đại lượng thiết bị đo cầm tay hiển thị để khoanh vùng làm việc.
+
+Bài này không đưa giá trị liều hoặc giới hạn cho cá nhân; các giới hạn do quy định pháp luật quy định.
+
+## An toàn bức xạ
+
+Ba nguyên tắc cơ bản là **thời gian – khoảng cách – che chắn**: giảm thời gian ở gần nguồn, tăng khoảng cách (hiệu quả theo bình phương) và đặt vật chắn như chì, thép, bê tông giữa nguồn và người. Nguyên tắc ALARA (As Low As Reasonably Achievable) yêu cầu giữ mọi mức chiếu thấp ở mức hợp lý có thể đạt, chứ không chỉ "dưới giới hạn". Người làm việc phải được đào tạo, mang thiết bị đo liều cá nhân và thiết bị đo hiện suất liều, khoanh vùng và cảnh báo khu vực chụp. Mọi hoạt động phải tuân thủ quy định pháp luật về an toàn bức xạ của Việt Nam và quy trình của đơn vị.
+
+## Tia X trong các phương pháp NDT
+
+- **RT:** tia X hoặc tia gamma xuyên qua chi tiết; vùng mỏng hoặc rỗng nhận nhiều photon hơn nên tối hơn trên phim. Chọn kV (năng lượng) theo chiều dày, tiêu điểm nhỏ và khoảng cách cho ảnh sắc nét. Xem [Chụp ảnh bức xạ (RT)](/phuong-phap/chup-anh-buc-xa-rt/).
+- **DR/CR:** cùng nguyên lý suy giảm, nhưng bộ thu là cảm biến số hoặc tấm phosphor thay cho phim. Xem [Chụp ảnh số DR/CR](/phuong-phap/chup-anh-buc-xa-so-dr-cr/).
+- **CT công nghiệp:** chụp nhiều hình chiếu từ nhiều góc, máy tính dựng lại hình ba chiều bên trong, dựa trên cùng định luật suy giảm.
+- **XRF và nhận diện vật liệu (Positive Material Identification – PMI):** tia X kích thích các nguyên tố trong vật phát bức xạ đặc trưng; từ năng lượng các vạch xác định thành phần hợp kim.
+- **Đo chiều dày:** đo lượng tia truyền qua hoặc tán xạ ngược để suy ra chiều dày hoặc mật độ, dùng khi chỉ tiếp cận một phía hoặc không thể tiếp xúc.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Chụp ảnh bức xạ (Radiographic Testing – RT) chạy bằng tia X và tia gamma. Chụp ảnh bức xạ số (Digital Radiography – DR, Computed Radiography – CR) cũng vậy. Chụp cắt lớp công nghiệp (Computed Tomography – CT) cũng dùng cùng loại tia.
+
+Huỳnh quang tia X (X-ray Fluorescence – XRF) thì "đọc" các vạch tia X để biết vật làm bằng gì. Bài này dẫn bạn đi từ phổ điện từ, qua ống tia X, đến suy giảm tia và an toàn. Mức kỹ thuật viên cấp 1–2. Phần nguyên tử, đồng vị, phân rã mình để ở bài [Nguyên tử và nguyên tố](/kien-thuc-nen/nguyen-tu-va-nguyen-to/).
+
+## Phổ điện từ
+
+Sóng điện từ (electromagnetic wave) là điện trường và từ trường cùng dao động, lan được cả trong chân không. Xếp theo năng lượng tăng dần: sóng vô tuyến, hồng ngoại, ánh sáng, tử ngoại, tia X, gamma. Các dải nối liền nhau, không có ranh giới cứng.
+
+Ở bước sóng ngắn, sóng điện từ còn hành xử như dòng hạt, gọi là photon. Năng lượng một photon tỉ lệ với tần số: **E = h · f**, h là hằng số Planck. Vì λ = c / f nên bước sóng càng ngắn, năng lượng càng cao. Tính nhanh bằng keV: E (keV) ≈ 1,24 / λ (nm).
+
+Tia X dùng trong NDT có bước sóng cỡ phần mười nanômét trở xuống. Sóng ngắn thế nên xuyên được thứ mà ánh sáng thường không xuyên được.
+
+Một electronvôn (eV) là năng lượng electron thu được khi đi qua hiệu điện thế 1 V. Electron được gia tốc bằng U kilôvôn sẽ có động năng U keV. Nhớ điều này, phần ống tia X sẽ dễ hiểu.
+
+## Tia X và tia gamma: khác nhau ở nguồn gốc
+
+Tia X (X-ray) và tia gamma (gamma ray) đều là photon, cùng bản chất. Cái khác là "quê quán":
+
+- **Tia X** sinh ra ngoài hạt nhân. Electron bị hãm lại (bức xạ hãm) hoặc nhảy mức ở lớp vỏ (bức xạ đặc trưng). Ống tia X làm đúng việc này, và tắt được khi rút điện.
+- **Tia gamma** đến từ hạt nhân đồng vị phóng xạ, khi hạt nhân hạ xuống mức thấp hơn. Nó phát theo quy luật phân rã, không tắt được. Vì vậy nguồn luôn nằm trong thùng che chắn.
+
+Đừng phân biệt bằng năng lượng. Hai photon cùng năng lượng, một từ ống X, một từ hạt nhân, tương tác y hệt nhau.
+
+## Ống tia X
+
+Ống tia X (X-ray tube) là bình thuỷ tinh hoặc kim loại hút chân không. Bên trong có hai điện cực:
+
+- **Catốt (cathode):** có sợi đốt, thường bằng vonfram. Dòng điện nung sợi đốt đỏ lên, electron "bứt" ra khỏi bề mặt.
+- **Anốt (anode):** có bia (target) bằng kim loại số nguyên tử cao, hay dùng vonfram vì chịu nhiệt tốt.
+
+Điện áp cao giữa hai cực kéo electron lao về phía bia. Có hai núm vặn chính:
+
+- **Điện áp ống (kV):** quyết định electron đến bia mạnh cỡ nào. Photon sinh ra có năng lượng tối đa E_max (keV) đúng bằng số kV. Ống 200 kV cho photon tối đa 200 keV. Bước sóng ngắn nhất của phổ là λ_min ≈ 1,24 / kV (nm).
+- **Dòng ống (mA):** quyết định số electron đập vào bia mỗi giây, tức số photon. Vặn mA lên chỉ làm chùm tia mạnh hơn, E_max không đổi.
+
+Phần lớn năng lượng electron biến thành nhiệt trong bia. Chỉ phần nhỏ thành tia X, nên hiệu suất ống thấp. Vì vậy anốt phải làm mát, và ống có giới hạn công suất, thời gian chiếu liên tục.
+
+## Phổ tia X: bức xạ hãm và bức xạ đặc trưng
+
+Phổ (spectrum) cho biết mỗi mức năng lượng có bao nhiêu photon. Phổ ống tia X gồm hai phần chồng lên nhau:
+
+- **Bức xạ hãm (bremsstrahlung, tiếng Đức nghĩa "bức xạ phanh"):** electron bay gần hạt nhân bia thì lệch, chậm lại và phát photon. Mỗi lần mất một lượng năng lượng khác nhau nên phổ trải liên tục từ gần 0 đến E_max. Phổ dốc xuống về phía năng lượng cao. Phía thấp bị cắt bởi cửa sổ ống và vật liệu lọc.
+- **Bức xạ đặc trưng (characteristic radiation):** electron đủ mạnh đánh bật electron lớp trong của nguyên tử bia. Electron lớp ngoài nhảy vào lấp chỗ trống và phát photon, năng lượng bằng đúng hiệu hai mức. Mức này là "dấu vân tay" của nguyên tố, nên ra các vạch nhọn nhô lên trên phổ liên tục. Vạch K của vonfram chỉ có khi kV vượt ngưỡng kích thích lớp K. Năng lượng từng vạch tra bảng của NIST.
+
+Tăng kV thì phổ kéo dài sang năng lượng cao và cao hơn. Tăng mA chỉ nhân cường độ. Thẻ 2 ở phần minh hoạ cho bạn tự kéo thử. Năng lượng cao xuyên sâu hơn, nhưng tương phản ảnh kém đi (xem RT).
+
+## Tiêu điểm và độ nhoè hình học
+
+Chỗ electron đập vào bia gọi là tiêu điểm (focal spot). Tia X toả ra từ đó. Tiêu điểm có cỡ hữu hạn nên bóng vật không có biên sắc. Quanh biên có dải mờ, gọi là vùng bán dạ (penumbra).
+
+Độ nhoè hình học (geometric unsharpness) tăng khi tiêu điểm lớn. Nó cũng tăng khi vật cách bộ thu xa, và giảm khi nguồn cách vật xa hơn. Muốn ảnh sắc: dùng tiêu điểm nhỏ, áp bộ thu sát vật, giữ nguồn cách vật đủ xa. Nhưng tiêu điểm nhỏ chịu nhiệt kém hơn, nên phải hạn chế dòng ống.
+
+## Tương tác của photon với vật chất
+
+Một photon đi qua vật có thể xuyên thẳng, hoặc tương tác theo một trong ba cách:
+
+- **Hấp thụ quang điện (photoelectric absorption):** photon bị "nuốt" hẳn. Nó trao toàn bộ năng lượng cho một electron lớp trong và đẩy electron đó ra khỏi nguyên tử. Cách này mạnh ở năng lượng thấp và ở vật liệu số nguyên tử cao. Năng lượng tăng thì nó giảm nhanh. Vì thế chì chắn tia tốt, và ảnh năng lượng thấp có tương phản cao.
+- **Tán xạ Compton (Compton scattering):** photon va vào electron ngoài cùng gần như tự do. Nó trao một phần năng lượng rồi lệch hướng, như bi-a. Photon tán xạ yếu hơn và đi hướng mới. Cách này chiếm ưu thế ở dải năng lượng trung bình. Nó cũng là nguồn chính của tia tán xạ. Tia này làm ảnh kém đi và gây liều cho người đứng ngoài chùm.
+- **Tạo cặp (pair production):** photon đi gần hạt nhân và biến thành một electron cùng một positron. Cần năng lượng photon tối thiểu bằng hai lần năng lượng nghỉ của electron: 1,022 MeV. Vì vậy chỉ xảy ra với tia gamma năng lượng cao hoặc tia X từ máy gia tốc.
+
+Với ống tia X công nghiệp thông thường, hai cách đầu quyết định. Tạo cặp chỉ đáng kể ở năng lượng vượt ngưỡng nói trên.
+
+## Suy giảm tia và lớp giá trị một nửa
+
+Chùm hẹp, một năng lượng, đi qua lớp vật liệu đồng nhất dày x thì giảm theo hàm mũ:
+
+**I = I₀ · e^(−μx)**
+
+Ở đây I₀ là cường độ tới, I là cường độ sau lớp vật. μ là hệ số suy giảm tuyến tính (linear attenuation coefficient), đơn vị 1/m hoặc 1/cm. μ tăng theo mật độ và số nguyên tử của vật liệu. Thường μ giảm khi năng lượng photon tăng, trừ những bước nhảy tại ngưỡng hấp thụ của nguyên tố.
+
+Lớp giá trị một nửa (Half-Value Layer – HVL) là bề dày làm cường độ còn một nửa. **HVL = ln 2 / μ ≈ 0,693 / μ**. Qua n lớp HVL, cường độ còn (1/2)ⁿ. Cùng vật liệu, năng lượng cao thì HVL lớn hơn.
+
+Chùm rộng có tán xạ nên cường độ thật lớn hơn công thức chùm hẹp.
+
+Tính che chắn thật phải dùng dữ liệu và quy trình được phê duyệt. Bài này không đưa số HVL cụ thể. Cần số tin cậy thì tra bảng hệ số suy giảm khối của NIST. Thẻ minh hoạ dùng số lớp HVL thay cho bề dày.
+
+## Định luật bình phương nghịch đảo
+
+Nguồn điểm toả tia mọi hướng. Cùng lượng photon phải phủ lên mặt cầu diện tích 4πd². Nên cường độ tỉ lệ nghịch với bình phương khoảng cách: **I₂ / I₁ = (d₁ / d₂)²**.
+
+Giống ngọn đèn giữa sân: lùi xa gấp đôi thì mỗi mét vuông nhận ánh sáng còn một phần tư. Khoảng cách gấp đôi còn một phần tư, gấp ba còn một phần chín. Khoảng cách và che chắn tác dụng nhân với nhau. Thẻ 3 cho bạn thấy cả hai tác dụng cùng lúc.
+
+## Ion hoá và tác hại sinh học
+
+Tia X và tia gamma là bức xạ ion hoá (ionizing radiation). Sau tương tác, electron bị bật ra đủ mạnh để làm ion hoá các nguyên tử khác trên đường đi. Trong mô sống, điều này có thể làm hỏng phân tử, kể cả DNA.
+
+Nhẹ thì tế bào tự sửa. Nặng hoặc tích luỹ thì gây hại sức khoẻ, và hại tăng khi liều tăng. Bức xạ ion hoá không thấy, không ngửi, không cảm nhận được. Vì vậy phải tin vào thiết bị đo.
+
+## Đơn vị đo bức xạ
+
+- **Gray (Gy):** đơn vị liều hấp thụ (absorbed dose). Là năng lượng bức xạ truyền cho mỗi kilôgam vật chất: 1 Gy = 1 J/kg.
+- **Sievert (Sv):** đơn vị liều tương đương (equivalent dose) và liều hiệu dụng (effective dose). Liều hấp thụ nhân với hệ số trọng số bức xạ và trọng số mô. Hệ số phản ánh mức gây hại sinh học. Với tia X và gamma, hệ số trọng số bức xạ bằng 1. Nên 1 Gy ứng với 1 Sv về liều tương đương. Sievert cũng có thứ nguyên J/kg.
+- **Hiện suất liều (dose rate):** liều trong một đơn vị thời gian, ví dụ µSv/h. Máy đo cầm tay hiển thị số này để khoanh vùng làm việc.
+
+Bài này không đưa liều hay giới hạn cho cá nhân. Giới hạn do quy định pháp luật đặt ra.
+
+## An toàn bức xạ
+
+Nhớ ba điều: **thời gian – khoảng cách – che chắn**. Ở gần nguồn càng ngắn càng tốt. Đứng càng xa càng tốt, vì hiệu quả theo bình phương. Đặt vật chắn như chì, thép, bê tông giữa nguồn và người.
+
+Nguyên tắc ALARA (As Low As Reasonably Achievable): giữ mọi mức chiếu thấp nhất hợp lý có thể. Không chỉ "dưới giới hạn là xong".
+
+Người làm phải được đào tạo, đeo thiết bị đo liều cá nhân và mang máy đo hiện suất liều. Khu vực chụp phải khoanh và cảnh báo. Mọi việc theo quy định pháp luật về an toàn bức xạ của Việt Nam và quy trình đơn vị.
+
+## Tia X trong các phương pháp NDT
+
+- **RT:** tia X hoặc gamma xuyên qua chi tiết. Chỗ mỏng hoặc rỗng nhận nhiều photon hơn nên tối hơn trên phim. Chọn kV (năng lượng) theo bề dày, tiêu điểm nhỏ và khoảng cách để ảnh sắc nét. Xem [Chụp ảnh bức xạ (RT)](/phuong-phap/chup-anh-buc-xa-rt/).
+- **DR/CR:** cùng nguyên lý suy giảm. Khác ở chỗ bộ thu là cảm biến số hoặc tấm phosphor thay cho phim. Xem [Chụp ảnh số DR/CR](/phuong-phap/chup-anh-buc-xa-so-dr-cr/).
+- **CT công nghiệp:** chụp nhiều hình từ nhiều góc, máy tính dựng lại hình ba chiều bên trong. Vẫn dựa trên định luật suy giảm.
+- **XRF và nhận diện vật liệu (Positive Material Identification – PMI):** tia X làm các nguyên tố trong vật phát bức xạ đặc trưng. Đọc năng lượng các vạch là biết thành phần hợp kim.
+- **Đo chiều dày:** đo lượng tia truyền qua hoặc tán xạ ngược để suy ra bề dày hoặc mật độ. Dùng khi chỉ tiếp cận một phía hoặc không chạm vào vật được.
+
+</Giong>
+
+## Bảng tóm tắt đại lượng
+
+| Đại lượng | Ký hiệu | Đơn vị | Công thức chính |
+|---|---|---|---|
+| Năng lượng photon | E | keV, MeV | E = h · f; E (keV) ≈ 1,24 / λ (nm) |
+| Bước sóng | λ | nm | λ = c / f |
+| Điện áp ống, năng lượng tối đa | kV, E_max | kV, keV | E_max (keV) = số kV |
+| Dòng ống | I_ống | mA | số photon tỉ lệ với mA |
+| Suy giảm tia | I, μ | 1/cm, 1/m | I = I₀ · e^(−μx) |
+| Lớp giá trị một nửa | HVL | mm, cm | HVL = ln 2 / μ |
+| Bình phương nghịch đảo | d | m | I₂ / I₁ = (d₁ / d₂)² |
+| Liều hấp thụ | D | gray (Gy) | 1 Gy = 1 J/kg |
+| Liều tương đương, hiệu dụng | H, E | sievert (Sv) | liều hấp thụ × hệ số trọng số |
+
+## Minh hoạ tương tác
+
+<TiaXCoBan />

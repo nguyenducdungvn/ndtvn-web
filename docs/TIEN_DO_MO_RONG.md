@@ -9,7 +9,7 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 | 1 | Bài mẫu "Điện" + minh hoạ `DienCoBan.astro` (3 thẻ) | Xong 08/12, QA đạt vòng 3 |
 | 2 | 3 bài PP: PAUT (`MangPha.astro`), Phát xạ âm AE (`PhatXaAm.astro`), Nhiệt hồng ngoại IRT (`NhietHongNgoai.astro`), mỗi minh hoạ 3 thẻ | Xong 18/12, QA: PAUT đạt vòng 2, AE và IRT đạt vòng 3 |
 | 3 | 2 bài PP: DR/CR (`BucXaSo.astro`), MFL (`RoTuThong.astro`) + 3 bài nền: Từ (`TuCoBan`), Sóng (`SongCoBan`), Âm (`AmCoBan`) | Xong 18/12, QA đạt vòng 2 (MFL vòng 1 vướng 1 câu chưa có nguồn) |
-| 4 | 4 bài nền: Nguyên tử, Tia X, Vật liệu, Mao dẫn | Chưa làm |
+| 4 | 4 bài nền: Nguyên tử (`NguyenTu`), Tia X (`TiaXCoBan`), Vật liệu (`VatLieu`), Mao dẫn (`MaoDan`) | Xong 18/12, QA đạt vòng 2. Mục Kiến thức nền đủ 8/8 bài |
 | 5 | Bổ sung 7 bài cũ: mục "Kiến thức nền cần biết" + nợ minh hoạ (UT trường gần/xa, MT bột từ, ET ống bobbin) | Chưa làm |
 
 ## Cách làm một lượt (đã chạy được)
@@ -38,3 +38,6 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 - (Lượt 3) Bài nền dài ~1.500–1.700 từ mỗi giọng (như bài Điện) là chấp nhận được; brief nên ghi rõ để agent khỏi băn khoăn.
 - (Lượt 3) Ý lấy từ brief mà không có nguồn (ví dụ "cảm biến phụ ET" của MFL) bị QA đánh Nghiêm trọng A2: brief chỉ nên gợi ý ý có nguồn, hoặc dặn agent tra và bỏ nếu không thấy.
 - (Lượt 3) Hai bài cùng nói một số liệu (vận tốc thép 5.900/5.890) cần ghi rõ làm tròn từ đâu để không lệch giữa các bài.
+- (Lượt 4) QA bài nền phát hiện lỗi sai chiều vật lý trong bài RT đã đăng từ trước ("nứt song song chùm tia khó thấy"; đúng là lệch nhiều so với chùm tia mới khó thấy) và lỗi này đã bị chép sang bài DR/CR. Bài mới viết dựa trên bài cũ thì QA nên soát lại cả câu chép từ bài cũ.
+- (Lượt 4) Số liệu chỉ có ở nguồn thứ cấp (năng lượng gamma Co-60, vạch K vonfram) bị đánh Nghiêm trọng A2: bỏ số, nói định tính hoặc dẫn bảng NIST; số trong minh hoạ ghi "minh hoạ" ở dòng ghi chú.
+- (Lượt 4) Lỗi canvas hay gặp: hàm vẽ phụ gọi `beginPath()` làm mất path đang dựng (cột chất lỏng thành hình nêm). Hàm phụ chỉ nên nối vào path, không mở path mới.

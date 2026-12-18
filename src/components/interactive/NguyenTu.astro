@@ -1,0 +1,356 @@
+---
+// Minh hoạ nền N05: Nguyên tử và nguyên tố, 3 thẻ (tiền tố lớp CSS: ng)
+// 1. Câu chuyện từng bước: nguyên tử (Bohr) → hạt nhân → đồng vị → tia α β γ → phân rã ngẫu nhiên → nguồn Ir-192.
+// 2. Chọn nguyên tố và số neutron: lớp electron, Z, A, đồng vị (chỉ đánh dấu loại đã tra nguồn).
+// 3. Phân rã: nguồn Ir-192 / Co-60 / Se-75, đường lý thuyết và mô phỏng ngẫu nhiên, thời gian chiếu.
+---
+<figure class="minh-hoa ng" data-ng data-pagefind-ignore>
+  <h3>Thử nghiệm: từ nguyên tử đến nguồn phóng xạ</h3>
+  <p>Ba thẻ đi từ dễ đến khó: xem nguyên tử và hạt nhân được xây từ những gì rồi vì sao hạt nhân phóng xạ phân rã, tự chọn nguyên tố và số neutron để thấy đồng vị, rồi kéo thời gian để xem hoạt độ nguồn gamma giảm thế nào.</p>
+  <div class="the-ng" role="tablist" aria-label="Chọn phần minh hoạ">
+    <button role="tab" aria-selected="true" data-tab="0">1. Câu chuyện</button>
+    <button role="tab" aria-selected="false" data-tab="1">2. Nguyên tố, đồng vị</button>
+    <button role="tab" aria-selected="false" data-tab="2">3. Phân rã</button>
+  </div>
+
+  <div class="pn" data-pn="0">
+    <canvas class="cv-ng" data-cv="0" role="img" aria-label="Hoạt hình nguyên tử, hạt nhân, đồng vị, tia phóng xạ và phân rã"></canvas>
+    <p class="buoc-ng" aria-live="off"></p>
+    <div class="nut-ng">
+      <button data-b="truoc">◀ Bước trước</button>
+      <button data-b="chay" aria-pressed="true">⏸ Dừng</button>
+      <button data-b="sau">Bước sau ▶</button>
+    </div>
+  </div>
+
+  <div class="pn" data-pn="1" hidden>
+    <canvas class="cv-ng" data-cv="1" role="img" aria-label="Mô hình lớp electron và hạt nhân của nguyên tố đã chọn"></canvas>
+    <p class="mt-ng" data-mt="1" aria-live="polite"></p>
+    <label>Nguyên tố: <select data-i="nt"></select></label>
+    <label>Số neutron N: <output data-o="n"></output>
+      <input type="range" data-i="n" min="0" max="10" step="1" value="0" /></label>
+  </div>
+
+  <div class="pn" data-pn="2" hidden>
+    <canvas class="cv-ng" data-cv="2" role="img" aria-label="Đồ thị hoạt độ theo thời gian và lưới hạt nhân phân rã ngẫu nhiên"></canvas>
+    <p class="mt-ng" data-mt="2" aria-live="polite"></p>
+    <label>Nguồn: <select data-i="nguon"><option value="0">Ir-192</option><option value="1">Co-60</option><option value="2">Se-75</option></select></label>
+    <label>Hoạt độ ban đầu: <output data-o="a0"></output>
+      <input type="range" data-i="a0" min="1" max="50" step="1" value="10" /></label>
+    <label>Đơn vị: <select data-i="dv"><option value="ci">curie (Ci)</option><option value="tbq">terabecquerel (TBq)</option></select></label>
+    <label>Thời gian đã trôi: <output data-o="t"></output>
+      <input type="range" data-i="t" min="0" max="1000" step="1" value="0" /></label>
+    <button data-b="lai">Tạo lại mô phỏng ngẫu nhiên</button>
+  </div>
+
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: nguyên tử gồm hạt nhân (proton, neutron) và electron; Z là số proton, A = Z + N là số khối; các đồng vị cùng Z khác N. Hạt nhân không bền phát tia alpha, beta, gamma. Hoạt độ giảm theo A = A0 · (1/2)^(t / T½); T½ của Ir-192 khoảng 73,83 ngày, Co-60 khoảng 5,27 năm, Se-75 khoảng 119,78 ngày. Nguồn yếu đi thì thời gian chiếu phải tăng, xấp xỉ tỉ lệ nghịch với hoạt độ.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Thẻ 1: mô hình Bohr chỉ là hình vẽ đơn giản (electron thật không chạy theo quỹ đạo tròn), kích thước hạt nhân và vận tốc không theo tỉ lệ thật. Thẻ 2: số electron mỗi lớp lấy theo cấu hình ở trạng thái cơ bản; thành phần đồng vị tự nhiên theo bảng NIST; chỉ Co-60, Se-75, Ir-192 được đánh dấu không bền vì chỉ ba đồng vị này đã tra chu kỳ bán rã. Thẻ 3: hoạt độ ban đầu chỉ là giá trị minh hoạ; mô phỏng ngẫu nhiên dùng 400 hạt nhân; thời gian chiếu tỉ lệ nghịch với hoạt độ chỉ xấp xỉ, khi mọi điều kiện khác (khoảng cách, phim hoặc bộ thu, năng lượng) giữ nguyên.</p>
+</figure>
+
+<style>
+  .ng [hidden] { display: none !important; }
+  .ng .the-ng { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .ng button { font: inherit; font-size: .9rem; min-height: 44px; min-width: 44px; padding: .4rem .8rem; border: 1px solid var(--xanh); background: #fff; color: var(--xanh); border-radius: 8px; cursor: pointer; }
+  .ng [role=tab][aria-selected=true] { background: var(--xanh); color: #fff; }
+  .ng .nut-ng { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+  .ng select { font: inherit; min-height: 44px; min-width: 150px; margin-left: .3rem; }
+  .ng .cv-ng { aspect-ratio: 1 / 1.1; background: #F5F7FA; border-radius: 6px; }
+  .ng [data-cv="1"] { aspect-ratio: 1 / 1.3; }
+  .ng [data-cv="2"] { aspect-ratio: 1 / 1.35; }
+  .ng .buoc-ng { min-height: 9em; margin: .5rem 0 0; }
+  .ng .mt-ng { min-height: 6em; margin: .5rem 0 0; }
+  .ng [data-b="lai"] { margin-top: .6rem; }
+  @media (min-width: 560px) { .ng .buoc-ng { min-height: 5em; } .ng .cv-ng, .ng [data-cv="1"], .ng [data-cv="2"] { aspect-ratio: 1 / .55; } .ng .mt-ng { min-height: 4em; } }
+</style>
+
+<script>
+  const xanh = '#1E4E8C', cam = '#E8772E', camDam = '#B5531A', chu = '#1A1F2B', phu = '#4A5468', luoi = '#DCE2EA', xam = '#9AA5B4';
+  const so = (x: number, n = 1) => x.toFixed(n).replace('.', ',');
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function khung(cv: HTMLCanvasElement) {
+    const ctx = cv.getContext('2d')!, dpr = window.devicePixelRatio || 1;
+    const W = cv.clientWidth || 680, H = cv.clientHeight || Math.round(W * 0.55);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    return { ctx, W, H, doc: W < 560 };
+  }
+  // Viết chữ tự ngắt dòng theo bề rộng; trả về y của dòng kế tiếp
+  function van(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, rong: number, cao: number, mau = chu, can: CanvasTextAlign = 'left') {
+    ctx.fillStyle = mau; ctx.textAlign = can; let dong = '';
+    for (const w of s.split(' ')) {
+      const th = dong ? dong + ' ' + w : w;
+      if (ctx.measureText(th).width > rong && dong) { ctx.fillText(dong, x, y); y += cao; dong = w; } else dong = th;
+    }
+    ctx.fillText(dong, x, y); return y + cao;
+  }
+  // Cụm hạt nhân: proton (cam) và neutron (xám xanh) xen kẽ, xếp hình xoắn ốc
+  function hat(ctx: CanvasRenderingContext2D, cx: number, cy: number, Z: number, A: number, R: number, t: number, noi = -1) {
+    const c = R / Math.sqrt(A);
+    for (let i = 0; i < A; i++) {
+      const r = Math.sqrt(i) * c, g = i * 2.39996, ph = Math.floor(((i + 1) * Z) / A) > Math.floor((i * Z) / A);
+      const x = cx + r * Math.cos(g) + Math.sin(t * 3 + i * 1.7) * c * 0.12, y = cy + r * Math.sin(g) + Math.cos(t * 2.6 + i * 2.3) * c * 0.12;
+      ctx.fillStyle = i === noi ? '#0B7A4B' : ph ? cam : '#6C86A8'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 0.6;
+      ctx.beginPath(); ctx.arc(x, y, c * 0.66, 0, 6.283); ctx.fill(); if (c > 3) ctx.stroke();
+    }
+  }
+  function sao(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, mau: string) {
+    ctx.strokeStyle = mau; ctx.lineWidth = 1.6; ctx.beginPath();
+    for (let k = 0; k < 8; k++) { const g = (k * 3.14159) / 4; ctx.moveTo(x + r * 0.5 * Math.cos(g), y + r * 0.5 * Math.sin(g)); ctx.lineTo(x + r * Math.cos(g), y + r * Math.sin(g)); } ctx.stroke();
+  }
+
+  // ================= THẺ 1: CÂU CHUYỆN =================
+  const BUOC = [
+    'Bước 1. Nguyên tử theo mô hình Bohr đơn giản: một hạt nhân rất nhỏ ở giữa, các electron (chấm xanh, mang điện âm) chạy quanh theo từng lớp. Ví dụ là nhôm: 2 + 8 + 3 electron. Đây chỉ là hình vẽ cho dễ hiểu; electron thật không đi trên quỹ đạo tròn, và hạt nhân thật nhỏ hơn cả nguyên tử rất nhiều lần.',
+    'Bước 2. Phóng to hạt nhân: gồm proton (cam, mang điện dương) và neutron (xám xanh, không mang điện). Số proton là số hiệu nguyên tử Z, quyết định nguyên tố. Số neutron là N, số khối A = Z + N. Ví dụ hạt nhân sắt-56: Z = 26, N = 30, A = 56.',
+    'Bước 3. Cùng một nguyên tố có thể có số neutron khác nhau. Iridi luôn có Z = 77. Hạt nhân có 114 neutron là Ir-191; bắt thêm một neutron thành 115 neutron, ta có Ir-192. Cùng Z, khác N: hai đồng vị của một nguyên tố.',
+    'Bước 4. Hạt nhân không bền tự phát tia. Alpha (α) là hạt nhân heli, bị tờ giấy chặn. Beta (β) là electron, qua giấy nhưng bị tấm nhôm mỏng chặn. Gamma (γ) là bức xạ điện từ rất xuyên, qua cả giấy và nhôm, chỉ yếu dần khi qua vật liệu đặc dày như chì.',
+    'Bước 5. Trong một khối nhiều hạt nhân không bền, mỗi hạt nhân phân rã vào một lúc ngẫu nhiên, không ai đoán trước được hạt nào. Nhưng cả khối giảm đều đặn: sau mỗi chu kỳ bán rã T½ còn lại khoảng một nửa số hạt nhân chưa phân rã (ở đây tua nhanh T½ = 3 giây).',
+    'Bước 6. Nguồn Ir-192 đặt trong thiết bị chụp có vỏ che chắn. Chu kỳ bán rã Ir-192 là 73,83 ngày, nên hoạt độ giảm một nửa sau mỗi 73,83 ngày. Nguồn yếu đi thì thời gian chiếu phải kéo dài. Mọi thao tác với nguồn do người có giấy phép thực hiện.',
+  ];
+  function the1(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="0"]')!, chu1 = goc.querySelector('.buoc-ng')!;
+    const bChay = goc.querySelector<HTMLButtonElement>('[data-b="chay"]')!;
+    let buoc = 0, chay = !giam, t = 0, tCu = performance.now(), idRaf = 0, nhin = false;
+    let td: number[] = [], vong = -1;
+    const TH = 3; // chu kỳ bán rã tua nhanh (giây) ở bước 5, 6
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv);
+      const L = doc ? 14 : 20, cx = W / 2;
+      if (buoc === 0) {
+        const R = Math.min(W * 0.42, H * 0.36), cy = H * 0.42, cau = [2, 8, 3];
+        cau.forEach((n, k) => {
+          const r = R * (0.4 + 0.3 * k); ctx.strokeStyle = luoi; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.283); ctx.stroke();
+          for (let j = 0; j < n; j++) { const g = (j / n) * 6.283 + t * (1.4 - 0.4 * k) * (k % 2 ? -1 : 1) + k; ctx.fillStyle = xanh; ctx.beginPath(); ctx.arc(cx + r * Math.cos(g), cy + r * Math.sin(g), 4, 0, 6.283); ctx.fill(); }
+        });
+        ctx.fillStyle = cam; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, 6.283); ctx.fill();
+        van(ctx, 'Mô hình Bohr đơn giản (nhôm, Z = 13): hạt nhân nhỏ ở giữa, electron theo từng lớp', cx, H * 0.84, W - 2 * L, 16, phu, 'center');
+      } else if (buoc === 1) {
+        const R = Math.min(W * 0.3, H * 0.28), cy = H * 0.36;
+        hat(ctx, cx, cy, 26, 56, R, t);
+        const y0 = H * 0.7; ctx.textAlign = 'left';
+        ctx.fillStyle = cam; ctx.beginPath(); ctx.arc(L + 6, y0, 6, 0, 6.283); ctx.fill(); ctx.fillStyle = chu; ctx.fillText('Proton (+): 26', L + 18, y0 + 4);
+        ctx.fillStyle = '#6C86A8'; ctx.beginPath(); ctx.arc(L + 6, y0 + 24, 6, 0, 6.283); ctx.fill(); ctx.fillStyle = chu; ctx.fillText('Neutron (không mang điện): 30', L + 18, y0 + 28);
+        van(ctx, 'Hạt nhân sắt-56: Z = 26, N = 30, A = 56', L, y0 + 54, W - 2 * L, 16, camDam);
+      } else if (buoc === 2) {
+        const p = (t % 5) / 5, R = Math.min(W * 0.28, H * 0.26), cy = H * 0.4, co = p > 0.45;
+        hat(ctx, cx, cy, 77, co ? 192 : 191, R, t, co ? 191 : -1);
+        if (p < 0.45) {
+          const q = p / 0.45, nx = L + (cx - R - L) * q;
+          ctx.fillStyle = '#6C86A8'; ctx.beginPath(); ctx.arc(nx, cy, 6, 0, 6.283); ctx.fill(); ctx.fillStyle = phu; ctx.textAlign = 'left'; ctx.fillText('neutron', L, cy - 12);
+        } else if (p < 0.6) sao(ctx, cx, cy, R + 12 + 30 * (p - 0.45), '#0B7A4B');
+        const nhan = co ? 'Ir-192: Z = 77, N = 115, A = 192' : 'Ir-191: Z = 77, N = 114, A = 191';
+        van(ctx, nhan, cx, H * 0.74, W - 2 * L, 16, camDam, 'center');
+        van(ctx, 'Cùng Z, khác N: hai đồng vị của iridi. Hạt xanh lá là neutron vừa bắt thêm.', cx, H * 0.82, W - 2 * L, 16, phu, 'center');
+      } else if (buoc === 3) {
+        const ys = [H * 0.2, H * 0.43, H * 0.66], x0 = L + 24, xG = W * 0.4, xN = W * 0.58, xP = W * 0.78;
+        const ten = ['Alpha (hạt nhân heli)', 'Beta (electron)', 'Gamma (bức xạ điện từ)'];
+        ctx.textAlign = 'center'; ctx.fillStyle = phu; ctx.fillText('giấy', xG, H * 0.05); ctx.fillText('nhôm', xN, H * 0.05); ctx.fillText('chì', xP + 8, H * 0.05);
+        for (let k = 0; k < 3; k++) {
+          const y = ys[k]; ctx.fillStyle = '#E3E8EF'; ctx.fillRect(xG - 1, y - 28, 3, 56); ctx.fillStyle = '#B8C2D0'; ctx.fillRect(xN - 3, y - 28, 6, 56); ctx.fillStyle = '#6A7385'; ctx.fillRect(xP, y - 28, 16, 56);
+          ctx.fillStyle = cam; ctx.beginPath(); ctx.arc(x0, y, 8, 0, 6.283); ctx.fill();
+          ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText(ten[k], L, y + 44);
+          const stop = k === 0 ? xG - 8 : k === 1 ? xN - 8 : W - L, p = (t % 3) / 3, x = x0 + 14 + (W - L - x0 - 14) * p;
+          if (x > stop) { sao(ctx, stop + 4, y, 7, k === 0 ? cam : xanh); continue; }
+          if (k === 0) { ctx.fillStyle = cam; ctx.beginPath(); ctx.arc(x, y, 6, 0, 6.283); ctx.fill(); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('α', x, y + 4); }
+          else if (k === 1) { ctx.fillStyle = xanh; ctx.beginPath(); ctx.arc(x, y, 4, 0, 6.283); ctx.fill(); }
+          else {
+            const a = x > xP ? 5 : 13; ctx.strokeStyle = x > xP ? '#8CA0BC' : xanh; ctx.lineWidth = 2; ctx.beginPath();
+            for (let s = -34; s <= 0; s += 2) { const xx = x + s, yy = y + a * Math.sin((xx - t * 80) * 0.45); s === -34 ? ctx.moveTo(xx, yy) : ctx.lineTo(xx, yy); } ctx.stroke();
+          }
+        }
+        van(ctx, 'Alpha dừng ở giấy, beta dừng ở nhôm mỏng, gamma xuyên qua và chỉ yếu dần sau lớp chì dày', cx, H * 0.88, W - 2 * L, 16, phu, 'center');
+      } else if (buoc === 4) {
+        const NN = 100, vgian = 12, v = Math.floor(t / vgian), tt = t % vgian;
+        if (v !== vong) { vong = v; td = []; for (let i = 0; i < NN; i++) td.push(-Math.log(1 - Math.random()) * TH / Math.LN2); }
+        const o = Math.min(W - 2 * L, H * 0.56), gx = cx - o / 2, gy = 12, ct = o / 10; let con = 0;
+        for (let i = 0; i < NN; i++) {
+          const x = gx + ct * ((i % 10) + 0.5), y = gy + ct * (Math.floor(i / 10) + 0.5), dt = tt - td[i];
+          if (dt < 0) { con++; ctx.fillStyle = cam; ctx.beginPath(); ctx.arc(x, y, ct * 0.34, 0, 6.283); ctx.fill(); }
+          else { ctx.fillStyle = luoi; ctx.beginPath(); ctx.arc(x, y, ct * 0.3, 0, 6.283); ctx.fill(); if (dt < 0.4) sao(ctx, x, y, ct * (0.4 + dt), cam); }
+        }
+        const y1 = gy + o + 22;
+        ctx.textAlign = 'left'; ctx.fillStyle = camDam; ctx.fillText(`Còn ${con} / ${NN} hạt nhân chưa phân rã`, L, y1);
+        ctx.fillStyle = chu; ctx.fillText(`Thời gian t = ${so(tt / TH, 1)} T½ (lý thuyết còn ${so(NN * Math.pow(0.5, tt / TH), 0)})`, L, y1 + 20);
+        van(ctx, 'Chấm cam: chưa phân rã. Chấm xám: đã phân rã.', L, y1 + 40, W - 2 * L, 16, phu);
+      } else {
+        const T = 4 * TH, tt = Math.min(t % (T + 2), T), f = Math.pow(0.5, tt / TH), ng = (tt / TH) * 73.83;
+        const bx = W * 0.14, bw = W * 0.72, by = H * 0.08, bh = H * 0.3;
+        ctx.fillStyle = '#6A7385'; ctx.fillRect(bx, by, bw, bh); ctx.fillStyle = '#F5F7FA'; ctx.fillRect(bx + 10, by + 10, bw - 20, bh - 20);
+        ctx.fillStyle = camDam; ctx.textAlign = 'center'; ctx.fillText('Ir-192', cx, by + bh * 0.5 + 4);
+        const rr = 8 + 34 * f; ctx.fillStyle = `rgba(232,119,46,${0.15 + 0.35 * f})`; ctx.beginPath(); ctx.arc(cx, by + bh * 0.5, rr, 0, 6.283); ctx.fill();
+        ctx.fillStyle = cam; ctx.beginPath(); ctx.arc(cx, by + bh * 0.5 + 16, 4, 0, 6.283); ctx.fill();
+        ctx.fillStyle = phu; ctx.fillText('vỏ che chắn', cx, by + bh + 16);
+        const ty = by + bh + 44, tw = W - 2 * L; ctx.fillStyle = luoi; ctx.fillRect(L, ty, tw, 16); ctx.fillStyle = cam; ctx.fillRect(L, ty, tw * f, 16);
+        ctx.strokeStyle = chu; ctx.lineWidth = 1; for (let k = 0; k <= 4; k++) { const x = L + tw * Math.pow(0.5, k); ctx.beginPath(); ctx.moveTo(x, ty - 4); ctx.lineTo(x, ty + 20); ctx.stroke(); }
+        ctx.textAlign = 'left'; ctx.fillStyle = chu; ctx.fillText(`t = ${so(ng, 0)} ngày (${so(tt / TH, 1)} T½)`, L, ty + 44);
+        ctx.fillStyle = camDam; ctx.fillText(`Hoạt độ còn ${so(f * 100, 0)} % ban đầu`, L, ty + 64);
+        van(ctx, `Thời gian chiếu cần khoảng gấp ${so(1 / f, 1)} lần lúc đầu (xấp xỉ).`, L, ty + 84, W - 2 * L, 16, chu);
+      }
+    }
+    function lap(now: number) {
+      const dt = Math.min(0.05, (now - tCu) / 1000); tCu = now;
+      if (chay) t += dt; ve(); idRaf = chay && nhin ? requestAnimationFrame(lap) : 0;
+    }
+    const batDau = () => { if (!idRaf) { tCu = performance.now(); idRaf = requestAnimationFrame(lap); } };
+    function hienBuoc() { chu1.textContent = BUOC[buoc]; if (buoc >= 4) { t = chay ? 0 : TH; vong = -1; } if (!chay) ve(); }
+    function live() { chu1.setAttribute('aria-live', chay ? 'off' : 'polite'); }
+    goc.querySelector('[data-b="truoc"]')!.addEventListener('click', () => { buoc = (buoc + BUOC.length - 1) % BUOC.length; hienBuoc(); });
+    goc.querySelector('[data-b="sau"]')!.addEventListener('click', () => { buoc = (buoc + 1) % BUOC.length; hienBuoc(); });
+    bChay.addEventListener('click', () => { chay = !chay; bChay.textContent = chay ? '⏸ Dừng' : '▶ Chạy'; bChay.setAttribute('aria-pressed', String(chay)); live(); if (chay) batDau(); });
+    if (giam) { bChay.textContent = '▶ Chạy'; bChay.setAttribute('aria-pressed', 'false'); }
+    live(); chu1.textContent = BUOC[0]; ve();
+    new IntersectionObserver((ds) => { nhin = ds[0].isIntersecting; if (nhin && chay) batDau(); }).observe(cv);
+    return () => { ve(); if (chay) batDau(); };
+  }
+
+  // ================= THẺ 2: NGUYÊN TỐ VÀ ĐỒNG VỊ =================
+  // iso: thành phần đồng vị tự nhiên (% mol, NIST); kh: số electron mỗi lớp K, L, M, ... ở trạng thái cơ bản
+  type NT = { s: string; ten: string; Z: number; kh: number[]; iso: Record<number, number>; kb?: [number, string] };
+  const NTS: NT[] = [
+    { s: 'Al', ten: 'Nhôm', Z: 13, kh: [2, 8, 3], iso: { 27: 100 } },
+    { s: 'Ti', ten: 'Titan', Z: 22, kh: [2, 8, 10, 2], iso: { 46: 8.25, 47: 7.44, 48: 73.72, 49: 5.41, 50: 5.18 } },
+    { s: 'Cr', ten: 'Crom', Z: 24, kh: [2, 8, 13, 1], iso: { 50: 4.345, 52: 83.789, 53: 9.501, 54: 2.365 } },
+    { s: 'Fe', ten: 'Sắt', Z: 26, kh: [2, 8, 14, 2], iso: { 54: 5.845, 56: 91.754, 57: 2.119, 58: 0.282 } },
+    { s: 'Co', ten: 'Coban', Z: 27, kh: [2, 8, 15, 2], iso: { 59: 100 }, kb: [60, '5,27 năm'] },
+    { s: 'Ni', ten: 'Niken', Z: 28, kh: [2, 8, 16, 2], iso: { 58: 68.077, 60: 26.223, 61: 1.1399, 62: 3.6346, 64: 0.9255 } },
+    { s: 'Cu', ten: 'Đồng', Z: 29, kh: [2, 8, 18, 1], iso: { 63: 69.15, 65: 30.85 } },
+    { s: 'Se', ten: 'Selen', Z: 34, kh: [2, 8, 18, 6], iso: { 74: 0.89, 76: 9.37, 77: 7.63, 78: 23.77, 80: 49.61, 82: 8.73 }, kb: [75, '119,78 ngày'] },
+    { s: 'W', ten: 'Vonfram', Z: 74, kh: [2, 8, 18, 32, 12, 2], iso: { 180: 0.12, 182: 26.5, 183: 14.31, 184: 30.64, 186: 28.43 } },
+    { s: 'Ir', ten: 'Iridi', Z: 77, kh: [2, 8, 18, 32, 15, 2], iso: { 191: 37.3, 193: 62.7 }, kb: [192, '73,83 ngày'] },
+    { s: 'Pb', ten: 'Chì', Z: 82, kh: [2, 8, 18, 32, 18, 4], iso: { 204: 1.4, 206: 24.1, 207: 22.1, 208: 52.4 } },
+  ];
+  const LOP = ['K', 'L', 'M', 'N', 'O', 'P'];
+  function the2(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="1"]')!, mt = goc.querySelector<HTMLElement>('[data-mt="1"]')!;
+    const sel = goc.querySelector<HTMLSelectElement>('[data-i="nt"]')!, rg = goc.querySelector<HTMLInputElement>('[data-i="n"]')!, out = goc.querySelector<HTMLOutputElement>('[data-o="n"]')!;
+    sel.innerHTML = NTS.map((e, k) => `<option value="${k}">${e.ten} (${e.s}), Z = ${e.Z}</option>`).join('');
+    sel.value = '3';
+    function dat() {
+      const e = NTS[+sel.value], dsA = Object.keys(e.iso).map(Number).concat(e.kb ? [e.kb[0]] : []);
+      rg.min = String(Math.min(...dsA) - e.Z - 3); rg.max = String(Math.max(...dsA) - e.Z + 3);
+      const pho = Object.keys(e.iso).map(Number).sort((a, b) => e.iso[b] - e.iso[a])[0]; rg.value = String(pho - e.Z);
+    }
+    function tinh() {
+      const e = NTS[+sel.value], N = +rg.value, A = e.Z + N, tl = e.iso[A];
+      const loai = tl !== undefined ? 'tn' : e.kb && e.kb[0] === A ? 'kb' : 'ck';
+      return { e, N, A, tl, loai };
+    }
+    function ve() {
+      const { e, N, A, tl, loai } = tinh();
+      const { ctx, W, H, doc } = khung(cv);
+      const R = doc ? Math.min(W * 0.42, H * 0.38) : Math.min(W * 0.24, H * 0.44), ax = doc ? W / 2 : W * 0.27, ay = doc ? R + 8 : H / 2, n = e.kh.length;
+      e.kh.forEach((c, k) => {
+        const r = R * (0.3 + (0.7 * k) / (n - 1)); ctx.strokeStyle = luoi; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(ax, ay, r, 0, 6.283); ctx.stroke();
+        ctx.fillStyle = xanh;
+        for (let j = 0; j < c; j++) { const g = (j / c) * 6.283 + k * 0.6 - 1.5708; ctx.beginPath(); ctx.arc(ax + r * Math.cos(g), ay + r * Math.sin(g), c > 18 ? 2.3 : 3.2, 0, 6.283); ctx.fill(); }
+        ctx.fillStyle = phu; ctx.textAlign = 'left'; if (n <= 4 || k === 0 || k === n - 1) ctx.fillText(LOP[k], ax + r + 3, ay - 3); // nhiều lớp: chỉ ghi lớp K và lớp ngoài cùng, tránh chồng nhãn
+      });
+      hat(ctx, ax, ay, e.Z, A, Math.min(R * 0.2, 6 + Math.sqrt(A) * 1.3), 0);
+      const tx = doc ? 14 : W * 0.55, ww = doc ? W - 28 : W * 0.43; let y = doc ? 2 * R + 34 : H * 0.2;
+      ctx.font = `600 ${W < 480 ? 13 : 14}px 'Be Vietnam Pro', sans-serif`; y = van(ctx, `${e.ten} (${e.s}): Z = ${e.Z}`, tx, y, ww, 18, chu);
+      ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`;
+      y = van(ctx, `N = ${N}, A = ${A}`, tx, y, ww, 18, camDam);
+      y = van(ctx, `Electron mỗi lớp: ${e.kh.join(' · ')}`, tx, y, ww, 18, xanh);
+      van(ctx, loai === 'tn' ? `Đồng vị tự nhiên (${so(tl, tl < 10 ? 2 : 1)} %)` : loai === 'kb' ? `Không bền, T½ = ${e.kb![1]}` : 'Chưa có trong dữ liệu đã tra', tx, y, ww, 18, loai === 'kb' ? '#B3261E' : phu);
+    }
+    function moTa() {
+      const { e, N, A, tl, loai } = tinh();
+      out.value = `${N} (A = ${e.Z + N})`; rg.setAttribute('aria-valuetext', `N = ${N} neutron, A = ${A}`);
+      const dau = `${e.ten} (${e.s}) có Z = ${e.Z} proton nên trung hoà có ${e.Z} electron; chọn N = ${N} neutron cho A = ${e.Z} + ${N} = ${A}, tức ${e.s}-${A}.`;
+      let ct: string;
+      if (loai === 'tn') ct = ` Đồng vị này có trong tự nhiên, chiếm ${so(tl, tl < 10 ? 2 : 1)} % số nguyên tử ${e.ten.toLowerCase()} (bảng NIST).`;
+      else if (loai === 'kb') ct = ` Đây là đồng vị không bền (phóng xạ) với chu kỳ bán rã khoảng ${e.kb![1]}, đã tra nguồn; nó không có trong thành phần tự nhiên của ${e.ten.toLowerCase()} và được tạo nhân tạo.`;
+      else ct = ' Tổ hợp này không nằm trong dữ liệu đã tra của minh hoạ nên không kết luận bền hay không bền; thay đổi N đủ xa thì hạt nhân thường không bền.';
+      mt.textContent = dau + ct; ve();
+    }
+    sel.addEventListener('change', () => { dat(); moTa(); }); rg.addEventListener('input', moTa);
+    dat(); moTa();
+    return () => ve();
+  }
+
+  // ================= THẺ 3: PHÂN RÃ =================
+  const NGUON = [
+    { ten: 'Ir-192', T: 73.83, dv: 'ngày' },
+    { ten: 'Co-60', T: 5.27, dv: 'năm' },
+    { ten: 'Se-75', T: 119.78, dv: 'ngày' },
+  ];
+  function the3(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="2"]')!, mt = goc.querySelector<HTMLElement>('[data-mt="2"]')!;
+    const q = (k: string) => goc.querySelector<HTMLInputElement>(`[data-pn="2"] [data-i="${k}"]`)!, o = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-pn="2"] [data-o="${k}"]`)!;
+    const N0 = 400; let td: number[] = [], ts: number[] = [];
+    function lai() { td = []; for (let i = 0; i < N0; i++) td.push(-Math.log2(1 - Math.random())); ts = td.slice().sort((a, b) => a - b); }
+    lai();
+    const conLai = (x: number) => { let lo = 0, hi = N0; while (lo < hi) { const m = (lo + hi) >> 1; if (ts[m] <= x) lo = m + 1; else hi = m; } return N0 - lo; };
+    function tinh() {
+      const g = NGUON[+q('nguon').value], ci = q('dv').value === 'ci', a0 = +q('a0').value;
+      const nT = (+q('t').value / 1000) * 5, t = nT * g.T, f = Math.pow(0.5, nT);
+      const a0Ci = ci ? a0 : a0 / 0.037, a0TBq = ci ? a0 * 0.037 : a0;
+      return { g, ci, a0, nT, t, f, a0Ci, a0TBq };
+    }
+    const hd = (v: number) => so(v, v >= 100 ? 0 : v >= 10 ? 1 : v >= 1 ? 2 : 3);
+    function ve() {
+      const s = tinh(), { ctx, W, H, doc } = khung(cv);
+      const gx0 = doc ? 40 : 48, gx1 = doc ? W - 12 : W * 0.56, gy0 = 40, gy1 = doc ? H * 0.5 - 28 : H - 44;
+      ctx.strokeStyle = phu; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy1); ctx.lineTo(gx1, gy1); ctx.stroke();
+      const X = (n: number) => gx0 + ((gx1 - gx0) * n) / 5, Y = (f: number) => gy1 - (gy1 - gy0) * f;
+      ctx.textAlign = 'right'; ctx.fillStyle = phu; ctx.font = `11px 'Be Vietnam Pro', sans-serif`;
+      for (const f of [1, 0.5, 0.25, 0.125]) { ctx.fillText(`${so(f * 100, f < 0.2 ? 1 : 0)}%`, gx0 - 4, Y(f) + 4); ctx.strokeStyle = luoi; ctx.beginPath(); ctx.moveTo(gx0, Y(f)); ctx.lineTo(gx1, Y(f)); ctx.stroke(); }
+      ctx.textAlign = 'center';
+      for (let k = 1; k <= 5; k++) { ctx.fillStyle = phu; ctx.fillText(so(k * s.g.T, s.g.T < 10 ? 1 : 0), X(k), gy1 + 14); ctx.strokeStyle = luoi; ctx.beginPath(); ctx.moveTo(X(k), gy1); ctx.lineTo(X(k), gy0); ctx.stroke(); }
+      ctx.font = `11px 'Be Vietnam Pro', sans-serif`; van(ctx, `Trục dọc: hoạt độ (% ban đầu). Trục ngang: thời gian (${s.g.dv}), mỗi vạch là một T½.`, 6, 12, W - 12, 13, phu);
+      ctx.strokeStyle = '#6C86A8'; ctx.lineWidth = 1.4; ctx.beginPath();
+      for (let i = 0; i <= 200; i++) { const n = (i / 200) * 5, y = Y(conLai(n) / N0); i ? (ctx.lineTo(X(n), y)) : ctx.moveTo(X(n), y); } ctx.stroke();
+      ctx.strokeStyle = xanh; ctx.lineWidth = 2.2; ctx.beginPath();
+      for (let i = 0; i <= 100; i++) { const n = (i / 100) * 5; i ? ctx.lineTo(X(n), Y(Math.pow(0.5, n))) : ctx.moveTo(X(n), Y(1)); } ctx.stroke();
+      ctx.setLineDash([4, 3]); ctx.strokeStyle = cam; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(s.nT), gy1); ctx.lineTo(X(s.nT), Y(s.f)); ctx.lineTo(gx0, Y(s.f)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = cam; ctx.beginPath(); ctx.arc(X(s.nT), Y(s.f), 5, 0, 6.283); ctx.fill();
+      const ly = gy1 + 30; ctx.font = `${W < 480 ? 11 : 12}px 'Be Vietnam Pro', sans-serif`; ctx.textAlign = 'left';
+      ctx.fillStyle = xanh; ctx.fillText('— đường lý thuyết', gx0, ly); ctx.fillStyle = '#6C86A8'; ctx.fillText('— mô phỏng ngẫu nhiên', gx0 + (doc ? 108 : 118), ly);
+      // lưới hạt nhân
+      ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`;
+      const o = doc ? Math.min(W - 40, H * 0.4) : Math.min(W * 0.4, H - 70), hx = doc ? (W - o) / 2 : W * 0.6, hy = doc ? H * 0.5 + 8 : 20, ct = o / 20;
+      let con = 0;
+      for (let i = 0; i < N0; i++) {
+        const alive = td[i] > s.nT; if (alive) con++;
+        ctx.fillStyle = alive ? cam : luoi; ctx.beginPath(); ctx.arc(hx + ct * ((i % 20) + 0.5), hy + ct * (Math.floor(i / 20) + 0.5), ct * 0.34, 0, 6.283); ctx.fill();
+      }
+      van(ctx, `Còn ${con} / ${N0} hạt nhân (cam)`, hx, hy + o + 18, doc ? W - 24 : W * 0.42, 16, camDam);
+    }
+    function moTa() {
+      const s = tinh(), pc = s.f * 100;
+      o('a0').value = `${s.a0} ${s.ci ? 'Ci' : 'TBq'}`;
+      const tv = s.g.dv === 'năm' ? so(s.t, 2) : so(s.t, 0), tx = `${tv} ${s.g.dv}`;
+      o('t').value = `${tx} (${so(s.nT, 2)} T½)`; q('t').setAttribute('aria-valuetext', `${tx}, bằng ${so(s.nT, 2)} chu kỳ bán rã`);
+      const A = s.a0Ci * s.f, At = s.a0TBq * s.f;
+      const dd = `${s.g.ten}, chu kỳ bán rã ${so(s.g.T, s.g.T < 10 ? 2 : 2)} ${s.g.dv}. `;
+      const ht = `Hoạt độ còn ${hd(s.ci ? A : At)} ${s.ci ? 'Ci' : 'TBq'} (= ${hd(s.ci ? At : A)} ${s.ci ? 'TBq' : 'Ci'}), bằng ${so(pc, pc < 10 ? 1 : 0)} % ban đầu. `;
+      let he: string;
+      if (s.nT === 0) he = 'Lúc đầu: hoạt độ bằng giá trị ban đầu, thời gian chiếu là mức chuẩn (gấp 1 lần).';
+      else if (Math.abs(s.nT - Math.round(s.nT)) < 0.01 && Math.round(s.nT) >= 1) he = `Đúng ${Math.round(s.nT)} chu kỳ bán rã: hoạt độ còn 1/${Math.pow(2, Math.round(s.nT))}. Thời gian chiếu phải tăng khoảng ${Math.pow(2, Math.round(s.nT))} lần (xấp xỉ, các điều kiện khác giữ nguyên).`;
+      else if (s.f > 0.5) he = `Chưa tới một chu kỳ bán rã nên hoạt độ còn trên một nửa; thời gian chiếu tăng chưa tới 2 lần, khoảng ${so(1 / s.f, 2)} lần (xấp xỉ).`;
+      else if (s.f >= 0.1) he = `Đã qua ít nhất một chu kỳ bán rã, hoạt độ không quá một nửa; thời gian chiếu phải tăng khoảng ${so(1 / s.f, 1)} lần (xấp xỉ, các điều kiện khác giữ nguyên).`;
+      else he = `Hoạt độ còn dưới 10 % ban đầu; thời gian chiếu phải tăng hơn 10 lần, khoảng ${so(1 / s.f, 0)} lần (xấp xỉ).`;
+      const con = td.filter((x) => x > s.nT).length;
+      mt.textContent = `${dd}Sau ${tx}: ${ht}${he} Mô phỏng ngẫu nhiên: còn ${con} trong 400 hạt nhân (${so((con / N0) * 100, 1)} %), lệch nhẹ so với lý thuyết vì phân rã mang tính ngẫu nhiên; nguồn thật có rất nhiều hạt nhân nên đường thực tế mượt hơn.`;
+      ve();
+    }
+    goc.querySelectorAll('[data-pn="2"] input, [data-pn="2"] select').forEach((e) => e.addEventListener('input', moTa));
+    goc.querySelector('[data-b="lai"]')!.addEventListener('click', () => { lai(); moTa(); });
+    moTa();
+    return () => ve();
+  }
+
+  function khoiTao(goc: HTMLElement) {
+    const ves = [the1(goc), the2(goc), the3(goc)];
+    const tabs = [...goc.querySelectorAll<HTMLButtonElement>('[role=tab]')], pns = [...goc.querySelectorAll<HTMLElement>('.pn')];
+    let hien = 0;
+    tabs.forEach((b, k) => b.addEventListener('click', () => {
+      hien = k; tabs.forEach((x, j) => x.setAttribute('aria-selected', String(j === k))); pns.forEach((p, j) => (p.hidden = j !== k)); ves[k]();
+    }));
+    window.addEventListener('resize', () => ves[hien]());
+  }
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => { if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); } }), { rootMargin: '200px' });
+  document.querySelectorAll<HTMLElement>('[data-ng]').forEach((g) => io.observe(g));
+</script>

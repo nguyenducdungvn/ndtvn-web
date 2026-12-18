@@ -19,3 +19,4 @@ Lưu ý (anh Dũng 07/12): ngân sách là hạn mức sẵn có của phiên, k
 Từ 08/12/2026 anh Dũng bỏ giới hạn ngân sách và thời gian: làm mỗi ngày một lượt trong hạn mức có sẵn của tài khoản, không phát sinh chi phí thêm. Sổ này vẫn ghi để theo dõi.
 | 18/12/2026 07:00–07:30 (giờ VN) | Lượt 2: 3 bài PP (PAUT, AE, IRT) + 3 minh hoạ 3 thẻ, 3 Agent triển khai song song, QA 3 vòng | Sonnet (triển khai, kiểm tra) + Opus (điều phối, sửa) | ~9 (ước tính, trong hạn mức tài khoản) | ~55 |
 | 18/12/2026 07:43–08:30 (giờ VN) | Lượt 3: 2 bài PP (DR/CR, MFL) + 3 bài nền (Từ, Sóng, Âm), 5 minh hoạ 3 thẻ, 5 Agent triển khai + QA 2 vòng | Sonnet + Opus | ~14 (ước tính, trong hạn mức tài khoản) | ~69 |
+| 18/12/2026 08:10–08:40 (giờ VN) | Lượt 4: 4 bài nền (Nguyên tử, Tia X, Vật liệu, Mao dẫn) + 4 minh hoạ, 4 Agent triển khai, QA 2 vòng, sửa lỗi RT cũ | Sonnet + Opus | ~12 (ước tính, trong hạn mức tài khoản) | ~81 |

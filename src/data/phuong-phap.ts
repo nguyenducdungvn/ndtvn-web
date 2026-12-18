@@ -33,13 +33,13 @@ export const nhomPP: NhomPP[] = [
 export type MucNen = { slug: string; ten: string; mo: string; dungCho: string; co?: boolean };
 // Theo 8 mục "Physics" của nde-ed.org. co: true = đã có bài.
 export const kienThucNen: MucNen[] = [
-  { slug: 'nguyen-tu-va-nguyen-to', ten: 'Nguyên tử và nguyên tố', mo: 'Proton, neutron, electron; đồng vị và phóng xạ.', dungCho: 'RT' },
+  { slug: 'nguyen-tu-va-nguyen-to', ten: 'Nguyên tử và nguyên tố', mo: 'Proton, neutron, electron; đồng vị và phóng xạ.', dungCho: 'RT', co: true },
   { slug: 'dien', ten: 'Điện', mo: 'Dòng điện, điện áp, định luật Ôm, xoay chiều, trở kháng, cảm ứng.', dungCho: 'ET, MT, UT, RT', co: true },
   { slug: 'tu', ten: 'Từ', mo: 'Nam châm, đường sức, vật liệu sắt từ, vòng từ trễ.', dungCho: 'MT, MFL, ET', co: true },
   { slug: 'song', ten: 'Sóng', mo: 'Bước sóng, tần số, vận tốc; sóng dọc và sóng ngang.', dungCho: 'UT, PAUT, AE', co: true },
   { slug: 'am', ten: 'Âm', mo: 'Trở kháng âm, phản xạ, khúc xạ, góc tới hạn.', dungCho: 'UT, PAUT, AE', co: true },
-  { slug: 'tia-x-va-buc-xa', ten: 'Tia X và bức xạ', mo: 'Phổ điện từ, ống tia X, suy giảm, an toàn bức xạ.', dungCho: 'RT, DR/CR' },
-  { slug: 'vat-lieu-va-qua-trinh', ten: 'Vật liệu và quá trình', mo: 'Kim loại, cấu trúc tinh thể, hàn, đúc, rèn và cơ chế hỏng.', dungCho: 'Mọi phương pháp' },
-  { slug: 'mao-dan', ten: 'Mao dẫn', mo: 'Sức căng bề mặt, góc tiếp xúc, chất lỏng dâng trong khe hẹp.', dungCho: 'PT' },
+  { slug: 'tia-x-va-buc-xa', ten: 'Tia X và bức xạ', mo: 'Phổ điện từ, ống tia X, suy giảm, an toàn bức xạ.', dungCho: 'RT, DR/CR', co: true },
+  { slug: 'vat-lieu-va-qua-trinh', ten: 'Vật liệu và quá trình', mo: 'Kim loại, cấu trúc tinh thể, hàn, đúc, rèn và cơ chế hỏng.', dungCho: 'Mọi phương pháp', co: true },
+  { slug: 'mao-dan', ten: 'Mao dẫn', mo: 'Sức căng bề mặt, góc tiếp xúc, chất lỏng dâng trong khe hẹp.', dungCho: 'PT', co: true },
 ];
 export const tenNen = (slug: string) => kienThucNen.find((k) => k.slug === slug);

@@ -1,0 +1,309 @@
+---
+// Minh hoạ nền N02: Tia X và bức xạ, 3 thẻ
+// 1. Câu chuyện từng bước: phổ điện từ → ống tia X → electron → hãm → chùm tia → tương tác.
+// 2. Phổ ống tia X: kéo kV và mA (mô hình Kramers đơn giản + lọc cửa sổ + vạch K của vonfram, minh hoạ).
+// 3. Bình phương nghịch đảo và che chắn: kéo khoảng cách và số lớp giá trị một nửa.
+---
+<figure class="minh-hoa tx" data-tx data-pagefind-ignore>
+  <h3>Thử nghiệm: từ phổ điện từ đến ống tia X và suy giảm theo khoảng cách</h3>
+  <p>Ba thẻ đi từ dễ đến khó: xem tia X sinh ra và đi qua vật thế nào, tự kéo kV và mA để xem phổ của ống thay đổi ra sao, rồi xem khoảng cách và tấm chắn làm hiện suất liều giảm bao nhiêu.</p>
+  <div class="the-tx" role="tablist" aria-label="Chọn phần minh hoạ">
+    <button role="tab" aria-selected="true" data-tab="0">1. Câu chuyện</button>
+    <button role="tab" aria-selected="false" data-tab="1">2. Phổ ống tia X</button>
+    <button role="tab" aria-selected="false" data-tab="2">3. Khoảng cách, che chắn</button>
+  </div>
+
+  <div class="pn" data-pn="0">
+    <canvas class="cv-tx" data-cv="0" role="img" aria-label="Hoạt hình phổ điện từ và ống tia X sinh tia, tia đi qua vật"></canvas>
+    <p class="buoc-tx" aria-live="off"></p>
+    <div class="nut-tx">
+      <button data-b="truoc">◀ Bước trước</button>
+      <button data-b="chay" aria-pressed="true">⏸ Dừng</button>
+      <button data-b="sau">Bước sau ▶</button>
+    </div>
+  </div>
+
+  <div class="pn" data-pn="1" hidden>
+    <canvas class="cv-tx" data-cv="1" role="img" aria-label="Đồ thị phổ tia X: cường độ theo năng lượng photon"></canvas>
+    <p class="mt-tx" data-mt="1" aria-live="polite"></p>
+    <label>Điện áp ống: <output data-o="kv"></output>
+      <input type="range" data-i="kv" min="50" max="300" step="10" value="150" /></label>
+    <label>Dòng ống: <output data-o="ma"></output>
+      <input type="range" data-i="ma" min="1" max="10" step="1" value="5" /></label>
+  </div>
+
+  <div class="pn" data-pn="2" hidden>
+    <canvas class="cv-tx" data-cv="2" role="img" aria-label="Đồ thị hiện suất liều tương đối theo khoảng cách, trục tung theo thang logarit"></canvas>
+    <p class="mt-tx" data-mt="2" aria-live="polite"></p>
+    <label>Khoảng cách tới nguồn: <output data-o="d"></output>
+      <input type="range" data-i="d" min="1" max="20" step="0.5" value="1" /></label>
+    <label>Số lớp giá trị một nửa của tấm chắn: <output data-o="n"></output>
+      <input type="range" data-i="n" min="0" max="5" step="1" value="0" /></label>
+  </div>
+
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: trong ống tia X, sợi đốt ở catốt phát electron, điện áp cao gia tốc chúng đến bia vonfram ở anốt; khi bị hãm lại, electron sinh tia X (phổ liên tục cộng vạch đặc trưng) nhưng phần lớn năng lượng thành nhiệt. Điện áp kV quyết định năng lượng tối đa của photon (keV), dòng mA quyết định số photon. Hiện suất liều giảm theo bình phương khoảng cách và giảm một nửa sau mỗi lớp giá trị một nửa của tấm chắn.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Thẻ 1: kích thước và tốc độ không theo tỉ lệ thật. Thẻ 2: phổ liên tục vẽ theo mô hình Kramers đơn giản (cường độ tỉ lệ với (E_max − E)/E) nhân với một hàm lọc cửa sổ giả định; hai vạch K của vonfram đặt ở khoảng 59 keV và 67 keV với chiều cao định tính; ngưỡng kích thích lớp K đặt ở khoảng 69,5 keV và vị trí vạch K chỉ để minh hoạ; không có hấp thụ trong bia, không có lọc phụ. Trục tung cố định để so sánh các lần kéo. Thẻ 3: hiện suất liều tương đối (%) so với 1 m không che, giả sử nguồn điểm, chùm hẹp, bỏ qua tán xạ; không phải giá trị liều thật.</p>
+</figure>
+
+<style>
+  .tx [hidden] { display: none !important; }
+  .tx .the-tx { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .tx button { font: inherit; font-size: .9rem; min-height: 44px; min-width: 44px; padding: .4rem .8rem; border: 1px solid var(--xanh); background: #fff; color: var(--xanh); border-radius: 8px; cursor: pointer; }
+  .tx [role=tab][aria-selected=true] { background: var(--xanh); color: #fff; }
+  .tx .nut-tx { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+  .tx label { display: block; margin-top: .5rem; }
+  .tx input[type=range] { display: block; width: 100%; min-height: 44px; }
+  .tx .cv-tx { width: 100%; aspect-ratio: 1 / 1.15; background: #F5F7FA; border-radius: 6px; }
+  .tx .buoc-tx { min-height: 9em; margin: .5rem 0 0; }
+  .tx .mt-tx { min-height: 5em; margin: .5rem 0 0; }
+  @media (min-width: 560px) { .tx .buoc-tx { min-height: 5em; } .tx .mt-tx { min-height: 3.5em; } .tx .cv-tx { aspect-ratio: 1 / .55; } }
+</style>
+
+<script>
+  const xanh = '#1E4E8C', cam = '#E8772E', camDam = '#B5531A', chu = '#1A1F2B', phu = '#4A5468', luoi = '#DCE2EA';
+  const so = (x: number, n = 1) => x.toFixed(n).replace('.', ',');
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TAU = Math.PI * 2;
+
+  function khung(cv: HTMLCanvasElement) {
+    const ctx = cv.getContext('2d')!, dpr = window.devicePixelRatio || 1;
+    const W = cv.clientWidth || 680, H = cv.clientHeight || Math.round(W * 0.55);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    return { ctx, W, H, doc: W < 560 };
+  }
+  function chuGiua(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, mau = chu) { ctx.fillStyle = mau; ctx.textAlign = 'center'; ctx.fillText(s, x, y); }
+  // Ngắt dòng theo độ rộng; trả về số dòng
+  function ngat(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, rong: number, mau = chu, can: CanvasTextAlign = 'left', lh = 16) {
+    ctx.fillStyle = mau; ctx.textAlign = can; let dong = '', n = 0;
+    for (const tu of s.split(' ')) {
+      const th = dong ? dong + ' ' + tu : tu;
+      if (ctx.measureText(th).width > rong && dong) { ctx.fillText(dong, x, y + n * lh); n++; dong = tu; } else dong = th;
+    }
+    ctx.fillText(dong, x, y + n * lh); return n + 1;
+  }
+  function muiTen(ctx: CanvasRenderingContext2D, x1: number, y1: number, x2: number, y2: number, mau: string, day = 2) {
+    const g = Math.atan2(y2 - y1, x2 - x1), k = 8;
+    ctx.strokeStyle = mau; ctx.fillStyle = mau; ctx.lineWidth = day;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - k * Math.cos(g - 0.45), y2 - k * Math.sin(g - 0.45));
+    ctx.lineTo(x2 - k * Math.cos(g + 0.45), y2 - k * Math.sin(g + 0.45)); ctx.closePath(); ctx.fill();
+  }
+
+  // ================= THẺ 1: CÂU CHUYỆN =================
+  const BUOC = [
+    'Bước 1. Phổ điện từ xếp các sóng điện từ theo năng lượng photon tăng dần, E = h·f: sóng vô tuyến, hồng ngoại, ánh sáng nhìn thấy, tử ngoại, rồi tia X và tia gamma. Bước sóng càng ngắn thì tần số và năng lượng càng cao. Tia X và tia gamma cùng bản chất, khác nhau ở nguồn gốc.',
+    'Bước 2. Ống tia X là bình thuỷ tinh hút chân không. Dòng điện nung nóng sợi đốt ở catốt, sợi đốt phát ra electron. Số electron phát ra, tức dòng ống (mA), phụ thuộc độ nóng của sợi đốt.',
+    'Bước 3. Điện áp cao (kV) giữa catốt và anốt gia tốc các electron về phía bia. Điện áp càng cao, electron đến bia càng nhanh và mang năng lượng càng lớn.',
+    'Bước 4. Electron đập vào bia vonfram và bị hãm đột ngột. Một phần nhỏ năng lượng thành tia X (bức xạ hãm, thêm vài vạch đặc trưng của vonfram). Phần lớn năng lượng toả thành nhiệt, nên anốt phải được làm mát.',
+    'Bước 5. Tia X thoát ra qua cửa sổ của ống thành một chùm hình nón. Vùng electron đập trên bia (tiêu điểm) càng nhỏ thì ảnh càng sắc nét.',
+    'Bước 6. Chùm tia đi vào vật. Mỗi photon có thể xuyên qua (cam), bị hấp thụ hẳn (dấu ×) hoặc bị tán xạ lệch hướng (nét gấp khúc). Chỗ rỗng cho nhiều photon xuyên qua hơn: đó là cơ sở của chụp ảnh bức xạ.',
+  ];
+  function the1(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="0"]')!, chu1 = goc.querySelector('.buoc-tx')!;
+    const bChay = goc.querySelector<HTMLButtonElement>('[data-b="chay"]')!;
+    let buoc = 0, chay = !giam, t = 0, tCu = performance.now(), idRaf = 0, nhin = false;
+    const SEG: [string, string, string][] = [['Sóng vô', 'tuyến', '#9AA5B4'], ['Hồng', 'ngoại', '#C23B22'], ['Ánh', 'sáng', '#E0B030'], ['Tử', 'ngoại', '#7A52C8'], ['Tia X', '', xanh], ['Gamma', '', '#12305A']];
+    function veGiai(ctx: CanvasRenderingContext2D, W: number, H: number, doc: boolean) {
+      const x0 = 14, rong = W - 28, w = rong / 6, y0 = H * 0.2, h = 34;
+      SEG.forEach((s, k) => { ctx.fillStyle = s[2]; ctx.fillRect(x0 + k * w, y0, w - 2, h); chuGiua(ctx, s[0], x0 + k * w + w / 2, y0 + h + 16, chu); if (s[1]) chuGiua(ctx, s[1], x0 + k * w + w / 2, y0 + h + 31, chu); });
+      // sóng có bước sóng ngắn dần
+      ctx.strokeStyle = camDam; ctx.lineWidth = 2; ctx.beginPath();
+      let ph = -t * 3;
+      for (let x = 0; x <= rong; x += 2) { const u = x / rong, lam = 90 * Math.pow(0.04, u) + 2.5; ph += (2 / lam) * TAU; const y = H * 0.6 + 26 * Math.sin(ph); x ? ctx.lineTo(x0 + x, y) : ctx.moveTo(x0 + x, y); }
+      ctx.stroke();
+      muiTen(ctx, x0 + rong * 0.2, H * 0.8, x0 + rong * 0.8, H * 0.8, xanh, 2);
+      chuGiua(ctx, doc ? 'Năng lượng photon tăng' : 'Năng lượng photon tăng, bước sóng ngắn lại', W / 2, H * 0.8 + 20, xanh);
+      chuGiua(ctx, 'Thang đo không theo tỉ lệ thật', W / 2, H * 0.8 + 38, phu);
+    }
+    function veOng(ctx: CanvasRenderingContext2D, W: number, H: number, doc: boolean) {
+      const gx0 = W * 0.05, gx1 = W * 0.84, ty0 = H * 0.08, ty1 = H * 0.38, ym = (ty0 + ty1) / 2;
+      const xc = W * 0.12, xa = W * (doc ? 0.6 : 0.64), xf = xa, yf = ym;
+      ctx.fillStyle = '#EAF1FA'; ctx.strokeStyle = phu; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.rect(gx0, ty0, gx1 - gx0, ty1 - ty0); ctx.fill(); ctx.stroke();
+      // catốt
+      ctx.strokeStyle = buoc >= 1 ? camDam : phu; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let k = 0; k <= 16; k++) { const y = ym - 18 + (36 * k) / 16, x = xc - 6 + (k % 2 ? 6 : -2); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+      // anốt (bia): khối với mặt nghiêng
+      const nhiet = buoc >= 3 ? 0.5 + 0.3 * Math.sin(t * 6) : 0;
+      ctx.fillStyle = nhiet ? `rgba(232,119,46,${0.5 + nhiet * 0.5})` : '#7C8798';
+      ctx.beginPath(); ctx.moveTo(xa, ty0 + 4); ctx.lineTo(xa + W * 0.14, ty0 + 4); ctx.lineTo(xa + W * 0.14, ty1 - 4); ctx.lineTo(xa, ty1 - 4); ctx.lineTo(xa, ym + 4); ctx.lineTo(xa - 14, ym - 6); ctx.lineTo(xa, ty0 + 4); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = chu; ctx.lineWidth = 1; ctx.stroke();
+      // cửa sổ ở đáy ống
+      ctx.strokeStyle = xanh; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(xf - 22, ty1); ctx.lineTo(xf + 22, ty1); ctx.stroke();
+      // nhãn
+      ctx.font = `${W < 480 ? 11 : 12}px 'Be Vietnam Pro', sans-serif`;
+      chuGiua(ctx, 'Catốt', xc, ty0 - 4 + 0, phu); chuGiua(ctx, 'Anốt (bia W)', xa + W * 0.07, ty0 - 4, phu);
+      // điện áp
+      if (buoc >= 2) { muiTen(ctx, xc + 14, ty1 + 12, xa - 18, ty1 + 12, cam, 2); chuGiua(ctx, 'Điện áp cao (kV)', (xc + xa) / 2, ty1 + 27, camDam); }
+      // electron
+      const N = 14;
+      if (buoc >= 1 && buoc <= 3) for (let i = 0; i < N; i++) {
+        const nhanh = buoc >= 2, p = ((t * (nhanh ? 0.55 : 0.12) + i / N) % 1);
+        const f = nhanh ? p * p * 0.5 + p * 0.5 : p, x = buoc === 1 ? xc + 4 + p * 26 : xc + 10 + f * (xa - 14 - xc - 10), y = ym - 16 + ((i * 7) % 11) * 3.2;
+        ctx.fillStyle = xanh; ctx.beginPath(); ctx.arc(x, y, 3, 0, TAU); ctx.fill();
+      }
+      if (buoc === 1) chuGiua(ctx, 'Sợi đốt phát electron', xc + 30, ty1 - 10, xanh);
+      if (buoc >= 3) {
+        ctx.font = `${W < 480 ? 11 : 12}px 'Be Vietnam Pro', sans-serif`;
+        for (let i = 0; i < 8; i++) { const p = (t * 1.4 + i / 8) % 1, a = (0.1 + 0.8 * ((i * 5) % 8) / 8) * Math.PI; if (buoc === 3) { ctx.strokeStyle = cam; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xf, yf); ctx.lineTo(xf + 24 * p * Math.cos(a + 1.5) * 1.3, yf + 24 * p * Math.sin(a + 1.5) * 1.3); ctx.stroke(); } }
+        if (buoc === 3) { ngat(ctx, 'Phần lớn thành nhiệt', xa + W * 0.07, ty1 + 27, 100, camDam, 'center', 13); }
+      }
+      return { xf, yf, ty1 };
+    }
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv);
+      if (buoc === 0) { veGiai(ctx, W, H, doc); return; }
+      const { xf, yf, ty1 } = veOng(ctx, W, H, doc);
+      const yp0 = H * 0.66, yp1 = H * 0.74, yd = H * 0.92, hw = W * (doc ? 0.3 : 0.2);
+      const mon = (y: number) => hw * ((y - yf) / (yd - yf));
+      if (buoc >= 4) {
+        ctx.fillStyle = 'rgba(232,119,46,0.12)'; ctx.beginPath(); ctx.moveTo(xf, yf); ctx.lineTo(xf - hw, yd); ctx.lineTo(xf + hw, yd); ctx.closePath(); ctx.fill();
+        chuGiua(ctx, 'Chùm tia X', xf - (doc ? 0 : 0) , ty1 + 44, camDam);
+        if (buoc === 4) { ctx.strokeStyle = camDam; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(xf, yf, 5, 0, TAU); ctx.stroke(); ngat(ctx, 'Tiêu điểm', xf - 16, yf - 6, 70, camDam, 'right', 13); }
+      }
+      if (buoc === 5 || buoc === 4) {
+        // vật có chỗ rỗng
+        const px0 = xf - mon(yp0) * 0.8, px1 = xf + mon(yp0) * 0.8;
+        ctx.fillStyle = '#9AA5B4'; ctx.fillRect(px0, yp0, px1 - px0, yp1 - yp0);
+        const vx0 = xf - 12, vx1 = xf + 12; ctx.fillStyle = '#F5F7FA'; ctx.fillRect(vx0, yp0, vx1 - vx0, yp1 - yp0);
+        ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(px0, yp0, px1 - px0, yp1 - yp0);
+        ctx.font = `${W < 480 ? 11 : 12}px 'Be Vietnam Pro', sans-serif`; ctx.textAlign = 'left'; ctx.fillStyle = chu; ctx.fillText('Vật', px0 + 4, yp0 - 6);
+        ctx.strokeStyle = xanh; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(xf - hw, yd + 4); ctx.lineTo(xf + hw, yd + 4); ctx.stroke();
+        chuGiua(ctx, 'Bộ thu ảnh', xf, yd + 20, xanh);
+        if (buoc === 5) {
+          const N = 30;
+          for (let i = 0; i < N; i++) {
+            const p = ((t * 0.5 + i / N) % 1), a = -1 + (2 * ((i * 11) % N)) / (N - 1), y = yf + p * (yd - yf), xx = xf + a * mon(y) * 0.95;
+            const trong = Math.abs(a * mon(yp0)) < 12, loai = trong ? 0 : (i % 5 === 3 ? 1 : i % 5 === 4 ? 2 : 0);
+            const xv = xf + a * mon(yp0) * 0.95;
+            if (y < yp0 || loai === 0) { ctx.fillStyle = cam; ctx.beginPath(); ctx.arc(xx, y, 2.6, 0, TAU); ctx.fill(); continue; }
+            if (loai === 1) { if (y <= yp0 + 12) { ctx.fillStyle = cam; ctx.beginPath(); ctx.arc(xv, y, 2.6, 0, TAU); ctx.fill(); } else { ctx.strokeStyle = camDam; ctx.lineWidth = 2; ctx.beginPath(); const yy = yp0 + 12; ctx.moveTo(xv - 4, yy - 4); ctx.lineTo(xv + 4, yy + 4); ctx.moveTo(xv + 4, yy - 4); ctx.lineTo(xv - 4, yy + 4); ctx.stroke(); } continue; }
+            // tán xạ: đổi hướng ở độ sâu 12 px trong vật
+            const ys = yp0 + 12; if (y <= ys) { ctx.fillStyle = cam; ctx.beginPath(); ctx.arc(xv, y, 2.6, 0, TAU); ctx.fill(); }
+            else { const s = y - ys, dir = i % 2 ? 1 : -1, xx2 = xv + dir * s * 0.7, yy2 = ys + s * 0.5; if (yy2 < yd) { ctx.strokeStyle = camDam; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(xv, ys); ctx.lineTo(xx2, yy2); ctx.stroke(); ctx.fillStyle = cam; ctx.beginPath(); ctx.arc(xx2, yy2, 2.6, 0, TAU); ctx.fill(); } }
+          }
+          const lx = 14, ly = H * 0.5; ctx.textAlign = 'left';
+          ctx.fillStyle = cam; ctx.beginPath(); ctx.arc(lx + 4, ly, 3, 0, TAU); ctx.fill(); ctx.fillStyle = chu; ctx.fillText('xuyên qua', lx + 14, ly + 4);
+          ctx.strokeStyle = camDam; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(lx, ly + 14); ctx.lineTo(lx + 8, ly + 22); ctx.moveTo(lx + 8, ly + 14); ctx.lineTo(lx, ly + 22); ctx.stroke(); ctx.fillStyle = chu; ctx.fillText('hấp thụ', lx + 14, ly + 24);
+          ctx.beginPath(); ctx.moveTo(lx, ly + 44); ctx.lineTo(lx + 8, ly + 36); ctx.stroke(); ctx.fillText('tán xạ', lx + 14, ly + 44);
+        }
+      }
+    }
+    function lap(now: number) {
+      const dt = Math.min(0.05, (now - tCu) / 1000); tCu = now;
+      if (chay) t += dt;
+      ve(); idRaf = chay && nhin ? requestAnimationFrame(lap) : 0;
+    }
+    const batDau = () => { if (!idRaf) { tCu = performance.now(); idRaf = requestAnimationFrame(lap); } };
+    function dat() { chu1.setAttribute('aria-live', chay ? 'off' : 'polite'); }
+    function hienBuoc() { chu1.textContent = BUOC[buoc]; if (!chay) { t += 0.3; ve(); } }
+    goc.querySelector('[data-b="truoc"]')!.addEventListener('click', () => { buoc = (buoc + BUOC.length - 1) % BUOC.length; hienBuoc(); });
+    goc.querySelector('[data-b="sau"]')!.addEventListener('click', () => { buoc = (buoc + 1) % BUOC.length; hienBuoc(); });
+    bChay.addEventListener('click', () => { chay = !chay; bChay.textContent = chay ? '⏸ Dừng' : '▶ Chạy'; bChay.setAttribute('aria-pressed', String(chay)); dat(); if (chay) batDau(); });
+    if (!chay) { bChay.textContent = '▶ Chạy'; bChay.setAttribute('aria-pressed', 'false'); }
+    dat();
+    new IntersectionObserver((ds) => { nhin = ds[0].isIntersecting; if (nhin && chay) batDau(); }).observe(cv);
+    hienBuoc();
+    return () => { ve(); if (chay) batDau(); };
+  }
+
+  // ================= THẺ 2: PHỔ ỐNG TIA X =================
+  const KEDGE = 69.5, VACH = [59, 67]; // keV, định tính
+  const loc = (E: number) => 1 - Math.exp(-Math.pow(E / 25, 3)); // lọc cửa sổ giả định
+  const lienTuc = (E: number, kv: number, ma: number) => (E >= kv ? 0 : (ma * (kv - E)) / E * loc(E));
+  function the2(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="1"]')!, mt = goc.querySelector('[data-mt="1"]')!;
+    const inp = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!, out = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
+    let ymax = 0; for (let E = 1; E < 300; E += 1) ymax = Math.max(ymax, lienTuc(E, 300, 10));
+    ymax *= 1.08;
+    let cuoi = 'kv';
+    const tinh = () => ({ kv: +inp('kv').value, ma: +inp('ma').value });
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv), s = tinh();
+      const x0 = 46, x1 = W - 14, y0 = 28, y1 = H - 44, X = (E: number) => x0 + ((x1 - x0) * E) / 300, Y = (v: number) => y1 - ((y1 - y0) * Math.min(v, ymax)) / ymax;
+      ctx.strokeStyle = luoi; ctx.lineWidth = 1; ctx.fillStyle = phu; ctx.textAlign = 'center';
+      for (let E = 0; E <= 300; E += 50) { ctx.beginPath(); ctx.moveTo(X(E), y0); ctx.lineTo(X(E), y1); ctx.stroke(); ctx.fillText(String(E), X(E), y1 + 16); }
+      ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x1, y1); ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); ctx.stroke();
+      chuGiua(ctx, 'Năng lượng photon E (keV)', (x0 + x1) / 2, y1 + 34, chu);
+      ctx.save(); ctx.translate(12, (y0 + y1) / 2); ctx.rotate(-Math.PI / 2); chuGiua(ctx, 'Cường độ (đơn vị tương đối)', 0, 0, phu); ctx.restore();
+      // phổ liên tục
+      ctx.fillStyle = 'rgba(30,78,140,0.18)'; ctx.strokeStyle = xanh; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(0), y1);
+      for (let E = 1; E <= s.kv; E += 1) ctx.lineTo(X(E), Y(lienTuc(E, s.kv, s.ma)));
+      ctx.lineTo(X(s.kv), y1); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // vạch K
+      const co = s.kv > KEDGE;
+      if (co) {
+        const cao = 0.5 * s.ma * Math.pow(s.kv / KEDGE - 1, 1.5) * (ymax / 10) * 0.9;
+        ctx.strokeStyle = camDam; ctx.lineWidth = 3;
+        VACH.forEach((E, k) => { const c = lienTuc(E, s.kv, s.ma) + cao * (k ? 0.45 : 1); ctx.beginPath(); ctx.moveTo(X(E), Y(lienTuc(E, s.kv, s.ma))); ctx.lineTo(X(E), Y(c)); ctx.stroke(); });
+        ngat(ctx, 'Vạch K của W (minh hoạ)', X(VACH[1]) + 16, y0 + 10, doc ? 90 : 160, camDam, 'left', 14);
+      }
+      muiTen(ctx, X(s.kv), y1 - 24, X(s.kv), y1 - 2, cam, 2);
+      ctx.textAlign = s.kv > 230 ? 'right' : 'left'; ctx.fillStyle = camDam; ctx.fillText(`E_max = ${s.kv} keV`, X(s.kv) + (s.kv > 230 ? -6 : 6), y1 - 30);
+    }
+    function moTa() {
+      const s = tinh();
+      out('kv').value = `${s.kv} kV`; out('ma').value = `${s.ma} mA`;
+      inp('kv').setAttribute('aria-valuetext', `${s.kv} kilôvôn`); inp('ma').setAttribute('aria-valuetext', `${s.ma} mili ampe`);
+      let tx = `Với ${s.kv} kV, photon có năng lượng tối đa ${s.kv} keV (electron mang năng lượng ${s.kv} keV khi đến bia). Dòng ${s.ma} mA. `;
+      tx += s.kv > KEDGE ? 'Điện áp đủ cao để kích thích lớp K của vonfram, nên xuất hiện thêm các vạch đặc trưng nhô lên trên phổ liên tục. ' : 'Điện áp chưa đủ cao để kích thích lớp K của vonfram, nên chỉ có phổ liên tục (bức xạ hãm). ';
+      if (cuoi === 'kv') tx += s.kv >= 250 ? 'Điện áp cao: phổ kéo dài sang vùng năng lượng cao, chùm tia xuyên sâu hơn và có nhiều photon hơn.' : s.kv < 100 ? 'Điện áp thấp: phổ ngắn, chủ yếu là photon năng lượng thấp, dễ bị vật hấp thụ; hợp vật mỏng.' : 'Điện áp trung bình: phổ dài hơn mức thấp nhưng ngắn hơn mức cao, chùm tia xuyên sâu hơn khi tăng điện áp.';
+      else tx += 'Đổi dòng ống chỉ nhân số photon, nên đồ thị cao lên hay thấp xuống mà hình dạng và E_max giữ nguyên.';
+      mt.textContent = tx; ve();
+    }
+    inp('kv').addEventListener('input', () => { cuoi = 'kv'; moTa(); }); inp('ma').addEventListener('input', () => { cuoi = 'ma'; moTa(); });
+    moTa();
+    return ve;
+  }
+
+  // ================= THẺ 3: BÌNH PHƯƠNG NGHỊCH ĐẢO, CHE CHẮN =================
+  function the3(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="2"]')!, mt = goc.querySelector('[data-mt="2"]')!;
+    const inp = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!, out = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
+    const tinh = () => { const d = +inp('d').value, n = +inp('n').value; return { d, n, kho: 100 / (d * d), ch: (100 / (d * d)) * Math.pow(0.5, n) }; };
+    const pc = (v: number) => (v >= 10 ? so(v, 0) : v >= 1 ? so(v, 1) : v >= 0.1 ? so(v, 2) : so(v, 3)) + ' %';
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv), s = tinh();
+      const x0 = 56, x1 = W - 16, y0 = 40, y1 = H - 46, LMIN = -3, LMAX = 2;
+      const X = (d: number) => x0 + ((x1 - x0) * (d - 1)) / 19, Y = (v: number) => y1 - ((y1 - y0) * (Math.log10(Math.max(v, 1e-3)) - LMIN)) / (LMAX - LMIN);
+      ctx.strokeStyle = luoi; ctx.lineWidth = 1; ctx.fillStyle = phu; ctx.textAlign = 'right';
+      for (let k = LMIN; k <= LMAX; k++) { const y = Y(Math.pow(10, k)); ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); ctx.fillText(`${so(Math.pow(10, k), k < 0 ? -k : 0)} %`.replace(/,0+ /, ' '), x0 - 5, y + 4); }
+      ctx.textAlign = 'center'; for (const d of [1, 5, 10, 15, 20]) { ctx.beginPath(); ctx.moveTo(X(d), y0); ctx.lineTo(X(d), y1); ctx.stroke(); ctx.fillText(String(d), X(d), y1 + 16); }
+      chuGiua(ctx, 'Khoảng cách d tới nguồn (m)', (x0 + x1) / 2, y1 + 34, chu);
+      ctx.textAlign = 'left'; ctx.fillStyle = chu; ctx.fillText('Hiện suất liều tương đối (thang logarit)', 8, y0 - 22);
+      const duong = (f: (d: number) => number, mau: string, day: number, net: boolean) => { ctx.strokeStyle = mau; ctx.lineWidth = day; ctx.setLineDash(net ? [6, 4] : []); ctx.beginPath(); for (let k = 0; k <= 100; k++) { const d = 1 + (19 * k) / 100; k ? ctx.lineTo(X(d), Y(f(d))) : ctx.moveTo(X(d), Y(f(d))); } ctx.stroke(); ctx.setLineDash([]); };
+      duong((d) => 100 / (d * d), '#8794A8', 2, s.n > 0); if (s.n > 0) duong((d) => (100 / (d * d)) * Math.pow(0.5, s.n), xanh, 2.5, false);
+      ctx.fillStyle = cam; ctx.beginPath(); ctx.arc(X(s.d), Y(s.ch), 6, 0, TAU); ctx.fill();
+      ctx.textAlign = 'right'; ctx.fillStyle = camDam; ctx.fillText(`${pc(s.ch)} tại ${so(s.d, s.d % 1 ? 1 : 0)} m`, x1 - 4, y0 + 14);
+      ngat(ctx, s.n > 0 ? 'Xám: không che; xanh: có chắn' : 'Đường xám: không che', x1 - 4, y0 + 30, (x1 - x0) * 0.55, phu, 'right', 14);
+    }
+    function moTa() {
+      const s = tinh();
+      out('d').value = `${so(s.d, s.d % 1 ? 1 : 0)} m`; out('n').value = `${s.n} lớp`;
+      inp('d').setAttribute('aria-valuetext', `${so(s.d, s.d % 1 ? 1 : 0)} mét`); inp('n').setAttribute('aria-valuetext', `${s.n} lớp giá trị một nửa`);
+      let tx = `Hiện suất liều tương đối là ${pc(s.ch)} so với 1 m không che. `;
+      if (s.d === 1 && s.n === 0) tx += 'Đây là mốc chuẩn: 100 %. Thử kéo khoảng cách ra xa hoặc thêm tấm chắn.';
+      else if (s.n === 0) tx += `Chỉ nhờ khoảng cách, giảm theo 1/d² = 1/${so(s.d * s.d, s.d % 1 ? 2 : 0)}. ${s.d >= 2 && s.d % 2 === 0 ? `So với 1 m, khoảng cách gấp ${s.d} lần nên suất liều còn 1/${s.d * s.d}. ` : ''}Gấp đôi khoảng cách thì còn một phần tư.`;
+      else if (s.d === 1) tx += `Chỉ nhờ tấm chắn ${s.n} lớp giá trị một nửa: mỗi lớp giảm một nửa, còn 1/${Math.pow(2, s.n)}.`;
+      else tx += `Hai tác dụng nhân với nhau: khoảng cách cho hệ số 1/${so(s.d * s.d, s.d % 1 ? 2 : 0)} (${pc(s.kho)}), tấm chắn ${s.n} lớp cho hệ số 1/${Math.pow(2, s.n)}.`;
+      tx += ' Giá trị tương đối, không phải liều thật.';
+      mt.textContent = tx; ve();
+    }
+    goc.querySelectorAll('[data-pn="2"] input').forEach((e) => e.addEventListener('input', moTa));
+    moTa();
+    return ve;
+  }
+
+  function khoiTao(goc: HTMLElement) {
+    const ves = [the1(goc), the2(goc), the3(goc)];
+    const tabs = [...goc.querySelectorAll<HTMLButtonElement>('[role=tab]')], pns = [...goc.querySelectorAll<HTMLElement>('.pn')];
+    let hien = 0;
+    tabs.forEach((b, k) => b.addEventListener('click', () => {
+      hien = k; tabs.forEach((x, j) => x.setAttribute('aria-selected', String(j === k))); pns.forEach((p, j) => (p.hidden = j !== k)); ves[k]();
+    }));
+    window.addEventListener('resize', () => ves[hien]());
+  }
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => { if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); } }), { rootMargin: '200px' });
+  document.querySelectorAll<HTMLElement>('[data-tx]').forEach((g) => io.observe(g));
+</script>
