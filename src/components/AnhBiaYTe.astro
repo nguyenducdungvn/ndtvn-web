@@ -1,0 +1,86 @@
+---
+const T = [
+  { id: 'a', ck: 'l', y: 24, href: '/y-te/noi-soi-y-te/', ten: 'Nội soi', nd: 'VT', mo: 'Ống soi, như borescope', ic: 'noisoi' },
+  { id: 'b', ck: 'l', y: 245, href: '/y-te/sieu-am-y-te/', ten: 'Siêu âm', nd: 'UT', mo: 'Đầu dò, như UT, PAUT', ic: 'sieuam' },
+  { id: 'c', ck: 'l', y: 466, href: '/y-te/anh-nhiet-y-te/', ten: 'Ảnh nhiệt', nd: 'IRT', mo: 'Camera hồng ngoại', ic: 'nhiet' },
+  { id: 'd', ck: 'r', y: 24, href: '/y-te/cong-huong-tu-mri/', ten: 'MRI', nd: 'từ trường', mo: 'Máy MRI dạng ống', ic: 'mri' },
+  { id: 'e', ck: 'r', y: 245, href: '/y-te/x-quang-va-ct-y-te/', ten: 'X-quang, CT', nd: 'RT/CT', mo: 'Ống tia X, vòng CT', ic: 'ct' },
+  { id: 'f', ck: 'r', y: 466, href: '/y-te/y-hoc-hat-nhan/', ten: 'PET, SPECT', nd: 'RT', mo: 'Vòng đầu dò PET', ic: 'pet' },
+];
+---
+<figure class="bia-yt">
+  <svg viewBox="0 0 1600 700" role="group" aria-labelledby="bia-yt-t bia-yt-d">
+    <title id="bia-yt-t">Thiết bị chẩn đoán hình ảnh y tế và phương pháp NDT tương đương</title>
+    <desc id="bia-yt-d">Hình người giản lược ở giữa, xung quanh là sáu thiết bị: nội soi, siêu âm, camera nhiệt, MRI, X-quang và CT, PET. Mỗi thiết bị là liên kết tới bài y tế và ghi phương pháp NDT liên quan.</desc>
+    <defs>
+      <linearGradient id="by-nen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E7F0FA"/><stop offset="1" stop-color="#FFF3E6"/></linearGradient>
+      <linearGradient id="by-nguoi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE9F7"/><stop offset="1" stop-color="#B9D1EC"/></linearGradient>
+      <radialGradient id="by-nhiet" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#E8772E" stop-opacity=".55"/><stop offset="1" stop-color="#FFCD00" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1600" height="700" fill="url(#by-nen)"/>
+    <circle cx="800" cy="380" r="300" fill="#fff" opacity=".55"/>
+    <g stroke="#33445F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <!-- đường nối -->
+      <g fill="none" stroke="#E8772E" stroke-dasharray="4 10" stroke-width="4">
+        <path d="M440 120 H560 L775 192"/>
+        <path d="M440 340 H700 L742 400"/>
+        <path d="M440 560 H620 L765 560"/>
+        <path d="M1160 120 H1040 L855 140"/>
+        <path d="M1160 340 H900"/>
+        <path d="M1160 560 H980 L858 440"/>
+      </g>
+      <!-- hình người giản lược -->
+      <ellipse cx="800" cy="410" rx="170" ry="260" fill="url(#by-nhiet)" stroke="none"/>
+      <g fill="url(#by-nguoi)">
+        <path d="M722 262 L660 440" stroke-width="40" stroke="#33445F" fill="none"/><path d="M722 262 L660 440" stroke-width="32" stroke="#CBDDF1" fill="none"/>
+        <path d="M878 262 L940 440" stroke-width="40" stroke="#33445F" fill="none"/><path d="M878 262 L940 440" stroke-width="32" stroke="#CBDDF1" fill="none"/>
+        <path d="M772 470 L764 650" stroke-width="48" stroke="#33445F" fill="none"/><path d="M772 470 L764 650" stroke-width="40" stroke="#CBDDF1" fill="none"/>
+        <path d="M828 470 L836 650" stroke-width="48" stroke="#33445F" fill="none"/><path d="M828 470 L836 650" stroke-width="40" stroke="#CBDDF1" fill="none"/>
+        <rect x="725" y="236" width="150" height="240" rx="52"/>
+        <rect x="784" y="206" width="32" height="40" rx="8"/>
+        <circle cx="800" cy="160" r="56"/>
+      </g>
+      <path d="M786 180 q14 12 28 0" fill="none" stroke-width="3"/>
+      <!-- chấm đích -->
+      <g fill="#E8772E" stroke="#fff" stroke-width="3"><circle cx="800" cy="188" r="9"/><circle cx="752" cy="410" r="9"/></g>
+      <ellipse cx="800" cy="330" rx="108" ry="22" fill="none" stroke="#1E4E8C" stroke-width="6" opacity=".7"/>
+      <ellipse cx="800" cy="436" rx="104" ry="20" fill="none" stroke="#1E4E8C" stroke-width="6" stroke-dasharray="12 8" opacity=".7"/>
+      
+    </g>
+    {T.map((t) => { const x = t.ck === 'l' ? 40 : 1160; return (
+    <a href={t.href} aria-label={`${t.ten}: liên quan NDT ${t.nd}`} class="the-tb">
+      <title>{t.ten} ↔ {t.nd}</title>
+      <rect x={x} y={t.y} width="400" height="190" rx="18" fill="#fff" stroke="#DCE2EA" stroke-width="3"/>
+      <g transform={`translate(${x + 14},${t.y + 20})`} stroke="#33445F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        {t.ic === 'noisoi' && <g><rect x="10" y="95" width="60" height="38" rx="10" fill="#1E4E8C"/><path d="M70 114 C100 114 100 60 125 60 S140 30 120 20" fill="none" stroke-width="11" stroke="#33445F"/><path d="M70 114 C100 114 100 60 125 60 S140 30 120 20" fill="none" stroke-width="5" stroke="#F2B26B"/><circle cx="120" cy="20" r="9" fill="#FFCD00"/></g>}
+        {t.ic === 'sieuam' && <g><path d="M70 20 h44 v70 q0 18 -22 18 q-22 0 -22 -18 Z" fill="#1E4E8C"/><rect x="60" y="108" width="64" height="20" rx="6" fill="#E8772E"/><path d="M60 142 q32 22 64 0 M48 152 q44 34 88 0" fill="none" stroke="#E8772E"/></g>}
+        {t.ic === 'nhiet' && <g><rect x="20" y="40" width="100" height="64" rx="10" fill="#1E4E8C"/><circle cx="70" cy="72" r="22" fill="#fff"/><circle cx="70" cy="72" r="10" fill="#E8772E"/><rect x="118" y="52" width="14" height="40" rx="4" fill="#E8772E"/><path d="M40 110 L56 140 H84 L100 110" fill="none"/></g>}
+        {t.ic === 'mri' && <g><rect x="0" y="20" width="140" height="110" rx="26" fill="#D3DBE6"/><circle cx="70" cy="75" r="32" fill="#33445F"/><circle cx="70" cy="75" r="22" fill="#FFF3E6"/><rect x="10" y="130" width="120" height="14" rx="6" fill="#1E4E8C"/></g>}
+        {t.ic === 'ct' && <g><circle cx="70" cy="76" r="62" fill="#D3DBE6"/><circle cx="70" cy="76" r="36" fill="#FFF3E6"/><circle cx="70" cy="12" r="10" fill="#FFCD00"/><rect x="62" y="130" width="16" height="12" fill="#C8102E"/><rect x="0" y="146" width="140" height="12" rx="5" fill="#1E4E8C"/></g>}
+        {t.ic === 'pet' && <g><circle cx="70" cy="76" r="62" fill="#fff"/><path d="M70 14 A62 62 0 0 1 132 76 M70 138 A62 62 0 0 1 8 76" fill="none" stroke="#1E4E8C" stroke-width="16"/><circle cx="70" cy="76" r="34" fill="#FFF3E6"/><circle cx="70" cy="76" r="8" fill="#E8772E"/></g>}
+      </g>
+      <text class="tb-ten" x={x + 176} y={t.y + 64} font-size="32" font-weight="600" fill="#1A1F2B">{t.ten}</text>
+      <text class="tb-nd" x={x + 176} y={t.y + 112} font-size="34" font-weight="700" fill="#E8772E">↔ {t.nd}</text>
+      <text class="tb-mo" x={x + 176} y={t.y + 152} font-size="21" fill="#4A5468">{t.mo}</text>
+    </a>); })}
+  </svg>
+  <ol class="chu-giai">
+    {T.map((t) => <li><a href={t.href}><strong>{t.ten}</strong> ↔ {t.nd}</a></li>)}
+  </ol>
+  <figcaption>Minh hoạ khái niệm, chỉ mang tính giáo dục. Bấm vào từng thiết bị để đọc bài và xem phương pháp NDT tương đương.</figcaption>
+</figure>
+<style>
+  .bia-yt { margin: 1.2rem 0 1.6rem; }
+  .bia-yt svg { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--vien); font-family: inherit; }
+  .bia-yt .the-tb { cursor: pointer; }
+  .bia-yt .the-tb:hover rect:first-of-type, .bia-yt .the-tb:focus-visible rect:first-of-type { stroke: #E8772E; }
+  .bia-yt .the-tb:focus-visible { outline: none; }
+  .bia-yt figcaption { font-size: .85rem; color: var(--chu-phu); margin-top: .5rem; }
+  .bia-yt .chu-giai { display: none; margin: .8rem 0 0; padding-left: 1.2rem; font-size: .95rem; }
+  .bia-yt .chu-giai a { display: block; padding: .55rem 0; min-height: 44px; }
+  @media (max-width: 719px) {
+    .bia-yt .tb-ten, .bia-yt .tb-mo { display: none; }
+    .bia-yt .tb-nd { font-size: 50px; }
+    .bia-yt .chu-giai { display: block; }
+  }
+</style>

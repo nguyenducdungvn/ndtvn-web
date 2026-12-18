@@ -1,6 +1,7 @@
 ---
 import Base from './Base.astro';
 import GoiY from '../components/GoiY.astro';
+import OnTap from '../components/OnTap.astro';
 const { frontmatter: f, url } = Astro.props;
 const canonical = new URL(url ?? Astro.url.pathname, Astro.site).href;
 const faq: { q: string; a: string }[] = f.faq ?? [];
@@ -43,6 +44,7 @@ if (faq.length) jsonLd.push({
     <p class="mo-ta">{f.description}</p>
     <nav class="muc-luc" aria-label="Mục lục" data-pagefind-ignore><strong>Mục lục</strong><ol id="muc-luc"></ol></nav>
     <slot />
+    <OnTap cau={f.on_tap ?? []} />
     {faq.length > 0 && (
       <section class="hoi-dap">
         <h2 id="hoi-dap">Hỏi đáp</h2>
@@ -61,7 +63,7 @@ if (faq.length) jsonLd.push({
         <h2 id="nguon-tham-khao">Nguồn tham khảo</h2>
         <p>Nội dung do NDTVN tự biên soạn từ kiến thức NDT phổ quát, có đối chiếu các nguồn sau (không trích nguyên văn):</p>
         <ul>{nguon.map((x) => <li><a href={x.url} rel="noopener" target="_blank">{x.ten}</a></li>)}</ul>
-        {f.cap_nhat && <p>Cập nhật: {f.cap_nhat}</p>}
+        {f.cap_nhat && <p>Cập nhật: {new Date(f.cap_nhat).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}</p>}
       </section>
     )}
   </article>

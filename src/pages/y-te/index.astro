@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import AnhBiaYTe from '../../components/AnhBiaYTe.astro';
 const bai = [
   { href: '/y-te/ndt-va-chan-doan-hinh-anh/', ten: 'NDT và chẩn đoán hình ảnh y tế', mo: 'Bài tổng quan: siêu âm, X-quang, CT, MRI, nội soi, ảnh nhiệt giống và khác NDT công nghiệp ở đâu.', ndt: 'Mọi phương pháp' },
   { href: '/y-te/sieu-am-y-te/', ten: 'Siêu âm y tế', mo: 'Ảnh B-mode, đánh đổi tần số và độ sâu, Doppler đo dòng chảy.', ndt: 'UT, PAUT' },
@@ -15,6 +16,7 @@ const bai = [
   <h1>NDT và y tế</h1>
   <p class="mo-ta">Chẩn đoán hình ảnh y tế và kiểm tra không phá huỷ (Nondestructive Testing – NDT) cùng nhìn vào bên trong mà không mổ xẻ hay phá vật. Các bài dưới đây giải thích từng kỹ thuật y tế bằng chính phần vật lý mà người làm NDT đã quen, và chỉ ra chỗ giống, chỗ khác.</p>
   <p class="hop"><strong>Lưu ý:</strong> Nội dung chỉ nhằm mục đích giáo dục, không thay thế chẩn đoán hay tư vấn của bác sĩ.</p>
+  <AnhBiaYTe />
   <div class="the">{bai.map((b) => b.href
     ? <a href={b.href}><strong>{b.ten}</strong>{b.mo}<small>Liên hệ NDT: {b.ndt}</small></a>
     : <div class="sap-co"><strong>{b.ten}</strong>{b.mo}<small>Liên hệ NDT: {b.ndt} · Sắp có</small></div>)}</div>

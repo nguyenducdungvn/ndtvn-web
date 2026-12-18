@@ -1,0 +1,209 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: "Tìm hốc rỗng trong đất bằng NDT (địa vật lý nông)"
+description: "Tìm hốc rỗng, sụt lún, karst dưới đất bằng phương pháp không phá huỷ: radar xuyên đất GPR, chụp ảnh điện ERT, địa chấn, vi trọng lực. Có minh hoạ tương tác."
+nhom: Ứng dụng theo ngành
+nhom_url: /ung-dung/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Radar xuyên đất có thấy được mọi hốc rỗng không?
+    a: Không. Hiệu quả phụ thuộc đất. Đất cát khô, ít dẫn điện cho tín hiệu đi sâu; đất sét ẩm hoặc nước mặn hút mạnh năng lượng sóng nên độ sâu khảo sát có thể chỉ cỡ vài centimet. Vì vậy cần biết đất trước khi chọn phương pháp.
+  - q: Vì sao hốc chứa khí lại dễ thấy bằng radar xuyên đất?
+    a: Sóng phản xạ mạnh khi hằng số điện môi tương đối thay đổi nhiều qua một mặt biên. Khí có hằng số điện môi khác xa đất, nên mặt hốc phản xạ mạnh và vẽ thành đường hyperbol trên radargram.
+  - q: Chụp ảnh điện (ERT) phân biệt hốc khí và hốc nước thế nào?
+    a: Hốc chứa khí có điện trở suất rất cao so với đất xung quanh, còn hốc chứa nước hoặc đất ướt có điện trở suất thấp. Trên mặt cắt, hốc khí hiện vùng điện trở cao, hốc nước hiện vùng điện trở thấp.
+  - q: Có cần khoan để xác nhận sau khi khảo sát không?
+    a: Nên có. Các phương pháp địa vật lý đo gián tiếp và nhiều cấu trúc khác nhau có thể cho dữ liệu giống nhau, nên kết quả thường được đối chiếu với tài liệu địa chất và khoan kiểm chứng.
+on_tap:
+  - q: "Vì sao hốc rỗng chứa khí cho phản xạ mạnh với radar xuyên đất?"
+    chon: ["Khí làm đất nóng lên", "Khí hút hết sóng radar", "Hằng số điện môi của khí khác xa của đất", "Khí có điện trở suất thấp"]
+    dung: 2
+    giai: "Mục Nguyên lý: phản xạ lớn khi hằng số điện môi tương đối đổi nhiều qua mặt biên."
+  - q: "Vật thể điểm như hốc rỗng hiện trên radargram thành hình gì?"
+    chon: ["Đường thẳng nằm ngang", "Đường hyperbol", "Vòng tròn", "Hình chữ nhật"]
+    dung: 1
+    giai: "Mục Nguyên lý: chùm sóng rộng nên ăng-ten ở xa vẫn thu phản xạ, ghép lại thành hyperbol, đỉnh nằm trên hốc."
+  - q: "Muốn radar xuyên đất đi sâu hơn nhưng chấp nhận chi tiết thô, nên làm gì?"
+    chon: ["Tăng tần số ăng-ten", "Giảm tần số ăng-ten", "Làm ẩm đất", "Bôi gel lên mặt đất"]
+    dung: 1
+    giai: "Mục Thiết bị: tần số thấp đi sâu hơn nhưng phân giải thô; tần số cao ngược lại."
+  - q: "Bạn cần khảo sát hốc dưới nền đất sét ẩm, dẫn điện mạnh. Radar xuyên đất sẽ ra sao?"
+    chon: ["Đi sâu hơn bình thường", "Không bị ảnh hưởng", "Chỉ hỏng ở tần số thấp", "Tín hiệu tắt nhanh, độ sâu rất nhỏ"]
+    dung: 3
+    giai: "Mục Phát hiện được gì, không phát hiện được gì: độ dẫn điện cao của sét ẩm làm suy giảm mạnh sóng radar."
+  - q: "Trên mặt cắt ERT, hốc chứa khí thường hiện thành vùng nào?"
+    chon: ["Điện trở suất cao", "Điện trở suất thấp", "Không khác đất xung quanh", "Chỉ hiện khi đất khô"]
+    dung: 0
+    giai: "Mục Nguyên lý: khí là chất cách điện nên hốc khí cho vùng điện trở suất cao, hốc nước cho vùng thấp."
+  - q: "Giảm khoảng cách giữa các điện cực ERT thì được gì và mất gì?"
+    chon: ["Sâu hơn và thô hơn", "Nông hơn và thô hơn", "Sâu hơn và mịn hơn", "Mịn hơn nhưng nông hơn"]
+    dung: 3
+    giai: "Mục Thiết bị: độ phân giải khoảng nửa khoảng cách điện cực; thu nhỏ khoảng cách làm mịn hơn nhưng giảm độ sâu khảo sát."
+  - q: "Phương pháp nào dùng dị thường âm của trường trọng lực để tìm hốc?"
+    chon: ["Địa chấn khúc xạ", "Phân tích sóng mặt MASW", "Radar xuyên đất", "Vi trọng lực"]
+    dung: 3
+    giai: "Mục Nguyên lý: hốc làm khối lượng giảm, nên vi trọng lực ghi dị thường âm."
+lien_quan:
+  - ten: Tìm cốt thép trong bê tông
+    href: /ung-dung/tim-cot-thep-trong-be-tong/
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Sóng (kiến thức nền)
+    href: /kien-thuc-nen/song/
+  - ten: Điện (kiến thức nền)
+    href: /kien-thuc-nen/dien/
+nguon:
+  - ten: US EPA (bản lưu) – Ground-Penetrating Radar (GPR), Environmental Geophysics
+    url: https://19january2025snapshot.epa.gov/environmental-geophysics/ground-penetrating-radar-gpr/index.html
+  - ten: US EPA (bản lưu) – Electrical Resistivity, Environmental Geophysics
+    url: https://19january2025snapshot.epa.gov/environmental-geophysics/electrical-resistivity
+  - ten: US EPA (bản lưu) – Gravity Method, Environmental Geophysics
+    url: https://19january2025snapshot.epa.gov/environmental-geophysics/gravity-method/index.html
+  - ten: US EPA (bản lưu) – Seismic Refraction, Environmental Geophysics
+    url: https://19january2025snapshot.epa.gov/environmental-geophysics/seismic-refraction
+  - ten: USGS – báo cáo WRI 97-4221 (điện trở suất và trọng lực tìm hốc rỗng mỏ)
+    url: https://pubs.usgs.gov/wri/1997/4221/report.pdf
+  - ten: USDA NRCS – Ground-Penetrating Radar (độ phù hợp của đất)
+    url: https://www.nrcs.usda.gov/conservation-basics/natural-resource-concerns/soil/ground-penetrating-radar
+  - ten: MoDOT (phối hợp USDOT/FHWA) – New Technologies for Detecting and Mapping Passages Beneath Missouri Highways
+    url: https://rosap.ntl.bts.gov/view/dot/93016/dot_93016_DS1.pdf
+  - ten: ASTM D6432 – hướng dẫn dùng radar xuyên đất mặt đất khảo sát dưới bề mặt
+    url: https://www.astm.org/Standards/D6432.htm
+  - ten: ASTM D6431 – hướng dẫn dùng phương pháp điện trở suất dòng một chiều
+    url: https://www.astm.org/Standards/D6431.htm
+  - ten: ASTM D5777 – hướng dẫn dùng phương pháp địa chấn khúc xạ
+    url: https://www.astm.org/Standards/D5777.htm
+---
+import Giong from '../../components/Giong.astro';
+import HoRongTrongDat from '../../components/interactive/HoRongTrongDat.astro';
+
+**Kiến thức nền cần biết:** [Sóng](/kien-thuc-nen/song/) (tần số, bước sóng, vận tốc, sóng điện từ, nhiễu xạ), [Điện](/kien-thuc-nen/dien/) (điện trở suất, độ dẫn điện, định luật Ôm).
+
+<Giong kieu="chuan-muc">
+
+Hốc rỗng dưới nền đất, ví dụ hang karst hoặc chỗ đất bị cuốn trôi dưới mặt đường, có thể gây sụt lún mà bề mặt không báo trước. Địa vật lý nông (near-surface geophysics) khảo sát đất từ trên mặt để tìm các vùng có tính chất khác thường mà không đào. Về bản chất đây là kiểm tra không phá huỷ (Nondestructive Testing – NDT) cho đất: cùng dựa trên sóng, phản xạ và độ tương phản tính chất như NDT công nghiệp.
+
+## Nguyên lý
+
+**Radar xuyên đất (Ground-Penetrating Radar – GPR).** Ăng-ten phát xung sóng điện từ xuống đất và thu phản xạ. Phản xạ xuất hiện ở mặt biên có độ tương phản hằng số điện môi tương đối (εr) đủ lớn, và εr rất nhạy với độ ẩm. Vận tốc sóng xấp xỉ v = c / √εr, độ sâu suy ra từ thời gian khứ hồi: d = v·t / 2. Hốc chứa khí có εr khác xa đất nên cho phản xạ mạnh. Vật thể điểm hiện thành đường hyperbol trên radargram vì chùm sóng khá rộng.
+
+**Chụp ảnh điện (Electrical Resistivity Tomography – ERT).** Mỗi phép đo dùng bốn điện cực: hai điện cực phát dòng một chiều, hai điện cực đo điện áp, từ đó tính điện trở suất biểu kiến (apparent resistivity). Nhiều phép đo ghép lại, rồi tính nghịch đảo thành mặt cắt điện trở suất hai chiều (2D). Hốc chứa khí có điện trở suất cao hơn nhiều so với đất; hốc chứa nước hoặc đất ướt có điện trở suất thấp. Một mô hình trong báo cáo của Cục Khảo sát Địa chất Hoa Kỳ (USGS) đặt hốc khí ở 100.000 Ω·m trong đá vôi 50 Ω·m.
+
+**Địa chấn khúc xạ và sóng mặt (MASW).** Địa chấn khúc xạ đo thời gian tới đầu tiên của sóng từ nguồn đến các cảm biến mặt đất (geophone) để suy ra vận tốc các lớp. Phân tích đa kênh sóng mặt (Multichannel Analysis of Surface Waves – MASW) tìm vận tốc sóng ngang từ sóng Rayleigh; vùng vận tốc thấp có thể là hốc hoặc đất yếu.
+
+**Vi trọng lực (microgravity).** Hốc làm giảm khối lượng nên cho dị thường trọng lực âm. Phương pháp hợp với mục tiêu cỡ 1–10 m, nông hơn khoảng 25 m.
+
+## Thiết bị
+
+- **GPR:** ăng-ten và bộ điều khiển, thường lăn trên mặt đất. Dải tần phổ biến 25–1.500 MHz. Tần số cao cho phân giải mịn hơn nhưng đi nông; tần số thấp đi sâu hơn nhưng thô hơn.
+- **ERT:** máy đo điện trở suất, cáp và dàn điện cực kim loại cắm xuống đất. Độ sâu khảo sát khoảng 20–30 % khoảng cách giữa các điện cực phát dòng, tuỳ kiểu dàn (Wenner, Schlumberger, lưỡng cực – lưỡng cực). Độ phân giải khoảng nửa khoảng cách điện cực: thu nhỏ khoảng cách thì mịn hơn nhưng nông hơn.
+- **Địa chấn:** nguồn xung (ví dụ búa đập), dãy geophone và máy ghi.
+- **Vi trọng lực:** trọng lực kế rất nhạy, cần đo cao độ trạm đến ±1–2 cm (thường bằng GPS động thời gian thực).
+
+## Quy trình cơ bản
+
+1. Xác định mục tiêu: hốc ở đâu, cỡ nào, sâu bao nhiêu, đất ra sao.
+2. Chọn phương pháp theo đất và mục tiêu; thường phối hợp nhiều phương pháp.
+3. Bố trí tuyến hoặc lưới đo, ghi toạ độ và cao độ.
+4. Thu dữ liệu: GPR lăn ăng-ten theo tuyến; ERT cắm dàn điện cực; địa chấn bắn nguồn, thu bằng geophone.
+5. Xử lý dữ liệu, ví dụ dịch chuyển hyperbol về đúng chỗ (migration) trong GPR, nghịch đảo trong ERT.
+6. Diễn giải cùng tài liệu địa chất, rồi khoan kiểm chứng ở các điểm nghi ngờ.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Phát hiện tốt:** GPR với hốc khí nông trong đất ít dẫn điện, như cát khô; ERT với hốc khí hoặc hốc nước tạo tương phản điện trở lớn, và phân biệt được khí với nước; vi trọng lực với hốc đủ lớn và nông; địa chấn với vùng đất yếu, vận tốc thấp.
+
+**Hạn chế:**
+
+- GPR tắt nhanh trong đất dẫn điện: sét ẩm hoặc nước mặn có thể chỉ cho độ sâu cỡ vài centimet; trong cát và sỏi khô đã có công bố tới khoảng 50 m. Phản xạ trong khoảng 1,5 bước sóng gần mặt bị sóng trực tiếp che; sóng trong không khí có thể tạo phản xạ giả.
+- ERT có thể bỏ sót hốc nhỏ, nông; nhiễu điện ở đô thị làm giảm chất lượng; đo chậm vì phải cắm điện cực. Nhiều cấu trúc khác nhau có thể cho dữ liệu giống nhau.
+- Địa chấn khúc xạ chỉ đúng khi lớp dưới nhanh hơn lớp trên; lớp chậm nằm dưới lớp nhanh bị bỏ sót và làm sai độ sâu.
+- Vi trọng lực mơ hồ: nhiều khối nhỏ nông có thể cho hiệu ứng như một khối lớn sâu; cần hiệu chỉnh nhiều và đối chiếu tài liệu khác.
+
+**Liên hệ NDT công nghiệp:** siêu âm ([UT](/phuong-phap/sieu-am-ut/)) cũng phản xạ ở mặt biên có độ tương phản (trở kháng âm), cũng đánh đổi giữa tần số, phân giải và độ sâu. Điện trở suất của ERT cùng đại lượng với điện trở suất trong bài [Điện](/kien-thuc-nen/dien/).
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Dưới mặt đường đôi khi có một cái hốc rỗng. Hốc có thể là hang karst hoặc chỗ đất bị nước cuốn trôi. Nó có thể gây sụt lún mà bên trên chẳng thấy gì báo trước.
+
+Địa vật lý nông (near-surface geophysics) là nghề "soi" đất từ trên mặt mà không đào. Đây là kiểm tra không phá huỷ (Nondestructive Testing – NDT) cho đất. Cách làm giống NDT công nghiệp: dùng sóng, tìm chỗ phản xạ, tìm chỗ tính chất khác hẳn xung quanh.
+
+## Nguyên lý
+
+**Radar xuyên đất (Ground-Penetrating Radar – GPR).** Ăng-ten bắn xung sóng điện từ xuống đất rồi nghe tiếng "dội" lại. Sóng dội mạnh khi qua một mặt biên mà hằng số điện môi tương đối (εr) đổi nhiều. Đại lượng εr rất nhạy với nước trong đất.
+
+Vận tốc sóng xấp xỉ v = c / √εr. Độ sâu bằng v nhân thời gian khứ hồi, chia đôi (d = v·t / 2). Hốc chứa khí có εr khác xa đất nên dội rất mạnh. Chùm sóng khá rộng nên một hốc nhỏ hiện thành đường hyperbol trên radargram.
+
+**Chụp ảnh điện (Electrical Resistivity Tomography – ERT).** Mỗi lần đo dùng bốn điện cực. Hai cái bơm dòng điện một chiều vào đất. Hai cái đo điện áp. Từ đó máy tính điện trở suất biểu kiến (apparent resistivity).
+
+Đo nhiều lần rồi máy tính "nghịch đảo" thành mặt cắt điện trở suất hai chiều (2D). Hốc khí là chất cách điện nên hiện vùng điện trở cao.
+
+Hốc nước hoặc đất ướt hiện vùng điện trở thấp. Một báo cáo của Cục Khảo sát Địa chất Hoa Kỳ (USGS) mô hình hoá hốc khí 100.000 Ω·m. Đá vôi quanh nó là 50 Ω·m.
+
+**Địa chấn khúc xạ và sóng mặt (MASW).** Địa chấn khúc xạ xem sóng đến geophone (cảm biến mặt đất) sớm hay muộn. Từ đó suy ra vận tốc từng lớp. Phân tích đa kênh sóng mặt (Multichannel Analysis of Surface Waves – MASW) tìm vận tốc sóng ngang từ sóng Rayleigh. Chỗ vận tốc thấp có thể là hốc hoặc đất yếu.
+
+**Vi trọng lực (microgravity).** Hốc rỗng làm khối lượng ít đi. Máy ghi dị thường trọng lực âm. Phương pháp hợp với mục tiêu cỡ 1–10 m, nông hơn khoảng 25 m.
+
+## Thiết bị
+
+- **GPR:** ăng-ten kèm bộ điều khiển, lăn trên mặt đất. Dải tần phổ biến 25–1.500 MHz. Tần số cao thấy chi tiết mịn nhưng đi nông. Tần số thấp đi sâu hơn nhưng nhìn thô.
+- **ERT:** máy đo điện trở suất, cáp và dàn điện cực kim loại cắm xuống đất. Độ sâu khảo sát khoảng 20–30 % khoảng cách giữa các điện cực phát dòng. Con số tuỳ kiểu dàn (Wenner, Schlumberger, lưỡng cực – lưỡng cực). Độ phân giải khoảng nửa khoảng cách điện cực. Điện cực sát nhau thì ảnh mịn hơn nhưng nông hơn.
+- **Địa chấn:** nguồn tạo xung (ví dụ búa đập), dãy geophone và máy ghi.
+- **Vi trọng lực:** trọng lực kế rất nhạy. Cao độ mỗi trạm phải đo đến ±1–2 cm, thường bằng GPS động thời gian thực.
+
+## Quy trình cơ bản
+
+1. Xác định mục tiêu: hốc ở đâu, cỡ nào, sâu bao nhiêu, đất ra sao.
+2. Chọn phương pháp theo đất và mục tiêu. Thường dùng phối hợp nhiều cách.
+3. Bố trí tuyến hoặc lưới đo, ghi toạ độ và cao độ.
+4. Đo: GPR lăn ăng-ten theo tuyến; ERT cắm dàn điện cực; địa chấn bắn nguồn, geophone thu.
+5. Xử lý dữ liệu: GPR "dồn" hyperbol về đúng chỗ (migration), ERT dùng nghịch đảo.
+6. Đọc kết quả cùng tài liệu địa chất, rồi khoan kiểm chứng ở các điểm nghi ngờ.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Bắt tốt:** GPR với hốc khí nông trong đất ít dẫn điện, như cát khô. ERT với hốc khí hoặc hốc nước tạo tương phản điện trở lớn, và phân biệt được khí với nước. Vi trọng lực với hốc đủ lớn và nông. Địa chấn với vùng đất yếu, vận tốc thấp.
+
+**Chỗ còn yếu:**
+
+- GPR tắt nhanh trong đất dẫn điện. Sét ẩm hoặc nước mặn có thể chỉ cho độ sâu cỡ vài centimet. Trong cát và sỏi khô đã có công bố tới khoảng 50 m. Sát mặt, trong khoảng 1,5 bước sóng, phản xạ bị sóng trực tiếp che. Sóng trong không khí có thể tạo phản xạ giả.
+- ERT có thể bỏ sót hốc nhỏ, nông. Nhiễu điện ở đô thị làm hình xấu đi. Đo chậm vì phải cắm điện cực. Nhiều cấu trúc khác nhau có thể cho dữ liệu giống nhau.
+- Địa chấn khúc xạ chỉ đúng khi lớp dưới nhanh hơn lớp trên. Lớp chậm nằm dưới lớp nhanh bị bỏ sót, độ sâu tính ra sẽ sai.
+- Vi trọng lực hay "mơ hồ": nhiều khối nhỏ nông có thể cho hiệu ứng như một khối lớn sâu. Cần hiệu chỉnh nhiều và đối chiếu tài liệu khác.
+
+**Liên hệ NDT công nghiệp:** siêu âm ([UT](/phuong-phap/sieu-am-ut/)) cũng dội ở mặt biên có độ tương phản (trở kháng âm). UT cũng phải đánh đổi giữa tần số, phân giải và độ sâu. Điện trở suất của ERT là đại lượng trong bài [Điện](/kien-thuc-nen/dien/).
+
+</Giong>
+
+## Ưu điểm và nhược điểm
+
+| Ưu điểm | Nhược điểm |
+|---|---|
+| Không đào, không phá mặt đường hay nền | Kết quả gián tiếp, thường phải khoan kiểm chứng |
+| GPR quét nhanh theo tuyến, thấy hốc khí nông trong đất ít dẫn điện | GPR tắt nhanh trong sét ẩm và nước mặn |
+| ERT phân biệt được hốc khí (điện trở cao) với hốc nước (điện trở thấp) | ERT chậm hơn, có thể bỏ sót hốc nhỏ nông, nhạy nhiễu điện ở đô thị |
+| Địa chấn và vi trọng lực cho thêm thông tin độc lập về vận tốc, khối lượng | Địa chấn bỏ sót lớp chậm; vi trọng lực mơ hồ và cần đo cao độ rất chính xác |
+| Các phương pháp bổ sung cho nhau | Cần chuyên gia diễn giải, nhiều lời giải cùng khớp dữ liệu |
+
+## Tiêu chuẩn tham chiếu
+
+- **ASTM D6432:** hướng dẫn dùng phương pháp radar xuyên đất mặt đất để khảo sát dưới bề mặt.
+- **ASTM D6431:** hướng dẫn dùng phương pháp điện trở suất dòng một chiều.
+- **ASTM D5777:** hướng dẫn dùng phương pháp địa chấn khúc xạ.
+
+TCVN liên quan: cần kiểm chứng. Tiêu chuẩn áp dụng cụ thể do hợp đồng, chủ đầu tư hoặc quy phạm địa phương quy định.
+
+## Ứng dụng
+
+- **Sụt lún dưới mặt đường:** tìm vùng đất bị rỗng hoặc xốp dưới nền đường trước khi mặt đường võng; báo cáo của Sở Giao thông Missouri (MoDOT) về các hốc dưới đường cao tốc khuyến nghị ERT làm phương pháp chính, GPR để sàng lọc nhanh nơi đất cho phép.
+- **Hang karst:** GPR, ERT và vi trọng lực đã được dùng lập bản đồ hang, ống dẫn và hố sụt trong vùng đá vôi.
+- **Rò rỉ cống ngầm:** nước rò rỉ có thể cuốn đất tạo hốc quanh cống; GPR và ERT dùng để tìm vùng đất rỗng đó (cần kiểm chứng ứng dụng cụ thể theo từng dự án).
+
+Cùng ý tưởng "tìm khác biệt bên trong bằng sóng" cũng có trong bài [Tìm cốt thép trong bê tông](/ung-dung/tim-cot-thep-trong-be-tong/).
+
+## Minh hoạ tương tác
+
+<HoRongTrongDat />

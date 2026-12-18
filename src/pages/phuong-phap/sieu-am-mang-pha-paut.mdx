@@ -15,6 +15,39 @@ faq:
     a: Mỗi bước dịch của bộ mã hoá vị trí ghi lại cả một ảnh quạt gồm nhiều tia. Quét một mối hàn dài tạo ra lượng dữ liệu lớn. Kỹ thuật viên phải mở lại, phân tích từng lát cắt bằng phần mềm chuyên dụng.
   - q: Cần chứng chỉ gì để làm siêu âm mảng pha?
     a: Ngoài chứng chỉ siêu âm theo ISO 9712 hoặc chương trình của chủ sử dụng lao động, kỹ thuật viên thường cần đào tạo và chứng nhận riêng cho PAUT. Yêu cầu cụ thể tuỳ khách hàng và dự án.
+on_tap:
+  - q: "Trong PAUT, bảng độ trễ kích phát các phần tử gọi là gì?"
+    chon: ["Bước phần tử (pitch)", "Luật trễ (focal law)", "Bộ mã hoá vị trí", "Nêm"]
+    dung: 1
+    giai: "Mục Nguyên lý: bảng độ trễ riêng cho từng phần tử gọi là luật trễ."
+  - q: "Muốn lái chùm tia lệch một góc, độ trễ giữa các phần tử phải thế nào?"
+    chon: ["Bằng nhau", "Dạng cong, phần tử xa tâm phát sớm", "Ngẫu nhiên", "Tăng đều theo vị trí"]
+    dung: 3
+    giai: "Mục Nguyên lý: trễ tăng đều làm mặt sóng nghiêng, chùm lệch góc."
+  - q: "Quét quạt (S-scan) hoạt động thế nào?"
+    chon: ["Giữ nhóm phần tử, đổi góc phát trong một dải", "Giữ góc cố định, dịch nhóm phần tử", "Chỉ thu, không phát", "Đổi tần số liên tục"]
+    dung: 0
+    giai: "Mục Nguyên lý: quét quạt đổi góc trong dải, ví dụ 35°–70°; còn dịch nhóm phần tử là quét tuyến tính."
+  - q: "Thuỳ lưới (grating lobes) xuất hiện khi nào?"
+    chon: ["Khi dùng quá ít phần tử", "Khi chất tiếp âm quá dày", "Khi bước phần tử lớn so với bước sóng", "Khi encoder bị hỏng"]
+    dung: 2
+    giai: "Mục Nguyên lý: bước phần tử lớn so với bước sóng sinh chùm phụ, gây chỉ thị giả."
+  - q: "Bộ mã hoá vị trí (encoder) dùng để làm gì?"
+    chon: ["Tạo sóng ngang trong thép", "Bù biên độ theo góc", "Hội tụ chùm tia", "Ghi toạ độ để mỗi lát cắt gắn với vị trí trên mối hàn"]
+    dung: 3
+    giai: "Mục Thiết bị: encoder gắn vào cơ cấu quét, ghi toạ độ theo vị trí."
+  - q: "Hai bước hiệu chuẩn đặc thù của mảng pha là gì?"
+    chon: ["ACG và TCG", "Kaiser và Felicity", "PCS và SRb", "FBP và FDK"]
+    dung: 0
+    giai: "Mục Quy trình: bù biên độ theo góc (ACG) và theo khoảng cách (TCG) để mọi tia so sánh được."
+  - q: "Bạn cần một đầu dò đứng yên quét cả dải góc trên mối hàn ống và lưu ảnh mặt cắt. Nên chọn gì?"
+    chon: ["UT với đầu dò thẳng", "Gông từ", "PAUT", "Phát xạ âm"]
+    dung: 2
+    giai: "Phần mở đầu: một đầu dò đứng yên quét được dải góc, cho ảnh mặt cắt lưu lại được."
+  - q: "Điều nào là hạn chế của PAUT?"
+    chon: ["Dùng bức xạ ion hoá", "Thiết bị đắt, cần kỹ thuật viên có chứng chỉ PAUT riêng", "Không lưu được dữ liệu", "Chỉ quét được một góc"]
+    dung: 1
+    giai: "Mục Phát hiện được gì và bảng Ưu nhược điểm: thiết bị đắt, cần chứng chỉ PAUT riêng, dữ liệu lớn."
 lien_quan:
   - ten: Siêu âm (UT)
     href: /phuong-phap/sieu-am-ut/

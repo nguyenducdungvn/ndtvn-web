@@ -33,6 +33,7 @@ th { background: var(--nen-2); }
 @media (max-width: 479px) { .khau-hieu { display: none; } }
 .menu { display: flex; gap: .2rem 1rem; flex-wrap: wrap; font-size: .95rem; }
 .menu a { text-decoration: none; padding: .6rem .1rem; display: inline-block; }
+.menu a[aria-current="page"] { font-weight: 700; text-decoration: underline; text-decoration-color: var(--cam); text-decoration-thickness: 3px; text-underline-offset: .35em; }
 
 /* Chuyển giọng */
 .thanh-giong { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--vien); }
@@ -89,3 +90,11 @@ html[data-giong="dan-da"] .giong-chuan-muc { display: none; }
 .lich-am { color: #FFE38A; }
 .lich-chi-tiet { opacity: .9; }
 .bo-dem b { color: var(--chu); font-variant-numeric: tabular-nums; }
+/* Nút lên đầu trang: luôn ở góc dưới bên phải khi đã cuộn xuống */
+.len-dau { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 50; width: 48px; height: 48px; border-radius: 50%; background: var(--xanh); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.25); text-decoration: none; }
+.len-dau:hover, .len-dau:focus-visible { background: var(--xanh-dam); color: #fff; }
+.len-dau:focus-visible { outline: 3px solid var(--cam); outline-offset: 2px; }
+
+@media print { .len-dau { display: none; } }
+/* chừa chỗ cho nút lên đầu trang ở cuối trang */
+.chan-trang { padding-bottom: 4.5rem; }

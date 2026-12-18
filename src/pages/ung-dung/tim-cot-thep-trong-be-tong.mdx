@@ -1,0 +1,226 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Tìm cốt thép trong bê tông bằng NDT
+description: Máy dò cốt thép và radar xuyên bê tông (GPR) giúp tìm vị trí, độ sâu thanh thép mà không đục phá. Nguyên lý, quy trình, hạn chế, có minh hoạ.
+nhom: Ứng dụng theo ngành
+nhom_url: /ung-dung/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Máy dò cốt thép và radar GPR khác nhau thế nào?
+    a: Máy dò cốt thép (cover meter) dùng từ trường biến thiên, cho biết vị trí, lớp bê tông bảo vệ và ước đường kính, nhanh gọn tại từng điểm. Radar xuyên bê tông (GPR) dùng sóng điện từ, vẽ ra hình ảnh mặt cắt B-scan có hyperbol, thấy được cả những vật chôn ngầm khác nhưng cần người đọc ảnh có kinh nghiệm.
+  - q: Vì sao đặt sai hằng số điện môi thì độ sâu sai?
+    a: Radar chỉ đo thời gian khứ hồi t. Độ sâu tính theo d = v·t/2 với v = c/√εr. Đặt εr thấp hơn thật thì máy tưởng sóng nhanh hơn và cho độ sâu lớn hơn thật; đặt cao hơn thì ngược lại.
+  - q: Radar có cho biết thép đã bị ăn mòn chưa?
+    a: Không trực tiếp. Radar cho biết thép nằm ở đâu và sâu bao nhiêu. Để đánh giá khả năng thép đang ăn mòn, người ta dùng phép đo điện thế ăn mòn (half-cell) theo ASTM C876, thường kết hợp thêm các phương pháp khác.
+  - q: Có cần đục bê tông để kiểm chứng kết quả không?
+    a: Thường nên kiểm tra tại một vài điểm chọn trước, ví dụ khoan hoặc đục nhỏ, để so với kết quả đo và hiệu chỉnh εr. Điều này giúp tin cậy hơn, còn số điểm và cách làm do quy trình của dự án quy định.
+on_tap:
+  - q: "Máy dò cốt thép (cover meter) báo tín hiệu thế nào khi đầu dò đi qua một thanh thép?"
+    chon: ["Cực đại khi đầu dò ở ngay trên thanh", "Cực tiểu khi đầu dò ở ngay trên thanh", "Không đổi suốt đường quét", "Cực đại khi đầu dò ở giữa hai thanh"]
+    dung: 0
+    giai: "Mục Nguyên lý và thẻ 2 của minh hoạ: tín hiệu lớn nhất khi đầu dò ở ngay trên thanh thép."
+  - q: "Lớp bê tông bảo vệ trên thanh thép dày hơn thì tín hiệu của máy dò cốt thép thế nào?"
+    chon: ["Tăng lên", "Giảm đi", "Không liên quan", "Đổi dấu"]
+    dung: 1
+    giai: "Thanh nằm sâu hơn thì ở xa đầu dò hơn nên tín hiệu nhỏ hơn (mục Nguyên lý, thẻ 2)."
+  - q: "Trên B-scan của radar GPR, một thanh thép đơn lẻ thường hiện ra thành hình gì?"
+    chon: ["Đường thẳng nằm ngang", "Hình tròn", "Đường cong hyperbol", "Hình chữ nhật"]
+    dung: 2
+    giai: "Ăng-ten lệch khỏi thanh thì đường đi dài hơn, thời gian khứ hồi tăng, nên các điểm nối thành hyperbol (mục Nguyên lý, thẻ 1)."
+  - q: "Đỉnh của hyperbol trên B-scan cho biết điều gì?"
+    chon: ["Đường kính thanh thép", "Độ ẩm của bê tông", "Loại thép", "Vị trí thanh thép dọc đường quét"]
+    dung: 3
+    giai: "Đỉnh ứng với lúc ăng-ten ở ngay trên thanh, thời gian ngắn nhất (mục Nguyên lý, thẻ 1)."
+  - q: "Máy radar tính độ sâu mà đặt hằng số điện môi εr thấp hơn giá trị thật. Độ sâu tính ra sẽ thế nào?"
+    chon: ["Lớn hơn độ sâu thật", "Nhỏ hơn độ sâu thật", "Đúng như thật", "Bằng không"]
+    dung: 0
+    giai: "εr thấp làm máy tưởng v = c/√εr lớn hơn, nên d = v·t/2 lớn hơn thật (mục Nguyên lý, thẻ 3)."
+  - q: "Bạn cần biết thép trong bê tông có khả năng đang ăn mòn hay không. Phép đo nào trong bài dành cho việc đó?"
+    chon: ["Búa bật nẩy", "Đo điện thế ăn mòn (half-cell)", "Cover meter", "Quét B-scan thuần tuý"]
+    dung: 1
+    giai: "Mục Phát hiện được gì: half-cell ước điện thế ăn mòn của thép; radar và cover meter chỉ cho vị trí, độ sâu."
+  - q: "Trước khi khoan neo vào sàn bê tông, bạn muốn tránh cắt trúng thép. Nên dùng gì để dò?"
+    chon: ["Búa bật nẩy", "Siêu âm xung bê tông", "Máy dò cốt thép hoặc radar GPR", "Đo half-cell"]
+    dung: 2
+    giai: "Mục Ứng dụng: dò vị trí thép trước khi khoan, cắt, neo bu lông bằng máy dò cốt thép hoặc GPR."
+  - q: "Radar GPR gặp thanh thép thì sóng điện từ phản ứng ra sao, và hệ quả với lớp bên dưới?"
+    chon: ["Đi qua hết, không phản xạ", "Bị hấp thụ hoàn toàn", "Phản xạ mạnh, có thể che lớp bên dưới", "Chuyển thành sóng âm"]
+    dung: 2
+    giai: "Kim loại phản xạ mạnh sóng điện từ nên thép có thể che đối tượng nằm sau nó (mục Nguyên lý và Hạn chế)."
+lien_quan:
+  - ten: Kiểm tra dòng xoáy (ET)
+    href: /phuong-phap/dong-xoay-et/
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Tìm hốc rỗng trong đất
+    href: /ung-dung/tim-ho-rong-trong-dat/
+  - ten: Kiểm tra đường ống bằng pig
+    href: /ung-dung/kiem-tra-duong-ong-bang-pig/
+nguon:
+  - ten: BSI – BS 1881-204:1988, Testing concrete, khuyến nghị dùng máy dò cốt thép điện từ (trang bsigroup.com)
+    url: https://knowledge.bsigroup.com/products/testing-concrete-recommendations-on-the-use-of-electromagnetic-covermeters
+  - ten: ASTM D6087 – Đánh giá mặt cầu bê tông phủ nhựa đường bằng radar xuyên đất (trang astm.org)
+    url: https://www.astm.org/Standards/D6087.htm
+  - ten: ASTM C876 – Điện thế ăn mòn của thép không phủ trong bê tông (trang store.astm.org)
+    url: https://store.astm.org/c0876-15.html
+  - ten: ASTM C805 – Số bật nẩy của bê tông đã đóng rắn (tên theo kết quả tìm kiếm trên astm.org)
+    url: https://www.astm.org/Standards/C805.htm
+  - ten: ASTM C597 – Vận tốc xung siêu âm qua bê tông (tên theo kết quả tìm kiếm trên astm.org)
+    url: https://astm.org/Standards/C597.htm
+  - ten: NDE-ED (ndt-ed.org) – tài liệu giáo dục NDT
+    url: https://www.nde-ed.org/
+---
+import Giong from '../../components/Giong.astro';
+import CotThepBeTong from '../../components/interactive/CotThepBeTong.astro';
+
+**Kiến thức nền cần biết:** [Điện](/kien-thuc-nen/dien/) (xoay chiều, cảm ứng điện từ), [Từ](/kien-thuc-nen/tu/) (từ trường), [Sóng](/kien-thuc-nen/song/) (tần số, vận tốc, bước sóng, phản xạ).
+
+<Giong kieu="chuan-muc">
+
+Trong kết cấu bê tông cốt thép, người làm cần biết thanh thép nằm ở đâu, sâu bao nhiêu và ước cỡ nào, mà không đục phá bê tông. Hai kỹ thuật kiểm tra không phá huỷ (Nondestructive Testing – NDT) chính cho việc này là máy dò cốt thép điện từ (cover meter) và radar xuyên đất, dùng được cả cho bê tông (Ground Penetrating Radar – GPR). Ngoài ra có thêm vài phép đo bổ trợ đánh giá tình trạng thép và bê tông.
+
+## Nguyên lý
+
+**Máy dò cốt thép (cover meter).** Đầu dò chứa cuộn dây mang dòng xoay chiều, tạo từ trường biến thiên, cùng nền cảm ứng điện từ với kiểm tra dòng xoáy (Eddy Current Testing – ET). Thanh thép làm thay đổi trường này, và máy đọc sự thay đổi thành tín hiệu. Tín hiệu lớn nhất khi đầu dò ở ngay trên thanh, và nhỏ dần khi lớp bê tông bảo vệ (cover) dày hơn, vì thanh ở xa đầu dò hơn. Từ tín hiệu, máy ước vị trí, lớp bảo vệ và cỡ thanh. BS 1881-204 là khuyến nghị về loại máy điện từ này.
+
+**Radar GPR.** Ăng-ten phát xung điện từ ngắn vào bê tông. Ở mặt có tính chất điện khác biệt, một phần sóng phản xạ về ăng-ten. Kim loại phản xạ rất mạnh, nên thép cho phản xạ rõ. Máy ghi thời gian khứ hồi *t*, và độ sâu là *d = v·t/2*. Vận tốc sóng trong bê tông *v = c/√εr*, với *c* khoảng 0,3 m/ns và *εr* là hằng số điện môi tương đối (relative permittivity) của bê tông. Ví dụ minh hoạ εr = 6 cho v khoảng 0,12 m/ns; giá trị thật phụ thuộc bê tông, nhất là độ ẩm.
+
+Khi ăng-ten quét dọc mặt bê tông, mỗi vị trí cho một thời gian khứ hồi. Ăng-ten càng lệch khỏi thanh, đường đi càng xiên và dài, nên thời gian càng lớn. Các điểm nối lại thành đường cong hyperbol trên ảnh B-scan; đỉnh hyperbol nằm ngay trên thanh. Vì độ sâu phụ thuộc εr, đặt sai εr làm độ sâu sai: đặt thấp hơn thật cho độ sâu lớn hơn thật, đặt cao hơn thì ngược lại.
+
+**Phép đo bổ trợ (giới thiệu).**
+
+- **Điện thế ăn mòn (half-cell):** ASTM C876 ước điện thế ăn mòn của thép không phủ trong bê tông, để đánh giá mức độ thép đang ăn mòn tích cực.
+- **Búa bật nẩy (rebound hammer) và xung siêu âm bê tông (Ultrasonic Pulse Velocity – UPV):** đánh giá chất lượng bê tông, không dùng để định vị thép. Tên tiêu chuẩn ASTM C805 và ASTM C597 lấy theo kết quả tìm kiếm, cần kiểm chứng.
+
+## Thiết bị
+
+- **Máy dò cốt thép:** đầu dò, bộ hiển thị, có loại ghi lưới quét.
+- **Hệ GPR:** ăng-ten, bộ điều khiển, bánh xe đo quãng đường hoặc bộ định vị, phần mềm xử lý và hiển thị B-scan.
+- **Dụng cụ phụ:** phấn, băng dính hoặc dây căng để đánh dấu lưới quét và vị trí đã dò.
+- **Thiết bị half-cell:** điện cực chuẩn, vôn kế và dây nối vào thanh thép.
+
+## Quy trình cơ bản
+
+1. Xác định mục đích: tìm vị trí, đo lớp bảo vệ hay tìm thép trước khi khoan, cắt.
+2. Chọn thiết bị và kiểm tra theo hướng dẫn của hãng, nếu có thể trên vùng đã biết vị trí thép.
+3. Kẻ lưới quét trên mặt bê tông; quét hai hướng vuông góc để thấy cả hai lớp thanh.
+4. Với GPR, đặt εr hợp lý, rồi hiệu chỉnh bằng một điểm có độ sâu đã biết nếu có.
+5. Đánh dấu vị trí thép lên bề mặt; ghi số đọc và vị trí.
+6. Kiểm chứng ở một vài điểm chọn trước, ví dụ khoan hoặc đục nhỏ, và lập báo cáo.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Phát hiện tốt:** vị trí thanh thép, lớp bê tông bảo vệ, khoảng cách giữa các thanh; với GPR, hình dạng lưới thép và vật chôn ngầm khác. Half-cell cho biết khả năng thép đang ăn mòn.
+
+**Hạn chế:**
+
+- Máy dò cốt thép kém tin cậy hơn khi thép dày, nhiều lớp hoặc các thanh nằm sát nhau.
+- Với GPR, thép phản xạ mạnh nên có thể che đối tượng nằm sau; εr sai làm độ sâu sai; ảnh B-scan cần người đọc có kinh nghiệm.
+- Cả hai kỹ thuật chỉ cho vị trí và độ sâu, không cho biết thép có rỉ hay không.
+- Half-cell: bê tông khô, bề mặt phủ kín, hoặc lớp bảo vệ dày hơn 75 mm làm kết quả kém tin cậy (theo mô tả của ASTM C876; ngưỡng 75 mm cần kiểm chứng).
+
+## An toàn
+
+Công việc hiện trường thường ở trên cao, trên mặt cầu có xe chạy hoặc gần thiết bị đang vận hành: cần giàn giáo, biển báo, quy trình phối hợp với khu vực. Thiết bị radar phải dùng theo hướng dẫn của hãng và quy định địa phương. Trước khi khoan kiểm chứng, đánh dấu vị trí thép và các đường ngầm đã dò thấy để tránh cắt trúng.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Bạn muốn khoan một lỗ neo vào sàn bê tông nhưng không biết dưới đó có thanh thép hay không. Khoan bừa thì có thể trúng thép, hoặc làm hỏng lớp bê tông bảo vệ.
+
+Hai kiểu "mắt thần" giúp bạn nhìn xuyên bê tông. Một là máy dò cốt thép (cover meter). Hai là radar xuyên đất (Ground Penetrating Radar – GPR), dùng được cả cho bê tông. Cả hai thuộc nhóm kiểm tra không phá huỷ (Nondestructive Testing – NDT).
+
+Máy cho biết thanh thép ở đâu, sâu bao nhiêu và ước cỡ nào.
+
+Ngoài ra còn vài phép đo phụ để đánh giá thép và bê tông.
+
+## Nguyên lý
+
+**Máy dò cốt thép.** Đầu dò có cuộn dây, tạo từ trường biến thiên. Nguyên lý cảm ứng điện từ này cùng nền với kiểm tra dòng xoáy (Eddy Current Testing – ET). Thanh thép làm từ trường đổi, máy đọc thành tín hiệu.
+
+Đầu dò ở ngay trên thanh thì tín hiệu lớn nhất. Lớp bê tông bảo vệ (cover) càng dày, thanh càng xa đầu dò, tín hiệu càng nhỏ. Từ đó máy ước vị trí, lớp bảo vệ và cỡ thanh. BS 1881-204 là khuyến nghị cho loại máy điện từ này.
+
+**Radar GPR.** Ăng-ten bắn xung điện từ rất ngắn xuống bê tông. Gặp mặt có tính chất điện khác hẳn, một phần sóng dội ngược. Thép dội rất mạnh. Máy đo thời gian khứ hồi *t* và tính độ sâu *d = v·t/2*.
+
+Chia đôi vì sóng đi rồi lại về.
+
+Vận tốc sóng trong bê tông là *v = c/√εr*. Ở đây *c* khoảng 0,3 m/ns.
+
+*εr* là hằng số điện môi tương đối (relative permittivity) của bê tông. Ví dụ minh hoạ εr = 6 cho v khoảng 0,12 m/ns. Giá trị thật đổi theo bê tông, nhất là độ ẩm.
+
+Kéo ăng-ten dọc mặt bê tông, mỗi chỗ cho một thời gian. Ăng-ten lệch khỏi thanh thì đường đi xiên và dài hơn, nên thời gian lâu hơn. Các điểm nối lại thành đường cong hyperbol trên ảnh B-scan. Đỉnh hyperbol nằm ngay trên thanh.
+
+Vì độ sâu phụ thuộc εr, đặt sai εr là sai độ sâu. Đặt thấp hơn thật, máy tưởng sóng nhanh hơn nên báo sâu hơn thật. Đặt cao hơn thật thì báo nông hơn.
+
+**Phép đo phụ (giới thiệu).**
+
+- **Điện thế ăn mòn (half-cell):** ASTM C876 ước điện thế ăn mòn của thép không phủ trong bê tông. Từ đó đoán thép có đang ăn mòn tích cực hay không.
+- **Búa bật nẩy (rebound hammer):** đánh giá chất lượng bê tông, không dùng tìm thép.
+- **Xung siêu âm bê tông (Ultrasonic Pulse Velocity – UPV):** cũng đánh giá chất lượng bê tông, không tìm thép.
+- Tên ASTM C805 và ASTM C597 lấy theo kết quả tìm kiếm, cần kiểm chứng.
+
+## Thiết bị
+
+Bộ đồ nghề gồm:
+
+- **Máy dò cốt thép:** đầu dò, màn hình, có loại ghi lưới quét.
+- **Hệ GPR:** ăng-ten, bộ điều khiển, bánh xe đo quãng đường hoặc bộ định vị, phần mềm hiện B-scan.
+- **Phấn, băng dính, dây căng:** đánh dấu lưới quét và chỗ đã dò.
+- **Bộ half-cell:** điện cực chuẩn, vôn kế, dây nối vào thanh thép.
+
+## Quy trình cơ bản
+
+1. Xác định việc cần làm: tìm vị trí, đo lớp bảo vệ, hay tìm thép trước khi khoan, cắt.
+2. Chọn máy, kiểm tra theo hướng dẫn của hãng, nếu có thì thử trên chỗ đã biết có thép.
+3. Kẻ lưới trên mặt bê tông. Quét hai hướng vuông góc để thấy cả hai lớp thanh.
+4. Với GPR, đặt εr hợp lý. Có điểm đã biết độ sâu thì chỉnh εr theo điểm đó.
+5. Đánh dấu vị trí thép lên mặt bê tông. Ghi số đọc và vị trí.
+6. Kiểm chứng vài điểm chọn trước, ví dụ khoan hoặc đục nhỏ, rồi viết báo cáo.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Bắt bệnh giỏi:** vị trí thanh thép, lớp bê tông bảo vệ, khoảng cách giữa các thanh. GPR còn cho thấy hình lưới thép và vật chôn ngầm khác. Half-cell cho biết khả năng thép đang ăn mòn.
+
+**Chỗ còn yếu:**
+
+- Thép dày, nhiều lớp hoặc các thanh sát nhau làm máy dò cốt thép kém tin cậy hơn.
+- Với GPR, thép dội mạnh nên có thể che đồ nằm sau nó. Đặt sai εr thì sai độ sâu. Đọc ảnh B-scan cần người có kinh nghiệm.
+- Cả hai chỉ cho vị trí và độ sâu, không cho biết thép có rỉ không.
+- Half-cell kém tin cậy khi bê tông khô, mặt phủ kín, hoặc lớp bảo vệ dày hơn 75 mm. Đó là mô tả của ASTM C876; ngưỡng 75 mm cần kiểm chứng.
+
+## An toàn
+
+Việc hiện trường hay ở trên cao, trên mặt cầu có xe chạy, hoặc gần máy đang chạy. Cần giàn giáo, biển báo và phối hợp với khu vực. Dùng máy radar đúng hướng dẫn của hãng và quy định địa phương. Trước khi khoan kiểm chứng, đánh dấu thép và đường ngầm đã dò thấy để khỏi cắt trúng.
+
+</Giong>
+
+## Ưu điểm và nhược điểm
+
+| Ưu điểm | Nhược điểm |
+|---|---|
+| Không đục phá bê tông, tìm được vị trí và độ sâu thép | Chỉ cho vị trí và độ sâu, không cho biết thép có rỉ không |
+| Máy dò cốt thép gọn, đọc kết quả nhanh tại chỗ | Kém tin cậy khi thép dày, nhiều lớp hoặc các thanh sát nhau |
+| GPR cho ảnh B-scan, thấy cả lưới thép và vật chôn ngầm khác | Thép che đối tượng phía sau; đặt sai εr làm sai độ sâu |
+| Kết hợp được với half-cell để đánh giá khả năng ăn mòn | Cần người có kinh nghiệm đọc ảnh và kiểm chứng ở vài điểm |
+
+## Tiêu chuẩn tham chiếu
+
+- **BS 1881-204:** khuyến nghị dùng máy dò cốt thép điện từ để ước vị trí, độ sâu và cỡ thanh (trang bsigroup.com).
+- **ASTM D6087:** đánh giá mặt cầu bê tông phủ nhựa đường bằng radar xuyên đất (trang astm.org).
+- **ASTM C876:** ước điện thế ăn mòn của thép không phủ trong bê tông (trang store.astm.org).
+- **ASTM C805, ASTM C597:** búa bật nẩy và vận tốc xung siêu âm, chỉ ghi tên theo kết quả tìm kiếm, cần kiểm chứng.
+- **TCVN liên quan:** cần kiểm chứng.
+
+Tiêu chuẩn áp dụng cụ thể do hợp đồng, quy phạm của dự án hoặc khách hàng quy định.
+
+## Ứng dụng
+
+- **Dầu khí:** dò thép trước khi khoan neo vào bệ móng thiết bị, bồn bể, kết cấu bến cảng bằng bê tông.
+- **Nhiệt điện:** xác định vị trí và lớp bảo vệ thép trong móng, sàn và kết cấu bê tông của nhà máy trước khi khoan, cắt.
+- **Cơ khí chế tạo và xây dựng:** dò thép trước khi khoan, cắt sàn; kiểm tra lớp bê tông bảo vệ khi nghiệm thu hoặc bảo trì.
+
+## Minh hoạ tương tác
+
+<CotThepBeTong />

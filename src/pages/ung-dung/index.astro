@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+const bai = [
+  { href: '/ung-dung/tim-cot-thep-trong-be-tong/', ten: 'Tìm cốt thép trong bê tông', mo: 'Máy dò cốt thép điện từ, radar xuyên bê tông (GPR), đo lớp bê tông bảo vệ và vị trí thanh thép.', nganh: 'Xây dựng, cầu đường' },
+  { href: '/ung-dung/tim-ho-rong-trong-dat/', ten: 'Tìm hốc rỗng trong đất', mo: 'Radar xuyên đất, đo điện trở suất, địa chấn: tìm hốc dưới mặt đường, hang karst trước khi sụt lún.', nganh: 'Khảo sát địa chất, hạ tầng' },
+  { href: '/ung-dung/kiem-tra-duong-ong-bang-pig/', ten: 'Kiểm tra đường ống bằng pig thông minh', mo: 'Thiết bị chạy trong lòng ống theo dòng sản phẩm, đo ăn mòn, nứt, móp bằng MFL, siêu âm.', nganh: 'Dầu khí, đường ống' },
+];
+---
+<Base title="Ứng dụng NDT theo ngành: xây dựng, địa chất, đường ống" description="NDT ngoài nhà máy: tìm cốt thép trong bê tông, tìm hốc rỗng trong đất, kiểm tra đường ống bằng pig thông minh. Nguyên lý, thiết bị, hạn chế, minh hoạ tương tác.">
+  <nav class="duong-dan" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › Ứng dụng theo ngành</nav>
+  <h1>Ứng dụng NDT theo ngành</h1>
+  <p class="mo-ta">Cùng những nguyên lý sóng, điện, từ của kiểm tra không phá huỷ (Nondestructive Testing – NDT), nhiều ngành đã có thiết bị riêng: kỹ sư xây dựng dò cốt thép trong cột, đội khảo sát tìm hốc rỗng dưới mặt đường, công ty đường ống thả thiết bị chạy trong lòng ống hàng trăm cây số. Các bài dưới đây giải thích từng ứng dụng và chỉ ra phương pháp NDT gốc của nó.</p>
+  <div class="the">{bai.map((b) => <a href={b.href}><strong>{b.ten}</strong>{b.mo}<small>Ngành: {b.nganh}</small></a>)}</div>
+</Base>
+<style>
+  .the small { display: block; margin-top: .4rem; color: var(--chu-phu); font-size: .85rem; }
+</style>

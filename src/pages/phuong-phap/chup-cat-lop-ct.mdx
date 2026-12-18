@@ -15,6 +15,39 @@ faq:
     a: Chủ yếu là cỡ điểm ảnh của đầu thu chia cho độ phóng đại hình học M, với M bằng khoảng cách nguồn–đầu thu chia khoảng cách nguồn–vật. Đưa vật lại gần nguồn thì voxel nhỏ hơn nhưng trường nhìn hẹp lại. Cỡ tiêu điểm của nguồn tia X cũng làm nhoè ảnh khi phóng đại lớn.
   - q: CT có hết cần an toàn bức xạ không?
     a: Không. CT dùng tia X nên vẫn là bức xạ ion hoá. Vẫn phải che chắn, khoanh vùng, có khoá liên động ở buồng chụp và tuân thủ quy định pháp luật Việt Nam về an toàn bức xạ. Người vận hành cần được đào tạo.
+on_tap:
+  - q: "CT khác RT ở điểm nào?"
+    chon: ["Tách được từng lớp, xác định vị trí và độ sâu trong không gian", "Dùng sóng âm thay tia X", "Chỉ chụp một ảnh chiếu", "Không dùng bức xạ"]
+    dung: 0
+    giai: "Phần mở đầu: RT chồng mọi lớp trên một ảnh, còn CT tách được từng lớp."
+  - q: "Sinogram là gì?"
+    chon: ["Ảnh 3D cuối cùng", "Bộ lọc dạng dốc", "Bảng hiệu chuẩn đầu thu", "Giá trị đo của một lát cắt xếp theo góc quay và vị trí trên đầu thu"]
+    dung: 3
+    giai: "Mục Nguyên lý: với một lát cắt, các giá trị đo được xếp thành sinogram."
+  - q: "Vì sao lọc rồi chiếu ngược (FBP) cho ảnh nét hơn chiếu ngược đơn thuần?"
+    chon: ["Dùng nhiều góc chiếu hơn", "Hình chiếu được lọc bằng bộ lọc dạng dốc trước khi chiếu ngược", "Dùng tia gamma", "Bỏ qua tán xạ"]
+    dung: 1
+    giai: "Mục Nguyên lý: chiếu ngược đơn thuần bị mờ, FBP lọc ramp trước nên ảnh nét."
+  - q: "Độ phóng đại hình học M của chùm hình nón tính thế nào?"
+    chon: ["SOD / SDD", "SDD × SOD", "SDD / SOD", "SDD − SOD"]
+    dung: 2
+    giai: "Mục Nguyên lý: M = SDD / SOD, SDD là khoảng cách nguồn–đầu thu, SOD là nguồn–vật."
+  - q: "Đưa vật lại gần nguồn tia X thì điều gì xảy ra?"
+    chon: ["Voxel nhỏ hơn nhưng trường nhìn hẹp lại", "Voxel lớn hơn, trường nhìn rộng hơn", "Cả hai không đổi", "Voxel nhỏ hơn và trường nhìn rộng hơn"]
+    dung: 0
+    giai: "Mục Nguyên lý: tăng phóng đại làm voxel nhỏ hơn nhưng trường nhìn hẹp lại."
+  - q: "Điều nào có thể bị nhầm với khuyết tật trên ảnh CT?"
+    chon: ["Số hình chiếu", "Dải động", "Cỡ voxel", "Làm cứng chùm tia (beam hardening)"]
+    dung: 3
+    giai: "Mục Phát hiện được gì: artifact như làm cứng chùm tia, tán xạ, sọc quanh kim loại dễ bị nhầm với khuyết tật."
+  - q: "Cần phân tích rỗ khí trong chi tiết in 3D kim loại và so với mô hình CAD. Nên dùng gì?"
+    chon: ["RT dùng phim", "Hạt từ (MT)", "Chụp cắt lớp (CT)", "TOFD"]
+    dung: 2
+    giai: "Phần mở đầu và Phát hiện được gì: CT phân tích rỗ trong chi tiết in 3D và so với CAD."
+  - q: "Số góc chiếu quá ít gây ra điều gì?"
+    chon: ["Vòng do điểm ảnh hỏng", "Ảnh có sọc (streak artifact)", "Ảnh mờ đều", "Nhiễu do ma sát"]
+    dung: 1
+    giai: "Mục Nguyên lý: số góc chiếu quá ít làm ảnh có sọc."
 lien_quan:
   - ten: Chụp ảnh bức xạ (RT)
     href: /phuong-phap/chup-anh-buc-xa-rt/
