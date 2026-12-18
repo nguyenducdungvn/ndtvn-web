@@ -169,3 +169,16 @@ Ghi chú: ASTM C805/C597, POF, TCVN, ngưỡng 75 mm của C876, năm bản AMPP
 | ISO 20669:2017 (danh mục) | https://www.iso.org/standard/68784.html | 18/12/2026 | dong-xoay-xung-pec | Chỉ tên qua kết quả tìm kiếm; nội dung chưa đọc |
 | GUL – Presenting GUL QSR1 | https://www.guided-ultrasonics.com/presenting-gul-qsr1/ | 18/12/2026 | sieu-am-song-dan-tam-ngan-qsr | QSR = Quantitative Short Range; sóng SH vòng chu vi, hai đường; loại gối áp dụng/không; không có số độ chính xác |
 | BINDT NDT 2019 – Alleyne | https://www.bindt.org/events-and-awards/NDT-2019/the-methodology-of-wall-thickness-measurements-using-guided-wave-modes/ | 18/12/2026 | sieu-am-song-dan-tam-ngan-qsr | Xác suất phát hiện phụ thuộc tay nghề |
+
+## Lượt 12 – Tra cứu và công cụ tính
+| Nguồn | URL | Ngày xem | Trang | Ghi chú |
+|---|---|---|---|---|
+| Olympus UT technotes (bản lưu ĐH Helsinki) | https://electronics.physics.helsinki.fi/wp-content/uploads/2019/10/UT-technotes.pdf | 18/12/2026 | bang-vat-lieu, cong-cu-tinh | Bảng 1: v dọc, v ngang, Z của 19 vật liệu |
+| Evident – Appendices velocities | https://ims.evidentscientific.com/en/learn/ndt-tutorials/thickness-gauge/appendices-velocities | 18/12/2026 | bang-vat-lieu, cong-cu-tinh | Đối chiếu v dọc; Evident ghi 5.740 m/s cho thép không gỉ 302, Olympus cho 347 |
+| T.O. 33B-1-1 bảng 4-3 | https://chemical-biological.tpub.com/TM-1-1500-335-23/css/TM-1-1500-335-23_335.htm | 18/12/2026 | bang-vat-lieu | %IACS: Cu 100, Al 1060-O 62, 6061-T6 40–48, 7075-T6 30,5–36, 2024-T3 28,5–32,5, đồng thau 28, 304 2,4, Ti-55A 3,1, Ti-6Al-4V 1,0, Inconel 600 1,7 |
+| Engineering ToolBox – Electrical conductivity | https://engineeringtoolbox.com/conductors-d_1381.html | 18/12/2026 | bang-vat-lieu | σ (MS/m): Ag 63, Au 45,2, Zn 16,6, Fe 9,93 |
+| IAEA 2021 – Industrial radiography | https://iaea.org/sites/default/files/22/05/iaea_2021_4.1_industrial_radiography_rf.pdf | 18/12/2026 | bang-vat-lieu | Năng lượng gamma, chiều dày thép: Ir-192, Se-75, Co-60 |
+| National Academies – Radioactive Sources, ch. 9 | https://www.nationalacademies.org/read/26121/chapter/9 | 18/12/2026 | bang-vat-lieu | Chiều dày thép: Ir-192 1,2–6,3 cm, Se-75 0,3–2,9 cm, Co-60 5–15 cm |
+| DOE isotopes.gov – Ir-192, Co-60, Se-75 | https://isotopes.gov/sites/default/files/2023-07/Ir-192.pdf | 18/12/2026 | cong-cu-tinh, bang-vat-lieu | T½: 73,829 ngày; 1.925,28 ngày; 119,78 ngày |
+
+Cần kiểm chứng: hệ số 0,51 (nửa góc loe −6 dB) và 1,22 (mép điểm không) của công thức độ loe chùm tia. Đã bỏ hàng chì khỏi bảng dòng xoáy (số không khớp nguồn).

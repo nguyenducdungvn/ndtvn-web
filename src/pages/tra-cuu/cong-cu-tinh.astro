@@ -1,0 +1,272 @@
+---
+import Base from '../../layouts/Base.astro';
+const matV = [
+  ['Thép 1020 (điển hình)', '5890'],
+  ['Nhôm (điển hình)', '6320'],
+  ['Nước 20 °C (điển hình)', '1480'],
+  ['Acrylic/PMMA (điển hình)', '2730'],
+];
+const thep = [
+  ['Thép 1020 (điển hình)', '5890|3240'],
+  ['Nhôm (điển hình)', '6320|3130'],
+];
+const dan = [
+  ['Nhôm (điển hình)', '37'],
+  ['Đồng ủ tiêu chuẩn = 100 %IACS', '58'],
+  ['Thép không gỉ austenit (điển hình)', '1.4'],
+];
+const nguon = [
+  ['Ir-192', '73.829', 'Ir-192 (T½ ≈ 73,8 ngày)'],
+  ['Co-60', '1925.28', 'Co-60 (T½ ≈ 5,27 năm)'],
+  ['Se-75', '119.78', 'Se-75 (T½ ≈ 119,8 ngày)'],
+];
+---
+<Base title="Công cụ tính nhanh cho NDT" description="Sáu máy tính nhỏ cho người học NDT: bước sóng siêu âm, trường gần, định luật Snell, decibel, độ sâu thấm dòng xoáy, phân rã nguồn bức xạ. Chỉ để học.">
+  <nav class="duong-dan" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › <a href="/tra-cuu/">Tra cứu</a> › Công cụ tính nhanh</nav>
+  <h1>Công cụ tính nhanh cho NDT</h1>
+  <p class="mo-ta">Sáu máy tính nhỏ cho các phép tính hay gặp khi học kiểm tra không phá huỷ (NDT). Gõ số, kết quả hiện ngay; công thức và ý nghĩa nằm ngay dưới. Mọi thứ chạy trên trình duyệt của bạn, không lưu gì. Giá trị vật liệu ghi "điển hình" lấy từ <a href="/tra-cuu/bang-vat-lieu/">bảng vật liệu</a> và nguồn ở cuối trang; vật liệu thật có thể khác, hãy nhập tay khi có số đo.</p>
+  <p class="tc-canh-bao" role="note"><strong>Lưu ý:</strong> Chỉ để học và ước lượng nhanh. Không thay quy trình, tiêu chuẩn hay tính toán của người có chứng chỉ phù hợp.</p>
+  <noscript><p class="tc-canh-bao">Trang cần JavaScript để tính. Công thức: λ = v/f; N = D²·f/(4v), sin γ ≈ 0,51·λ/D; sin θ₁/v₁ = sin θ₂/v₂; dB = 20·log₁₀(A₁/A₂); δ = 1/√(π·f·μ₀·μᵣ·σ); A = A₀·(1/2)^(t/T½); I₂ = I₁·(d₁/d₂)².</p></noscript>
+
+  <section class="tc-may" id="buoc-song" aria-labelledby="h-bs">
+    <h2 id="h-bs">1. Bước sóng siêu âm</h2>
+    <div class="tc-luoi">
+      <label>Vật liệu<select id="bs-mat" data-gan="bs-v">{matV.map(([t, v]) => <option value={v}>{t}</option>)}<option value="tay">Nhập tay</option></select></label>
+      <label>Vận tốc sóng v (m/s)<input type="number" id="bs-v" step="any" min="0" value="5890" inputmode="decimal" /></label>
+      <label>Tần số f (MHz)<input type="number" id="bs-f" step="any" min="0" value="5" inputmode="decimal" /></label>
+    </div>
+    <p class="tc-kq" id="bs-kq" aria-live="polite"></p>
+    <p class="tc-ct">Công thức: λ = v / f. Với v tính bằng m/s và f bằng MHz thì λ (mm) = v / (1.000 · f).</p>
+    <p class="tc-y"><strong>Ý nghĩa:</strong> bước sóng càng nhỏ thì càng thấy được khuyết tật nhỏ, nhưng sóng cũng suy giảm nhanh hơn trong vật liệu. Xem <a href="/kien-thuc-nen/song/">Sóng</a>.</p>
+  </section>
+
+  <section class="tc-may" id="truong-gan" aria-labelledby="h-tg">
+    <h2 id="h-tg">2. Trường gần và góc loe của đầu dò tròn</h2>
+    <div class="tc-luoi">
+      <label>Vật liệu<select id="tg-mat" data-gan="tg-v">{matV.map(([t, v]) => <option value={v}>{t}</option>)}<option value="tay">Nhập tay</option></select></label>
+      <label>Vận tốc sóng v (m/s)<input type="number" id="tg-v" step="any" min="0" value="5890" inputmode="decimal" /></label>
+      <label>Tần số f (MHz)<input type="number" id="tg-f" step="any" min="0" value="5" inputmode="decimal" /></label>
+      <label>Đường kính tinh thể D (mm)<input type="number" id="tg-d" step="any" min="0" value="10" inputmode="decimal" /></label>
+    </div>
+    <p class="tc-kq" id="tg-kq" aria-live="polite"></p>
+    <p class="tc-ct">Công thức: N = D²·f / (4v) ≈ D² / (4λ). Góc loe nửa chùm tại −6 dB: sin γ ≈ 0,51·λ/D (hệ số 0,51 là giá trị thường dùng cho −6 dB, cần kiểm chứng theo tài liệu bạn dùng). Nếu tính đến mép chùm tại điểm không đầu tiên thì hệ số là 1,22 (cho giá trị lớn hơn, hiện ở dòng dưới kết quả).</p>
+    <p class="tc-y"><strong>Ý nghĩa:</strong> trong trường gần (vùng Fresnel) cường độ dao động mạnh yếu thất thường, nên khó đánh giá khuyết tật; sau đó chùm loe dần. Đầu dò to và tần số cao thì trường gần dài, chùm hẹp. Xem <a href="/phuong-phap/sieu-am-ut/">Siêu âm (UT)</a>.</p>
+  </section>
+
+  <section class="tc-may" id="snell" aria-labelledby="h-sn">
+    <h2 id="h-sn">3. Định luật Snell: nêm và thép</h2>
+    <div class="tc-luoi">
+      <label>Vận tốc sóng dọc trong nêm v₁ (m/s)<input type="number" id="sn-v1" step="any" min="0" value="2730" inputmode="decimal" /><small>Acrylic/PMMA điển hình: 2.730 m/s</small></label>
+      <label>Vật liệu cần kiểm tra<select id="sn-mat" data-gan="sn-vl,sn-vs">{thep.map(([t, v]) => <option value={v}>{t}</option>)}<option value="tay">Nhập tay</option></select></label>
+      <label>Sóng dọc v<sub>L</sub> (m/s)<input type="number" id="sn-vl" step="any" min="0" value="5890" inputmode="decimal" /></label>
+      <label>Sóng ngang v<sub>S</sub> (m/s)<input type="number" id="sn-vs" step="any" min="0" value="3240" inputmode="decimal" /></label>
+      <label>Góc tới trong nêm θ₁ (độ, 0 đến 90)<input type="number" id="sn-a" step="any" min="0" max="90" value="45" inputmode="decimal" /></label>
+    </div>
+    <p class="tc-kq" id="sn-kq" aria-live="polite"></p>
+    <p class="tc-ct">Công thức: sin θ₁ / v₁ = sin θ₂ / v₂. Góc tới hạn thứ nhất: sin θ = v₁/v<sub>L</sub> (sóng dọc khúc xạ 90°). Góc tới hạn thứ hai: sin θ = v₁/v<sub>S</sub> (sóng ngang khúc xạ 90°). Chỉ tính cho mặt phân cách phẳng, nêm đặt trên vật liệu thứ hai.</p>
+    <p class="tc-y"><strong>Ý nghĩa:</strong> đầu dò góc dùng góc tới nằm giữa hai góc tới hạn, khi trong thép chỉ còn sóng ngang, tín hiệu sạch hơn. Xem <a href="/kien-thuc-nen/am/">Âm</a>.</p>
+  </section>
+
+  <section class="tc-may" id="decibel" aria-labelledby="h-db">
+    <h2 id="h-db">4. Decibel và tỉ số biên độ</h2>
+    <div class="tc-luoi">
+      <label>Biên độ A₁ (đơn vị bất kỳ, ví dụ % chiều cao màn hình)<input type="number" id="db-a1" step="any" min="0" value="80" inputmode="decimal" /></label>
+      <label>Biên độ A₂ (cùng đơn vị)<input type="number" id="db-a2" step="any" min="0" value="40" inputmode="decimal" /></label>
+    </div>
+    <p class="tc-kq" id="db-kq" aria-live="polite"></p>
+    <div class="tc-luoi">
+      <label>Chiều ngược lại: chênh lệch (dB, có thể âm)<input type="number" id="db-db" step="any" value="12" inputmode="decimal" /></label>
+    </div>
+    <p class="tc-kq" id="db-kq2" aria-live="polite"></p>
+    <p class="tc-ct">Công thức: dB = 20·log₁₀(A₁/A₂); ngược lại A₁/A₂ = 10^(dB/20). Cứ 6 dB thì biên độ gấp khoảng 2 lần, 20 dB gấp 10 lần.</p>
+    <p class="tc-y"><strong>Ý nghĩa:</strong> thợ siêu âm dùng dB để so hai tín hiệu hoặc chỉnh độ khuếch đại, thay vì phải nhân chia tỉ số. Xem <a href="/phuong-phap/sieu-am-ut/">Siêu âm (UT)</a>.</p>
+  </section>
+
+  <section class="tc-may" id="dong-xoay" aria-labelledby="h-dx">
+    <h2 id="h-dx">5. Độ sâu thấm chuẩn của dòng xoáy</h2>
+    <div class="tc-luoi">
+      <label>Vật liệu<select id="dx-mat">{dan.map(([t, v]) => <option value={v}>{t}</option>)}<option value="tay">Nhập tay</option></select></label>
+      <label>Độ dẫn điện σ<input type="number" id="dx-s" step="any" min="0" value="37" inputmode="decimal" /></label>
+      <label>Đơn vị của σ<select id="dx-u"><option value="ms">MS/m</option><option value="iacs">%IACS</option></select></label>
+      <label>Tần số f (kHz)<input type="number" id="dx-f" step="any" min="0" value="100" inputmode="decimal" /></label>
+      <label>Độ thấm từ tương đối μᵣ<input type="number" id="dx-m" step="any" min="0" value="1" inputmode="decimal" /><small>Kim loại không sắt từ: gần 1</small></label>
+    </div>
+    <p class="tc-kq" id="dx-kq" aria-live="polite"></p>
+    <p class="tc-ct">Công thức: δ = 1 / √(π·f·μ₀·μᵣ·σ), với μ₀ = 4π × 10⁻⁷ H/m; σ tính bằng S/m. Quy đổi 100 %IACS ≈ 58 MS/m. Độ sâu hiệu dụng ≈ 3δ là quy ước thường dùng, khi biên độ dòng xoáy giảm còn khoảng 5 % so với bề mặt.</p>
+    <p class="tc-y"><strong>Ý nghĩa:</strong> tần số càng cao, vật càng dẫn điện hay càng sắt từ thì dòng xoáy càng chỉ nằm sát mặt; muốn tìm khuyết tật sâu phải hạ tần số. Xem <a href="/kien-thuc-nen/dien/">Điện</a> và <a href="/phuong-phap/dong-xoay-et/">Dòng xoáy (ET)</a>.</p>
+  </section>
+
+  <section class="tc-may" id="buc-xa" aria-labelledby="h-bx">
+    <h2 id="h-bx">6. Bức xạ: phân rã nguồn và bình phương nghịch đảo</h2>
+    <p class="tc-canh-bao" role="note"><strong>Chỉ để học.</strong> Không thay tính toán an toàn bức xạ của nhân viên an toàn bức xạ có chứng chỉ, không dùng để lập vùng kiểm soát.</p>
+    <h3>6a. Phân rã phóng xạ</h3>
+    <div class="tc-luoi">
+      <label>Nguồn<select id="bx-nguon">{nguon.map(([k, v, t]) => <option value={v}>{t}</option>)}</select></label>
+      <label>Hoạt độ ban đầu A₀ (đơn vị bất kỳ, ví dụ GBq)<input type="number" id="bx-a0" step="any" min="0" value="100" inputmode="decimal" /></label>
+      <label>Thời gian đã trôi qua t<input type="number" id="bx-t" step="any" min="0" value="90" inputmode="decimal" /></label>
+      <label>Đơn vị của t<select id="bx-u"><option value="1">ngày</option><option value="365.25">năm (365,25 ngày)</option></select></label>
+    </div>
+    <p class="tc-kq" id="bx-kq" aria-live="polite"></p>
+    <p class="tc-ct">Công thức: A = A₀·(1/2)^(t/T½). Chu kỳ bán rã T½ lấy từ DOE isotopes.gov: Ir-192 73,829 ngày; Co-60 1.925,28 ngày (≈ 5,27 năm); Se-75 119,78 ngày.</p>
+    <p class="tc-y"><strong>Ý nghĩa:</strong> nguồn gamma yếu đi theo thời gian nên thời gian phơi sáng phải kéo dài dần; Ir-192 mất một nửa sau khoảng hai tháng rưỡi, Co-60 sau hơn năm năm. Xem <a href="/phuong-phap/chup-anh-buc-xa-rt/">Chụp ảnh bức xạ (RT)</a>.</p>
+    <h3>6b. Luật bình phương nghịch đảo</h3>
+    <div class="tc-luoi">
+      <label>Cường độ I₁ tại d₁ (đơn vị bất kỳ)<input type="number" id="bn-i1" step="any" min="0" value="100" inputmode="decimal" /></label>
+      <label>Khoảng cách d₁ (m)<input type="number" id="bn-d1" step="any" min="0" value="1" inputmode="decimal" /></label>
+      <label>Khoảng cách d₂ (m)<input type="number" id="bn-d2" step="any" min="0" value="2" inputmode="decimal" /></label>
+    </div>
+    <p class="tc-kq" id="bn-kq" aria-live="polite"></p>
+    <p class="tc-ct">Công thức: I₂ = I₁·(d₁/d₂)². Chỉ đúng với nguồn điểm trong không gian trống, bỏ qua hấp thụ và tán xạ.</p>
+    <p class="tc-y"><strong>Ý nghĩa:</strong> xa gấp đôi thì cường độ giảm còn một phần tư; đó là lý do khoảng cách là biện pháp bảo vệ rẻ nhất. Xem <a href="/kien-thuc-nen/tia-x-va-buc-xa/">Tia X và bức xạ</a>.</p>
+  </section>
+
+  <section class="tc-hoi" aria-labelledby="h-hd">
+    <h2 id="h-hd">Hỏi đáp ngắn</h2>
+    <details><summary>Số liệu vật liệu lấy ở đâu?</summary><p>Vận tốc âm điển hình lấy từ bảng của Evident (Olympus). Độ dẫn điện quy đổi theo quy ước 100 %IACS ≈ 58 MS/m. Mẫu thật có thể lệch, nên hãy nhập tay khi có số đo.</p></details>
+    <details><summary>Tại sao kết quả không khớp máy của tôi?</summary><p>Máy thật dùng mô hình chi tiết hơn, ví dụ đầu dò không phải đĩa tròn lý tưởng hay vật liệu không đồng nhất. Công cụ này chỉ cho cấp độ lớn để học.</p></details>
+    <details><summary>Có dùng để tính vùng an toàn bức xạ được không?</summary><p>Không. Phần bức xạ chỉ minh hoạ phân rã và luật bình phương nghịch đảo. Vùng kiểm soát phải do nhân viên an toàn bức xạ có chứng chỉ tính theo quy định.</p></details>
+    <details><summary>Dấu phẩy hay dấu chấm thập phân?</summary><p>Ô nhập theo cài đặt ngôn ngữ của trình duyệt, thường gõ được cả hai. Kết quả luôn hiện kiểu Việt: dấu phẩy thập phân, dấu chấm phân nghìn.</p></details>
+  </section>
+
+  <section class="tc-nguon">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>Evident, bảng vận tốc âm trong vật liệu: <a href="https://ims.evidentscientific.com/en/learn/ndt-tutorials/thickness-gauge/appendices-velocities">ims.evidentscientific.com</a> (tra 18/12/2026). Nước 1.480, thép 1020 5.890, nhôm 6.320, acrylic 2.730 m/s.</li>
+      <li>Olympus, UT technotes (bản lưu của Đại học Helsinki): <a href="https://electronics.physics.helsinki.fi/wp-content/uploads/2019/10/UT-technotes.pdf">PDF</a> (tra 18/12/2026). Sóng ngang: thép 1020 3.240, nhôm 3.130 m/s.</li>
+      <li>DOE Isotope Program, chu kỳ bán rã: <a href="https://isotopes.gov/sites/default/files/2023-07/Ir-192.pdf">Ir-192</a>, <a href="https://isotopes.gov/sites/default/files/2019-09/Co-60.pdf">Co-60</a>, <a href="https://www.isotopes.gov/sites/default/files/2023-07/Se-75.pdf">Se-75</a> (tra 18/12/2026).</li>
+      <li>Kiến thức phổ quát: 100 %IACS ≈ 58 MS/m; nhôm ≈ 37 MS/m; thép không gỉ austenit ≈ 1,4 MS/m. Hệ số 0,51 và 1,22 của góc loe: cần kiểm chứng theo giáo trình UT.</li>
+    </ul>
+    <p>Xem thêm <a href="/tra-cuu/bang-vat-lieu/">Bảng vật liệu</a>.</p>
+  </section>
+</Base>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement & HTMLSelectElement;
+  const dp = new Intl.NumberFormat('vi-VN', { maximumSignificantDigits: 4 });
+  const f = (x: number) => dp.format(x);
+  const n = (id: string) => $(id).valueAsNumber;
+  const pos = (...xs: number[]) => xs.every((x) => Number.isFinite(x) && x > 0);
+  const out = (id: string, t: string) => { $(id).textContent = t; };
+  const BAD = 'Nhập giá trị dương.';
+  const rad = Math.PI / 180;
+
+  const mats: Array<() => void> = [];
+  // Chọn vật liệu mẫu -> điền ô; sửa tay -> chuyển về "Nhập tay"
+  document.querySelectorAll<HTMLSelectElement>('select[data-gan]').forEach((s) => {
+    const ids = s.dataset.gan!.split(',');
+    s.addEventListener('change', () => {
+      if (s.value === 'tay') return;
+      s.value.split('|').forEach((v, i) => { $(ids[i]).value = v; });
+      document.dispatchEvent(new Event('tc-cap-nhat'));
+    });
+    ids.forEach((id) => $(id).addEventListener('input', () => {
+      const cur = ids.map((i) => $(i).value).join('|');
+      const kh = Array.from(s.options).find((o) => o.value === cur);
+      s.value = kh ? kh.value : 'tay';
+    }));
+  });
+
+  function bs() {
+    const v = n('bs-v'), fr = n('bs-f');
+    if (!pos(v, fr)) return out('bs-kq', BAD);
+    out('bs-kq', `λ = ${f(v / (1000 * fr))} mm`);
+  }
+  function tg() {
+    const v = n('tg-v'), fr = n('tg-f'), d = n('tg-d');
+    if (!pos(v, fr, d)) return out('tg-kq', BAD);
+    const lam = v / (1000 * fr), N = d * d / (4 * lam);
+    const g = (k: number) => {
+      const s = k * lam / d;
+      return s > 1 ? 'không xác định (λ lớn hơn D)' : `${f(Math.asin(s) / rad)}°`;
+    };
+    out('tg-kq', `λ = ${f(lam)} mm; trường gần N = ${f(N)} mm; góc loe nửa chùm −6 dB γ ≈ ${g(0.51)}. Theo hệ số 1,22 (mép điểm không): ${g(1.22)}.`);
+  }
+  function sn() {
+    const v1 = n('sn-v1'), vl = n('sn-vl'), vs = n('sn-vs'), a = n('sn-a');
+    if (!pos(v1, vl, vs)) return out('sn-kq', BAD);
+    if (!Number.isFinite(a) || a <= 0 || a >= 90) return out('sn-kq', 'Nhập góc tới lớn hơn 0 và nhỏ hơn 90 độ.');
+    const tc = (v: number) => (v1 < v ? Math.asin(v1 / v) / rad : NaN);
+    const c1 = tc(vl), c2 = tc(vs);
+    const ct = (c: number) => (Number.isNaN(c) ? 'không có (v₁ không nhỏ hơn vận tốc đó)' : `${f(c)}°`);
+    const kh = (v: number, ten: string) => {
+      const s = Math.sin(a * rad) * v / v1;
+      return s > 1 ? `${ten}: không có (vượt góc tới hạn)` : `${ten}: ${f(Math.asin(s) / rad)}°`;
+    };
+    const sl = Math.sin(a * rad) * vl / v1, ss = Math.sin(a * rad) * vs / v1;
+    let ghi = 'Dưới góc tới hạn thứ nhất: cả sóng dọc và sóng ngang cùng khúc xạ vào thép.';
+    if (Number.isNaN(c1)) ghi = 'Không có góc tới hạn thứ nhất vì sóng trong nêm không chậm hơn sóng dọc trong thép.';
+    if (sl > 1 && ss <= 1) ghi = 'Vượt góc tới hạn thứ nhất: sóng dọc không còn, chỉ còn sóng ngang.';
+    else if (ss > 1) ghi = 'Vượt cả góc tới hạn thứ hai: không còn sóng nào khúc xạ vào thép (phản xạ toàn phần).';
+    out('sn-kq', `${kh(vl, 'Sóng dọc')}. ${kh(vs, 'Sóng ngang')}. Góc tới hạn thứ nhất: ${ct(c1)}; thứ hai: ${ct(c2)}. ${ghi}`);
+  }
+  function db() {
+    const a1 = n('db-a1'), a2 = n('db-a2');
+    out('db-kq', pos(a1, a2) ? `A₁/A₂ = ${f(a1 / a2)}; chênh lệch = ${f(20 * Math.log10(a1 / a2))} dB` : BAD);
+    const d = n('db-db');
+    out('db-kq2', Number.isFinite(d) ? `${f(d)} dB ứng với A₁/A₂ = ${f(Math.pow(10, d / 20))}` : 'Nhập một số (dB).');
+  }
+  const SIGMA_IACS = 0.58; // MS/m trên mỗi %IACS
+  function dx() {
+    const s = n('dx-s'), fr = n('dx-f'), m = n('dx-m');
+    if (!pos(s, fr, m)) return out('dx-kq', BAD);
+    const sm = $('dx-u').value === 'iacs' ? s * SIGMA_IACS : s;
+    const delta = 1 / Math.sqrt(Math.PI * fr * 1e3 * 4e-7 * Math.PI * m * sm * 1e6) * 1000;
+    out('dx-kq', `σ = ${f(sm)} MS/m; δ = ${f(delta)} mm; độ sâu hiệu dụng ≈ 3δ = ${f(3 * delta)} mm (quy ước thường dùng)`);
+  }
+  function bx() {
+    const a0 = n('bx-a0'), t = n('bx-t'), th = parseFloat($('bx-nguon').value);
+    if (!pos(a0) || !Number.isFinite(t) || t < 0) return out('bx-kq', 'Nhập giá trị dương (t có thể bằng 0).');
+    const td = t * parseFloat($('bx-u').value), fr = Math.pow(0.5, td / th);
+    out('bx-kq', `T½ = ${f(th)} ngày (≈ ${f(th / 365.25)} năm); còn lại ${f(fr * 100)} % ⇒ A = ${f(a0 * fr)} (cùng đơn vị với A₀)`);
+  }
+  function bn() {
+    const i1 = n('bn-i1'), d1 = n('bn-d1'), d2 = n('bn-d2');
+    out('bn-kq', pos(i1, d1, d2) ? `I₂ = ${f(i1 * (d1 / d2) ** 2)} (cùng đơn vị với I₁); tỉ lệ = ${f((d1 / d2) ** 2)}` : BAD);
+  }
+  // Đổi đơn vị σ: quy đổi giá trị đang nhập
+  let uCu = 'ms';
+  $('dx-u').addEventListener('change', () => {
+    const s = n('dx-s'), moi = $('dx-u').value;
+    if (Number.isFinite(s) && moi !== uCu) $('dx-s').value = String(+(moi === 'iacs' ? s / SIGMA_IACS : s * SIGMA_IACS).toPrecision(4));
+    uCu = moi;
+    dx();
+  });
+  $('dx-mat').addEventListener('change', () => {
+    const v = parseFloat($('dx-mat').value);
+    if (Number.isNaN(v)) return;
+    $('dx-s').value = String(+($('dx-u').value === 'iacs' ? v / SIGMA_IACS : v).toPrecision(4));
+    dx();
+  });
+  $('dx-s').addEventListener('input', () => {
+    const ms = $('dx-u').value === 'iacs' ? n('dx-s') * SIGMA_IACS : n('dx-s');
+    const kh = Array.from($('dx-mat').options).find((o) => Math.abs(parseFloat(o.value) - ms) < 0.005 * ms);
+    $('dx-mat').value = kh ? kh.value : 'tay';
+  });
+
+  const all: Array<[string[], () => void]> = [
+    [['bs-v', 'bs-f', 'bs-mat'], bs], [['tg-v', 'tg-f', 'tg-d', 'tg-mat'], tg],
+    [['sn-v1', 'sn-vl', 'sn-vs', 'sn-a', 'sn-mat'], sn], [['db-a1', 'db-a2', 'db-db'], db],
+    [['dx-s', 'dx-f', 'dx-m'], dx], [['bx-a0', 'bx-t', 'bx-u', 'bx-nguon'], bx], [['bn-i1', 'bn-d1', 'bn-d2'], bn],
+  ];
+  all.forEach(([ids, fn]) => ids.forEach((id) => { $(id).addEventListener('input', fn); $(id).addEventListener('change', fn); }));
+  document.addEventListener('tc-cap-nhat', () => all.forEach(([, fn]) => fn()));
+  all.forEach(([, fn]) => fn());
+</script>
+
+<style is:global>
+  .tc-canh-bao { background: #FFF6E5; border-left: 4px solid var(--cam); padding: .7rem 1rem; border-radius: 6px; margin: 1rem 0; }
+  .tc-may { border: 1px solid var(--vien); border-radius: 12px; padding: .2rem 1rem 1rem; margin: 1.4rem 0; }
+  .tc-may h3 { font-size: 1.05rem; margin: 1.2rem 0 .4rem; }
+  .tc-luoi { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin: .6rem 0; }
+  .tc-luoi label { display: flex; flex-direction: column; gap: .25rem; font-weight: 600; font-size: .95rem; min-width: 0; }
+  .tc-luoi input, .tc-luoi select { font: inherit; font-weight: 400; min-height: 44px; padding: .4rem .6rem; border: 1px solid var(--vien); border-radius: 8px; background: #fff; color: var(--chu); width: 100%; box-sizing: border-box; }
+  .tc-luoi input:focus-visible, .tc-luoi select:focus-visible { outline: 3px solid var(--cam); outline-offset: 1px; }
+  .tc-luoi small { font-weight: 400; color: var(--chu-phu); }
+  .tc-kq { background: var(--nen-2); border-left: 4px solid var(--xanh); padding: .7rem 1rem; border-radius: 6px; font-weight: 600; margin: .6rem 0; overflow-wrap: anywhere; }
+  .tc-ct, .tc-y { font-size: .95rem; margin: .4rem 0; }
+  .tc-ct { color: var(--chu-phu); }
+  .tc-hoi details { border: 1px solid var(--vien); border-radius: 8px; margin: .5rem 0; }
+  .tc-hoi summary { min-height: 44px; padding: .6rem .9rem; cursor: pointer; font-weight: 600; box-sizing: border-box; }
+  .tc-hoi details p { margin: 0; padding: 0 .9rem .8rem; }
+  .tc-nguon li { overflow-wrap: anywhere; font-size: .95rem; }
+</style>
