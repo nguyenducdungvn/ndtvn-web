@@ -1,0 +1,167 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Rò từ thông (MFL) là gì? Nguyên lý và ứng dụng
+description: Kiểm tra rò từ thông (MFL) quét nhanh tìm mất kim loại do ăn mòn trên thép sắt từ như đáy bồn, ống, cáp thép. Nguyên lý, ưu nhược điểm, minh hoạ tín hiệu.
+nhom: Phương pháp NDT
+nhom_url: /phuong-phap/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: MFL khác kiểm tra hạt từ (MT) ở điểm nào?
+    a: Cả hai cùng dựa vào từ thông rò. MT dùng hạt sắt để nhìn thấy chỉ thị ở bề mặt, chủ yếu tìm vết nứt hở mặt. MFL dùng cảm biến để đo từ thông rò, từ hoá mạnh hơn và quét nhanh, chủ yếu tìm mất kim loại do ăn mòn, kể cả ở mặt đối diện.
+  - q: MFL có đo chính xác độ sâu ăn mòn không?
+    a: Chỉ ước lượng. Biên độ tín hiệu liên quan đến độ sâu và thể tích mất kim loại, nhưng còn phụ thuộc hình dạng khuyết tật, vật liệu và khoảng cách cảm biến. Vì vậy chỗ nghi ngờ thường được xác minh bằng siêu âm (UT) để đo chiều dày còn lại.
+  - q: MFL dùng được cho thép không gỉ hoặc nhôm không?
+    a: Không với thép không gỉ austenit, nhôm, đồng vì chúng không nhiễm từ, không thể từ hoá đến gần bão hoà. MFL chỉ dùng cho vật liệu sắt từ như thép cacbon.
+  - q: Vì sao thành thép quá dày lại khó quét bằng MFL?
+    a: Muốn có tín hiệu rõ, thép phải được từ hoá đến gần bão hoà. Thành càng dày, nam châm cần tạo từ thông càng lớn. Vượt khả năng của nam châm thì tín hiệu yếu và độ nhạy giảm.
+lien_quan:
+  - ten: Hạt từ (MT)
+    href: /phuong-phap/hat-tu-mt/
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Dòng xoáy (ET)
+    href: /phuong-phap/dong-xoay-et/
+  - ten: Từ và từ trường (kiến thức nền)
+    href: /kien-thuc-nen/tu/
+nguon:
+  - ten: NDE-ED (ndt-ed.org) – tài liệu giáo dục NDT, phần Magnetic Flux Leakage
+    url: https://www.nde-ed.org/
+  - ten: ASTM E570 – Thực hành kiểm tra rò từ thông ống thép sắt từ (trang astm.org)
+    url: https://www.astm.org/Standards/E570.htm
+  - ten: ISO 10893-3 – Kiểm tra rò từ thông tự động ống thép (trang iso.org)
+    url: https://www.iso.org/standard/44678.html
+  - ten: ASTM E1571 – Kiểm tra điện từ dây cáp thép sắt từ (trang astm.org)
+    url: https://astm.org/Standards/E1571.htm
+  - ten: ASNT – Hiệp hội Kiểm tra không phá huỷ Hoa Kỳ
+    url: https://www.asnt.org/
+---
+import Giong from '../../components/Giong.astro';
+import RoTuThong from '../../components/interactive/RoTuThong.astro';
+
+**Kiến thức nền cần biết:** [Từ](/kien-thuc-nen/tu/) (đường sức, độ từ thẩm, bão hoà, rò từ thông); bài [Hạt từ (MT)](/phuong-phap/hat-tu-mt/) cùng nguyên lý rò từ.
+
+<Giong kieu="chuan-muc">
+
+Kiểm tra rò từ thông (Magnetic Flux Leakage – MFL) là phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) dùng từ trường mạnh và cảm biến từ để phát hiện mất kim loại do ăn mòn, rỗ trên vật liệu sắt từ. Phương pháp quét nhanh các diện tích lớn như đáy bồn chứa, ống thép và dây cáp thép, rồi khoanh vùng các chỗ cần kiểm tra kỹ hơn.
+
+## Nguyên lý
+
+Vật liệu sắt từ (ferromagnetic) được từ hoá bằng nam châm vĩnh cửu hoặc nam châm điện. Từ trường truyền vào thép qua các chổi từ hoặc guốc từ (brush, pole) và khép kín qua một cầu từ. Thép được từ hoá mạnh, gần bão hoà (saturation), nên từ thông (magnetic flux) chạy gần như hoàn toàn bên trong thành thép.
+
+Ở chỗ mất kim loại, tiết diện thép giảm. Phần thép còn lại không dẫn hết từ thông, nên một phần bị đẩy ra ngoài bề mặt và đi vòng qua chỗ khuyết. Hiện tượng này gọi là từ thông rò (magnetic flux leakage). Đây cũng là cơ sở của kiểm tra hạt từ (MT), nhưng MFL đo từ thông rò bằng cảm biến thay vì dùng hạt từ.
+
+Cảm biến Hall hoặc cuộn dây cảm ứng (induction coil) trượt dọc bề mặt ghi lại từ trường rò. Tín hiệu có dạng hai cực (dipole): hai đỉnh ngược dấu ở hai mép khuyết tật. Biên độ liên quan đến độ sâu và thể tích kim loại mất; khuyết tật sâu hơn cho tín hiệu lớn hơn.
+
+Khuyết tật ở mặt trên và mặt dưới của thành cho tín hiệu khác nhau. Khuyết tật mặt dưới xa cảm biến hơn nên tín hiệu yếu và rộng hơn. Một số hệ thống có thêm cảm biến hoặc kỹ thuật bổ sung để phân biệt mặt trên với mặt dưới.
+
+Khoảng cách từ cảm biến đến mặt thép (lift-off), kể cả bề dày lớp phủ, làm biên độ giảm và tín hiệu loe rộng.
+
+## Thiết bị
+
+- **Cụm từ hoá:** nam châm vĩnh cửu hoặc nam châm điện, chổi hoặc guốc từ, cầu từ.
+- **Cảm biến:** dãy cảm biến Hall hoặc cuộn cảm ứng.
+- **Máy quét:** xe đẩy tay hoặc có động cơ cho sàn bồn; đầu dò bao quanh ống hoặc cáp; thiết bị chạy trong lòng đường ống (in-line inspection – ILI, thường gọi là "pig").
+- **Bộ ghi và phần mềm:** hiển thị tín hiệu theo vị trí, lưu dữ liệu để đánh giá.
+- **Mẫu chuẩn** có các lỗ hoặc rãnh mất kim loại đã biết để hiệu chuẩn độ nhạy.
+
+## Quy trình cơ bản
+
+1. Xem quy trình kỹ thuật và tiêu chuẩn chấp nhận áp dụng.
+2. Làm sạch bề mặt: loại bỏ gỉ dày, cặn, lớp phủ bong; ghi nhận bề dày lớp phủ còn lại.
+3. Hiệu chuẩn độ nhạy trên mẫu chuẩn, có điều kiện giống thực tế.
+4. Quét theo các lượt song song, đủ chồng lấn; giữ khoảng cách cảm biến ổn định.
+5. Đánh dấu các vùng có tín hiệu vượt ngưỡng.
+6. Xác minh các vùng đã đánh dấu, thường bằng siêu âm (UT), rồi lập báo cáo.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Phát hiện tốt:** mất kim loại do ăn mòn và rỗ ở cả mặt trong lẫn mặt ngoài của thành thép; khuyết tật mặt dưới trên sàn bồn; mất kim loại, đứt sợi trên dây cáp thép; mất kim loại trên thành ống thép. Phương pháp quét nhanh, không cần chất tiếp âm và chịu được lớp phủ mỏng.
+
+**Hạn chế:** chỉ dùng cho vật liệu sắt từ. Độ chính xác định cỡ thấp hơn UT, nên kết quả thường được xác minh bằng UT. Thành quá dày khó từ hoá đến bão hoà. Lớp phủ dày làm giảm độ nhạy. Vết nứt hẹp nằm song song với từ trường khó thấy. Khuyết tật mặt dưới cho tín hiệu yếu và rộng, nên khó phân biệt với khuyết tật nhỏ hơn ở mặt trên. Đánh giá chỉ thị vì vậy đòi hỏi kỹ thuật viên có kinh nghiệm và dữ liệu hiệu chuẩn phù hợp.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Bạn từng thấy dòng suối chảy qua đoạn lòng suối bị bào mỏng chưa? Nước không đi hết được, một phần tràn ra hai bên. Rò từ thông (Magnetic Flux Leakage – MFL) cũng làm đúng việc đó với từ trường. Nó tìm chỗ thép bị ăn mòn mỏng đi.
+
+Mình dùng nó để quét thật nhanh cả đáy bồn hay cả cuộn cáp thép. Chỗ nào đáng ngờ thì kiểm tra kỹ sau.
+
+## Nguyên lý
+
+Đầu tiên, mình "bơm" từ trường thật mạnh vào tấm thép. Nam châm có thể là nam châm vĩnh cửu hoặc nam châm điện. Từ trường đi vào thép qua các chổi hoặc guốc từ, rồi khép kín qua một cầu từ.
+
+Thép bị từ hoá gần bão hoà (saturation), nghĩa là gần "đầy" từ. Lúc này từ thông (magnetic flux) chạy gọn bên trong thành thép, như nước chảy đầy lòng ống.
+
+Ví von này chỉ đúng một phần. Từ thông không hao hụt như nước, nó chỉ đổi đường đi.
+
+Rồi tới chỗ thép bị ăn mòn mỏng. Tiết diện nhỏ lại, thép không dẫn hết từ thông. Một phần bị đẩy ra ngoài rồi vòng qua chỗ khuyết. Đó là từ thông rò (magnetic flux leakage).
+
+Kiểm tra hạt từ (MT) cũng dùng hiện tượng này. Khác là MFL đo nó bằng cảm biến, không rắc hạt sắt.
+
+Cảm biến Hall hoặc cuộn dây cảm ứng (induction coil) trượt dọc mặt thép và "nghe" từ trường rò. Tín hiệu có dạng hai cực (dipole): một đỉnh dương, một đỉnh âm, ở hai mép chỗ khuyết. Chỗ mất kim loại càng sâu và càng nhiều thì tín hiệu càng lớn.
+
+Mặt trên hay mặt dưới cũng khác nhau. Chỗ ăn mòn ở mặt dưới nằm xa cảm biến hơn. Tín hiệu vì thế yếu hơn và loe rộng hơn. Một số hệ thống có thêm cảm biến hoặc kỹ thuật phụ để phân biệt hai mặt.
+
+Cảm biến nhấc lên cao cũng gây hiệu ứng tương tự, gọi là khoảng nhấc (lift-off). Lớp phủ dày cũng tính vào khoảng này. Khoảng càng lớn, biên độ càng giảm và tín hiệu càng loe.
+
+## Thiết bị
+
+- **Cụm từ hoá:** nam châm vĩnh cửu hoặc nam châm điện, chổi hoặc guốc từ, cầu từ.
+- **Cảm biến:** dãy cảm biến Hall hoặc cuộn cảm ứng.
+- **Máy quét:** xe đẩy tay hoặc có động cơ cho đáy bồn. Đầu dò ôm quanh ống hoặc cáp. Thiết bị chạy trong lòng đường ống (in-line inspection – ILI) thường gọi là "pig".
+- **Bộ ghi và phần mềm:** hiện tín hiệu theo vị trí và lưu dữ liệu.
+- **Mẫu chuẩn:** tấm có lỗ hoặc rãnh mất kim loại đã biết, để chỉnh độ nhạy.
+
+## Quy trình cơ bản
+
+1. Đọc quy trình kỹ thuật và tiêu chuẩn chấp nhận của việc đó.
+2. Làm sạch bề mặt: bỏ gỉ dày, cặn, lớp phủ bong. Ghi lại bề dày lớp phủ còn lại.
+3. Chỉnh độ nhạy trên mẫu chuẩn, trong điều kiện giống thực tế.
+4. Quét thành các lượt song song, chồng lên nhau. Giữ cảm biến cách mặt thép ổn định.
+5. Đánh dấu vùng có tín hiệu vượt ngưỡng.
+6. Xác minh các vùng đó, thường bằng siêu âm (UT), rồi viết báo cáo.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Bắt bệnh giỏi:** thép bị ăn mòn mỏng đi và rỗ, cả mặt trong lẫn mặt ngoài. Đáy bồn bị ăn từ mặt dưới. Cáp thép bị mất kim loại hay đứt sợi.
+
+Thành ống thép bị mỏng cũng thấy được. Máy quét nhanh, không cần gel hay chất tiếp âm, và chịu được lớp phủ mỏng.
+
+**Chỗ còn yếu:** vật liệu không hút nam châm thì chịu thua. Máy ước lượng kích thước kém UT, nên kết quả thường phải xác minh bằng UT. Thành quá dày thì khó từ hoá đến bão hoà.
+
+Lớp phủ dày làm cảm biến "điếc" bớt. Vết nứt hẹp nằm song song với từ trường rất khó thấy.
+
+Tín hiệu từ mặt dưới vừa yếu vừa rộng. Vì thế dễ nhầm với chỗ nhỏ hơn ở mặt trên. Cần người có kinh nghiệm và dữ liệu chỉnh máy phù hợp để đọc đúng.
+
+</Giong>
+
+## Ưu điểm và nhược điểm
+
+| Ưu điểm | Nhược điểm |
+|---|---|
+| Quét nhanh diện tích lớn như đáy bồn, ống, cáp | Chỉ dùng cho vật liệu sắt từ |
+| Không cần chất tiếp âm | Độ chính xác định cỡ thấp hơn UT; thường phải xác minh bằng UT |
+| Chịu được lớp phủ mỏng | Thành dày khó từ hoá đến bão hoà; lớp phủ dày làm giảm độ nhạy |
+| Phát hiện mất kim loại ở cả mặt đối diện | Khuyết tật mặt dưới cho tín hiệu yếu, rộng; khó phân biệt mặt trên và mặt dưới nếu không có kỹ thuật bổ sung |
+| Dữ liệu ghi lại theo vị trí, dùng khoanh vùng cho bước kiểm tra tiếp | Vết nứt hẹp song song với từ trường khó thấy |
+
+## Tiêu chuẩn tham chiếu
+
+- **ISO 9712:** chứng nhận nhân sự NDT (cấp 1, 2, 3).
+- **ASTM E570:** thực hành kiểm tra rò từ thông ống thép sắt từ.
+- **ISO 10893-3:** kiểm tra rò từ thông tự động toàn chu vi ống thép liền và ống hàn sắt từ, tìm khuyết tật dọc và/hoặc ngang.
+- **ASTM E1571:** thực hành kiểm tra điện từ dây cáp thép sắt từ.
+
+Tiêu chuẩn áp dụng cụ thể do hợp đồng, quy phạm của dự án hoặc khách hàng quy định.
+
+## Ứng dụng
+
+- **Dầu khí:** quét đáy bồn chứa (floor scanner) tìm ăn mòn mặt dưới; thiết bị thông minh ILI (pig MFL) chạy trong đường ống.
+- **Nhiệt điện:** kiểm tra thành ống thép của thiết bị trao đổi nhiệt.
+- **Cơ khí chế tạo và nâng hạ:** kiểm tra dây cáp thép (wire rope) của cần cẩu, thang máy; kiểm tra ống thép khi sản xuất.
+
+## Minh hoạ tương tác
+
+<RoTuThong />

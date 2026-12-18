@@ -33,3 +33,7 @@
 | Lượt 2 – IRT + NhietHongNgoai | 1 | ĐẠT | 0/2/5 | Agent chủ vẫn sửa: câu Dân dã dài; giải thích sai chiều ε ở thẻ 2; LWIR/MWIR tiếng Anh; nhãn d; aria-live đọc liên tục |
 | Lượt 2 – IRT + NhietHongNgoai | 2 | KHÔNG ĐẠT | 0/1/1 | 2 đoạn Dân dã 5 câu; lý do khi sai số < 1 °C |
 | Lượt 2 – IRT + NhietHongNgoai | 3 | ĐẠT | 0/0/0 | Cả 3 trang: 0 lỗi console, không tràn ngang 380 px, không link gãy, gói 2D 5,9–7,3 KB nén |
+| Lượt 3 – DR/CR + BucXaSo | 1 | ĐẠT | 0/1/7 | Thẻ 3 mâu thuẫn "rỗ khí nhạt" mà "thấy dây IQI"; câu an toàn Dân dã |
+| Lượt 3 – MFL + RoTuThong | 1 | KHÔNG ĐẠT | 1/1/5 | "Cảm biến phụ, ví dụ ET" chưa có nguồn (bỏ ví dụ); lời giải thích khoảng nhấc sai với mặt trên |
+| Lượt 3 – Từ, Sóng, Âm (nền) | 1 | ĐẠT | 0/1/13 | Sóng: câu PAUT đặt sau ý phách (sai ý); các lời giải thích minh hoạ Từ, Âm; cacbon/carbon |
+| Lượt 3 – cả 5 gói | 2 | ĐẠT | 0/0/2 | Agent chủ sửa thêm chữ "vài milimét" (MFL); 0 lỗi console, không tràn ngang 380 px |
