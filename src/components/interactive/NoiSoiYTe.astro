@@ -1,0 +1,327 @@
+---
+// Minh hoạ y tế: nội soi, 3 thẻ (tiền tố CSS "ns")
+// 1. Câu chuyện: ống soi mềm, dẫn sáng bằng sợi quang, lấy ảnh, bẻ góc, kênh dụng cụ, so với borescope.
+// 2. Kéo góc tới ở mặt lõi–vỏ sợi quang: phản xạ toàn phần khi vượt góc tới hạn.
+// 3. Trường nhìn và độ phóng đại theo khoảng cách và góc nhìn của đầu ống.
+---
+<figure class="minh-hoa ns" data-ns data-pagefind-ignore>
+  <h3>Thử nghiệm: ánh sáng trong ống soi và tầm nhìn của đầu ống</h3>
+  <p>Ba thẻ đi từ dễ đến khó: xem cấu tạo ống soi mềm (vẽ sơ đồ), kéo góc tới trong một sợi quang để thấy phản xạ toàn phần, rồi kéo khoảng cách và góc nhìn của đầu ống để thấy vùng quan sát thay đổi.</p>
+  <div class="the-ns" role="tablist" aria-label="Chọn phần minh hoạ">
+    <button role="tab" aria-selected="true" data-tab="0">1. Câu chuyện</button>
+    <button role="tab" aria-selected="false" data-tab="1">2. Sợi quang</button>
+    <button role="tab" aria-selected="false" data-tab="2">3. Khoảng cách, góc nhìn</button>
+  </div>
+
+  <div class="pn-ns" data-pn="0">
+    <canvas class="cv-ns" data-cv="0" role="img" aria-label="Sơ đồ ống soi mềm: tay cầm, thân ống có sợi dẫn sáng, dây kéo và kênh dụng cụ, đầu ống bẻ góc; hình nhỏ là mặt cắt đầu ống hoặc một sợi quang"></canvas>
+    <p class="buoc-ns" aria-live="off"></p>
+    <div class="nut-ns">
+      <button data-b="truoc">◀ Bước trước</button>
+      <button data-b="chay" aria-pressed="true">⏸ Dừng</button>
+      <button data-b="sau">Bước sau ▶</button>
+    </div>
+  </div>
+
+  <div class="pn-ns" data-pn="1" hidden>
+    <canvas class="cv-ns" data-cv="1" role="img" aria-label="Một sợi quang có lõi và vỏ, tia sáng đi zích zắc và đồ thị phần ánh sáng phản xạ theo góc tới"></canvas>
+    <p class="mt-ns" data-mt="1" aria-live="polite"></p>
+    <label>Góc tới θ ở mặt lõi–vỏ (đo từ pháp tuyến): <output data-o="th"></output>
+      <input type="range" data-i="th" min="40" max="88" step="1" value="60" /></label>
+    <label>Chiết suất vỏ n₂ (lõi n₁ = 1,50): <output data-o="n2"></output>
+      <input type="range" data-i="n2" min="1.30" max="1.49" step="0.01" value="1.46" /></label>
+    <div class="nut-ns" role="group" aria-label="Đặt nhanh góc tới">
+      <button data-p="55">Dưới ngưỡng</button><button data-p="80">Trên ngưỡng</button>
+    </div>
+  </div>
+
+  <div class="pn-ns" data-pn="2" hidden>
+    <canvas class="cv-ns" data-cv="2" role="img" aria-label="Sơ đồ nhìn ngang: đầu ống ở độ cao d trên một mặt phẳng, vùng nhìn thấy là đoạn sáng trên mặt; bên cạnh là màn hình minh hoạ"></canvas>
+    <p class="mt-ns" data-mt="2" aria-live="polite"></p>
+    <label>Khoảng cách d từ đầu ống tới bề mặt: <output data-o="d"></output>
+      <input type="range" data-i="d" min="2" max="60" step="1" value="30" /></label>
+    <label>Góc mở của ống (trường nhìn toàn phần): <output data-o="fov"></output>
+      <input type="range" data-i="fov" min="40" max="140" step="5" value="100" /></label>
+    <label>Nghiêng hướng nhìn so với pháp tuyến bề mặt: <output data-o="be"></output>
+      <input type="range" data-i="be" min="0" max="80" step="1" value="0" /></label>
+  </div>
+
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: ống soi mềm có tay cầm, thân dẻo chứa bó sợi quang dẫn sáng, dây kéo để bẻ cong đầu ống và kênh dụng cụ; ảnh được lấy bằng bó sợi dẫn ảnh hoặc cảm biến ở đầu ống. Trong sợi quang, ánh sáng bị nhốt nhờ phản xạ toàn phần khi góc tới ở mặt lõi–vỏ lớn hơn góc tới hạn θc = arcsin(n₂/n₁); với n₁ = 1,50 và n₂ = 1,46 (số minh hoạ), θc khoảng 76,7°. Vùng đầu ống nhìn thấy rộng khoảng 2 · d · tan(nửa góc mở): ra xa thì vùng rộng hơn nhưng vật nhỏ lại, nghiêng thì kích thước theo hướng nghiêng co theo cos của góc nghiêng.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Hình vẽ giản lược kiểu sơ đồ, không phải giải phẫu hay máy thật. Thẻ 1: đường đi của ống, tỉ lệ và số lượng sợi là tượng trưng. Thẻ 2: chiết suất là số minh hoạ (không phải của một loại sợi cụ thể); phản xạ một phần tính bằng công thức Fresnel cho ánh sáng không phân cực, bỏ qua hấp thụ, tán xạ, uốn cong và độ dày lõi cỡ bước sóng; sợi thật dài hơn hình rất nhiều nên số lần phản xạ thật lớn hơn nhiều. Thẻ 3: mặt bị nhìn là phẳng, ống như một camera lỗ kim với góc mở không đổi, bỏ qua méo ảnh, độ sâu trường và chỉnh nét; độ rọi coi đèn là nguồn điểm ở đầu ống; thang màn hình và kích thước vật 2 mm là giả định.</p>
+</figure>
+
+<style>
+  .ns [hidden] { display: none !important; }
+  .ns .the-ns { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .ns button { font: inherit; font-size: .9rem; min-height: 44px; min-width: 44px; padding: .4rem .8rem; border: 1px solid var(--xanh); background: #fff; color: var(--xanh); border-radius: 8px; cursor: pointer; }
+  .ns [role=tab][aria-selected=true] { background: var(--xanh); color: #fff; }
+  .ns .nut-ns { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+  .ns label { display: block; margin: .3rem 0; }
+  .ns input[type=range] { display: block; width: 100%; min-height: 44px; }
+  .ns .cv-ns { width: 100%; display: block; background: #F5F7FA; border-radius: 6px; aspect-ratio: 1 / 1.3; touch-action: pan-y; }
+  .ns .buoc-ns { min-height: 12em; margin: .5rem 0 0; }
+  .ns .mt-ns { min-height: 9em; margin: .5rem 0 0; }
+  @media (min-width: 560px) { .ns .cv-ns { aspect-ratio: 1 / .58; } .ns .buoc-ns { min-height: 7em; } .ns .mt-ns { min-height: 6em; } }
+</style>
+
+<script>
+  const xanh = '#1E4E8C', cam = '#E8772E', camDam = '#B5531A', chu = '#1A1F2B', phu = '#4A5468', luoi = '#DCE2EA';
+  const so = (x: number, n = 1) => x.toFixed(n).replace('.', ',');
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const kep = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
+  const R2 = 6.283185307, RAD = Math.PI / 180;
+
+  function khung(cv: HTMLCanvasElement) {
+    const ctx = cv.getContext('2d')!, dpr = window.devicePixelRatio || 1;
+    const W = cv.clientWidth || 680, H = cv.clientHeight || Math.round(W * 0.58);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    return { ctx, W, H, doc: W < 560 };
+  }
+  // Nhãn có nền trắng mờ để không bị lẫn với hình phía sau
+  function nhan(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, al: CanvasTextAlign = 'left', mau = chu) {
+    ctx.textAlign = al; const w = ctx.measureText(s).width, x0 = al === 'center' ? x - w / 2 : al === 'right' ? x - w : x;
+    ctx.fillStyle = 'rgba(255,255,255,.82)'; ctx.fillRect(x0 - 2, y - 11, w + 4, 15); ctx.fillStyle = mau; ctx.fillText(s, x, y);
+  }
+  // Ngắt dòng cho chữ dài (> ~ 40 ký tự)
+  function nhieuDong(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, maxW: number, al: CanvasTextAlign = 'left', mau = phu, lh = 16) {
+    const tu = s.split(' '); let dong = '', yy = y; ctx.fillStyle = mau; ctx.textAlign = al;
+    for (const t of tu) { const thu = dong ? dong + ' ' + t : t; if (ctx.measureText(thu).width > maxW && dong) { ctx.fillText(dong, x, yy); yy += lh; dong = t; } else dong = thu; }
+    if (dong) ctx.fillText(dong, x, yy); return yy + lh;
+  }
+  const vong = (ctx: CanvasRenderingContext2D, x: number, y: number, r: number) => { ctx.beginPath(); ctx.arc(x, y, r, 0, R2); };
+
+  // ================= THẺ 1: CÂU CHUYỆN =================
+  const BUOC = [
+    'Bước 1. Ống soi mềm (flexible endoscope): thân ống dẻo đưa vào cơ thể qua đường tự nhiên, ví dụ qua miệng khi soi thực quản và dạ dày. Mọi thứ cần dùng nằm gọn trong thân và đầu ống nhỏ: đèn, "mắt nhìn", dây điều khiển và một kênh cho dụng cụ. Ngoài cơ thể là tay cầm có núm xoay và màn hình. Hình vẽ giản lược.',
+    'Bước 2. Dẫn sáng. Với ống dùng sợi dẫn sáng, nguồn đèn ở ngoài thân ống; ánh sáng chạy dọc bó sợi quang (optical fiber) tới đầu ống. Trong mỗi sợi, lõi có chiết suất lớn hơn lớp vỏ, nên tia tới mặt lõi–vỏ ở góc đủ lớn bị phản xạ toàn phần (total internal reflection) và không lọt ra ngoài. Hình nhỏ phóng to một sợi; thẻ 2 cho bạn tự kéo góc tới.',
+    'Bước 3. Lấy ảnh có hai kiểu. Ống sợi quang (fiberscope) dùng một bó sợi sắp xếp trật tự: điểm ảnh nào đi theo sợi đó về thị kính, càng nhiều sợi ảnh càng mịn. Ống video (videoscope) đặt cảm biến ảnh ở đầu ống và truyền tín hiệu điện về màn hình, như nguồn NIDDK mô tả camera gửi video ra màn hình. Vùng xanh là phạm vi đầu ống nhìn thấy.',
+    'Bước 4. Bẻ góc. Dây kéo chạy dọc thân ống tới đoạn đầu. Xoay núm ở tay cầm thì dây kéo đoạn đầu cong về một phía và hướng nhìn đổi theo, còn phần thân phía sau vẫn mềm, thuận theo đường đi của ống. Đoạn đầu bẻ được là điểm khác chính so với một camera gắn cố định.',
+    'Bước 5. Kênh dụng cụ. Trong thân có một kênh rỗng nối tay cầm với đầu ống. Qua kênh này bác sĩ đưa kẹp nhỏ lấy mẫu mô (sinh thiết, biopsy) rồi gửi đi xét nghiệm; kênh cũng dùng để hút hoặc bơm khí, nước làm rõ vùng nhìn. Vì thế ống soi y tế không chỉ "nhìn" mà còn "làm".',
+    'Bước 6. So với borescope hoặc videoscope trong kiểm tra bằng mắt (VT): cùng bố cục là đèn, mắt nhìn, đoạn đầu bẻ góc, thân dẻo, và cả hai chỉ thấy bề mặt tiếp cận được. Khác ở chỗ ống y tế đi vào cơ thể người nên phải làm sạch và khử khuẩn sau mỗi lần dùng và do bác sĩ thực hiện, còn ống công nghiệp làm việc trong ống dẫn, buồng đốt, bồn kín.',
+  ];
+  type P = { x: number; y: number; nx: number; ny: number };
+  function the1(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="0"]')!, chu1 = goc.querySelector<HTMLElement>('.buoc-ns')!;
+    const bChay = goc.querySelector<HTMLButtonElement>('[data-b="chay"]')!;
+    let buoc = 0, chay = !giam, t = 0, tCu = performance.now(), idRaf = 0, nhin = false;
+    const bendT = () => (buoc === 3 ? (chay ? 1.0 * Math.sin(t * 1.3) : 0.9) : buoc === 5 ? 0.35 : 0.2);
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv);
+      const g = doc ? { x: 0, y: 0, w: W, h: H * 0.58 } : { x: 0, y: 0, w: W * 0.6, h: H }, p = doc ? { x: 0, y: H * 0.58 + 4, w: W, h: H * 0.42 - 4 } : { x: W * 0.6 + 6, y: 0, w: W * 0.4 - 6, h: H };
+      // đường ống: Bezier rồi đoạn đầu cong
+      const bz = (u: number, a: number, b: number, c: number, d: number) => (1 - u) ** 3 * a + 3 * (1 - u) ** 2 * u * b + 3 * (1 - u) * u * u * c + u ** 3 * d;
+      const X0 = g.x + g.w * 0.2, Y0 = g.y + g.h * 0.24, X1 = g.x + g.w * 0.62, Y1 = g.y + g.h * 0.06, X2 = g.x + g.w * 0.3, Y2 = g.y + g.h * 0.62, X3 = g.x + g.w * 0.58, Y3 = g.y + g.h * 0.58;
+      const raw: { x: number; y: number }[] = []; for (let i = 0; i <= 50; i++) { const u = i / 50; raw.push({ x: bz(u, X0, X1, X2, X3), y: bz(u, Y0, Y1, Y2, Y3) }); }
+      let hd = Math.atan2(Y3 - Y2, X3 - X2); const Lt = Math.min(g.w, g.h) * 0.2, nT = 12, kap = (bendT() * 1.25) / Lt;
+      let tx = X3, ty = Y3; for (let i = 1; i <= nT; i++) { const ds = Lt / nT; hd += kap * ds; tx += Math.cos(hd) * ds; ty += Math.sin(hd) * ds; raw.push({ x: tx, y: ty }); }
+      const pts: P[] = raw.map((q, i) => { const a = raw[Math.max(0, i - 1)], b = raw[Math.min(raw.length - 1, i + 1)], dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1; return { x: q.x, y: q.y, nx: -dy / l, ny: dx / l }; });
+      const poly = (off: number, mau: string, lw: number, dash: number[] = [], a = 0, b = pts.length) => { ctx.strokeStyle = mau; ctx.lineWidth = lw; ctx.setLineDash(dash); ctx.beginPath(); for (let i = a; i < b; i++) { const q = pts[i]; i === a ? ctx.moveTo(q.x + q.nx * off, q.y + q.ny * off) : ctx.lineTo(q.x + q.nx * off, q.y + q.ny * off); } ctx.stroke(); ctx.setLineDash([]); };
+      const tip = pts[pts.length - 1], tipH = hd, nt = pts.length;
+      // tay cầm và màn hình
+      const hx = X0 - 14, hy = Y0;
+      ctx.fillStyle = '#8A93A3'; ctx.beginPath(); ctx.roundRect(hx - 20, hy - 22, 34, 44, 6); ctx.fill();
+      const kx = hx - 3, ky = hy + 2; ctx.fillStyle = '#fff'; vong(ctx, kx, ky, 10); ctx.fill(); ctx.strokeStyle = buoc === 3 ? cam : chu; ctx.lineWidth = buoc === 3 ? 3 : 1.5; ctx.stroke();
+      const ka = bendT() * 1.6; ctx.strokeStyle = buoc === 3 ? camDam : chu; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(kx, ky); ctx.lineTo(kx + Math.sin(ka) * 9, ky - Math.cos(ka) * 9); ctx.stroke();
+      const mx = g.x + 6, my = g.y + 6, mw = 52, mh = 34; ctx.fillStyle = chu; ctx.fillRect(mx, my, mw, mh); ctx.fillStyle = buoc >= 2 ? '#7FA8D4' : '#3A4458'; ctx.fillRect(mx + 3, my + 3, mw - 6, mh - 6);
+      ctx.strokeStyle = phu; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(mx + mw / 2, my + mh); ctx.lineTo(hx - 3, hy - 22); ctx.stroke();
+      // ống
+      poly(0, '#8A93A3', 20); poly(0, '#F5F7FA', 16);
+      poly(-5, buoc === 1 ? cam : '#E3B58C', buoc === 1 ? 3 : 2, [], 0, nt); poly(-3, buoc === 1 ? cam : '#E3B58C', buoc === 1 ? 3 : 2, [], 0, nt);
+      poly(3.5, buoc === 4 ? xanh : '#7FA8D4', buoc === 4 ? 5 : 3, buoc === 4 ? [] : [4, 3]);
+      poly(7.5, buoc === 3 ? camDam : phu, buoc === 3 ? 2.5 : 1.3); poly(-7.5, buoc === 3 ? camDam : phu, buoc === 3 ? 2.5 : 1.3);
+      // xung sáng đi vào (bước 2) hoặc tín hiệu đi ra (bước 3)
+      if (buoc === 1 || buoc === 2) {
+        for (let k = 0; k < 5; k++) { const u = (((chay ? t : 0.3) * 0.22 + k / 5) % 1), f = buoc === 1 ? u : 1 - u, i = Math.min(nt - 1, Math.floor(f * (nt - 1))), q = pts[i]; ctx.fillStyle = buoc === 1 ? cam : xanh; vong(ctx, q.x - q.nx * 4, q.y - q.ny * 4, 3); ctx.fill(); }
+      }
+      // dụng cụ ra khỏi kênh (bước 5)
+      const dir = { x: Math.cos(tipH), y: Math.sin(tipH) };
+      if (buoc === 4) { const e = 8 + 14 * (chay ? 0.5 + 0.5 * Math.sin(t * 1.5) : 0.8), bx = tip.x + tip.nx * 3.5, by = tip.y + tip.ny * 3.5; ctx.strokeStyle = chu; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + dir.x * e, by + dir.y * e); ctx.stroke(); for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(bx + dir.x * e, by + dir.y * e); ctx.lineTo(bx + dir.x * (e + 7) + dir.y * s * 4, by + dir.y * (e + 7) - dir.x * s * 4); ctx.stroke(); } }
+      // đầu ống, vùng nhìn
+      ctx.fillStyle = 'rgba(30,78,140,' + (buoc === 2 ? 0.26 : 0.1) + ')'; const cl = Math.min(g.w, g.h) * 0.34, ha = 0.6; ctx.beginPath(); ctx.moveTo(tip.x, tip.y); ctx.lineTo(tip.x + Math.cos(tipH - ha) * cl, tip.y + Math.sin(tipH - ha) * cl); ctx.lineTo(tip.x + Math.cos(tipH + ha) * cl, tip.y + Math.sin(tipH + ha) * cl); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = chu; vong(ctx, tip.x, tip.y, 5.5); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+      // nhãn
+      nhan(ctx, 'màn hình', mx + mw + 4, my + 22, 'left', phu);
+      nhan(ctx, doc ? 'tay cầm, núm' : 'tay cầm, núm bẻ góc', hx - 24, hy + 40, 'left', phu);
+      nhan(ctx, 'đầu ống', kep(tip.x + 10, 4, g.w - 56), kep(tip.y + (doc ? 24 : 20) * (tip.y > g.h * 0.6 ? -1 : 1), 14, g.h - 4), 'left', chu);
+      ctx.fillStyle = phu; ctx.textAlign = 'right'; ctx.fillText('minh hoạ, giản lược', g.x + g.w - 6, g.y + g.h - 6);
+      // hình nhỏ bên phải/dưới
+      const cx0 = p.x + p.w / 2, cy0 = p.y + p.h / 2;
+      if (buoc === 1) {
+        const fw = p.w - 20, D = Math.min(20, p.h * 0.15), x0 = p.x + 10, yc = cy0;
+        ctx.fillStyle = '#DCEBF5'; ctx.fillRect(x0, yc - D * 1.6, fw, D * 3.2); ctx.fillStyle = '#FFF1DC'; ctx.fillRect(x0, yc - D / 2, fw, D); ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(x0, yc - D * 1.6, fw, D * 3.2); ctx.strokeRect(x0, yc - D / 2, fw, D);
+        const hop = D * Math.tan(78 * RAD); const zz: number[][] = []; let xx = x0, up = true; zz.push([xx, yc - D / 2]); while (xx < x0 + fw) { xx += hop; zz.push([Math.min(xx, x0 + fw), up ? yc + D / 2 : yc - D / 2]); up = !up; }
+        ctx.strokeStyle = 'rgba(232,119,46,.45)'; ctx.lineWidth = 2; ctx.beginPath(); zz.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.stroke();
+        const tot = zz.reduce((s, q, i) => (i ? s + Math.hypot(q[0] - zz[i - 1][0], q[1] - zz[i - 1][1]) : 0), 0); let dd = ((chay ? t : 0.4) * 60) % tot, kq = zz[0];
+        for (let i = 1; i < zz.length; i++) { const sg = Math.hypot(zz[i][0] - zz[i - 1][0], zz[i][1] - zz[i - 1][1]); if (dd <= sg) { const f = dd / sg; kq = [zz[i - 1][0] + (zz[i][0] - zz[i - 1][0]) * f, zz[i - 1][1] + (zz[i][1] - zz[i - 1][1]) * f]; break; } dd -= sg; }
+        ctx.fillStyle = camDam; vong(ctx, kq[0], kq[1], 4); ctx.fill();
+        nhan(ctx, 'vỏ (chiết suất nhỏ hơn)', x0 + 2, yc - D * 1.6 - 6, 'left', phu); nhan(ctx, 'lõi (chiết suất lớn hơn)', x0 + 2, yc + D * 1.6 + 16, 'left', chu);
+        nhieuDong(ctx, 'Một sợi quang phóng to (số minh hoạ). Tia bị nhốt trong lõi.', cx0, yc + D * 1.6 + 36, p.w - 16, 'center', phu, 15);
+        return;
+      }
+      const R = Math.min(p.w * (doc ? 0.2 : 0.19), p.h * 0.36), cx = p.x + (doc ? p.w * 0.27 : p.w * 0.25), cy = cy0 - 4;
+      ctx.fillStyle = '#B8C0CC'; vong(ctx, cx, cy, R); ctx.fill(); ctx.strokeStyle = chu; ctx.lineWidth = 2; ctx.stroke();
+      const hl = buoc === 2 ? 'mat' : buoc === 3 ? 'day' : buoc === 4 ? 'kenh' : '';
+      const phan = (id: string, dx: number, dy: number, r: number, fill: string) => { vong(ctx, cx + dx * R, cy + dy * R, r * R); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = hl === id ? cam : chu; ctx.lineWidth = hl === id ? 3.5 : 1.2; ctx.stroke(); };
+      phan('mat', -0.28, -0.05, 0.34, '#2A3350'); phan('kenh', 0.38, 0.2, 0.26, '#D6E6F5'); phan('den', 0.25, -0.45, 0.14, '#FFE9B8'); phan('den2', -0.5, 0.5, 0.14, '#FFE9B8'); phan('khi', 0.05, 0.6, 0.1, '#7FA8D4');
+      for (const [dx, dy] of [[0, -0.9], [0.9, 0], [0, 0.9], [-0.9, 0]]) { vong(ctx, cx + dx * R, cy + dy * R, 3); ctx.fillStyle = hl === 'day' ? camDam : phu; ctx.fill(); }
+      const lb: [string, number, number, string][] = [['ống kính / cảm biến', -0.28, -0.05, 'mat'], ['cửa sáng', 0.25, -0.45, 'den'], ['kênh dụng cụ', 0.38, 0.2, 'kenh'], ['dây kéo', 0.9, 0, 'day'], ['vòi khí / nước', 0.05, 0.6, 'khi']];
+      const lx = cx + R + 14; lb.forEach(([s, dx, dy, id], i) => { const yy = cy - R * 0.85 + (i * (R * 1.7)) / 4 + 4; ctx.strokeStyle = hl === id ? cam : 'rgba(74,84,104,.5)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx + dx * R, cy + dy * R); ctx.lineTo(lx - 3, yy - 4); ctx.stroke(); nhan(ctx, s, lx, yy, 'left', hl === id ? camDam : chu); });
+      ctx.fillStyle = phu; ctx.textAlign = 'center'; ctx.fillText('mặt đầu ống nhìn thẳng (sơ đồ)', cx0, p.y + p.h - 4);
+      if (buoc === 5) nhan(ctx, 'borescope: bố cục tương tự', cx0, p.y + 16, 'center', camDam);
+    }
+    function lap(now: number) { const dt = Math.min(0.05, (now - tCu) / 1000); tCu = now; if (chay) t += dt; ve(); idRaf = chay && nhin ? requestAnimationFrame(lap) : 0; }
+    const batDau = () => { if (!idRaf) { tCu = performance.now(); idRaf = requestAnimationFrame(lap); } };
+    function hienBuoc() { chu1.textContent = BUOC[buoc]; chu1.setAttribute('aria-live', chay ? 'off' : 'polite'); if (!chay) ve(); }
+    goc.querySelector('[data-b="truoc"]')!.addEventListener('click', () => { buoc = (buoc + BUOC.length - 1) % BUOC.length; hienBuoc(); });
+    goc.querySelector('[data-b="sau"]')!.addEventListener('click', () => { buoc = (buoc + 1) % BUOC.length; hienBuoc(); });
+    bChay.addEventListener('click', () => { chay = !chay; bChay.textContent = chay ? '⏸ Dừng' : '▶ Chạy'; bChay.setAttribute('aria-pressed', String(chay)); chu1.setAttribute('aria-live', chay ? 'off' : 'polite'); if (chay) batDau(); else ve(); });
+    if (!chay) { bChay.textContent = '▶ Chạy'; bChay.setAttribute('aria-pressed', 'false'); }
+    new IntersectionObserver((ds) => { nhin = ds[0].isIntersecting; if (nhin && chay) batDau(); }).observe(cv);
+    hienBuoc();
+    return () => { ve(); if (chay) batDau(); };
+  }
+
+  // ================= THẺ 2: SỢI QUANG =================
+  const N1 = 1.5;
+  function fres(th: number, n2: number) {
+    const s = (N1 * Math.sin(th)) / n2; if (s >= 1) return 1;
+    const ci = Math.cos(th), ct = Math.sqrt(1 - s * s), rs = ((N1 * ci - n2 * ct) / (N1 * ci + n2 * ct)) ** 2, rp = ((N1 * ct - n2 * ci) / (N1 * ct + n2 * ci)) ** 2;
+    return (rs + rp) / 2;
+  }
+  function the2(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="1"]')!, mt = goc.querySelector('[data-mt="1"]')!;
+    const iTh = goc.querySelector<HTMLInputElement>('[data-i="th"]')!, iN = goc.querySelector<HTMLInputElement>('[data-i="n2"]')!;
+    const oTh = goc.querySelector<HTMLOutputElement>('[data-o="th"]')!, oN = goc.querySelector<HTMLOutputElement>('[data-o="n2"]')!;
+    const thc = (n2: number) => Math.asin(n2 / N1) / RAD;
+    const kich = (W: number, H: number) => { const fh = W < 560 ? H * 0.5 : H * 0.55, D = Math.min(46, fh * 0.2); return { fh, D }; };
+    function sol(th: number, n2: number) { // số lần phản xạ trong đoạn sợi vẽ và phần còn lại
+      const W = cv.clientWidth || 680, H = cv.clientHeight || 400, { D } = kich(W, H), hop = Math.tan(th * RAD) * D, nb = Math.floor((W - 28) / hop), R = fres(th * RAD, n2); return { nb, R, con: R ** nb };
+    }
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv), th = +iTh.value, n2 = +iN.value, tc = thc(n2), R = fres(th * RAD, n2);
+      const { fh, D } = kich(W, H), x0 = 14, x1 = W - 14, yc = fh * 0.5, hop = D * Math.tan(th * RAD);
+      ctx.fillStyle = '#DCEBF5'; ctx.fillRect(x0, yc - D * 1.5, x1 - x0, D * 3); ctx.fillStyle = '#FFF1DC'; ctx.fillRect(x0, yc - D / 2, x1 - x0, D);
+      ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(x0, yc - D * 1.5, x1 - x0, D * 3); ctx.strokeRect(x0, yc - D / 2, x1 - x0, D);
+      nhan(ctx, `vỏ n₂ = ${so(n2, 2)}`, x1 - 4, yc - D * 1.5 - 6, 'right', phu); nhan(ctx, `lõi n₁ = ${so(N1, 2)}`, x1 - 4, yc + D * 1.5 + 16, 'right', chu);
+      // tia: bắt đầu ở mặt trên, đi xuống
+      let xx = x0, up = true, I = 1, k = 0; const bx: number[] = [];
+      while (xx < x1 && k < 60) {
+        const nx = xx + hop, xe = Math.min(nx, x1), ya = up ? yc - D / 2 : yc + D / 2, yb = up ? yc + D / 2 : yc - D / 2, f = (xe - xx) / hop;
+        ctx.strokeStyle = `rgba(232,119,46,${0.05 + 0.95 * Math.min(1, I)})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(xx, ya); ctx.lineTo(xe, ya + (yb - ya) * f); ctx.stroke();
+        if (nx > x1) break;
+        bx.push(nx);
+        const rr = R < 1 ? 1 - R : 0;
+        if (rr > 0.004) { const s2 = (N1 * Math.sin(th * RAD)) / n2, ph = Math.asin(Math.min(1, s2)), L = 10 + 40 * Math.sqrt(I * rr), sg = up ? 1 : -1; ctx.strokeStyle = `rgba(181,83,26,${0.3 + 0.5 * Math.min(1, I * rr * 3)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(nx, yb); ctx.lineTo(nx + Math.sin(ph) * L, yb + sg * Math.cos(ph) * L); ctx.stroke(); }
+        I *= R; xx = nx; up = !up; k++;
+      }
+      // pháp tuyến và cung góc tại điểm chạm đầu tiên
+      if (bx.length) { const px = bx[0], py = yc + D / 2; ctx.setLineDash([4, 3]); ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px, py - D * 0.9); ctx.lineTo(px, py + D * 0.8); ctx.stroke(); ctx.setLineDash([]); ctx.strokeStyle = camDam; ctx.beginPath(); ctx.arc(px, py, D * 0.6, -Math.PI / 2 - th * RAD, -Math.PI / 2); ctx.stroke(); nhan(ctx, `θ = ${th}°`, px - D * 0.7, py + D * 0.95, 'right', camDam); }
+      ctx.fillStyle = phu; ctx.textAlign = 'left'; ctx.fillText('tia vào từ đầu sợi', x0 + 2, yc - D * 1.5 - 6);
+      // đồ thị phần phản xạ theo góc tới
+      const gy = fh + 8, px0 = 44, px1 = W - 16, py0 = gy + 24, py1 = H - 44, XA = (a: number) => px0 + ((a - 0) / 90) * (px1 - px0), YR = (r: number) => py1 - r * (py1 - py0);
+      ctx.strokeStyle = luoi; ctx.lineWidth = 1; ctx.beginPath(); for (const v of [0, 0.5, 1]) { ctx.moveTo(px0, YR(v)); ctx.lineTo(px1, YR(v)); } ctx.stroke();
+      ctx.fillStyle = 'rgba(30,78,140,.1)'; ctx.fillRect(XA(tc), py0, px1 - XA(tc), py1 - py0);
+      ctx.fillStyle = phu; ctx.textAlign = 'right'; for (const v of [0, 50, 100]) ctx.fillText(String(v), px0 - 5, YR(v / 100) + 4);
+      ctx.textAlign = 'center'; for (const a of [0, 30, 60, 90]) ctx.fillText(String(a), XA(a), py1 + 15);
+      ctx.fillStyle = chu; ctx.fillText('góc tới θ (độ)', (px0 + px1) / 2, py1 + 32); ctx.textAlign = 'left'; ctx.fillText('phần ánh sáng phản xạ mỗi lần (%)', 6, gy + 14);
+      ctx.strokeStyle = cam; ctx.lineWidth = 2.5; ctx.beginPath(); for (let a = 0; a <= 90; a += 0.5) { const x = XA(a), y = YR(fres(a * RAD, n2)); a ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+      ctx.setLineDash([4, 3]); ctx.strokeStyle = xanh; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(XA(tc), py0); ctx.lineTo(XA(tc), py1); ctx.stroke(); ctx.setLineDash([]);
+      nhan(ctx, `θc = ${so(tc, 1)}°`, kep(XA(tc) - 6, px0 + 40, px1), py0 + 12, 'right', xanh);
+      ctx.fillStyle = camDam; vong(ctx, XA(th), YR(R), 6); ctx.fill();
+    }
+    function moTa() {
+      const th = +iTh.value, n2 = +iN.value, tc = thc(n2), s = sol(th, n2), pc = s.con * 100;
+      oTh.value = `${th}°`; oN.value = so(n2, 2); iTh.setAttribute('aria-valuetext', `${th} độ`); iN.setAttribute('aria-valuetext', `${so(n2, 2)}`);
+      let tx = `Góc tới hạn θc = arcsin(n₂/n₁) = arcsin(${so(n2, 2)}/1,50) ≈ ${so(tc, 1)}°. Góc tới của bạn là ${th}°. `;
+      if (th >= tc + 0.5) tx += `Lớn hơn θc nên là phản xạ toàn phần: ánh sáng phản xạ hết ở mỗi lần chạm, không lọt ra vỏ. Trong đoạn sợi vẽ có ${s.nb} lần phản xạ và cường độ vẫn còn 100 % (chưa tính hấp thụ của thuỷ tinh).`;
+      else if (th > tc - 0.5) tx += `Đúng sát ngưỡng θc: tia khúc xạ chạy sát mặt lõi–vỏ và bên dưới ngưỡng này phản xạ chuyển nhanh từ một phần sang toàn phần.`;
+      else tx += `Nhỏ hơn θc nên không có phản xạ toàn phần: mỗi lần chạm, phản xạ ${so(s.R * 100, 1)} % và phần còn lại khúc xạ ra vỏ (nét nâu). Sau ${s.nb} lần phản xạ trong đoạn vẽ chỉ còn khoảng ${pc < 0.1 ? 'dưới 0,1' : so(pc, 1)} % cường độ, nên sợi thật phải giữ góc tới trên θc.`;
+      const c = N1 * Math.cos(th * RAD);
+      if (th >= tc) tx += ` Tia này ứng với góc vào ở mặt đầu sợi từ không khí khoảng ${so(Math.asin(Math.min(1, c)) / RAD, 1)}° so với trục; giới hạn vào tối đa ứng với θc là ${so(Math.asin(Math.sqrt(N1 * N1 - n2 * n2)) / RAD, 1)}°.`;
+      else tx += ` Tia có góc tới nhỏ như vậy chỉ xuất hiện khi sợi bị uốn cong${th < tc - 8 ? ' gắt' : ''}: uốn làm góc tới ở mặt lõi–vỏ giảm, đó là lý do không nên bẻ ống soi quá gấp.`;
+      mt.textContent = tx; ve();
+    }
+    goc.querySelectorAll<HTMLButtonElement>('[data-p]').forEach((b) => b.addEventListener('click', () => { iTh.value = b.dataset.p!; moTa(); }));
+    iTh.addEventListener('input', moTa); iN.addEventListener('input', moTa);
+    moTa();
+    return ve;
+  }
+
+  // ================= THẺ 3: KHOẢNG CÁCH VÀ GÓC NHÌN =================
+  function the3(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="2"]')!, mt = goc.querySelector('[data-mt="2"]')!;
+    const iD = goc.querySelector<HTMLInputElement>('[data-i="d"]')!, iF = goc.querySelector<HTMLInputElement>('[data-i="fov"]')!, iB = goc.querySelector<HTMLInputElement>('[data-i="be"]')!;
+    const oD = goc.querySelector<HTMLOutputElement>('[data-o="d"]')!, oF = goc.querySelector<HTMLOutputElement>('[data-o="fov"]')!, oB = goc.querySelector<HTMLOutputElement>('[data-o="be"]')!;
+    const VAT = 2; // mm
+    function tinh() {
+      const d = +iD.value, h = (+iF.value / 2) * RAD, b = +iB.value * RAD, xa = b + h < Math.PI / 2 - 0.01;
+      const xl = -d * Math.tan(b) + d * Math.tan(b - h), xr = xa ? -d * Math.tan(b) + d * Math.tan(b + h) : Infinity;
+      const wc = (2 * d * Math.tan(h)) / Math.cos(b), dc = d / Math.cos(b);
+      return { d, h, b, xa, xl, xr, wc, wx: xr - xl, dc, ph: (VAT / wc) * 100, rot: Math.pow(10 / dc, 2) };
+    }
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv), r = tinh();
+      const D = doc ? { x: 0, y: 0, w: W, h: H * 0.62 } : { x: 0, y: 0, w: W * 0.62, h: H }, S = doc ? { x: 0, y: H * 0.62 + 4, w: W, h: H * 0.38 - 4 } : { x: W * 0.62 + 6, y: 0, w: W * 0.38 - 6, h: H };
+      const sc = Math.min(D.w / 130, (D.h - 50) / 70), xt0 = -r.d * Math.tan(r.b), cw = kep(xt0 / 2, -40, 40), mx = D.x + D.w / 2 - cw * sc, my = D.y + D.h - 38, MX = (x: number) => mx + x * sc, MY = (y: number) => my - y * sc;
+      const xt = -r.d * Math.tan(r.b), yt = r.d;
+      // bề mặt và thước
+      ctx.fillStyle = '#DDE3EB'; ctx.fillRect(D.x, my, D.w, 14); ctx.strokeStyle = phu; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(D.x, my); ctx.lineTo(D.x + D.w, my); ctx.stroke();
+      ctx.fillStyle = phu; ctx.textAlign = 'center'; for (let x = Math.ceil((cw - D.w / 2 / sc) / 10) * 10; x <= cw + D.w / 2 / sc; x += 10) { ctx.beginPath(); ctx.moveTo(MX(x), my); ctx.lineTo(MX(x), my + (x % 50 === 0 ? 8 : 5)); ctx.stroke(); }
+      ctx.textAlign = 'left'; ctx.fillText('vạch 10 mm', D.x + 4, my + 28);
+      // vùng nhìn
+      const xmax = (D.w / 2 - 2) / sc, xlo = cw - xmax, xhi = cw + xmax, a1 = kep(r.xl, xlo, xhi), a2 = r.xa ? kep(r.xr, xlo, xhi) : xhi;
+      const tipx = MX(xt), tipy = MY(yt), ra = (x: number) => MX(x);
+      ctx.fillStyle = 'rgba(30,78,140,.13)'; ctx.beginPath(); ctx.moveTo(tipx, tipy); ctx.lineTo(ra(a1), my); ctx.lineTo(ra(a2), my); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(30,78,140,.6)'; ctx.lineWidth = 1.2; for (const x of [a1, a2]) { ctx.beginPath(); ctx.moveTo(tipx, tipy); ctx.lineTo(ra(x), my); ctx.stroke(); }
+      ctx.strokeStyle = cam; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(ra(a1), my); ctx.lineTo(ra(a2), my); ctx.stroke();
+      // đầu ống và thân
+      const hx = Math.sin(r.b), hy = Math.cos(r.b); ctx.strokeStyle = '#8A93A3'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(tipx, tipy); ctx.lineTo(tipx - hx * 400, tipy - hy * 400); ctx.stroke();
+      ctx.fillStyle = chu; vong(ctx, tipx, tipy, 5.5); ctx.fill();
+      // vật 2 mm
+      ctx.fillStyle = '#C0392B'; ctx.fillRect(MX(-VAT / 2), my - 3, Math.max(3, VAT * sc), 6);
+      nhan(ctx, 'vật 2 mm', mx, my + 28, 'center', '#C0392B');
+      // kích thước d
+      ctx.setLineDash([4, 3]); ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(tipx, tipy); ctx.lineTo(tipx, my); ctx.stroke(); ctx.setLineDash([]);
+      nhan(ctx, `d = ${r.d} mm`, tipx + 4, (tipy + my) / 2, 'left', phu);
+      nhan(ctx, 'đầu ống', kep(tipx + 10, 4, D.w - 60), kep(tipy - 10, 14, D.h), 'left', chu);
+      if (!r.xa) nhan(ctx, 'tia xa nhất không chạm mặt', D.x + D.w - 6, D.y + 16, 'right', camDam);
+      if (r.xl < xlo || (r.xa && r.xr > xhi)) nhan(ctx, 'vùng nhìn ra ngoài khung', D.x + D.w - 6, D.y + 34, 'right', camDam);
+      ctx.fillStyle = phu; ctx.textAlign = 'left'; ctx.fillText('nhìn ngang, minh hoạ', D.x + 6, D.y + 14);
+      // màn hình minh hoạ
+      const sw = Math.min(S.w - 20, S.h - 62, 200), sx = S.x + (S.w - sw) / 2, sy = S.y + 22;
+      ctx.fillStyle = chu; ctx.fillRect(sx - 4, sy - 4, sw + 8, sw + 8); ctx.fillStyle = '#EDE3D8'; ctx.fillRect(sx, sy, sw, sw);
+      ctx.strokeStyle = 'rgba(74,84,104,.25)'; ctx.lineWidth = 1; for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(sx + (i * sw) / 4, sy); ctx.lineTo(sx + (i * sw) / 4, sy + sw); ctx.moveTo(sx, sy + (i * sw) / 4); ctx.lineTo(sx + sw, sy + (i * sw) / 4); ctx.stroke(); }
+      const fw = Math.max(1.5, (VAT / r.wc) * sw), fh = Math.max(1.5, fw * Math.cos(r.b)); ctx.fillStyle = '#C0392B'; ctx.beginPath(); ctx.ellipse(sx + sw / 2, sy + sw / 2, Math.min(fw / 2, sw / 2), Math.min(fh / 2, sw / 2), 0, 0, R2); ctx.fill();
+      ctx.globalAlpha = 1; ctx.fillStyle = phu; ctx.textAlign = 'center'; ctx.fillText('ảnh trên màn hình (sơ đồ)', S.x + S.w / 2, S.y + 14);
+      nhieuDong(ctx, `vật chiếm ${so(Math.min(100, r.ph), r.ph < 10 ? 1 : 0)} % bề rộng ảnh`, S.x + S.w / 2, sy + sw + 20, S.w - 8, 'center', chu, 15);
+    }
+    function moTa() {
+      const r = tinh(), f = +iF.value, bd = +iB.value;
+      oD.value = `${r.d} mm`; oF.value = `${f}°`; oB.value = `${bd}°`; iD.setAttribute('aria-valuetext', `${r.d} milimét`); iF.setAttribute('aria-valuetext', `${f} độ`); iB.setAttribute('aria-valuetext', `${bd} độ`);
+      let tx = `Đầu ống cách bề mặt ${r.d} mm, góc mở ${f}°, nhìn lệch ${bd}° so với pháp tuyến: vùng thấy rộng khoảng ${so(r.wc, 0)} mm theo phương ngang, ${r.xa ? `${so(r.wx, 0)} mm theo phương nghiêng` : 'còn theo phương nghiêng thì tia xa nhất không chạm mặt nên vùng thấy kéo dài rất xa và rất co'}. Vật 2 mm chiếm khoảng ${so(Math.min(100, r.ph), r.ph < 10 ? 1 : 0)} % bề rộng ảnh. `;
+      if (r.ph < 3) tx += 'Vật quá nhỏ trên ảnh: một khuyết tật cỡ này rất dễ bị bỏ sót, nên cần đưa đầu ống lại gần hơn. ';
+      else if (r.ph > 60) tx += 'Vật gần như choán cả ảnh: thấy rõ chi tiết nhưng mất bối cảnh vị trí, và đầu ống quá gần dễ chạm vào bề mặt. ';
+      else tx += 'Cỡ này vừa phải: thấy rõ vật mà vẫn còn thấy xung quanh. ';
+      if (bd >= 45) tx += `Nhìn xiên ${bd}°: kích thước theo hướng nghiêng chỉ còn ${so(Math.cos(r.b) * 100, 0)} % (nhân cos của góc), nên vật bị dẹt đi trên ảnh. `;
+      else if (bd > 0) tx += `Nghiêng ${bd}°: kích thước theo hướng nghiêng còn ${so(Math.cos(r.b) * 100, 0)} %. `;
+      else tx += 'Nhìn thẳng góc nên không bị co theo hướng nào. ';
+      tx += `Độ rọi (coi đèn là nguồn điểm) ${r.rot < 0.01 ? 'dưới 1 %' : 'khoảng ' + so(r.rot * 100, 0) + ' %'} so với khi cách 10 mm: ra xa thì vùng rộng hơn nhưng tối đi và vật nhỏ lại. Quy trình VT vì vậy quy định khoảng cách và góc nhìn, giá trị cụ thể theo tiêu chuẩn và quy trình áp dụng.`;
+      mt.textContent = tx; ve();
+    }
+    [iD, iF, iB].forEach((i) => i.addEventListener('input', moTa));
+    moTa();
+    return ve;
+  }
+
+  function khoiTao(goc: HTMLElement) {
+    const ves = [the1(goc), the2(goc), the3(goc)];
+    const tabs = [...goc.querySelectorAll<HTMLButtonElement>('[role=tab]')], pns = [...goc.querySelectorAll<HTMLElement>('.pn-ns')];
+    let hien = 0;
+    tabs.forEach((b, k) => b.addEventListener('click', () => { hien = k; tabs.forEach((x, j) => x.setAttribute('aria-selected', String(j === k))); pns.forEach((p, j) => (p.hidden = j !== k)); ves[k](); }));
+    window.addEventListener('resize', () => ves[hien]());
+  }
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => { if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); } }), { rootMargin: '200px' });
+  document.querySelectorAll<HTMLElement>('[data-ns]').forEach((g) => io.observe(g));
+</script>

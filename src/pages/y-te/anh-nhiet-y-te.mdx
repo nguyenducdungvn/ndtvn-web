@@ -1,0 +1,179 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Ảnh nhiệt y tế nhìn từ góc người làm NDT
+description: Ảnh nhiệt y tế đo bức xạ hồng ngoại từ bề mặt da, cùng vật lý với kiểm tra nhiệt hồng ngoại (IRT). Nguyên lý, giới hạn, cảnh báo của FDA, giống và khác NDT.
+nhom: NDT và y tế
+nhom_url: /y-te/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Camera ảnh nhiệt có "nhìn xuyên" vào cơ thể không?
+    a: Không. Camera chỉ thu bức xạ hồng ngoại rời khỏi bề mặt, nên chỉ cho biết nhiệt độ bề mặt da. FDA mô tả các hệ thống này là đo nhiệt độ bề mặt da, không phải thân nhiệt bên trong.
+  - q: Ảnh nhiệt có thay thế chụp nhũ ảnh để sàng lọc ung thư vú được không?
+    a: Không. FDA cảnh báo chưa có bằng chứng khoa học cho thấy ảnh nhiệt là lựa chọn thay thế đáng tin cậy cho chụp nhũ ảnh (mammography). Thiết bị chỉ được cấp phép ở vai trò bổ trợ, và kết quả ảnh nhiệt đơn thuần không nên khiến người ta yên tâm.
+  - q: Vì sao cùng một camera đo da dễ hơn đo kim loại bóng?
+    a: Da có độ phát xạ cao, gần 1, nên phần lớn bức xạ camera thu là của chính da. Kim loại bóng có độ phát xạ thấp và phản xạ mạnh môi trường xung quanh, nên số đọc dễ lệch xa nhiệt độ thật nếu không chỉnh độ phát xạ.
+  - q: Bài này có dùng để tự chẩn đoán được không?
+    a: Không. Bài chỉ giải thích nguyên lý ở mức giáo dục và so sánh với NDT công nghiệp. Việc có cần đo hay khám gì, và đọc kết quả ra sao, thuộc về bác sĩ.
+lien_quan:
+  - ten: Nhiệt hồng ngoại (IRT)
+    href: /phuong-phap/nhiet-hong-ngoai-irt/
+  - ten: NDT và chẩn đoán hình ảnh y tế
+    href: /y-te/ndt-va-chan-doan-hinh-anh/
+  - ten: Tia X và bức xạ
+    href: /kien-thuc-nen/tia-x-va-buc-xa/
+  - ten: X-quang và CT y tế
+    href: /y-te/x-quang-va-ct-y-te/
+  - ten: Nội soi y tế
+    href: /y-te/noi-soi-y-te/
+  - ten: Y học hạt nhân
+    href: /y-te/y-hoc-hat-nhan/
+nguon:
+  - ten: FDA - Breast Cancer Screening, Thermogram No Substitute for Mammogram (cảnh báo nhiệt đồ không thay thế nhũ ảnh)
+    url: https://www.fda.gov/consumers/consumer-updates/breast-cancer-screening-thermogram-no-substitute-mammogram
+  - ten: FDA - FDA Alerts Public about Improper Use of Thermal Imaging Devices (đo nhiệt độ bề mặt da, sàng lọc sơ bộ, sai số do dùng sai)
+    url: https://www.fda.gov/news-events/press-announcements/fda-alerts-public-about-improper-use-thermal-imaging-devices-warns-firms-illegally-offering-thermal
+  - ten: FDA - Thermal Imaging Systems (Infrared Thermographic Systems / Thermal Imaging Cameras) (tên trang theo kết quả tìm kiếm; chưa mở được nội dung, cần kiểm chứng)
+    url: https://www.fda.gov/medical-devices/general-hospital-devices-and-supplies/thermal-imaging-systems-infrared-thermographic-systems-thermal-imaging-cameras
+  - ten: NIST - Elements of thermography for nondestructive testing (NBS Technical Note 1177; chỉ thấy trong kết quả tìm kiếm, cần kiểm chứng)
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1177.pdf
+---
+import Giong from '../../components/Giong.astro';
+import AnhNhietYTe from '../../components/interactive/AnhNhietYTe.astro';
+
+<p class="hop"><strong>Lưu ý:</strong> Nội dung chỉ nhằm mục đích giáo dục, không thay thế chẩn đoán hay tư vấn của bác sĩ.</p>
+
+**Kiến thức nền cần biết:** [Tia X và bức xạ](/kien-thuc-nen/tia-x-va-buc-xa/) (phổ điện từ, thứ tự hồng ngoại, ánh sáng, tia X theo năng lượng và bước sóng).
+
+<Giong kieu="chuan-muc">
+
+Ảnh nhiệt y tế (medical thermography, hay thermal imaging) dùng camera hồng ngoại để lập bản đồ nhiệt độ bề mặt da. Với người làm kiểm tra không phá huỷ (Nondestructive Testing – NDT), đây là cùng vật lý và cùng loại camera với kiểm tra nhiệt hồng ngoại (Infrared Thermography – IRT), chỉ khác đối tượng: da người thay cho tủ điện hay đường ống. Điểm cần nhớ nhất là camera chỉ thấy bề mặt.
+
+## Nguyên lý vật lý
+
+Mọi vật có nhiệt độ trên 0 K đều phát bức xạ hồng ngoại. Công suất bức xạ trên một đơn vị diện tích theo định luật Stefan–Boltzmann là E = εσT⁴, với T là nhiệt độ tuyệt đối, σ ≈ 5,67 × 10⁻⁸ W/(m²·K⁴) và ε là độ phát xạ (emissivity) của bề mặt, từ 0 đến 1. Vì T mũ bốn, chênh vài độ ở nhiệt độ cơ thể cũng tạo ra chênh lệch bức xạ đo được.
+
+Theo định luật Wien, bước sóng ứng với đỉnh phổ là λ_max ≈ 2.898 µm·K / T. Da ở khoảng 306–310 K cho đỉnh quanh 9,3–9,5 µm, nằm trong dải sóng dài (Long-Wave Infrared – LWIR) khoảng 8–14 µm mà camera vi nhiệt kế (microbolometer) thường nhạy. Vật nóng hơn, như thiết bị công nghiệp ở vài trăm độ C, có đỉnh dịch về bước sóng ngắn hơn, nên hay dùng camera sóng trung (Mid-Wave Infrared – MWIR) khoảng 3–5 µm.
+
+Da có độ phát xạ cao, gần 1, nên phần lớn bức xạ rời da là do chính da phát ra, chỉ một phần nhỏ là phản xạ từ môi trường. Đây là điều kiện thuận lợi cho phép đo, trái với kim loại bóng.
+
+Số hiển thị còn phụ thuộc nhiệt độ phản xạ biểu kiến của môi trường, khoảng cách và độ ẩm (không khí hấp thụ một phần bức xạ trên đường truyền). Camera luôn đo bề mặt: nhiệt độ da bị ảnh hưởng bởi tuần hoàn, môi trường và việc vừa vận động hay vừa ở ngoài trời vào, nên không đồng nghĩa với thân nhiệt bên trong.
+
+## Thiết bị và cách tạo ảnh
+
+- **Ống kính hồng ngoại:** hội tụ bức xạ lên cảm biến; thuỷ tinh thường chắn hồng ngoại sóng dài nên không dùng được.
+- **Mảng cảm biến:** vi nhiệt kế không cần làm lạnh, mỗi điểm ảnh đổi bức xạ thành tín hiệu điện.
+- **Xử lý:** tín hiệu được quy đổi thành nhiệt độ theo độ phát xạ, nhiệt độ phản xạ, khoảng cách và độ ẩm do người dùng đặt.
+- **Hiển thị:** bản đồ nhiệt (thermogram) tô màu giả theo thang nhiệt độ; màu chỉ là quy ước hiển thị.
+- **Camera là thiết bị thụ động:** nó chỉ thu bức xạ do da tự phát, không chiếu bức xạ vào người.
+
+## Dùng để làm gì trong y tế
+
+Theo FDA, hệ thống ảnh nhiệt dùng đo nhiệt độ cơ thể thực chất đo nhiệt độ bề mặt da và được quản lý như thiết bị y tế. Ở nơi công cộng như sân bay, FDA nêu chúng có thể dùng để đánh giá ban đầu hoặc phân loại sơ bộ người có nhiệt độ da cao, nhưng chỉ là một phần của cách tiếp cận rộng hơn, và không phải thiết bị chẩn đoán bệnh. Một số kỹ thuật viên y tế còn dùng ảnh nhiệt như công cụ bổ trợ (adjunctive), đi kèm xét nghiệm chính. Bài này không hướng dẫn chỉ định; việc đo gì cho ai thuộc về bác sĩ.
+
+## An toàn
+
+Bản thân camera thụ động nên không có bức xạ ion hoá chiếu vào người. Rủi ro chính nằm ở việc đọc sai và hiểu sai. FDA nêu dùng sai có thể làm bỏ sót người có nhiệt độ da cao hoặc báo nhầm người bình thường, và rủi ro này lớn hơn khi quét nhiều người cùng lúc.
+
+Cảnh báo quan trọng của FDA: ảnh nhiệt (thermography) không thay thế chụp nhũ ảnh để sàng lọc, chẩn đoán hay phát hiện sớm ung thư vú. FDA cho biết chưa biết bằng chứng khoa học nào ủng hộ việc coi ảnh nhiệt là lựa chọn thay thế đáng tin cậy, thiết bị chỉ được cấp phép ở vai trò bổ trợ, và kết quả ảnh nhiệt đơn thuần không nên làm người ta yên tâm. Chọn ảnh nhiệt thay cho chụp nhũ ảnh có thể làm chậm phát hiện ở giai đoạn sớm. Bài này không đưa ra lời khuyên sàng lọc cho cá nhân; hãy hỏi nhân viên y tế.
+
+## Giống và khác so với NDT công nghiệp
+
+- **Giống về vật lý:** cùng Stefan–Boltzmann, Wien, độ phát xạ, cùng camera LWIR vi nhiệt kế.
+- **Giống về các nguồn sai số:** độ phát xạ, nhiệt độ phản xạ, khoảng cách, độ ẩm đều ảnh hưởng số đọc ở cả hai lĩnh vực.
+- **Khác về độ phát xạ:** da có ε cao nên dễ đo; kim loại bóng có ε thấp, phải dán băng hay phủ sơn có ε đã biết, hoặc xác định ε theo ASTM E1933.
+- **Khác về mục tiêu:** y tế đọc nhiệt độ da và phân bố nhiệt; IRT tìm điểm nóng, mất cách nhiệt và khuyết tật gần bề mặt.
+- **Khác về kích thích:** y tế chủ yếu quan sát nhiệt tự có của cơ thể; IRT có thể dùng kỹ thuật chủ động (đèn chớp, siêu âm, cảm ứng) để tạo chênh nhiệt trong vật.
+- **Giống về giới hạn:** cả hai chỉ thấy nhiệt độ bề mặt, không nhìn xuyên vào trong; khuyết tật hay tổn thương sâu cho tín hiệu bề mặt yếu và mờ.
+- **Khác về hệ quả của sai số:** đọc sai ở IRT làm bỏ sót một điểm nóng; đọc sai ở y tế có thể ảnh hưởng quyết định liên quan đến sức khoẻ, nên cần người có chuyên môn y tế diễn giải.
+
+## Lịch sử ngắn
+
+Bài chưa có mốc lịch sử nào đã được xác nhận bằng nguồn nên không nêu.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Camera hồng ngoại lập bản đồ nhiệt độ bề mặt da, gọi là ảnh nhiệt (medical thermography, hay thermal imaging).
+
+Với người làm kiểm tra không phá huỷ (Nondestructive Testing – NDT), nó rất quen. Gần như y hệt kiểm tra nhiệt hồng ngoại (Infrared Thermography – IRT). Nhớ một điều: camera chỉ thấy bề mặt.
+
+## Nguyên lý vật lý
+
+Mọi vật trên 0 K đều phát hồng ngoại. Công suất trên mỗi mét vuông tỉ lệ với T mũ bốn (T là nhiệt độ tuyệt đối). Nó nhân với độ phát xạ ε (emissivity, từ 0 đến 1).
+
+Đó là định luật Stefan–Boltzmann: E = εσT⁴, với σ ≈ 5,67 × 10⁻⁸ W/(m²·K⁴). Nhờ T mũ bốn, chênh vài độ ở nhiệt độ cơ thể cũng tạo chênh bức xạ đo được.
+
+Định luật Wien: đỉnh phổ λ_max ≈ 2.898 µm·K chia cho T. Da khoảng 306–310 K thì đỉnh quanh 9,3–9,5 µm.
+
+Đó là dải sóng dài (Long-Wave Infrared – LWIR), khoảng 8–14 µm, nơi camera vi nhiệt kế (microbolometer) thường nhạy. Vật nóng hơn như thiết bị công nghiệp vài trăm độ C có đỉnh ngắn hơn. Nên hay dùng camera sóng trung (Mid-Wave Infrared – MWIR), khoảng 3–5 µm.
+
+Da có ε cao, gần 1. Gần như toàn bộ bức xạ rời da là do da tự phát. Chỉ một phần nhỏ là phản chiếu từ phòng. Nên đo da khá thuận lợi, trái với kim loại bóng.
+
+Số hiển thị còn phụ thuộc nhiệt độ phản xạ biểu kiến của môi trường, khoảng cách và độ ẩm. Không khí hấp thụ một phần bức xạ.
+
+Camera luôn đo bề mặt. Nhiệt độ da còn chịu ảnh hưởng của tuần hoàn và môi trường. Việc vừa vận động hoặc vừa từ ngoài trời vào cũng ảnh hưởng. Nên nó không đồng nghĩa với thân nhiệt bên trong.
+
+## Thiết bị và cách tạo ảnh
+
+- **Ống kính hồng ngoại:** hội tụ bức xạ lên cảm biến. Thuỷ tinh thường chắn hồng ngoại sóng dài nên không dùng được.
+- **Mảng cảm biến:** vi nhiệt kế không cần làm lạnh. Mỗi điểm ảnh đổi bức xạ thành tín hiệu điện.
+- **Xử lý:** quy ra nhiệt độ theo ε, nhiệt độ phản xạ, khoảng cách, độ ẩm do người dùng đặt.
+- **Hiển thị:** bản đồ nhiệt (thermogram) tô màu giả theo thang nhiệt độ. Màu chỉ là quy ước.
+- **Camera là thiết bị thụ động:** nó chỉ thu bức xạ da tự phát ra. Không chiếu bức xạ vào người.
+
+## Dùng để làm gì trong y tế
+
+FDA nói hệ thống ảnh nhiệt đo nhiệt độ cơ thể thực ra đo nhiệt độ bề mặt da. Chúng được quản lý như thiết bị y tế.
+
+Ở nơi công cộng như sân bay, FDA nêu chúng có thể dùng để đánh giá ban đầu. Hay phân loại sơ bộ người có nhiệt độ da cao. Nhưng đó chỉ là một phần của cách tiếp cận rộng hơn. Nó không phải thiết bị chẩn đoán bệnh.
+
+Ảnh nhiệt còn có vai trò bổ trợ (adjunctive), đi kèm xét nghiệm chính. Bài không hướng dẫn chỉ định. Việc đo gì cho ai là do bác sĩ.
+
+## An toàn
+
+Camera thụ động nên không có bức xạ ion hoá chiếu vào người. Rủi ro chính là đọc sai và hiểu sai.
+
+FDA nêu dùng sai có thể bỏ sót người có nhiệt độ da cao. Hoặc báo nhầm người bình thường. Rủi ro này lớn hơn khi quét nhiều người cùng lúc.
+
+Cảnh báo quan trọng của FDA: ảnh nhiệt (thermography) không thay thế chụp nhũ ảnh (mammography). Cả khi sàng lọc, chẩn đoán lẫn phát hiện sớm ung thư vú. FDA chưa biết bằng chứng khoa học nào cho rằng ảnh nhiệt là lựa chọn thay thế đáng tin cậy.
+
+Thiết bị chỉ được cấp phép ở vai trò bổ trợ. Kết quả ảnh nhiệt đơn thuần không nên làm người ta yên tâm. Chọn ảnh nhiệt thay nhũ ảnh có thể làm chậm phát hiện ở giai đoạn sớm.
+
+Bài không đưa lời khuyên sàng lọc cho cá nhân. Hãy hỏi nhân viên y tế.
+
+## Giống và khác so với NDT công nghiệp
+
+- **Giống về vật lý:** cùng Stefan–Boltzmann, Wien, độ phát xạ. Cùng camera LWIR vi nhiệt kế.
+- **Giống về nguồn sai số:** ε, nhiệt độ phản xạ, khoảng cách, độ ẩm. Chúng làm lệch số đọc ở cả hai bên.
+- **Khác về độ phát xạ:** da có ε cao nên dễ đo. Kim loại bóng có ε thấp. Phải dán băng hoặc phủ sơn có ε đã biết, hoặc xác định ε theo ASTM E1933.
+- **Khác về mục tiêu:** y tế đọc nhiệt độ da và phân bố nhiệt. IRT tìm điểm nóng, mất cách nhiệt và khuyết tật gần bề mặt.
+- **Khác về kích thích:** y tế chủ yếu xem nhiệt tự có của cơ thể. IRT có thể dùng kỹ thuật chủ động (đèn chớp, siêu âm, cảm ứng) để tạo chênh nhiệt trong vật.
+- **Giống về giới hạn:** cả hai chỉ thấy bề mặt, không nhìn xuyên vào trong. Khuyết tật hay tổn thương sâu cho tín hiệu bề mặt yếu và mờ.
+- **Khác về hệ quả của sai số:** đọc sai ở IRT làm bỏ sót một điểm nóng. Đọc sai ở y tế có thể ảnh hưởng quyết định về sức khoẻ. Nên cần người có chuyên môn y tế diễn giải.
+
+## Lịch sử ngắn
+
+Chưa có mốc nào xác nhận được bằng nguồn, nên mình không nêu.
+
+</Giong>
+
+## So sánh y tế và NDT
+
+| Nội dung | Ảnh nhiệt y tế | NDT tương ứng |
+|---|---|---|
+| Đối tượng | Da người | Thiết bị điện, cơ khí, composite, kết cấu |
+| Vật lý | E = εσT⁴, Wien λ_max ≈ 2.898 µm·K / T | Giống hệt, xem [IRT](/phuong-phap/nhiet-hong-ngoai-irt/) |
+| Dải camera | LWIR khoảng 8–14 µm | LWIR, hoặc MWIR khoảng 3–5 µm cho vật nóng hơn |
+| Độ phát xạ | Da cao, gần 1 | Biến thiên; kim loại bóng thấp, phải xử lý (ASTM E1933) |
+| Đo được gì | Nhiệt độ bề mặt da, không phải thân nhiệt | Nhiệt độ bề mặt vật, không nhìn xuyên vào trong |
+| Kích thích | Chủ yếu nhiệt tự có của cơ thể | Thụ động hoặc chủ động |
+| An toàn | Không chiếu bức xạ; rủi ro là đọc sai | Không chiếu bức xạ ion hoá; rủi ro là bỏ sót khuyết tật |
+| Người đọc | Bác sĩ, nhân viên y tế | Kỹ thuật viên IRT có chứng nhận |
+
+## Minh hoạ tương tác
+
+<AnhNhietYTe />
+
+<p class="hop"><strong>Lưu ý:</strong> Nội dung chỉ nhằm mục đích giáo dục, không thay thế chẩn đoán hay tư vấn của bác sĩ.</p>

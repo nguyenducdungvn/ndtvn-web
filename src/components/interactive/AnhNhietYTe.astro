@@ -1,0 +1,324 @@
+---
+// Minh hoạ y tế: ảnh nhiệt, 3 thẻ (tiền tố CSS "an")
+// 1. Câu chuyện: mọi vật phát hồng ngoại → Stefan–Boltzmann → Wien → độ phát xạ của da → camera → sàng lọc nhiệt độ bề mặt.
+// 2. Kéo nhiệt độ: phổ Planck, λmax = b/T, dải LWIR/MWIR.
+// 3. Độ phát xạ ε, khoảng cách, nhiệt độ môi trường ảnh hưởng số đọc (mô hình rút gọn).
+---
+<figure class="minh-hoa an" data-an data-pagefind-ignore>
+  <h3>Thử nghiệm: camera hồng ngoại thấy gì và đọc sai thế nào</h3>
+  <p>Ba thẻ đi từ dễ đến khó: câu chuyện từ bức xạ hồng ngoại đến bản đồ nhiệt, kéo nhiệt độ để thấy đỉnh phổ dịch, rồi chỉnh độ phát xạ, khoảng cách và nhiệt độ môi trường để xem số đọc lệch bao nhiêu.</p>
+  <div class="the-an" role="tablist" aria-label="Chọn phần minh hoạ">
+    <button role="tab" aria-selected="true" data-tab="0">1. Câu chuyện</button>
+    <button role="tab" aria-selected="false" data-tab="1">2. Phổ và nhiệt độ</button>
+    <button role="tab" aria-selected="false" data-tab="2">3. Độ phát xạ, số đọc</button>
+  </div>
+
+  <div class="pn-an" data-pn="0">
+    <canvas class="cv-an" data-cv="0" role="img" aria-label="Sơ đồ người, sóng hồng ngoại, đồ thị bức xạ, phổ, camera và bản đồ nhiệt theo từng bước"></canvas>
+    <p class="buoc-an" aria-live="off"></p>
+    <div class="nut-an">
+      <button data-b="truoc">◀ Bước trước</button>
+      <button data-b="chay" aria-pressed="true">⏸ Dừng</button>
+      <button data-b="sau">Bước sau ▶</button>
+    </div>
+  </div>
+
+  <div class="pn-an" data-pn="1" hidden>
+    <canvas class="cv-an" data-cv="1" role="img" aria-label="Đồ thị phổ bức xạ theo bước sóng, đỉnh dịch theo nhiệt độ, hai dải camera sóng dài và sóng trung"></canvas>
+    <p class="mt-an" data-mt="1" aria-live="polite"></p>
+    <div class="nut-an" role="group" aria-label="Nhiệt độ có sẵn">
+      <button data-p="34">Da người</button><button data-p="100">Vật 100 °C</button><button data-p="500">Vật 500 °C</button><button data-p="1000">Vật 1000 °C</button>
+    </div>
+    <label>Nhiệt độ vật: <output data-o="t"></output>
+      <input type="range" data-i="t" min="0" max="1000" step="1" value="34" /></label>
+  </div>
+
+  <div class="pn-an" data-pn="2" hidden>
+    <canvas class="cv-an" data-cv="2" role="img" aria-label="Cột so sánh nhiệt độ thật với số camera đọc và các thành phần bức xạ"></canvas>
+    <p class="mt-an" data-mt="2" aria-live="polite"></p>
+    <label>Đối tượng: <select data-i="kieu"><option value="da">Da người, 34 °C</option><option value="thep">Thép bóng, 80 °C</option><option value="son">Thép phủ sơn, 80 °C</option></select></label>
+    <label>Độ phát xạ thật của bề mặt ε: <output data-o="e"></output>
+      <input type="range" data-i="e" min="0.05" max="1" step="0.01" value="0.98" /></label>
+    <label>Độ phát xạ đã cài trên camera: <output data-o="es"></output>
+      <input type="range" data-i="es" min="0.05" max="1" step="0.01" value="0.98" /></label>
+    <label>Nhiệt độ môi trường (phản xạ): <output data-o="ta"></output>
+      <input type="range" data-i="ta" min="-10" max="45" step="1" value="20" /></label>
+    <label>Khoảng cách tới vật: <output data-o="d"></output>
+      <input type="range" data-i="d" min="0.5" max="10" step="0.5" value="1" /></label>
+  </div>
+
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: mọi vật trên 0 K phát hồng ngoại với công suất E = εσT⁴ (Stefan–Boltzmann), đỉnh phổ ở λ_max ≈ 2.898 µm·K / T (Wien), nên da khoảng 34 °C có đỉnh quanh 9,4 µm, trong dải sóng dài 8–14 µm của camera vi nhiệt kế. Da có độ phát xạ cao nên đo thuận lợi; kim loại bóng có độ phát xạ thấp, phản xạ môi trường nên số đọc lệch nếu không chỉnh ε. Camera chỉ đo nhiệt độ bề mặt, không phải thân nhiệt bên trong; FDA cảnh báo ảnh nhiệt không thay thế chụp nhũ ảnh để sàng lọc ung thư vú.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Hình người vẽ giản lược kiểu sơ đồ, màu bản đồ nhiệt là màu giả và nhiệt độ trên hình là số minh hoạ. Thẻ 2: phổ vật đen lý tưởng theo định luật Planck, vẽ chuẩn hoá theo đỉnh; phần trăm công suất trong dải 8–14 µm tính bằng tích phân số, chưa tính độ phát xạ phụ thuộc bước sóng. Thẻ 3: mô hình rút gọn dùng cả dải (bức xạ tỉ lệ T⁴), độ phát xạ không đổi theo bước sóng, hệ số hấp thụ không khí lấy 0,01 mỗi mét là số minh hoạ; camera được giả định bù với nhiệt độ phản xạ cố định 20 °C và khoảng cách 1 m. Ảnh nhiệt chỉ cho nhiệt độ bề mặt, không phải thân nhiệt bên trong, và không dùng để tự chẩn đoán.</p>
+</figure>
+
+<style>
+  .an [hidden] { display: none !important; }
+  .an .the-an { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .an button { font: inherit; font-size: .9rem; min-height: 44px; min-width: 44px; padding: .4rem .8rem; border: 1px solid var(--xanh); background: #fff; color: var(--xanh); border-radius: 8px; cursor: pointer; }
+  .an [role=tab][aria-selected=true] { background: var(--xanh); color: #fff; }
+  .an .nut-an { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+  .an select { font: inherit; min-height: 44px; min-width: 44px; max-width: 100%; margin-left: .3rem; }
+  .an label { display: block; margin: .3rem 0; }
+  .an input[type=range] { display: block; width: 100%; min-height: 44px; }
+  .an .cv-an { width: 100%; display: block; background: #F5F7FA; border-radius: 6px; aspect-ratio: 1 / 1.25; touch-action: pan-y; }
+  .an .buoc-an { min-height: 11em; margin: .5rem 0 0; }
+  .an .mt-an { min-height: 8em; margin: .5rem 0 0; }
+  @media (min-width: 560px) { .an .cv-an { aspect-ratio: 1 / .55; } .an .buoc-an { min-height: 6em; } .an .mt-an { min-height: 5em; } }
+</style>
+
+<script>
+  const xanh = '#1E4E8C', cam = '#E8772E', camDam = '#B5531A', chu = '#1A1F2B', phu = '#4A5468', luoi = '#DCE2EA';
+  const so = (x: number, n = 1) => x.toFixed(n).replace('.', ',');
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const kep = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
+  const R2 = 6.283185307, SIG = 5.67e-8, BW = 2898, C2 = 14388;
+  const dau = (s: string) => s.replace('-', '−');
+
+  function khung(cv: HTMLCanvasElement) {
+    const ctx = cv.getContext('2d')!, dpr = window.devicePixelRatio || 1;
+    const W = cv.clientWidth || 680, H = cv.clientHeight || Math.round(W * 0.55);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.font = `${W < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    return { ctx, W, H, doc: W < 560 };
+  }
+  function nhan(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, al: CanvasTextAlign = 'left', mau = chu) {
+    ctx.textAlign = al; const w = ctx.measureText(s).width, x0 = al === 'center' ? x - w / 2 : al === 'right' ? x - w : x;
+    ctx.fillStyle = 'rgba(255,255,255,.82)'; ctx.fillRect(x0 - 2, y - 11, w + 4, 15); ctx.fillStyle = mau; ctx.fillText(s, x, y);
+  }
+  function nhieuDong(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, maxW: number, al: CanvasTextAlign = 'left', mau = phu, lh = 16) {
+    const tu = s.split(' '); let dong = '', yy = y; ctx.fillStyle = mau; ctx.textAlign = al;
+    for (const t of tu) { const thu = dong ? dong + ' ' + t : t; if (ctx.measureText(thu).width > maxW && dong) { ctx.fillText(dong, x, yy); yy += lh; dong = t; } else dong = thu; }
+    if (dong) ctx.fillText(dong, x, yy); return yy + lh;
+  }
+  // Màu giả của bản đồ nhiệt: v từ 0 (lạnh) đến 1 (nóng)
+  const STOP: [number, number, number][] = [[20, 20, 90], [110, 30, 140], [200, 50, 90], [240, 130, 30], [255, 220, 80], [255, 255, 230]];
+  function heat(v: number) { const x = kep(v, 0, 0.9999) * (STOP.length - 1), i = Math.floor(x), f = x - i, a = STOP[i], b = STOP[i + 1]; return `rgb(${Math.round(a[0] + (b[0] - a[0]) * f)},${Math.round(a[1] + (b[1] - a[1]) * f)},${Math.round(a[2] + (b[2] - a[2]) * f)})`; }
+  // Hình người giản lược: đầu tròn + vai; trả về nhiệt độ minh hoạ (0..1) tại toạ độ chuẩn hoá
+  function nhietNguoi(u: number, v: number) {
+    const dh = Math.hypot(u, v + 0.25) / 0.34;
+    if (dh <= 1) { let h = 0.78 - 0.3 * dh * dh; if (Math.hypot(u + 0.12, v + 0.33) < 0.07 || Math.hypot(u - 0.12, v + 0.33) < 0.07) h = 0.97; return h; }
+    if (v > 0.12 && v < 0.55 && Math.abs(u) < 0.5 - (v - 0.12) * 0.1) return 0.5 - 0.1 * Math.abs(u);
+    if (v >= -0.02 && v <= 0.12 && Math.abs(u) < 0.1) return 0.62;
+    return -1;
+  }
+  function vePhoNguoi(ctx: CanvasRenderingContext2D, cx: number, cy: number, s: number, heatMode: boolean, n = 36) {
+    const cell = (s * 1.1) / n;
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const u = ((i + 0.5) / n - 0.5) * 1.1, v = ((j + 0.5) / n - 0.5) * 1.1 + 0.1, h = nhietNguoi(u, v);
+      if (h < 0) { if (heatMode) { ctx.fillStyle = heat(0.04); ctx.fillRect(cx + (u - 0.55 / n) * s, cy + (v - 0.1 - 0.55 / n) * s, cell + 0.5, cell + 0.5); } continue; }
+      ctx.fillStyle = heatMode ? heat(h) : '#E9C9C0'; ctx.fillRect(cx + (u - 0.55 / n) * s, cy + (v - 0.1 - 0.55 / n) * s, cell + 0.5, cell + 0.5);
+    }
+  }
+
+  // Phổ Planck chuẩn hoá (λ theo µm, T theo K) và tích phân số
+  const planck = (l: number, T: number) => 1 / (Math.pow(l, 5) * (Math.exp(C2 / (l * T)) - 1));
+  function phanDai(T: number, a: number, b: number) {
+    const N = 600, lmin = 0.3, lmax = 300, r = Math.pow(lmax / lmin, 1 / N); let tong = 0, trong = 0, l = lmin;
+    for (let k = 0; k < N; k++) { const l2 = l * r, lm = Math.sqrt(l * l2), w = planck(lm, T) * (l2 - l); tong += w; if (lm >= a && lm <= b) trong += w; l = l2; }
+    return trong / tong;
+  }
+
+  // ================= THẺ 1: CÂU CHUYỆN =================
+  const BUOC = [
+    'Bước 1. Mọi vật có nhiệt độ trên 0 K đều phát bức xạ hồng ngoại, kể cả cơ thể người. Các vòng sóng toả ra từ hình người (vẽ giản lược) là bức xạ này. Mắt thường không thấy, nhưng camera hồng ngoại (infrared camera) thu được.',
+    'Bước 2. Công suất bức xạ theo định luật Stefan–Boltzmann: E = εσT⁴, T là nhiệt độ tuyệt đối. Vì T mũ bốn, vật nóng hơn một chút đã phát mạnh hơn rõ rệt: so với 20 °C, da 30 °C phát nhiều hơn khoảng 14 %, và 37 °C nhiều hơn khoảng 25 % (tính với cùng ε).',
+    'Bước 3. Định luật Wien: bước sóng ứng với đỉnh phổ λ_max ≈ 2.898 µm·K / T. Da khoảng 34 °C (307 K) có đỉnh quanh 9,4 µm, nằm trong dải sóng dài (Long-Wave Infrared – LWIR) khoảng 8–14 µm mà camera vi nhiệt kế (microbolometer) thường nhạy. Đường cong vẽ chuẩn hoá theo đỉnh.',
+    'Bước 4. Độ phát xạ (emissivity) ε cho biết bề mặt phát bức xạ hiệu quả đến mức nào so với vật đen lý tưởng. Da có ε cao, gần 1, nên phần lớn bức xạ rời da là do da phát. Kim loại bóng có ε thấp: phát ít, phản xạ nhiều bức xạ của môi trường nên số đọc dễ sai. Số ε trên hình là số minh hoạ.',
+    'Bước 5. Camera hồng ngoại gồm ống kính, mảng cảm biến và bộ xử lý. Ống kính hội tụ bức xạ lên từng điểm ảnh, bộ xử lý quy ra nhiệt độ rồi tô màu giả thành bản đồ nhiệt (thermogram). Màu chỉ là quy ước hiển thị, không phải màu thật.',
+    'Bước 6. Ứng dụng: sàng lọc nhiệt độ ở nơi đông người như sân bay. Camera chỉ đo nhiệt độ bề mặt da, không thấy thân nhiệt bên trong. FDA nêu đây chỉ là đánh giá ban đầu, không phải chẩn đoán, và dùng sai có thể bỏ sót hoặc báo nhầm. FDA cũng cảnh báo ảnh nhiệt không thay thế chụp nhũ ảnh để sàng lọc ung thư vú.',
+  ];
+  function the1(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="0"]')!, chu1 = goc.querySelector<HTMLElement>('.buoc-an')!;
+    const bChay = goc.querySelector<HTMLButtonElement>('[data-b="chay"]')!;
+    let buoc = 0, chay = !giam, t = 0, tCu = performance.now(), idRaf = 0, nhin = false;
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv);
+      const A = doc ? { x: 0, y: 0, w: W, h: H * 0.5 } : { x: 0, y: 0, w: W * 0.45, h: H }, B = doc ? { x: 0, y: H * 0.5, w: W, h: H * 0.5 } : { x: W * 0.47, y: 0, w: W * 0.53, h: H };
+      const s = Math.min(A.w * 0.7, A.h * 0.72, 180), cx = A.x + A.w / 2, cy = A.y + A.h / 2;
+      if (buoc === 4) { ve5(ctx, W, H, doc); nhan(ctx, 'minh hoạ, giản lược', W - 6, 14, 'right', phu); return; }
+      if (buoc === 5) { ve6(ctx, A, B, s, cx, cy); nhan(ctx, 'minh hoạ, giản lược', A.x + A.w - 6, A.y + 14, 'right', phu); return; }
+      if (buoc === 3) { ve4(ctx, W, H); nhan(ctx, 'minh hoạ', W - 6, 14, 'right', phu); return; }
+      vePhoNguoi(ctx, cx, cy, s, false);
+      // sóng hồng ngoại toả ra
+      if (buoc !== 3) for (let k = 0; k < 4; k++) { const ph = ((t * 0.5 + k / 4) % 1), r = s * (0.42 + ph * 0.55); ctx.strokeStyle = `rgba(232,119,46,${0.7 * (1 - ph)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy - s * 0.12, r, 0, R2); ctx.stroke(); }
+      if (buoc === 0) nhan(ctx, 'hồng ngoại (mắt không thấy)', cx, A.y + A.h - 6, 'center', camDam);
+      nhan(ctx, 'minh hoạ, giản lược', A.x + A.w - 6, A.y + 14, 'right', phu);
+      if (buoc === 1) {
+        const bx0 = B.x + 40, bw = B.w - 60, by1 = B.y + B.h - 46, bh = B.h - 90, Ts = [20, 30, 37], E = Ts.map((c) => Math.pow((c + 273.15) / 293.15, 4)), mx = 1.35, ph = giam || !chay ? 1 : kep(t * 0.6 % 3, 0, 1);
+        ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('Công suất bức xạ tương đối ∝ T⁴', B.x + 8, B.y + 18);
+        Ts.forEach((c, k) => { const w = bw / 3 - 14, x = bx0 + k * (bw / 3), h = (E[k] / mx) * bh * ph; ctx.fillStyle = heat(0.35 + k * 0.25); ctx.fillRect(x, by1 - h, w, h); ctx.fillStyle = chu; ctx.textAlign = 'center'; ctx.fillText(`${c} °C`, x + w / 2, by1 + 16); ctx.fillText(so(E[k], 2), x + w / 2, by1 - h - 6); });
+        ctx.strokeStyle = phu; ctx.beginPath(); ctx.moveTo(bx0 - 6, by1); ctx.lineTo(bx0 + bw, by1); ctx.stroke();
+        nhieuDong(ctx, 'tính với cùng ε, lấy 20 °C làm 1,00', B.x + B.w / 2, by1 + 34, B.w - 20, 'center');
+      }
+      if (buoc === 2) {
+        const T = 307.15, x0 = B.x + 34, x1 = B.x + B.w - 12, y0 = B.y + 36, y1 = B.y + B.h - 52, X = (l: number) => x0 + (Math.log(l / 1) / Math.log(30)) * (x1 - x0), pk = BW / T;
+        ctx.fillStyle = 'rgba(30,78,140,.12)'; ctx.fillRect(X(8), y0, X(14) - X(8), y1 - y0); nhan(ctx, 'LWIR 8–14 µm', (X(8) + X(14)) / 2, y0 + 12, 'center', xanh);
+        ctx.strokeStyle = luoi; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x1, y1); ctx.stroke();
+        const pm = planck(pk, T); ctx.strokeStyle = cam; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let k = 0; k <= 80; k++) { const l = Math.exp(Math.log(30) * k / 80), y = y1 - (planck(l, T) / pm) * (y1 - y0 - 24); k ? ctx.lineTo(X(l), y) : ctx.moveTo(X(l), y); } ctx.stroke();
+        ctx.fillStyle = camDam; ctx.beginPath(); ctx.arc(X(pk), y1 - (y1 - y0 - 24), 5, 0, R2); ctx.fill();
+        nhan(ctx, `λmax ≈ ${so(pk, 1)} µm`, kep(X(pk), x0 + 40, x1 - 40), y0 + 34, 'center', camDam);
+        ctx.fillStyle = phu; ctx.textAlign = 'center'; for (const l of [1, 3, 10, 30]) ctx.fillText(String(l), X(l), y1 + 15);
+        ctx.fillText('bước sóng (µm, thang log)', (x0 + x1) / 2, y1 + 32); ctx.textAlign = 'left'; ctx.fillText('da khoảng 34 °C (307 K)', B.x + 8, B.y + 18);
+      }
+    }
+    function ve4(ctx: CanvasRenderingContext2D, W: number, H: number) {
+      const y0 = nhieuDong(ctx, 'Cam: bức xạ do vật phát. Xanh: bức xạ môi trường bị phản xạ. Camera thu cả hai.', 8, 34, W - 16, 'left', chu) + 2, hs = (H - y0 - 6) / 2;
+      ([['Da: ε cao (≈ 0,98, minh hoạ)', 0.98, y0, '#E9C9C0'], ['Kim loại bóng: ε thấp (≈ 0,1, minh hoạ)', 0.1, y0 + hs, '#B8C0CC']] as [string, number, number, string][]).forEach(([n, e, y, m]) => {
+        const yb = y + hs - 22, xa = 20, xb = W - 20;
+        ctx.fillStyle = m; ctx.fillRect(xa, yb, xb - xa, 12); ctx.strokeStyle = phu; ctx.lineWidth = 1; ctx.strokeRect(xa, yb, xb - xa, 12);
+        nhan(ctx, n, W / 2, y + 12, 'center', chu);
+        for (let k = 0; k < 3; k++) {
+          const x = xa + (xb - xa) * (0.2 + k * 0.3), ph = (t * 0.6 + k * 0.33) % 1, L = 8 + ph * (hs - 40);
+          ctx.strokeStyle = `rgba(232,119,46,${0.25 + 0.7 * e})`; ctx.lineWidth = 1 + 4 * e; ctx.beginPath(); ctx.moveTo(x, yb); ctx.lineTo(x, yb - L); ctx.stroke();
+          ctx.strokeStyle = `rgba(30,78,140,${0.25 + 0.7 * (1 - e)})`; ctx.lineWidth = 1 + 4 * (1 - e); ctx.beginPath(); ctx.moveTo(x + 22, yb - L); ctx.lineTo(x + 22, yb); ctx.stroke();
+        }
+      });
+    }
+    function ve5(ctx: CanvasRenderingContext2D, W: number, H: number, doc: boolean) {
+      const cw = W / 3, y = H * 0.45, s = Math.min(cw * 0.72, H * 0.5);
+      vePhoNguoi(ctx, cw * 0.5, y, s, false, 24);
+      // ống kính và cảm biến
+      const lx = cw * 1.5; ctx.strokeStyle = chu; ctx.lineWidth = 2; ctx.fillStyle = 'rgba(30,78,140,.2)'; ctx.beginPath(); ctx.ellipse(lx - cw * 0.2, y, 9, s * 0.35, 0, 0, R2); ctx.fill(); ctx.stroke();
+      const gx = lx + cw * 0.1, gw = cw * 0.38, gh = gw * 1.2, nc = 6, nr = 7;
+      for (let j = 0; j < nr; j++) for (let i = 0; i < nc; i++) { const h = nhietNguoi(((i + 0.5) / nc - 0.5) * 1.1, ((j + 0.5) / nr - 0.5) * 1.1 + 0.1); ctx.fillStyle = heat(h < 0 ? 0.04 : h); ctx.fillRect(gx + (i * gw) / nc, y - gh / 2 + (j * gh) / nr, gw / nc - 1, gh / nr - 1); }
+      ctx.strokeStyle = cam; ctx.lineWidth = 1.5; for (const dy of [-0.3, 0, 0.3]) { ctx.beginPath(); ctx.moveTo(cw * 0.5 + s * 0.5, y + dy * s * 0.6); ctx.lineTo(lx - cw * 0.2, y + dy * s * 0.3); ctx.lineTo(gx, y + dy * gh * 0.4); ctx.stroke(); }
+      vePhoNguoi(ctx, cw * 2.5, y, s, true, 36);
+      ctx.font = `${W < 480 ? 11 : 13}px 'Be Vietnam Pro', sans-serif`;
+      const ys = y + s * 0.55 + 16; nhieuDong(ctx, 'người (vật được đo)', cw * 0.5, ys, cw - 8, 'center', chu, 14); nhieuDong(ctx, 'ống kính + cảm biến', cw * 1.5, ys, cw - 8, 'center', chu, 14); nhieuDong(ctx, 'bản đồ nhiệt (màu giả)', cw * 2.5, ys, cw - 8, 'center', chu, 14);
+      nhieuDong(ctx, 'Mỗi điểm ảnh của cảm biến thành một điểm của bản đồ.', W / 2, H - 28, W - 20, 'center', phu, 14);
+    }
+    function ve6(ctx: CanvasRenderingContext2D, A: { x: number; y: number; w: number; h: number }, B: { x: number; y: number; w: number; h: number }, s: number, cx: number, cy: number) {
+      vePhoNguoi(ctx, cx, cy, s, true, 36);
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.arc(cx, cy - s * 0.15, s * 0.16, 0, R2); ctx.stroke(); ctx.setLineDash([]);
+      nhan(ctx, 'bên trong: camera không thấy', cx, cy - s * 0.15 + s * 0.16 + 14, 'center', chu);
+      nhan(ctx, 'bề mặt da: đọc được', cx, A.y + A.h - 6, 'center', camDam);
+      let y = B.y + 22; ctx.font = `${A.w < 480 ? 12 : 13}px 'Be Vietnam Pro', sans-serif`;
+      y = nhieuDong(ctx, 'Camera đo nhiệt độ bề mặt da, không phải thân nhiệt lõi.', B.x + 12, y, B.w - 24, 'left', chu) + 4;
+      y = nhieuDong(ctx, 'FDA: dùng để đánh giá ban đầu ở nơi công cộng, không phải thiết bị chẩn đoán.', B.x + 12, y, B.w - 24, 'left', chu) + 4;
+      y = nhieuDong(ctx, 'Dùng sai có thể bỏ sót hoặc báo nhầm; quét nhiều người cùng lúc rủi ro hơn.', B.x + 12, y, B.w - 24, 'left', chu) + 4;
+      nhieuDong(ctx, 'Ảnh nhiệt không thay thế chụp nhũ ảnh để sàng lọc ung thư vú (FDA).', B.x + 12, y, B.w - 24, 'left', camDam);
+    }
+    function lap(now: number) { const dt = Math.min(0.05, (now - tCu) / 1000); tCu = now; if (chay) t += dt; ve(); idRaf = chay && nhin ? requestAnimationFrame(lap) : 0; }
+    const batDau = () => { if (!idRaf) { tCu = performance.now(); idRaf = requestAnimationFrame(lap); } };
+    function hienBuoc() { chu1.textContent = BUOC[buoc]; chu1.setAttribute('aria-live', chay ? 'off' : 'polite'); if (!chay) ve(); }
+    goc.querySelector('[data-b="truoc"]')!.addEventListener('click', () => { buoc = (buoc + BUOC.length - 1) % BUOC.length; hienBuoc(); });
+    goc.querySelector('[data-b="sau"]')!.addEventListener('click', () => { buoc = (buoc + 1) % BUOC.length; hienBuoc(); });
+    bChay.addEventListener('click', () => { chay = !chay; bChay.textContent = chay ? '⏸ Dừng' : '▶ Chạy'; bChay.setAttribute('aria-pressed', String(chay)); chu1.setAttribute('aria-live', chay ? 'off' : 'polite'); if (chay) batDau(); else ve(); });
+    if (!chay) { bChay.textContent = '▶ Chạy'; bChay.setAttribute('aria-pressed', 'false'); }
+    new IntersectionObserver((ds) => { nhin = ds[0].isIntersecting; if (nhin && chay) batDau(); }).observe(cv);
+    hienBuoc();
+    return () => { ve(); if (chay) batDau(); };
+  }
+
+  // ================= THẺ 2: PHỔ VÀ NHIỆT ĐỘ =================
+  function the2(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="1"]')!, mt = goc.querySelector('[data-mt="1"]')!;
+    const tI = goc.querySelector<HTMLInputElement>('[data-i="t"]')!, oT = goc.querySelector<HTMLOutputElement>('[data-o="t"]')!;
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv), Tc = +tI.value, T = Tc + 273.15, pk = BW / T;
+      const x0 = 38, x1 = W - 14, y0 = 40, y1 = H - 56, X = (l: number) => x0 + (Math.log(l) / Math.log(30)) * (x1 - x0);
+      for (const [a, b, n, m] of [[8, 14, 'LWIR 8–14 µm', 'rgba(30,78,140,.14)'], [3, 5, 'MWIR 3–5 µm', 'rgba(232,119,46,.16)']] as [number, number, string, string][]) { ctx.fillStyle = m; ctx.fillRect(X(a), y0, X(b) - X(a), y1 - y0); }
+      nhan(ctx, 'MWIR 3–5 µm', X(4), y0 + 12, 'center', camDam); nhan(ctx, doc ? 'LWIR 8–14' : 'LWIR 8–14 µm', X(10.5), y0 + 12, 'center', xanh);
+      ctx.strokeStyle = luoi; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x1, y1); ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); ctx.stroke();
+      const pm = planck(pk, T), top = y1 - y0 - 52; ctx.strokeStyle = cam; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let k = 0; k <= 120; k++) { const l = Math.exp(Math.log(30) * k / 120), y = y1 - (planck(l, T) / pm) * top; k ? ctx.lineTo(X(l), y) : ctx.moveTo(X(l), y); } ctx.stroke();
+      if (pk >= 1 && pk <= 30) { ctx.fillStyle = camDam; ctx.beginPath(); ctx.arc(X(pk), y1 - top, 6, 0, R2); ctx.fill(); nhan(ctx, `λmax ≈ ${so(pk, pk < 10 ? 2 : 1)} µm`, kep(X(pk), x0 + 50, x1 - 50), y1 - top - 12, 'center', camDam); }
+      else { nhan(ctx, `λmax ≈ ${so(pk, 1)} µm`, (x0 + x1) / 2, y0 + 40, 'center', camDam); }
+      ctx.fillStyle = phu; ctx.textAlign = 'center'; for (const l of [1, 2, 5, 10, 20]) ctx.fillText(String(l), X(l), y1 + 15);
+      ctx.fillText('bước sóng (µm, thang log)', (x0 + x1) / 2, y1 + 32); ctx.textAlign = 'left'; ctx.fillStyle = chu; ctx.fillText(`T = ${dau(String(Tc))} °C = ${so(T, 0)} K`, 6, 18);
+      ctx.fillStyle = phu; ctx.fillText('Đường cong vẽ chuẩn hoá theo đỉnh', 6, y1 + 50);
+    }
+    function moTa() {
+      const Tc = +tI.value, T = Tc + 273.15, pk = BW / T, fL = phanDai(T, 8, 14), fM = phanDai(T, 3, 5), E = SIG * T ** 4, r = (T / 307.15) ** 4;
+      oT.value = `${Tc} °C`; tI.setAttribute('aria-valuetext', `${Tc} độ C, ${so(T, 0)} kelvin`);
+      let tx = `Nhiệt độ ${Tc} °C (${so(T, 0)} K): đỉnh phổ λmax ≈ ${so(pk, 1)} µm. `;
+      if (pk >= 8 && pk <= 14) tx += 'Đỉnh nằm trong dải sóng dài LWIR 8–14 µm, đúng dải camera vi nhiệt kế thường dùng; ' + (Tc >= 30 && Tc <= 40 ? 'đây là trường hợp của cơ thể người. ' : 'vật gần nhiệt độ môi trường cũng rơi vào dải này. ');
+      else if (pk >= 3 && pk <= 5) tx += 'Đỉnh nằm trong dải sóng trung MWIR 3–5 µm, dải của camera làm lạnh dùng cho vật nóng. ';
+      else if (pk > 5 && pk < 8) tx += 'Đỉnh nằm giữa dải sóng trung và sóng dài, ngoài cả hai dải. ';
+      else if (pk < 3) tx += 'Đỉnh ở bước sóng ngắn hơn cả dải sóng trung; vật nóng đỏ đến mức bắt đầu phát cả ánh sáng nhìn thấy. ';
+      else tx += 'Đỉnh ở bước sóng dài hơn dải LWIR, vật rất lạnh. ';
+      tx += `Khoảng ${so(fL * 100, 0)} % công suất rơi trong dải 8–14 µm và ${so(fM * 100, 0)} % trong dải 3–5 µm. `;
+      tx += `Công suất bức xạ vật đen σT⁴ ≈ ${so(E, 0)} W/m², bằng ${so(r, r < 10 ? 2 : 0)} lần ở 34 °C.`;
+      if (pk >= 8 && pk <= 14) tx += ' Tương tự IRT công nghiệp ở nhiệt độ gần môi trường.'; else if (Tc >= 100) tx += ' Đây là vùng nhiệt độ gặp ở IRT công nghiệp (thiết bị nóng, lò).';
+      mt.textContent = tx; ve();
+    }
+    tI.addEventListener('input', moTa);
+    goc.querySelectorAll<HTMLButtonElement>('[data-p]').forEach((b) => b.addEventListener('click', () => { tI.value = b.dataset.p!; moTa(); }));
+    moTa(); return ve;
+  }
+
+  // ================= THẺ 3: ĐỘ PHÁT XẠ VÀ SỐ ĐỌC =================
+  const KAP = 0.01, TAS = 20 + 273.15, DS = 1;
+  // Số đọc (K) khi vật thật To, ε thật eR, camera cài eS, môi trường Ta, khoảng cách d; camera bù theo 20 °C và 1 m
+  function docNhiet(eR: number, eS: number, To: number, Ta: number, d: number) {
+    const tau = Math.exp(-KAP * d), W = tau * (eR * To ** 4 + (1 - eR) * Ta ** 4) + (1 - tau) * Ta ** 4;
+    const ts = Math.exp(-KAP * DS), wo = (W - (1 - ts) * TAS ** 4) / ts, x = (wo - (1 - eS) * TAS ** 4) / eS;
+    return { T: x > 0 ? Math.pow(x, 0.25) : NaN, tau, ph: tau * eR * To ** 4, pr: tau * (1 - eR) * Ta ** 4, kk: (1 - tau) * Ta ** 4 };
+  }
+  function the3(goc: HTMLElement) {
+    const cv = goc.querySelector<HTMLCanvasElement>('[data-cv="2"]')!, mt = goc.querySelector('[data-mt="2"]')!;
+    const sel = goc.querySelector<HTMLSelectElement>('[data-i="kieu"]')!;
+    const I = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!, O = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
+    const iE = I('e'), iS = I('es'), iA = I('ta'), iD = I('d');
+    const MAU: Record<string, [number, number, number]> = { da: [34, 0.98, 0.98], thep: [80, 0.1, 0.95], son: [80, 0.95, 0.95] };
+    const st = () => { const [To, , ] = MAU[sel.value]; return To + 273.15; };
+    const tinh = () => docNhiet(+iE.value, +iS.value, st(), +iA.value + 273.15, +iD.value);
+    function ve() {
+      const { ctx, W, H, doc } = khung(cv), r = tinh(), To = st() - 273.15, Td = r.T - 273.15, err = Td - To;
+      const L = doc ? { x: 0, y: 0, w: W, h: H * 0.5 } : { x: 0, y: 0, w: W * 0.5, h: H }, Rr = doc ? { x: 0, y: H * 0.5, w: W, h: H * 0.5 } : { x: W * 0.5, y: 0, w: W * 0.5, h: H };
+      // Cột nhiệt độ thật và số đọc
+      const lo = -20, hi = 120, by1 = L.y + L.h - 40, by0 = L.y + 34, Y = (v: number) => by1 - ((kep(v, lo, hi) - lo) / (hi - lo)) * (by1 - by0);
+      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('Nhiệt độ bề mặt (°C)', L.x + 6, L.y + 16);
+      const bw = Math.min(70, L.w * 0.22), xa = L.x + L.w * 0.2, xb = L.x + L.w * 0.58;
+      ctx.strokeStyle = luoi; ctx.lineWidth = 1; for (const v of [0, 40, 80, 120]) { ctx.beginPath(); ctx.moveTo(L.x + 30, Y(v)); ctx.lineTo(L.x + L.w - 8, Y(v)); ctx.stroke(); ctx.fillStyle = phu; ctx.textAlign = 'right'; ctx.fillText(String(v), L.x + 26, Y(v) + 4); }
+      ctx.fillStyle = xanh; ctx.fillRect(xa, Y(To), bw, by1 - Y(To)); nhan(ctx, `thật ${so(To, 0)}`, xa + bw / 2, Y(To) - 8, 'center', xanh);
+      if (isNaN(Td)) { nhan(ctx, 'không tính được', xb + bw / 2, by1 - 30, 'center', camDam); }
+      else { ctx.fillStyle = Math.abs(err) < 1 ? '#3C8D5A' : cam; ctx.fillRect(xb, Y(Td), bw, by1 - Y(Td)); nhan(ctx, `đọc ${so(Td, 1)}`, xb + bw / 2, Y(Td) - 8, 'center', camDam); }
+      ctx.fillStyle = phu; ctx.textAlign = 'center'; ctx.fillText('thật', xa + bw / 2, by1 + 16); ctx.fillText('camera đọc', xb + bw / 2, by1 + 16);
+      nhan(ctx, isNaN(Td) ? 'sai số: không xác định' : `sai số ${err >= 0 ? '+' : '−'}${so(Math.abs(err), 1)} K`, L.x + L.w / 2, L.y + L.h - 6, 'center', camDam);
+      // Thành phần bức xạ camera thu (đã chuẩn hoá theo σ·293 K⁴)
+      const comp: [string, number, string][] = [['do vật phát', r.ph, '#E8772E'], ['phản xạ môi trường', r.pr, '#1E4E8C'], ['không khí phát thêm', r.kk, '#8A93A3']];
+      const tong = r.ph + r.pr + r.kk, px0 = Rr.x + 14, pw = Rr.w - 28, py = Rr.y + 44;
+      ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText('Bức xạ camera thu, theo thành phần', Rr.x + 8, Rr.y + 18);
+      let xx = px0; for (const [, v, m] of comp) { const w = (v / tong) * pw; ctx.fillStyle = m; ctx.fillRect(xx, py, w, 26); xx += w; }
+      ctx.strokeStyle = phu; ctx.strokeRect(px0, py, pw, 26);
+      comp.forEach(([n, v, m], k) => { const yy = py + 48 + k * 20; ctx.fillStyle = m; ctx.fillRect(px0, yy - 10, 12, 12); ctx.fillStyle = chu; ctx.textAlign = 'left'; ctx.fillText(`${n}: ${so((v / tong) * 100, 0)} %`, px0 + 18, yy); });
+      ctx.font = `${W < 480 ? 11 : 12}px 'Be Vietnam Pro', sans-serif`;
+      nhieuDong(ctx, `Camera cài ε = ${so(+iS.value, 2)}, nhiệt độ phản xạ 20 °C, khoảng cách 1 m. Nếu thực tế khác, số đọc lệch.`, Rr.x + 8, py + 124, Rr.w - 16, 'left', phu, 15);
+    }
+    function moTa() {
+      const eR = +iE.value, eS = +iS.value, Ta = +iA.value, d = +iD.value, To = st() - 273.15, r = tinh(), Td = r.T - 273.15, err = Td - To;
+      O('e').value = so(eR, 2); O('es').value = so(eS, 2); O('ta').value = `${dau(String(Ta))} °C`; O('d').value = `${so(d, 1)} m`;
+      iA.setAttribute('aria-valuetext', `${Ta} độ C`); iD.setAttribute('aria-valuetext', `${so(d, 1)} mét`);
+      // sai số do từng yếu tố riêng lẻ, các yếu tố còn lại đặt lý tưởng
+      const T0 = st(), e1 = docNhiet(eR, eS, T0, TAS, DS).T - T0, e2 = docNhiet(eS, eS, T0, Ta + 273.15, DS).T - T0, e3 = docNhiet(eS, eS, T0, TAS, d).T - T0;
+      const ds = [[e1, 'eps'], [e2, 'moitruong'], [e3, 'khoangcach']].filter((x) => !isNaN(x[0] as number)).sort((a, b) => Math.abs(b[0] as number) - Math.abs(a[0] as number));
+      let tx = `Vật thật ${so(To, 0)} °C, camera đọc ${isNaN(Td) ? 'không tính được' : so(Td, 1) + ' °C (sai số ' + (err >= 0 ? '+' : '−') + so(Math.abs(err), 1) + ' K)'}. `;
+      if (isNaN(Td)) tx += 'Với các thông số này phép bù cho kết quả vô nghĩa vật lý; hãy tăng ε đã cài hoặc đổi điều kiện.';
+      else if (Math.abs(err) < 0.5) tx += 'Số đọc khớp: ε đã cài gần ε thật, môi trường và khoảng cách gần giả định của camera.';
+      else {
+        const [v, k] = ds[0] as [number, string];
+        if (k === 'eps') tx += v < 0 ? `Nguyên nhân chính là ε: ε cài (${so(eS, 2)}) lớn hơn ε thật (${so(eR, 2)}), camera tưởng vật phát nhiều hơn thực tế nên đọc thấp hơn.${eR < 0.5 ? ' Kim loại bóng hay gặp trường hợp này; cách chữa là dán băng hoặc phủ sơn có ε đã biết, hoặc xác định ε theo ASTM E1933.' : ''}` : `Nguyên nhân chính là ε: ε cài (${so(eS, 2)}) nhỏ hơn ε thật (${so(eR, 2)}), camera bù quá tay nên đọc cao hơn.`;
+        else if (k === 'moitruong') tx += `Nguyên nhân chính là nhiệt độ môi trường ${Ta} °C khác 20 °C mà camera giả định: bề mặt có ε < 1 phản xạ bức xạ của môi trường nên số đọc ${v > 0 ? 'cao hơn' : 'thấp hơn'}.`;
+        else tx += `Nguyên nhân chính là khoảng cách ${so(d, 1)} m: không khí hấp thụ bớt bức xạ nên số đọc ${v < 0 ? 'thấp hơn' : 'cao hơn'}, chưa được bù đúng.`;
+      }
+      if (eR >= 0.9 && Math.abs(err) < 1) tx += ' Bề mặt ε cao như da hay vật sơn ít nhạy với các yếu tố này.'; else if (eR <= 0.3) tx += ' ε thấp: phần phản xạ chiếm nhiều, số đọc rất nhạy với ε cài và môi trường.';
+      mt.textContent = tx; ve();
+    }
+    sel.addEventListener('input', () => { const [, e] = MAU[sel.value]; iE.value = String(e); iS.value = String(e); moTa(); });
+    [iE, iS, iA, iD].forEach((x) => x.addEventListener('input', moTa));
+    moTa(); return ve;
+  }
+
+  function khoiTao(goc: HTMLElement) {
+    const ves = [the1(goc), the2(goc), the3(goc)];
+    const tabs = [...goc.querySelectorAll<HTMLButtonElement>('[role=tab]')], pns = [...goc.querySelectorAll<HTMLElement>('.pn-an')];
+    let hien = 0;
+    tabs.forEach((b, k) => b.addEventListener('click', () => { hien = k; tabs.forEach((x, j) => x.setAttribute('aria-selected', String(j === k))); pns.forEach((p, j) => (p.hidden = j !== k)); ves[k](); }));
+    window.addEventListener('resize', () => ves[hien]());
+  }
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => { if (d.isIntersecting) { io.unobserve(d.target); khoiTao(d.target as HTMLElement); } }), { rootMargin: '200px' });
+  document.querySelectorAll<HTMLElement>('[data-an]').forEach((g) => io.observe(g));
+</script>

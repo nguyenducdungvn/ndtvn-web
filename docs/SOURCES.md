@@ -116,3 +116,19 @@ Không dùng: ISO 20669 (là dòng xoáy xung đo bề dày, không phải ECA);
 | NIST CODATA 2022 | https://physics.nist.gov/cuu/pdf/wall_2022.pdf | 18/12/2026 | Tần số Larmor | γ̄ proton = 42,577 MHz/T |
 
 Giá trị minh hoạ (ghi ở ghi chú từng minh hoạ): số HU điển hình phổi −800, mỡ −100, mô mềm 40, xương 700–800 và các cửa sổ; hệ số μ, ngưỡng "đủ tia" ở X-quang; T1/T2 hai mô giả định ở MRI.
+
+## Lượt 9 (18/12/2026): nội soi, ảnh nhiệt y tế, y học hạt nhân
+| Nguồn | URL | Ngày | Dùng cho | Ghi chú |
+|---|---|---|---|---|
+| NIDDK – Upper GI Endoscopy | https://www.niddk.nih.gov/health-information/diagnostic-tests/upper-gi-endoscopy | 18/12/2026 | Nội soi | Ống mềm có camera, bác sĩ thực hiện, lấy mẫu mô, rủi ro thấp |
+| PMC7193724 – lịch sử nội soi | https://pmc.ncbi.nlm.nih.gov/articles/PMC7193724 | 18/12/2026 | Lịch sử nội soi | 1881 Mikulicz, 1897 Kelling, cuối 1950 Hirschowitz–Curtiss, 1960 ống sợi quang thương mại |
+| CDC – Disinfection of Healthcare Equipment | https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/healthcare-equipment.html | 18/12/2026 | An toàn nội soi | Ống soi mềm bán trọng yếu, khử khuẩn mức cao sau mỗi lần dùng |
+| FDA – Thermogram No Substitute for Mammogram | https://www.fda.gov/consumers/consumer-updates/breast-cancer-screening-thermogram-no-substitute-mammogram | 18/12/2026 | Ảnh nhiệt y tế | Không thay nhũ ảnh, chỉ bổ trợ |
+| FDA – Improper use of thermal imaging devices (thông cáo) | https://www.fda.gov/news-events/press-announcements/fda-alerts-public-about-improper-use-thermal-imaging-devices-warns-firms-illegally-offering-thermal | 18/12/2026 | Ảnh nhiệt y tế | Đo nhiệt độ da, sàng lọc ban đầu nơi công cộng, không chẩn đoán |
+| FDA – Thermal Imaging Systems | https://www.fda.gov/medical-devices/general-hospital-devices-and-supplies/thermal-imaging-systems-infrared-thermographic-systems-thermal-imaging-cameras | 18/12/2026 | Ảnh nhiệt y tế | CHỈ thấy qua tìm kiếm, cần kiểm chứng |
+| NIBIB – Nuclear medicine | https://nibib.nih.gov/science-education/science-topics/nuclear-medicine | 18/12/2026 | Y học hạt nhân | Dược chất phóng xạ, camera gamma, SPECT, PET trùng phùng |
+| Đại học Iowa – Medical imaging and diagnostics | https://pressbooks.uiowa.edu/clonedbook/chapter/medical-imaging-and-diagnostics/ | 18/12/2026 | Y học hạt nhân | Tc-99m 6,0 giờ; hai photon 0,511 MeV ngược chiều |
+| TUNL (Duke) – F-18 | https://nucldata.tunl.duke.edu/nucldata/GroundStatedecays/18F.shtml | 18/12/2026 | Y học hạt nhân | F-18 109,732 phút, β+ |
+| Nobel – Hoá học 1943 (Hevesy) | https://www.nobelprize.org/prizes/chemistry/1943/hevesy/facts/ | 18/12/2026 | Lịch sử | Đồng vị làm chất đánh dấu |
+
+Phổ quát: Wien λmax = 2.898 µm·K / T; Stefan–Boltzmann σT⁴; θc = arcsin(n2/n1). Giá trị minh hoạ: n1 = 1,50; ε da 0,98; hấp thụ không khí 0,01/m.

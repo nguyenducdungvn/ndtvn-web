@@ -1,0 +1,180 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Y học hạt nhân (SPECT, PET) nhìn từ góc người làm NDT
+description: Y học hạt nhân đưa dược chất phóng xạ vào cơ thể và ghi gamma phát từ bên trong. Nguyên lý SPECT, PET, chu kỳ bán rã, an toàn, so với chụp ảnh bức xạ NDT.
+nhom: NDT và y tế
+nhom_url: /y-te/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Y học hạt nhân khác X-quang ở điểm cốt lõi nào?
+    a: X-quang có nguồn tia ở bên ngoài, tia đi xuyên qua cơ thể và ảnh cho thấy chỗ nào chặn tia. Y học hạt nhân đưa dược chất phóng xạ vào trong cơ thể, nguồn gamma nằm bên trong, và ảnh cho thấy dược chất tập trung ở đâu.
+  - q: Vì sao PET không cần ống chuẩn trực như camera gamma?
+    a: Khi positron huỷ cặp với electron, hai photon 511 keV bay ngược chiều nhau. Hai đầu dò đối diện ghi gần như cùng lúc (trùng phùng) đã xác định một đường thẳng chứa điểm phát. Hướng bay được suy ra từ cặp photon nên không cần chì chặn các tia đi chéo.
+  - q: Vì sao thuốc y học hạt nhân dùng đồng vị có chu kỳ bán rã ngắn?
+    a: Chu kỳ bán rã ngắn nghĩa là chất phóng xạ tự yếu đi nhanh. Tc-99m khoảng 6,0 giờ và F-18 khoảng 109,7 phút, so với Ir-192 trong chụp ảnh bức xạ công nghiệp là 73,829 ngày. Đổi lại, thuốc phải được dùng sớm sau khi sản xuất.
+  - q: Bài này có dùng để tự chẩn đoán được không?
+    a: Không. Bài chỉ giải thích nguyên lý ở mức giáo dục và so sánh với NDT công nghiệp. Việc có cần chụp hay không, dùng dược chất nào và đọc ảnh ra sao đều thuộc về bác sĩ và cơ sở y tế được cấp phép.
+lien_quan:
+  - ten: Chụp ảnh bức xạ (RT)
+    href: /phuong-phap/chup-anh-buc-xa-rt/
+  - ten: Chụp cắt lớp (CT) công nghiệp
+    href: /phuong-phap/chup-cat-lop-ct/
+  - ten: NDT và chẩn đoán hình ảnh y tế
+    href: /y-te/ndt-va-chan-doan-hinh-anh/
+  - ten: X-quang và CT y tế
+    href: /y-te/x-quang-va-ct-y-te/
+  - ten: Nguyên tử và nguyên tố
+    href: /kien-thuc-nen/nguyen-tu-va-nguyen-to/
+  - ten: Tia X và bức xạ
+    href: /kien-thuc-nen/tia-x-va-buc-xa/
+nguon:
+  - ten: NIBIB (NIH) - Nuclear medicine (dược chất phóng xạ, camera gamma, SPECT, PET, trùng phùng, FDG)
+    url: https://nibib.nih.gov/science-education/science-topics/nuclear-medicine
+  - ten: Đại học Iowa (sách vật lý mở) - Medical imaging and diagnostics (Tc-99m 6,0 giờ; huỷ cặp cho hai photon 0,511 MeV ngược chiều; trùng phùng)
+    url: https://pressbooks.uiowa.edu/clonedbook/chapter/medical-imaging-and-diagnostics/
+  - ten: TUNL (Duke) - Ground state decays của F-18 (chu kỳ bán rã 109,732 phút, phân rã β+)
+    url: https://nucldata.tunl.duke.edu/nucldata/GroundStatedecays/18F.shtml
+  - ten: isotopes.gov (DOE) - Ir-192, chu kỳ bán rã 73,829 ngày
+    url: https://isotopes.gov/sites/default/files/2023-07/Ir-192.pdf
+  - ten: WHO - Justification of medical exposure (biện minh và tối ưu hoá, trẻ em)
+    url: https://www.who.int/teams/environment-climate-change-and-health/radiation-and-health/medical-exposure/justification
+  - ten: Nobel Prize - George de Hevesy, giải Nobel Hoá học 1943
+    url: https://www.nobelprize.org/prizes/chemistry/1943/hevesy/facts/
+---
+import Giong from '../../components/Giong.astro';
+import YHocHatNhan from '../../components/interactive/YHocHatNhan.astro';
+
+<p class="hop"><strong>Lưu ý:</strong> Nội dung chỉ nhằm mục đích giáo dục, không thay thế chẩn đoán hay tư vấn của bác sĩ.</p>
+
+**Kiến thức nền cần biết:** [Nguyên tử và nguyên tố](/kien-thuc-nen/nguyen-tu-va-nguyen-to/) (đồng vị, phóng xạ, hoạt độ, chu kỳ bán rã), [Tia X và bức xạ](/kien-thuc-nen/tia-x-va-buc-xa/) (suy giảm tia, an toàn bức xạ).
+
+<Giong kieu="chuan-muc">
+
+Y học hạt nhân (nuclear medicine) tạo ảnh từ bức xạ gamma phát ra từ dược chất phóng xạ (radiopharmaceutical) được đưa vào cơ thể. Hai kỹ thuật chính là SPECT (Single Photon Emission Computed Tomography) và PET (Positron Emission Tomography). Với người làm kiểm tra không phá huỷ (Nondestructive Testing – NDT), đây là phép đảo ngược của chụp ảnh bức xạ (Radiographic Testing – RT): nguồn nằm bên trong vật, và ảnh cho biết nguồn tập trung ở đâu.
+
+## Nguyên lý vật lý
+
+Dược chất phóng xạ gồm một phân tử mang gắn chặt với một nguyên tử phóng xạ. Phân tử mang quyết định dược chất tập trung ở mô nào; nguyên tử phóng xạ phát bức xạ để máy ghi được. Vì vậy ảnh phản ánh nơi dược chất tập trung, không phải mô nào chặn tia.
+
+Hoạt độ giảm theo chu kỳ bán rã (half-life): A = A₀ · 2^(−t/T½). Tc-99m có T½ khoảng 6,0 giờ, F-18 khoảng 109,7 phút. Ir-192 trong RT có T½ là 73,829 ngày, tức gấp khoảng 300 lần Tc-99m và gần 1.000 lần F-18. Chu kỳ ngắn nghĩa là chất phóng xạ tự yếu đi nhanh, nhưng thuốc cũng phải dùng sớm sau khi sản xuất.
+
+Với SPECT, nguyên tử phóng xạ phát photon gamma đơn lẻ. Hướng bay của mỗi photon không biết trước, nên camera cần ống chuẩn trực (collimator) để chọn hướng.
+
+Với PET, đồng vị phát positron. Positron gặp electron thì huỷ cặp (annihilation) thành hai photon, mỗi photon có năng lượng 511 keV, bay ngược chiều nhau. NIBIB lưu ý năng lượng photon giống nhau với mọi đồng vị phát positron. Hai đầu dò đối diện ghi cùng lúc là trùng phùng (coincidence); nguồn nằm trên đường thẳng nối hai đầu dò, gọi là đường phản hồi (Line of Response – LOR).
+
+## Thiết bị và cách tạo ảnh
+
+- **Dược chất:** phân tử mang cộng nguyên tử phóng xạ. FDG (F-18 fluorodeoxyglucose) là chất đánh dấu PET dùng rộng rãi trong ung thư.
+- **Camera gamma (gamma camera):** tinh thể ghi photon, phía trước là ống chuẩn trực, tấm chì nhiều lỗ song song chỉ cho photon bay gần song song với lỗ đi qua. Mỗi điểm ảnh ứng với một đường thẳng; một lần chụp cho một ảnh chiếu 2D.
+- **SPECT:** camera quay trên giàn quanh người, thu ảnh chiếu ở nhiều góc; máy tính tái dựng ảnh 3D.
+- **PET:** vòng đầu dò bao quanh người, mạch trùng phùng ghép các cặp photon; mỗi cặp cho một LOR, nhiều LOR cho vị trí nguồn.
+- **Máy tính:** tái dựng từ các ảnh chiếu hoặc các LOR, như tái dựng trong CT, nhưng đại lượng cần tìm là nơi phát tia.
+
+## Dùng để làm gì trong y tế
+
+Ở mức chung, theo NIBIB, SPECT hay dùng cho bệnh tim, xương, túi mật, chảy máu đường ruột và bệnh Parkinson. PET chủ yếu dùng để phát hiện, xác định giai đoạn và theo dõi ung thư; một dược chất PET cũng đã được phê duyệt hỗ trợ chẩn đoán bệnh Alzheimer. Một số dược chất còn dùng để điều trị. Bài này không hướng dẫn chỉ định; việc chọn kỹ thuật và dược chất cho từng người do bác sĩ quyết định.
+
+## An toàn
+
+Bức xạ gamma là bức xạ ion hoá. Hai trụ cột bảo vệ bức xạ trong y tế do WHO nêu là biện minh (justification) và tối ưu hoá (optimization): mỗi lần chụp phải làm lợi nhiều hơn hại, và dùng mức bức xạ thấp nhất đủ để có ảnh chẩn đoán. WHO nhấn mạnh trẻ em đặc biệt nhạy với bức xạ ion hoá và có đời sống dài hơn để hậu quả muộn xuất hiện. NIBIB cũng nêu mục tiêu dùng lượng thấp nhất còn hiệu quả. Bài này không đưa liều.
+
+Khác với X-quang, nguồn nằm trong người được chụp, nên trong thời gian dược chất còn hoạt độ, người đó là nguồn phát yếu. Nhân viên y tế áp dụng các nguyên tắc chung của bảo vệ bức xạ: giảm thời gian, tăng khoảng cách, dùng che chắn. Dược chất phóng xạ được xử lý và sử dụng tại cơ sở y tế được cấp phép.
+
+## Giống và khác so với NDT công nghiệp
+
+- **Khác về vị trí nguồn:** y học hạt nhân đặt nguồn bên trong, RT chiếu từ bên ngoài qua vật. RT đo suy giảm tia; ở đây đo nơi phát tia.
+- **Giống về nguồn đồng vị:** cả hai dùng chất phóng xạ và phải tính theo chu kỳ bán rã. Tc-99m, F-18 sống ngắn; Ir-192 trong RT sống dài.
+- **Khác về nguồn RT:** nguồn Ir-192 luôn phát và được cất trong thùng che chắn; dược chất y tế thì tự suy yếu trong giờ.
+- **Giống về hình học:** ống chuẩn trực chọn hướng giống cách chọn hướng chùm trong RT; SPECT quay nhiều góc rồi tái dựng, như CT công nghiệp.
+- **Khác về mục tiêu:** y tế tìm nơi dược chất tập trung bất thường; NDT tìm khuyết tật như nứt, rỗ, thiếu ngấu.
+- **Giống về an toàn:** thời gian, khoảng cách, che chắn đều dùng; nhưng y tế còn phải biện minh và tối ưu phơi nhiễm của người được chụp.
+- **Người đọc kết quả:** bác sĩ chuyên khoa và kỹ thuật viên y tế; NDT theo cấp 1, 2, 3 như ISO 9712.
+
+## Lịch sử ngắn
+
+George de Hevesy nhận giải Nobel Hoá học năm 1943 "vì công trình dùng đồng vị làm chất đánh dấu (tracer) trong nghiên cứu các quá trình hoá học". Ý tưởng theo dấu chất bằng đồng vị là nền của dược chất phóng xạ ngày nay.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Mình hay nói vui: X-quang là chiếu đèn qua người. Y học hạt nhân (nuclear medicine) là bỏ đèn nhỏ vào trong người rồi nhìn nó sáng ở đâu.
+
+Hai kỹ thuật chính là SPECT (Single Photon Emission Computed Tomography) và PET (Positron Emission Tomography). Với người làm kiểm tra không phá huỷ (Nondestructive Testing – NDT), đây là RT chạy ngược. RT là chụp ảnh bức xạ (Radiographic Testing). Nguồn nằm trong vật, ảnh cho biết nguồn tụ ở đâu.
+
+## Nguyên lý vật lý
+
+Người ta đưa dược chất phóng xạ (radiopharmaceutical) vào cơ thể. Nó là phân tử mang gắn chặt với một nguyên tử phóng xạ. Phân tử mang quyết định dược chất tụ ở mô nào. Nguyên tử phóng xạ phát bức xạ để máy ghi.
+
+Vì vậy ảnh cho thấy nơi dược chất tập trung, không phải mô nào chặn tia.
+
+Hoạt độ giảm theo chu kỳ bán rã (half-life): A = A₀ · 2^(−t/T½). Tc-99m có T½ khoảng 6,0 giờ. F-18 khoảng 109,7 phút. Ir-192 trong RT là 73,829 ngày, gấp khoảng 300 lần Tc-99m và gần 1.000 lần F-18.
+
+Chu kỳ ngắn nghĩa là chất phóng xạ tự yếu đi nhanh. Đổi lại, thuốc phải dùng sớm sau khi sản xuất.
+
+Với SPECT, mỗi nguyên tử phát một photon gamma riêng lẻ, không biết trước bay đi đâu. Nên camera cần ống chuẩn trực (collimator) để chọn hướng.
+
+PET dùng đồng vị phát positron. Positron gặp electron thì huỷ cặp (annihilation) thành hai photon. Mỗi photon mang 511 keV và chúng bay ngược chiều nhau. NIBIB nói năng lượng này giống nhau với mọi đồng vị phát positron.
+
+Hai đầu dò đối diện ghi cùng lúc, gọi là trùng phùng (coincidence). Nguồn nằm trên đường thẳng nối hai đầu dò. Đường đó gọi là đường phản hồi (Line of Response – LOR).
+
+## Thiết bị và cách tạo ảnh
+
+- **Dược chất:** phân tử mang cộng nguyên tử phóng xạ. FDG (F-18 fluorodeoxyglucose) là chất đánh dấu PET dùng nhiều trong ung thư.
+- **Camera gamma (gamma camera):** tinh thể ghi photon, phía trước có ống chuẩn trực. Đó là tấm chì nhiều lỗ song song, chỉ cho photon bay gần song song với lỗ đi qua. Mỗi điểm ảnh ứng với một đường thẳng, và một lần chụp cho một ảnh chiếu 2D.
+- **SPECT:** camera quay trên giàn quanh người, thu ảnh chiếu ở nhiều góc. Máy tính tái dựng ảnh 3D.
+- **PET:** vòng đầu dò bao quanh người. Mạch trùng phùng ghép các cặp photon, mỗi cặp cho một LOR. Nhiều LOR cho vị trí nguồn.
+- **Máy tính:** tái dựng từ ảnh chiếu hoặc từ các LOR, như trong CT. Thứ cần tìm là nơi phát tia.
+
+## Dùng để làm gì trong y tế
+
+Theo NIBIB, SPECT hay dùng cho bệnh tim, xương, túi mật, chảy máu đường ruột và bệnh Parkinson. PET chủ yếu dùng để phát hiện, xác định giai đoạn và theo dõi ung thư. Một dược chất PET cũng đã được phê duyệt để hỗ trợ chẩn đoán bệnh Alzheimer.
+
+Một số dược chất còn dùng để điều trị. Bài không hướng dẫn chỉ định. Chọn kỹ thuật và dược chất cho từng người là việc của bác sĩ.
+
+## An toàn
+
+Bức xạ gamma là bức xạ ion hoá. WHO nêu hai trụ cột bảo vệ bức xạ trong y tế: biện minh (justification) và tối ưu hoá (optimization). Biện minh là mỗi lần chụp phải làm lợi nhiều hơn hại. Tối ưu hoá là dùng mức bức xạ thấp nhất mà ảnh vẫn đủ để chẩn đoán.
+
+WHO nhấn mạnh trẻ em đặc biệt nhạy với bức xạ ion hoá. Trẻ còn đời sống dài hơn để hậu quả muộn xuất hiện. NIBIB cũng nêu mục tiêu dùng lượng thấp nhất còn hiệu quả. Bài không đưa liều.
+
+Khác X-quang, nguồn nằm ngay trong người được chụp. Trong lúc dược chất còn hoạt độ, người đó là một nguồn phát yếu. Nhân viên y tế dùng các nguyên tắc chung: giảm thời gian, tăng khoảng cách, dùng che chắn.
+
+Dược chất phóng xạ được xử lý và sử dụng ở cơ sở y tế được cấp phép.
+
+## Giống và khác so với NDT công nghiệp
+
+- **Khác về vị trí nguồn:** y học hạt nhân đặt nguồn bên trong. RT chiếu từ ngoài qua vật. RT đo độ suy giảm tia, còn ở đây đo nơi phát tia.
+- **Giống về nguồn đồng vị:** cả hai dùng chất phóng xạ và phải tính theo chu kỳ bán rã. Tc-99m và F-18 sống ngắn. Ir-192 trong RT sống dài.
+- **Khác về nguồn RT:** nguồn Ir-192 luôn phát nên cất trong thùng che chắn. Dược chất y tế thì tự suy yếu trong vài giờ.
+- **Giống về hình học:** ống chuẩn trực chọn hướng, giống cách chọn hướng chùm trong RT. SPECT quay nhiều góc rồi tái dựng, như CT công nghiệp.
+- **Khác về mục tiêu:** y tế tìm nơi dược chất tập trung bất thường. NDT tìm khuyết tật như nứt, rỗ, thiếu ngấu.
+- **Giống về an toàn:** cả hai dùng thời gian, khoảng cách, che chắn. Y tế còn phải biện minh và tối ưu phơi nhiễm cho người được chụp.
+- **Người đọc kết quả:** bác sĩ chuyên khoa và kỹ thuật viên y tế. NDT theo cấp 1, 2, 3 như ISO 9712.
+
+## Lịch sử ngắn
+
+George de Hevesy nhận giải Nobel Hoá học năm 1943. Lý do ghi là "vì công trình dùng đồng vị làm chất đánh dấu (tracer)". Đối tượng nghiên cứu là các quá trình hoá học.
+
+Theo dấu một chất bằng đồng vị là nền của dược chất phóng xạ ngày nay.
+
+</Giong>
+
+## So sánh y tế và NDT
+
+| Nội dung | Y học hạt nhân (SPECT, PET) | NDT tương ứng |
+|---|---|---|
+| Vị trí nguồn | Bên trong cơ thể (dược chất phóng xạ) | Bên ngoài vật: ống tia X hoặc nguồn gamma, xem [RT](/phuong-phap/chup-anh-buc-xa-rt/) |
+| Đại lượng đo | Nơi phát tia | Độ suy giảm tia qua vật |
+| Chọn hướng | Ống chuẩn trực (SPECT), trùng phùng (PET) | Chùm tia có chuẩn trực và hình học chụp |
+| Lát cắt | SPECT quay nhiều góc, PET dùng LOR | [CT công nghiệp](/phuong-phap/chup-cat-lop-ct/) |
+| Chu kỳ bán rã | Tc-99m khoảng 6,0 giờ; F-18 khoảng 109,7 phút | Ir-192 73,829 ngày |
+| An toàn | Biện minh, tối ưu phơi nhiễm; thời gian, khoảng cách, che chắn cho nhân viên | Thời gian, khoảng cách, che chắn cho người vận hành |
+| Người đọc | Bác sĩ chuyên khoa | Kỹ thuật viên cấp 1, 2, 3 (ISO 9712) |
+
+## Minh hoạ tương tác
+
+<YHocHatNhan />
+
+<p class="hop"><strong>Lưu ý:</strong> Nội dung chỉ nhằm mục đích giáo dục, không thay thế chẩn đoán hay tư vấn của bác sĩ.</p>

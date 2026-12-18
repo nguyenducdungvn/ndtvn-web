@@ -1,0 +1,166 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Nội soi y tế nhìn từ góc người làm NDT
+description: Nội soi y tế là kiểm tra bằng mắt gián tiếp trong cơ thể. Sợi quang và phản xạ toàn phần, đầu ống bẻ góc, kênh dụng cụ, so với borescope trong VT.
+nhom: NDT và y tế
+nhom_url: /y-te/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Vì sao ánh sáng không lọt ra khỏi sợi quang?
+    a: Lõi sợi có chiết suất lớn hơn lớp vỏ. Khi tia tới mặt lõi–vỏ với góc tới lớn hơn góc tới hạn θc = arcsin(n₂/n₁), toàn bộ ánh sáng bị phản xạ trở lại lõi. Đó là phản xạ toàn phần, nên ánh sáng đi dọc sợi kể cả khi sợi cong nhẹ.
+  - q: Ống soi sợi quang khác ống soi video ở điểm nào?
+    a: Ống sợi quang dẫn ảnh bằng một bó sợi sắp xếp trật tự về thị kính. Ống video đặt cảm biến ảnh ở đầu ống rồi truyền tín hiệu điện về màn hình. Cả hai đều cần ánh sáng chiếu vào vùng quan sát.
+  - q: Nội soi y tế khác borescope công nghiệp ở điểm nào?
+    a: Bố cục giống nhau gồm đèn, mắt nhìn, thân dẻo và đầu bẻ góc, và cả hai chỉ thấy bề mặt tiếp cận được. Ống y tế đi vào cơ thể người, do bác sĩ thực hiện, có kênh lấy mẫu mô và phải được làm sạch, khử khuẩn sau mỗi lần dùng.
+  - q: Bài này có dùng để tự chẩn đoán được không?
+    a: Không. Bài chỉ giải thích nguyên lý ở mức giáo dục và so sánh với NDT công nghiệp. Việc có cần nội soi hay không, soi ở đâu, đọc hình ra sao đều thuộc về bác sĩ.
+lien_quan:
+  - ten: Kiểm tra bằng mắt (VT)
+    href: /phuong-phap/kiem-tra-bang-mat-vt/
+  - ten: NDT và chẩn đoán hình ảnh y tế
+    href: /y-te/ndt-va-chan-doan-hinh-anh/
+  - ten: Sóng cho người học NDT
+    href: /kien-thuc-nen/song/
+  - ten: Âm cho người học NDT
+    href: /kien-thuc-nen/am/
+  - ten: Ảnh nhiệt y tế
+    href: /y-te/anh-nhiet-y-te/
+nguon:
+  - ten: NIDDK (NIH) - Upper GI endoscopy (ống mềm có camera, bác sĩ thực hiện, thuốc an thần, sinh thiết qua ống, rủi ro)
+    url: https://www.niddk.nih.gov/health-information/diagnostic-tests/upper-gi-endoscopy
+  - ten: PMC7193724 - Tổng quan lịch sử nội soi (Mikulicz 1881, Kelling 1897, ống sợi quang cuối thập niên 1950, ống thương mại 1960)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7193724
+  - ten: CDC - Disinfection of Healthcare Equipment (ống soi mềm là thiết bị bán trọng yếu, làm sạch rồi khử khuẩn mức cao tối thiểu)
+    url: https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/healthcare-equipment.html
+---
+import Giong from '../../components/Giong.astro';
+import NoiSoiYTe from '../../components/interactive/NoiSoiYTe.astro';
+
+<p class="hop"><strong>Lưu ý:</strong> Nội dung chỉ nhằm mục đích giáo dục, không thay thế chẩn đoán hay tư vấn của bác sĩ.</p>
+
+**Kiến thức nền cần biết:** [Sóng cho người học NDT](/kien-thuc-nen/song/) (sóng điện từ, trong đó có ánh sáng, khác sóng cơ), [Âm cho người học NDT](/kien-thuc-nen/am/) (định luật Snell và góc tới hạn viết cho sóng âm; ánh sáng tuân theo cùng dạng định luật).
+
+<Giong kieu="chuan-muc">
+
+Nội soi (endoscopy) là đưa một ống có nguồn sáng và bộ phận thu ảnh vào bên trong cơ thể để quan sát trực tiếp bề mặt trong của cơ quan. Với người làm kiểm tra không phá huỷ (Nondestructive Testing – NDT), đó chính là kiểm tra bằng mắt (Visual Testing – VT) gián tiếp: người thực hiện không nhìn trực tiếp được nên phải nhìn qua một ống. Ví dụ quen thuộc là soi thực quản và dạ dày qua miệng, trong đó ống mềm mang camera gửi hình ra màn hình.
+
+## Nguyên lý vật lý
+
+Nội soi dùng ánh sáng nhìn thấy, là sóng điện từ. Ánh sáng không xuyên qua mô, nên ảnh chỉ cho thấy bề mặt tiếp cận được, giống VT. Điểm vật lý đáng chú ý là cách dẫn sáng trong ống mềm bằng sợi quang (optical fiber).
+
+Mỗi sợi gồm lõi và lớp vỏ, lõi có chiết suất n₁ lớn hơn chiết suất n₂ của vỏ. Khi tia tới mặt lõi–vỏ, góc tới θ đo từ pháp tuyến. Nếu θ lớn hơn góc tới hạn θc = arcsin(n₂/n₁) thì không còn tia khúc xạ và toàn bộ ánh sáng phản xạ trở lại lõi: đó là phản xạ toàn phần (total internal reflection). Với số minh hoạ n₁ = 1,50 và n₂ = 1,46, θc ≈ 76,7°. Dưới ngưỡng này, mỗi lần chạm một phần ánh sáng thoát ra vỏ, nên sau nhiều lần phản xạ ánh sáng yếu đi rất nhanh. Khi sợi bị uốn gắt, góc tới ở mặt lõi–vỏ giảm đi và ánh sáng có thể rò ra, nên không nên bẻ ống quá gấp.
+
+Phần hình học của "mắt nhìn" cũng đơn giản. Coi đầu ống như camera lỗ kim có góc mở cố định, vùng nhìn thấy trên mặt phẳng cách đầu ống d, nhìn thẳng góc, rộng khoảng 2 · d · tan(nửa góc mở). Ra xa thì vùng thấy rộng hơn nhưng vật nhỏ đi trên ảnh và độ rọi giảm; lại gần thì vật to hơn nhưng mất bối cảnh. Nhìn nghiêng so với pháp tuyến thì kích thước theo hướng nghiêng co lại theo cos của góc nghiêng.
+
+## Thiết bị và cách tạo ảnh
+
+- **Nguồn sáng:** đèn đặt ngoài thân ống, ánh sáng đi trong bó sợi quang dẫn sáng tới đầu ống (với loại dùng sợi dẫn sáng).
+- **Lấy ảnh, kiểu sợi quang (fiberscope):** một bó sợi sắp xếp trật tự dẫn ảnh về thị kính; điểm ảnh nào đi theo sợi đó, càng nhiều sợi ảnh càng mịn.
+- **Lấy ảnh, kiểu video (videoscope):** cảm biến ảnh đặt ở đầu ống, tín hiệu điện truyền về màn hình.
+- **Đoạn đầu bẻ góc:** dây kéo chạy dọc thân tới đoạn đầu; xoay núm ở tay cầm làm đầu cong, hướng nhìn đổi theo.
+- **Kênh dụng cụ:** kênh rỗng để đưa kẹp lấy mẫu mô (sinh thiết, biopsy), và để hút hoặc bơm khí, nước.
+- **Màn hình và ghi hình:** hiển thị cho bác sĩ và lưu lại để xem lại.
+
+## Dùng để làm gì trong y tế
+
+Ở mức chung, nội soi dùng để quan sát lớp lót bên trong các cơ quan rỗng, ví dụ thực quản, dạ dày và tá tràng, và để lấy mẫu mô qua ống khi cần xét nghiệm. Bài này không hướng dẫn chỉ định; việc có soi hay không và soi ở đâu do bác sĩ quyết định.
+
+## An toàn
+
+Nội soi do bác sĩ thực hiện. Theo NIDDK (NIH), thường dùng thuốc an thần tiêm tĩnh mạch, dù có người không cần, và có thể dùng thuốc xịt hoặc súc miệng làm tê họng để đỡ buồn nôn. Rủi ro nói chung thấp, gồm phản ứng với thuốc an thần, thủng thành ống tiêu hoá và chảy máu; chảy máu thường nhẹ, biến chứng nặng hiếm. Người bệnh cần báo cho bác sĩ thuốc đang dùng và làm theo hướng dẫn chuẩn bị, vì vậy bài này không đưa hướng dẫn cá nhân.
+
+Về vệ sinh, CDC xếp ống soi mềm vào nhóm thiết bị bán trọng yếu: phải được làm sạch, rồi khử khuẩn mức cao tối thiểu sau mỗi lần dùng, và làm sạch phải đi trước vì làm sạch kém có thể khiến bước khử khuẩn hỏng theo. Ở NDT không có người bệnh, nhưng quy trình an toàn nơi làm việc vẫn áp dụng.
+
+## Giống và khác so với NDT công nghiệp
+
+- **Giống về cấu tạo:** đèn, mắt nhìn, thân dẻo, đoạn đầu bẻ góc; borescope và videoscope trong VT có bố cục tương tự.
+- **Giống về giới hạn:** chỉ thấy bề mặt tiếp cận được, không thấy bên trong vật liệu hay mô như siêu âm hoặc tia X.
+- **Giống về hình học quan sát:** khoảng cách và góc nhìn quyết định có thấy được vật nhỏ hay không; VT quy định ánh sáng, khoảng cách, góc nhìn theo tiêu chuẩn và quy trình áp dụng, không có một con số chung.
+- **Khác về đối tượng:** mô sống mềm, ẩm, có thể chuyển động; chi tiết NDT là kim loại hay vật liệu kỹ thuật như ống dẫn, buồng đốt, bồn kín.
+- **Khác về kênh dụng cụ:** y tế lấy mẫu mô qua ống để xét nghiệm; VT không lấy mẫu của chi tiết.
+- **Khác về an toàn:** y tế phải làm sạch, khử khuẩn thiết bị giữa các người bệnh và cân nhắc thuốc an thần; NDT theo quy trình an toàn nơi làm việc.
+- **Khác về người thực hiện:** bác sĩ thực hiện và đọc nội soi; VT do kỹ thuật viên cấp 1, 2, 3 chứng nhận như ISO 9712.
+
+## Lịch sử ngắn
+
+Năm 1881, Johannes von Mikulicz tạo ra ống soi dạ dày đầu tiên chạy được, có bơm khí và nguồn sáng gắn liền. Năm 1897, Kelling giới thiệu ống bán mềm có dây để lái đầu ống. Phản xạ toàn phần đã được biết hơn một thế kỷ trước khi có sợi quang dùng trong nội soi. Cuối thập niên 1950, Basil Hirschowitz và Larry Curtiss làm ra mẫu ống soi dạ dày sợi quang mềm dùng được; ống sợi quang thương mại đầu tiên xuất hiện năm 1960.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Mình hay gọi nội soi (endoscopy) là "VT của bệnh viện". Đó là kiểm tra bằng mắt (Visual Testing – VT) gián tiếp. Mình nhìn qua một ống có đèn và camera. Ví dụ quen là soi thực quản và dạ dày qua miệng, camera gửi hình ra màn hình.
+
+## Nguyên lý vật lý
+
+Nội soi dùng ánh sáng nhìn thấy, vốn là sóng điện từ. Ánh sáng không xuyên qua mô nên ảnh chỉ cho thấy bề mặt tiếp cận được, giống VT.
+
+Phần hay là dẫn sáng bằng sợi quang (optical fiber). Mỗi sợi có lõi và vỏ. Lõi có chiết suất n₁ lớn hơn chiết suất n₂ của vỏ.
+
+Tia tới mặt lõi–vỏ ở góc tới θ, đo từ pháp tuyến. Nếu θ lớn hơn góc tới hạn θc = arcsin(n₂/n₁) thì ánh sáng quay hết lại lõi. Đó là phản xạ toàn phần (total internal reflection).
+
+Số minh hoạ n₁ = 1,50 và n₂ = 1,46 cho θc ≈ 76,7°. Dưới ngưỡng này, mỗi lần chạm một phần ánh sáng thoát ra vỏ, nên sáng yếu rất nhanh. Uốn sợi gắt làm góc tới giảm và có thể rò sáng. Đừng bẻ ống quá gấp.
+
+Coi đầu ống như camera lỗ kim có góc mở cố định. Nhìn thẳng góc, vùng thấy trên mặt cách đầu ống d rộng khoảng 2 · d · tan(nửa góc mở).
+
+Ra xa thì vùng thấy rộng hơn, nhưng vật nhỏ đi và độ rọi giảm. Lại gần thì vật to hơn, nhưng mất bối cảnh. Nhìn nghiêng so với pháp tuyến thì kích thước theo hướng nghiêng co lại theo cos của góc nghiêng.
+
+## Thiết bị và cách tạo ảnh
+
+- **Nguồn sáng:** đèn đặt ngoài thân ống. Với loại dùng sợi dẫn sáng, ánh sáng đi trong bó sợi quang tới đầu ống.
+- **Lấy ảnh, kiểu sợi quang (fiberscope):** một bó sợi sắp xếp trật tự dẫn ảnh về thị kính. Điểm ảnh nào đi theo sợi đó, càng nhiều sợi ảnh càng mịn.
+- **Lấy ảnh, kiểu video (videoscope):** cảm biến ảnh nằm ở đầu ống. Tín hiệu điện chạy về màn hình.
+- **Đoạn đầu bẻ góc:** dây kéo chạy dọc thân tới đoạn đầu. Xoay núm ở tay cầm thì đầu cong, hướng nhìn đổi theo.
+- **Kênh dụng cụ:** kênh rỗng để đưa kẹp lấy mẫu mô (sinh thiết, biopsy). Cũng dùng để hút hoặc bơm khí, nước.
+- **Màn hình:** hiển thị cho bác sĩ và lưu lại.
+
+## Dùng để làm gì trong y tế
+
+Nói chung, nội soi để nhìn lớp lót trong các cơ quan rỗng, như thực quản, dạ dày, tá tràng. Cần xét nghiệm thì bác sĩ lấy mẫu mô qua ống. Bài này không hướng dẫn nên soi gì, soi ở đâu. Bác sĩ quyết định.
+
+## An toàn
+
+Nội soi do bác sĩ thực hiện. Theo NIDDK (NIH), thường có thuốc an thần tiêm tĩnh mạch, dù có người không cần. Có thể dùng thuốc xịt hoặc súc miệng làm tê họng để đỡ buồn nôn.
+
+Rủi ro nói chung thấp: phản ứng với thuốc an thần, thủng thành ống tiêu hoá, chảy máu. Chảy máu thường nhẹ, biến chứng nặng hiếm. Người bệnh phải báo thuốc đang dùng và làm theo hướng dẫn chuẩn bị. Bài này không đưa hướng dẫn cá nhân.
+
+Về vệ sinh, CDC xếp ống soi mềm vào nhóm thiết bị bán trọng yếu. Mỗi lần dùng xong phải làm sạch, rồi khử khuẩn mức cao tối thiểu. Làm sạch kém thì khử khuẩn cũng hỏng.
+
+Bên NDT không có người bệnh, nhưng quy trình an toàn nơi làm việc vẫn áp dụng.
+
+## Giống và khác so với NDT công nghiệp
+
+- **Giống về cấu tạo:** đèn, mắt nhìn, thân dẻo, đầu bẻ góc. Borescope và videoscope trong VT có bố cục tương tự.
+- **Giống về giới hạn:** chỉ thấy bề mặt tiếp cận được, không thấy bên trong như siêu âm hay tia X.
+- **Giống về hình học quan sát:** khoảng cách và góc nhìn quyết định có thấy vật nhỏ hay không. VT quy định chúng theo tiêu chuẩn và quy trình áp dụng, cùng với ánh sáng. Không có con số chung.
+- **Khác về đối tượng:** mô sống mềm, ẩm, có thể chuyển động. Chi tiết NDT là kim loại hay vật liệu kỹ thuật như ống dẫn, buồng đốt, bồn kín.
+- **Khác về kênh dụng cụ:** y tế lấy mẫu mô qua ống để xét nghiệm. VT không lấy mẫu của chi tiết.
+- **Khác về an toàn:** y tế phải khử khuẩn ống giữa các người bệnh và cân nhắc thuốc an thần. NDT theo quy trình an toàn nơi làm việc.
+- **Khác về người thực hiện:** bác sĩ thực hiện và đọc nội soi. VT do kỹ thuật viên cấp 1, 2, 3 chứng nhận như ISO 9712.
+
+## Lịch sử ngắn
+
+Năm 1881, Johannes von Mikulicz làm ra ống soi dạ dày đầu tiên chạy được. Ống có bơm khí và nguồn sáng gắn liền. Năm 1897, Kelling giới thiệu ống bán mềm có dây để lái đầu ống.
+
+Phản xạ toàn phần được biết hơn một thế kỷ trước khi có sợi quang dùng trong nội soi. Cuối thập niên 1950, Basil Hirschowitz và Larry Curtiss làm ra mẫu ống sợi quang mềm dùng được. Ống thương mại đầu tiên ra đời năm 1960.
+
+</Giong>
+
+## So sánh y tế và NDT
+
+| Nội dung | Nội soi y tế | NDT tương ứng |
+|---|---|---|
+| Đối tượng | Bề mặt trong của cơ quan rỗng ở người | Bề mặt trong ống dẫn, buồng đốt, bồn kín |
+| Phương pháp | Quan sát gián tiếp qua ống mềm | [Kiểm tra bằng mắt (VT)](/phuong-phap/kiem-tra-bang-mat-vt/) với borescope, videoscope |
+| Dẫn sáng, lấy ảnh | Bó sợi quang, cảm biến ảnh ở đầu ống | Cùng kỹ thuật |
+| Điều khiển | Đầu bẻ góc bằng dây kéo, kênh dụng cụ | Đầu bẻ góc; kênh dụng cụ tuỳ loại |
+| Giới hạn | Chỉ thấy bề mặt | Chỉ thấy bề mặt |
+| An toàn | Bác sĩ thực hiện, an thần, làm sạch và khử khuẩn ống | Quy trình an toàn nơi làm việc |
+| Người đọc | Bác sĩ | Kỹ thuật viên VT cấp 1, 2, 3 (ISO 9712) |
+
+## Minh hoạ tương tác
+
+<NoiSoiYTe />
+
+<p class="hop"><strong>Lưu ý:</strong> Nội dung chỉ nhằm mục đích giáo dục, không thay thế chẩn đoán hay tư vấn của bác sĩ.</p>
