@@ -1,0 +1,200 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Dòng điện xoáy xung (PEC) là gì? Nguyên lý, ứng dụng
+description: Dòng điện xoáy xung (PEC) đo chiều dày thành thép qua lớp bảo ôn mà không bóc, bằng tốc độ tắt của dòng xoáy. Nguyên lý, giới hạn, ứng dụng, có minh hoạ.
+nhom: Phương pháp NDT
+nhom_url: /phuong-phap/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: PEC khác kiểm tra dòng xoáy thường (ET) ở điểm nào?
+    a: ET dùng dòng xoay chiều và chủ yếu tìm nứt gần bề mặt. PEC cấp một xung rồi ngắt đột ngột, sau đó đo dòng xoáy tắt dần trong thành thép. Tốc độ tắt cho biết chiều dày thành trung bình, và từ trường xuyên được qua lớp phủ hoặc bảo ôn dày.
+  - q: PEC có đo được chiều dày tại một điểm cụ thể không?
+    a: Không. Kết quả là chiều dày trung bình trên cả vùng đo (footprint) của đầu dò. Vùng này rộng ra khi đầu dò nhấc xa hơn, nên phép đo mang tính tương đối và thường dùng để sàng lọc.
+  - q: Vì sao PEC dễ bỏ sót rỗ ăn mòn nhỏ?
+    a: Vì tín hiệu là giá trị trung bình trên vùng đo. Khuyết tật nhỏ hơn vùng đo bị pha loãng và bị đánh giá thấp. PEC không bắt rỗ đơn lẻ; nó hợp với mất kim loại diện rộng.
+  - q: PEC dùng được cho vật liệu nào?
+    a: Chỉ vật liệu sắt từ, như thép cacbon và gang. Thép không gỉ austenit gần như không từ tính nên không phải đối tượng của phương pháp này.
+on_tap:
+  - q: "Dòng xoáy trong PEC được tạo ra vào lúc nào?"
+    chon: ["Khi dòng trong cuộn phát được ngắt đột ngột", "Khi cuộn phát đang bật ổn định", "Khi đầu dò được nhấc xa khỏi thép", "Khi sóng siêu âm đập vào thép"]
+    dung: 0
+    giai: "Mục Nguyên lý: ngắt đột ngột làm từ trường đổi nhanh, cảm ứng dòng xoáy tắt dần trong thép."
+  - q: "PEC suy ra chiều dày thành từ đại lượng nào?"
+    chon: ["Biên độ tiếng vọng phản xạ", "Thời gian bay của sóng nhiễu xạ", "Độ đen của phim", "Tốc độ tắt của dòng xoáy"]
+    dung: 3
+    giai: "Mục Nguyên lý: thành dày thì tắt chậm hơn, đo tốc độ tắt ra chiều dày trung bình."
+  - q: "Kết quả đo PEC là chiều dày ở đâu?"
+    chon: ["Điểm sâu nhất của rỗ", "Trung bình trên vùng đo của đầu dò", "Chỉ mặt trong của thành", "Chỉ mối hàn gần nhất"]
+    dung: 1
+    giai: "Mục Nguyên lý: chiều dày trung bình trên vùng đo (footprint), nên là phép đo tương đối."
+  - q: "Khi nhấc đầu dò xa hơn (lift-off tăng), vùng đo thay đổi ra sao?"
+    chon: ["Thu hẹp lại", "Không đổi", "Rộng ra", "Chỉ đổi theo nhiệt độ"]
+    dung: 2
+    giai: "Mục Nguyên lý: theo hãng, vùng đo ≈ 0,65 × lift-off + vùng đo ở lift-off 0."
+  - q: "Vật liệu nào hợp với PEC?"
+    chon: ["Nhựa gia cường sợi", "Bê tông", "Thép cacbon", "Thép không gỉ austenit"]
+    dung: 2
+    giai: "Mục Phát hiện được gì, không phát hiện được gì: chỉ vật liệu sắt từ như thép cacbon và gang."
+  - q: "Bạn cần sàng lọc ăn mòn dưới lớp bảo ôn trên đường ống mà không bóc. Nên chọn gì?"
+    chon: ["Thẩm thấu (PT)", "Hạt từ (MT)", "Kiểm tra bằng mắt (VT)", "Dòng điện xoáy xung (PEC)"]
+    dung: 3
+    giai: "Mục Ứng dụng: PEC dùng cho ăn mòn dưới lớp bảo ôn (CUI), đo xuyên bảo ôn."
+  - q: "Vì sao kết quả PEC cần kiểm tra lại bằng phương pháp khác ở vùng nghi ngờ?"
+    chon: ["Vì PEC dùng bức xạ ion hoá", "Vì PEC là phép đo tương đối", "Vì PEC chỉ đo được mặt xa", "Vì PEC không lưu được dữ liệu"]
+    dung: 1
+    giai: "Mục Phát hiện được gì, không phát hiện được gì: PEC là phép đo tương đối, dùng sàng lọc, vùng nghi ngờ cần xác nhận."
+  - q: "Hạn chế nào đúng với PEC?"
+    chon: ["Không phân biệt mặt gần và mặt xa", "Không đo được xuyên lớp bảo ôn", "Phải bóc hết lớp phủ trước khi đo", "Chỉ đo được thành mỏng dưới 3 mm"]
+    dung: 0
+    giai: "Mục Phát hiện được gì, không phát hiện được gì: PEC không phân biệt mặt gần với mặt xa và không bắt rỗ đơn lẻ."
+lien_quan:
+  - ten: Dòng xoáy (ET)
+    href: /phuong-phap/dong-xoay-et/
+  - ten: Dòng xoáy mảng (ECA)
+    href: /phuong-phap/dong-xoay-mang-eca/
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Rò từ thông (MFL)
+    href: /phuong-phap/ro-tu-thong-mfl/
+nguon:
+  - ten: Eddyfi Technologies – Dòng điện xoáy xung (Pulsed Eddy Current – PEC)
+    url: https://eddyfi.com/en/technology/pulsed-eddy-current-pec
+  - ten: TÜV Rheinland – Bản mô tả dịch vụ dòng điện xoáy xung (PEC), số liệu của một nhà cung cấp dịch vụ
+    url: https://origin.tuv.com/content-media-files/master-content/global-landingpages/pdfs/e3/energie-efficiency/tuv-rheinland-pulsed_eddy_current_pec_tuv-e3.pdf
+  - ten: NDE-ED (nde-ed.org) – tài liệu giáo dục NDT, phần Eddy Current Testing
+    url: https://www.nde-ed.org/
+  - ten: ISO 20669:2017 – Pulsed eddy current testing of ferromagnetic metallic components (trang danh mục iso.org)
+    url: https://www.iso.org/standard/68784.html
+---
+import Giong from '../../components/Giong.astro';
+import DongXoayXung from '../../components/interactive/DongXoayXung.astro';
+
+**Kiến thức nền cần biết:** bài [Điện](/kien-thuc-nen/dien/) (cảm ứng điện từ, hỗ cảm giữa cuộn dây, hiệu ứng bề mặt và độ sâu thấm); bài [Từ](/kien-thuc-nen/tu/) (độ từ thẩm, vật liệu sắt từ); bài [Dòng xoáy (ET)](/phuong-phap/dong-xoay-et/) cho khái niệm dòng xoáy.
+
+<Giong kieu="chuan-muc">
+
+Dòng điện xoáy xung (Pulsed Eddy Current – PEC) cấp xung dòng điện cho cuộn phát để tạo từ trường xuyên qua lớp phủ, lớp bảo ôn hoặc bê tông vào thép. Khi ngắt đột ngột, dòng xoáy sinh ra trong thép tắt dần. Đo tốc độ tắt cho ra chiều dày thành trung bình trên vùng đo của đầu dò, nên PEC cho phép sàng lọc mất kim loại mà không bóc lớp bảo ôn.
+
+## Nguyên lý
+
+Cuộn phát được cấp dòng ổn định, tạo từ trường đi qua lớp bảo ôn (và vỏ bọc nếu có) vào thành thép. Khi dòng bị ngắt đột ngột, từ trường biến đổi rất nhanh và cảm ứng dòng xoáy (eddy current) trên mặt thép dưới đầu dò. Dòng xoáy lan dần vào sâu trong thành, đồng thời yếu đi. Cuộn thu (hoặc cảm biến) đo từ trường do dòng xoáy tạo ra, nên thấy tín hiệu nhỏ dần theo thời gian.
+
+Thành dày hơn thì dòng xoáy tắt chậm hơn; thành mỏng tắt sớm hơn. Máy đo tốc độ tắt rồi quy ra chiều dày. Đó là chiều dày trung bình trên vùng đo (footprint), không phải chiều dày tại một điểm. Theo hãng, vùng đo ≈ 0,65 × khoảng nhấc đầu dò (lift-off) + vùng đo ở lift-off 0. Nhấc xa hơn (bảo ôn dày hơn) thì vùng đo rộng ra.
+
+PEC chỉ áp dụng cho vật liệu sắt từ như thép cacbon và gang. Đây là phép đo tương đối, được dùng như công cụ sàng lọc. Vì lấy trung bình, khuyết tật nhỏ hơn vùng đo bị đánh giá thấp. Gần mép kim loại, kết quả bị ảnh hưởng.
+
+## Thiết bị
+
+- **Máy PEC:** phát xung, thu tín hiệu tắt dần, tính chiều dày trung bình và hiển thị.
+- **Đầu dò:** cuộn phát và cuộn thu hoặc cảm biến; loại khác nhau cho lift-off và chiều dày thành khác nhau. Ví dụ một đầu dò của hãng xuyên được lớp bảo ôn 100 mm.
+- **Cáp và dụng cụ giữ đầu dò:** giữ đầu dò đứng yên tại từng điểm đo.
+- **Chuẩn hiệu chuẩn:** vị trí hoặc mẫu cùng vật liệu đã biết chiều dày, theo hướng dẫn của hãng.
+
+## Quy trình cơ bản
+
+1. Xem quy trình kỹ thuật và yêu cầu của dự án.
+2. Kiểm tra điều kiện: hình học đơn giản; cách vòi, mối hàn, gối đỡ khoảng 50 mm (2 in); chọn đầu dò hợp với lift-off và chiều dày thành.
+3. Hiệu chuẩn theo hướng dẫn của hãng trên vật liệu đã biết chiều dày.
+4. Đặt đầu dò đứng yên tại từng điểm theo lưới, mỗi điểm khoảng 5 giây.
+5. Đọc chiều dày trung bình từng điểm, lập bản đồ vùng mỏng.
+6. Vùng nghi ngờ xác nhận bằng phương pháp khác, rồi lập báo cáo.
+
+Các con số ở mục này và mục sau là của một nhà cung cấp dịch vụ (TÜV Rheinland), chỉ để tham khảo.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Phát hiện tốt:** mất kim loại diện rộng ở thành thép dưới lớp bảo ôn hoặc lớp phủ: ăn mòn dưới lớp bảo ôn (Corrosion Under Insulation – CUI), mòn do dòng chảy tăng tốc (Flow-Accelerated Corrosion – FAC) ở khuỷu, ăn mòn dưới vảy, vùng té sóng (splash zone).
+
+Số tham khảo của TÜV Rheinland: lift-off 0–200 mm; chiều dày thành 3–35 mm; nhiệt độ từ −100 đến +550 °C; độ chính xác điển hình ±0,5 mm, độ lặp lại ±0,05 mm; chỉ thép cacbon và thép hợp kim thấp; bảo ôn 30–120 mm, khuyết tật nhỏ nhất khoảng 50 % chiều dày bảo ôn.
+
+**Hạn chế:** không phân biệt mặt gần và mặt xa của thành; không bắt rỗ đơn lẻ, hợp với mất kim loại diện rộng; khuyết tật nhỏ hơn vùng đo bị đánh giá thấp; ảnh hưởng mép; phép đo tương đối, chỉ là sàng lọc. Biến đổi vật liệu gây sai khoảng 10 %. Vỏ tôn mạ kẽm làm giảm hiệu năng. Cần hình học đơn giản và khoảng cách khoảng 50 mm (2 in) tới vòi, mối hàn, gối đỡ.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Hãy nghĩ đến việc xả nước khỏi một cái bồn. Bồn càng lớn thì nước cạn càng lâu. Dòng điện xoáy xung (Pulsed Eddy Current – PEC) cũng đo tốc độ "cạn" của dòng xoáy trong thành thép.
+
+Đầu dò cấp một xung dòng điện cho cuộn phát. Từ trường xuyên qua lớp phủ, lớp bảo ôn hoặc bê tông vào thép.
+
+Khi ngắt đột ngột, dòng xoáy trong thép tắt dần. Máy đo tốc độ tắt để ra chiều dày thành trung bình trên vùng đo của đầu dò. Nhờ vậy bạn sàng lọc mất kim loại mà không bóc bảo ôn.
+
+## Nguyên lý
+
+Cuộn phát được cấp dòng ổn định. Từ trường đi qua lớp bảo ôn, và vỏ bọc nếu có, rồi vào thành thép.
+
+Khi dòng bị ngắt đột ngột, từ trường đổi rất nhanh. Nó cảm ứng dòng xoáy (eddy current) trên mặt thép dưới đầu dò. Dòng xoáy lan dần sâu vào thành và yếu đi.
+
+Cuộn thu, hoặc cảm biến, đo từ trường do dòng xoáy tạo ra. Vì vậy tín hiệu nhỏ dần theo thời gian.
+
+Thành dày thì tắt chậm hơn, giống bồn lớn cạn lâu hơn. Thành mỏng tắt sớm hơn. Máy đo tốc độ tắt rồi quy ra chiều dày.
+
+Đó là chiều dày trung bình trên vùng đo (footprint), không phải chiều dày một điểm. Theo hãng, vùng đo ≈ 0,65 × khoảng nhấc đầu dò (lift-off) + vùng đo ở lift-off 0. Nhấc xa hơn, tức bảo ôn dày hơn, thì vùng đo rộng ra.
+
+PEC chỉ dùng cho vật liệu sắt từ, như thép cacbon và gang. Đây là phép đo tương đối, dùng làm công cụ sàng lọc. Lấy trung bình nên khuyết tật nhỏ hơn vùng đo bị đánh giá thấp. Gần mép kim loại, kết quả cũng bị ảnh hưởng.
+
+## Thiết bị
+
+Bộ đồ nghề gồm:
+
+- **Máy PEC:** phát xung, thu tín hiệu tắt dần, tính chiều dày trung bình và hiển thị.
+- **Đầu dò:** cuộn phát và cuộn thu hoặc cảm biến. Mỗi loại hợp với một lift-off và chiều dày thành. Ví dụ một đầu dò của hãng xuyên được lớp bảo ôn 100 mm.
+- **Cáp và dụng cụ giữ đầu dò:** giữ đầu dò đứng yên tại từng điểm đo.
+- **Chuẩn hiệu chuẩn:** vị trí hoặc mẫu cùng vật liệu đã biết chiều dày, theo hướng dẫn của hãng.
+
+## Quy trình cơ bản
+
+1. Đọc quy trình kỹ thuật và yêu cầu của dự án.
+2. Kiểm tra điều kiện. Hình học phải đơn giản. Cách vòi, mối hàn, gối đỡ khoảng 50 mm (2 in). Chọn đầu dò hợp với lift-off và chiều dày thành.
+3. Chỉnh máy theo hướng dẫn của hãng, trên vật liệu đã biết chiều dày.
+4. Đặt đầu dò đứng yên tại từng điểm theo lưới. Mỗi điểm khoảng 5 giây.
+5. Đọc chiều dày trung bình từng điểm, lập bản đồ vùng mỏng.
+6. Vùng nghi ngờ thì xác nhận bằng phương pháp khác, rồi viết báo cáo.
+
+Các con số ở mục này và mục sau là của một nhà cung cấp dịch vụ (TÜV Rheinland). Bạn chỉ nên coi là tham khảo.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Bắt bệnh giỏi:** mất kim loại diện rộng ở thành thép dưới bảo ôn hoặc lớp phủ. Đó là ăn mòn dưới lớp bảo ôn (Corrosion Under Insulation – CUI). Cả mòn do dòng chảy tăng tốc (Flow-Accelerated Corrosion – FAC) ở khuỷ. Cả ăn mòn dưới vảy và vùng té sóng (splash zone).
+
+Số tham khảo của TÜV Rheinland:
+
+- Lift-off 0–200 mm.
+- Chiều dày thành 3–35 mm.
+- Nhiệt độ từ −100 đến +550 °C.
+- Độ chính xác điển hình ±0,5 mm, độ lặp lại ±0,05 mm.
+- Chỉ thép cacbon và thép hợp kim thấp.
+- Bảo ôn 30–120 mm; khuyết tật nhỏ nhất khoảng 50 % chiều dày bảo ôn.
+
+**Chỗ còn yếu:** PEC không phân biệt mặt gần và mặt xa của thành. Nó không bắt rỗ đơn lẻ, mà hợp với mất kim loại diện rộng. Khuyết tật nhỏ hơn vùng đo bị đánh giá thấp. Mép kim loại cũng ảnh hưởng.
+
+Phép đo là tương đối, chỉ để sàng lọc. Biến đổi vật liệu gây sai khoảng 10 %. Vỏ tôn mạ kẽm làm giảm hiệu năng. Cần hình học đơn giản, cách vòi, mối hàn, gối đỡ khoảng 50 mm (2 in).
+
+</Giong>
+
+## Ưu điểm và nhược điểm
+
+| Ưu điểm | Nhược điểm |
+|---|---|
+| Đo xuyên lớp bảo ôn, lớp phủ, không cần bóc | Chỉ vật liệu sắt từ (thép cacbon, gang) |
+| Không dùng bức xạ ion hoá | Là chiều dày trung bình trên vùng đo; khuyết tật nhỏ bị đánh giá thấp |
+| Sàng lọc nhanh vùng rộng, mỗi điểm khoảng 5 giây (số của TÜV Rheinland) | Không bắt rỗ đơn lẻ; không phân biệt mặt gần và mặt xa |
+| Dải lift-off và chiều dày khá rộng (số của TÜV Rheinland: 0–200 mm; 3–35 mm) | Phép đo tương đối; ảnh hưởng mép, vỏ tôn mạ kẽm; cần hình học đơn giản |
+
+## Tiêu chuẩn tham chiếu
+
+- **ISO 20669:2017:** kiểm tra không phá huỷ – kiểm tra bằng dòng xoáy xung cho chi tiết kim loại sắt từ (Pulsed eddy current testing of ferromagnetic metallic components). Tên tra trên danh mục iso.org; nội dung chi tiết chưa đọc nên phạm vi áp dụng cần kiểm chứng.
+- **ISO 9712:** chứng nhận nhân sự NDT.
+
+Tiêu chuẩn áp dụng cụ thể do hợp đồng, quy phạm của dự án hoặc khách hàng quy định.
+
+## Ứng dụng
+
+- **Ăn mòn dưới lớp bảo ôn (CUI):** sàng lọc thành thép dưới bảo ôn mà không bóc.
+- **Mòn do dòng chảy tăng tốc (FAC):** đo chiều dày ở khuỷ ống.
+- **Ăn mòn dưới vảy (scab) và vùng té sóng (splash zone):** sàng lọc mất kim loại diện rộng.
+
+## Minh hoạ tương tác
+
+<DongXoayXung />

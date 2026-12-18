@@ -95,6 +95,10 @@ html[data-giong="dan-da"] .giong-chuan-muc { display: none; }
 .len-dau:hover, .len-dau:focus-visible { background: var(--xanh-dam); color: #fff; }
 .len-dau:focus-visible { outline: 3px solid var(--cam); outline-offset: 2px; }
 
-@media print { .len-dau { display: none; } }
+.ve-ban-do { position: fixed; right: calc(max(1rem, env(safe-area-inset-right)) + 60px); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 50; width: 48px; height: 48px; border-radius: 50%; background: var(--cam); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.25); text-decoration: none; }
+.ve-ban-do:hover, .ve-ban-do:focus-visible { background: #C25E1C; color: #fff; }
+.ve-ban-do:focus-visible { outline: 3px solid var(--xanh); outline-offset: 2px; }
+#ban-do-ndt { scroll-margin-top: 1rem; }
+@media print { .len-dau, .ve-ban-do { display: none; } }
 /* chừa chỗ cho nút lên đầu trang ở cuối trang */
 .chan-trang { padding-bottom: 4.5rem; }

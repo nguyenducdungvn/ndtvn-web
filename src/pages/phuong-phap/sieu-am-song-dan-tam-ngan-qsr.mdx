@@ -1,0 +1,184 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Siêu âm sóng dẫn tầm ngắn định lượng (QSR) là gì?
+description: QSR (Quantitative Short Range) là kỹ thuật sóng dẫn của GUL đo chiều dày ống ở chỗ khuất, điển hình ăn mòn dưới gối đỡ. Nguyên lý, giới hạn, ứng dụng.
+nhom: Phương pháp NDT
+nhom_url: /phuong-phap/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: QSR có phải sóng dẫn tầm xa không?
+    a: Không. QSR (Quantitative Short Range, tầm ngắn định lượng) là tên kỹ thuật và thiết bị do Guided Ultrasonics Ltd (GUL) phát triển, đo chiều dày thành ống tại một vị trí dọc trục rồi dịch từng bước. Sóng dẫn tầm xa quét hàng chục mét ống để sàng lọc. Hai kỹ thuật cùng dùng sóng dẫn nhưng mục đích khác nhau.
+  - q: QSR dùng cho loại gối đỡ nào, không dùng cho loại nào?
+    a: Theo trang giới thiệu thiết bị QSR1 của GUL, kỹ thuật áp dụng cho gối đơn bằng kim loại, gối bê tông, gối yên ngựa không hàn và miếng vá. Không dùng cho gối đơn có hàn và gối yên ngựa hàn kín dọc trục, vì mối hàn phản xạ mạnh sóng và che kết quả.
+  - q: QSR cho kết quả chính xác đến mức nào?
+    a: Trang tham khảo của hãng không công bố số độ chính xác, nên bài này không nêu số. Muốn biết sai số cho một trường hợp cụ thể, cần hỏi hãng hoặc có kiểm chứng thực nghiệm trên đối tượng tương tự. Xác suất phát hiện còn phụ thuộc tay nghề người kiểm tra.
+  - q: Nếu không tiếp cận được cả chu vi ống thì sao?
+    a: Hãng có biến thể QSR Axial, quét từ một bên khi không tiếp cận được chu vi ống. Bài này chỉ nêu tên biến thể, không mô tả chi tiết vì nguồn đã tra không đi sâu.
+on_tap:
+  - q: "QSR là gì?"
+    chon: ["Phương pháp quét ống dài hàng chục mét để sàng lọc", "Kỹ thuật chụp bức xạ ống ở chỗ tiếp xúc với gối", "Phương pháp dò từ thông rò ở thành ống", "Kỹ thuật sóng dẫn của GUL đo chiều dày ống ở chỗ khuất"]
+    dung: 3
+    giai: "Đoạn mở đầu bài: QSR (Quantitative Short Range) là kỹ thuật sóng dẫn do Guided Ultrasonics Ltd phát triển, đo chiều dày thành ống ở chỗ không tiếp cận trực tiếp."
+  - q: "Mục tiêu điển hình của QSR là gì?"
+    chon: ["Ăn mòn dưới gối đỡ ống mà không tháo gối", "Nứt mỏi trong mối hàn ống", "Rò rỉ khí ở mặt bích", "Lớp phủ bong khỏi bề mặt ngoài của ống"]
+    dung: 0
+    giai: "Mục Nguyên lý: mục tiêu là ăn mòn dưới gối đỡ ống (CUPS), đo mà không phải tháo gối hay dừng vận hành."
+  - q: "Sóng trong QSR truyền theo hướng nào?"
+    chon: ["Thẳng dọc theo trục ống hàng chục mét", "Xuyên qua thành ống theo phương bán kính", "Vòng quanh chu vi, qua đỉnh và qua đáy ống", "Dọc theo mối hàn dọc của ống"]
+    dung: 2
+    giai: "Mục Nguyên lý: sóng dẫn ngang ngang (SH) truyền vòng quanh chu vi, tạo hai đường qua đỉnh và qua đáy."
+  - q: "Vì sao thời gian đi của sóng cho biết chiều dày thành?"
+    chon: ["Vận tốc sóng chỉ phụ thuộc vật liệu, không phụ thuộc chiều dày", "Sóng luôn đi nhanh hơn khi thành ống dày hơn", "Vận tốc của mọi mode sóng dẫn luôn bằng nhau", "Vận tốc nhóm của một số mode phụ thuộc tần số nhân chiều dày"]
+    dung: 3
+    giai: "Mục Nguyên lý: sóng dẫn tán sắc, vận tốc nhóm của một số mode phụ thuộc tích tần số nhân chiều dày, nên thời gian đi phản ánh chiều dày trung bình trên đường."
+  - q: "Hai xe cảm biến trong QSR có vai trò gì?"
+    chon: ["Cả hai cùng phát, mỗi xe dò một bên ống", "Một xe phát, một xe thu, đặt hai bên ống", "Một xe làm sạch gỉ, một xe đo chiều dày", "Một xe giữ ống, một xe đo nhiệt độ"]
+    dung: 1
+    giai: "Mục Thiết bị: hai xe cảm biến, một phát một thu, đặt hai bên ống."
+  - q: "Mỗi vị trí dọc trục, QSR cho kết quả nào?"
+    chon: ["Chiều dày TB từng đường và chiều dày còn lại nhỏ nhất", "Một giá trị chiều dày duy nhất cho cả đoạn ống", "Ảnh số của toàn bộ chu vi ống tại đó", "Chỉ vị trí của mối hàn ở gần nhất"]
+    dung: 0
+    giai: "Mục Nguyên lý và Phát hiện được gì: có chiều dày còn lại trung bình theo từng đường và chiều dày còn lại nhỏ nhất, rồi dịch bước để dựng biên dạng."
+  - q: "Gối nào QSR không phù hợp?"
+    chon: ["Gối đơn bằng kim loại", "Gối bê tông", "Gối đơn có hàn vào ống", "Gối yên ngựa không hàn"]
+    dung: 2
+    giai: "Mục Phát hiện được gì, không phát hiện được gì: mối hàn của gối phản xạ mạnh sóng nên che kết quả, tương tự gối yên ngựa hàn kín dọc trục."
+  - q: "Bạn cần đo ăn mòn dưới gối yên ngựa không hàn mà không dừng vận hành. Nên cân nhắc gì?"
+    chon: ["Chụp bức xạ cả đoạn ống đang chạy", "Quét sóng dẫn tầm xa rồi đọc trực tiếp chiều dày", "QSR, nếu tiếp cận được hai bên ống", "Dùng hạt từ trên bề mặt gối"]
+    dung: 2
+    giai: "Mục Ứng dụng và Phát hiện được gì: loại gối này nằm trong phạm vi áp dụng; không tiếp cận được chu vi thì xét biến thể QSR Axial."
+lien_quan:
+  - ten: Siêu âm (UT)
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Dòng xoáy xung (PEC)
+    href: /phuong-phap/dong-xoay-xung-pec/
+  - ten: Kiểm tra đường ống bằng pig thông minh
+    href: /ung-dung/kiem-tra-duong-ong-bang-pig/
+  - ten: Sóng
+    href: /kien-thuc-nen/song/
+  - ten: Âm
+    href: /kien-thuc-nen/am/
+nguon:
+  - ten: Guided Ultrasonics Ltd – Presenting GUL QSR1 (trang giới thiệu thiết bị)
+    url: https://www.guided-ultrasonics.com/presenting-gul-qsr1/
+  - ten: BINDT NDT 2019 – The methodology of wall thickness measurements using guided wave modes (D. Alleyne)
+    url: https://www.bindt.org/events-and-awards/NDT-2019/the-methodology-of-wall-thickness-measurements-using-guided-wave-modes/
+---
+import Giong from '../../components/Giong.astro';
+import SongDanQsr from '../../components/interactive/SongDanQsr.astro';
+
+**Kiến thức nền cần biết:** bài [Sóng](/kien-thuc-nen/song/) (sóng ngang, sóng Lamb có nhiều dạng và vận tốc phụ thuộc cả tần số lẫn bề dày tấm), [Âm](/kien-thuc-nen/am/) (vận tốc sóng ngang trong thép, phản xạ ở mặt phân cách); bài [Siêu âm (UT)](/phuong-phap/sieu-am-ut/) cho khái niệm thời gian bay.
+
+<Giong kieu="chuan-muc">
+
+Siêu âm sóng dẫn tầm ngắn định lượng (Quantitative Short Range – QSR) là tên kỹ thuật và thiết bị do Guided Ultrasonics Ltd (GUL) phát triển. Kỹ thuật dùng sóng dẫn (guided wave) để đo chiều dày thành ống ở chỗ không tiếp cận trực tiếp được. Mục tiêu điển hình là ăn mòn dưới gối đỡ ống (Corrosion Under Pipe Supports – CUPS), đo mà không tháo gối và không dừng vận hành.
+
+QSR cần phân biệt với sóng dẫn tầm xa (long range guided wave testing), vốn quét hàng chục mét ống để sàng lọc. QSR đo chiều dày có định lượng tại một vị trí dọc trục, rồi dịch từng bước.
+
+## Nguyên lý
+
+Sóng dẫn là sóng cơ bị thành ống dẫn đi, nên truyền được dọc hoặc quanh kết cấu. Sóng dẫn tán sắc: vận tốc nhóm của một số mode phụ thuộc tích của tần số và chiều dày. Vì vậy thời gian đi của sóng trên một đường phản ánh chiều dày trung bình của thành trên đường đó. Bài này chỉ giải thích định tính; mode, tần số và thuật toán cụ thể của hãng không được trình bày.
+
+Theo trang giới thiệu thiết bị QSR1 của GUL, quy trình dùng hai xe cảm biến, một xe phát và một xe thu, đặt hai bên ống. Sóng dẫn ngang ngang (shear horizontal – SH) truyền vòng quanh chu vi theo hai đường, một qua đỉnh và một qua đáy ống. Tại mỗi vị trí dọc trục, mỗi đường cho chiều dày còn lại trung bình, và thiết bị còn cho chiều dày còn lại nhỏ nhất. Giá trị trung bình có thể che chỗ mỏng hẹp, nên cần đọc cùng giá trị nhỏ nhất.
+
+Cặp xe được dịch từng bước dọc trục có kiểm soát. Các kết quả xếp lại thành biên dạng chiều dày dọc ống.
+
+Hãng không công bố số độ chính xác trên trang tham khảo, nên bài không nêu số. Theo bài trình bày của D. Alleyne tại hội thảo BINDT 2019, xác suất phát hiện còn phụ thuộc tay nghề người kiểm tra.
+
+## Thiết bị
+
+- **Thiết bị QSR1 của GUL:** hệ đo cho kỹ thuật QSR.
+- **Hai xe cảm biến:** một xe phát, một xe thu, đặt hai bên ống.
+- **Cơ cấu dịch bước dọc trục:** dịch cặp xe từng bước có kiểm soát để dựng biên dạng.
+- **Biến thể QSR Axial:** quét từ một bên khi không tiếp cận được chu vi ống.
+
+## Quy trình cơ bản
+
+1. Xác định loại gối. Gối đơn bằng kim loại, gối bê tông, gối yên ngựa không hàn và miếng vá thuộc phạm vi áp dụng. Gối đơn có hàn và gối yên ngựa hàn kín dọc trục thì không.
+2. Chuẩn bị chỗ đặt xe hai bên ống. Nếu không tiếp cận được chu vi, xét biến thể QSR Axial.
+3. Đặt xe phát và xe thu hai bên ống tại vị trí dọc trục cần đo.
+4. Đo: sóng SH truyền vòng chu vi theo hai đường qua đỉnh và qua đáy, rồi ghi kết quả.
+5. Dịch cặp xe một bước dọc trục và lặp lại phép đo.
+6. Đọc biên dạng: chiều dày còn lại trung bình từng đường và nhỏ nhất. Người có chuyên môn đánh giá theo quy trình áp dụng.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Đo được:** ăn mòn dưới gối đỡ ống ở loại gối thuộc phạm vi áp dụng, thể hiện qua chiều dày còn lại trung bình từng đường, chiều dày còn lại nhỏ nhất và biên dạng dọc trục. Không cần tháo gối hay dừng vận hành.
+
+**Hạn chế:** không dùng cho gối đơn có hàn và gối yên ngựa hàn kín dọc trục, vì phản xạ mạnh từ mối hàn. Kết quả là giá trị trung bình theo đường, nên chỗ mỏng hẹp phải đọc cùng giá trị nhỏ nhất. Hãng không công bố số độ chính xác trên trang tham khảo. Kỹ thuật không phải sàng lọc dài như sóng dẫn tầm xa. Kết quả còn phụ thuộc tay nghề người kiểm tra.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Hai người chạy từ cùng một điểm, vòng quanh hồ, mỗi người một nửa vòng. Nửa dưới có đoạn đường lầy thì người đó đến trễ. Chỉ nhìn giờ đến, bạn đoán được đoạn lầy dài cỡ nào.
+
+Siêu âm sóng dẫn tầm ngắn định lượng (Quantitative Short Range – QSR) làm gần giống vậy với thành ống. Đây là tên kỹ thuật và thiết bị do Guided Ultrasonics Ltd (GUL) phát triển. Nó dùng sóng dẫn (guided wave) để đo chiều dày thành ống ở chỗ không tiếp cận trực tiếp được.
+
+Mục tiêu điển hình là ăn mòn dưới gối đỡ ống (Corrosion Under Pipe Supports – CUPS). Đo mà không tháo gối, không dừng vận hành.
+
+QSR không phải sóng dẫn tầm xa (long range guided wave testing). Sóng tầm xa quét hàng chục mét ống để sàng lọc. QSR đo chiều dày có định lượng tại một vị trí dọc trục, rồi dịch từng bước.
+
+## Nguyên lý
+
+Sóng dẫn là sóng cơ bị thành ống dẫn đi. Nó truyền được dọc hoặc quanh kết cấu. Sóng dẫn tán sắc: vận tốc nhóm của một số mode phụ thuộc tích của tần số và chiều dày.
+
+Hệ quả: thời gian đi trên một đường cho biết chiều dày trung bình của thành trên đường đó. Mình chỉ giải thích định tính. Mode, tần số và thuật toán cụ thể của hãng không được trình bày ở đây.
+
+Theo trang giới thiệu thiết bị QSR1 của GUL, hai xe cảm biến đặt hai bên ống. Một xe phát, một xe thu. Sóng dẫn ngang ngang (shear horizontal – SH) chạy vòng quanh chu vi theo hai đường. Một đường qua đỉnh ống, một đường qua đáy ống.
+
+Tại mỗi vị trí dọc trục, mỗi đường cho chiều dày còn lại trung bình. Thiết bị còn cho chiều dày còn lại nhỏ nhất. Giá trị trung bình có thể che chỗ mỏng hẹp. Vì thế bạn đọc nó cùng giá trị nhỏ nhất.
+
+Cặp xe dịch từng bước dọc trục, có kiểm soát. Các kết quả xếp lại thành biên dạng chiều dày dọc ống.
+
+Hãng không công bố số độ chính xác trên trang tham khảo, nên mình không nêu số. D. Alleyne, ở hội thảo BINDT 2019, cho biết xác suất phát hiện còn phụ thuộc tay nghề người kiểm tra.
+
+## Thiết bị
+
+- **Thiết bị QSR1 của GUL:** hệ đo cho kỹ thuật QSR.
+- **Hai xe cảm biến:** một xe phát, một xe thu, đặt hai bên ống.
+- **Cơ cấu dịch bước dọc trục:** dịch cặp xe từng bước có kiểm soát để dựng biên dạng.
+- **Biến thể QSR Axial:** quét từ một bên khi không tiếp cận được chu vi ống.
+
+## Quy trình cơ bản
+
+1. Xem gối thuộc loại nào. Gối đơn bằng kim loại, gối bê tông, gối yên ngựa không hàn và miếng vá thì dùng được. Gối đơn có hàn và gối yên ngựa hàn kín dọc trục thì không.
+2. Chuẩn bị chỗ đặt xe hai bên ống. Không tiếp cận được chu vi thì xét biến thể QSR Axial.
+3. Đặt xe phát và xe thu hai bên ống, ở vị trí dọc trục cần đo.
+4. Đo: sóng SH chạy vòng chu vi theo hai đường, qua đỉnh và qua đáy. Máy ghi kết quả.
+5. Dịch cặp xe một bước dọc trục, đo lại.
+6. Đọc biên dạng: chiều dày còn lại trung bình từng đường và nhỏ nhất. Người có chuyên môn đánh giá theo quy trình áp dụng.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Đo được:** ăn mòn dưới gối đỡ ống, ở loại gối dùng được. Bạn có chiều dày còn lại trung bình từng đường, chiều dày nhỏ nhất và biên dạng dọc trục. Không phải tháo gối hay dừng vận hành.
+
+**Chỗ còn yếu:** gối đơn có hàn và gối yên ngựa hàn kín dọc trục thì không dùng được. Mối hàn phản xạ mạnh sóng, che mất kết quả.
+
+Kết quả là giá trị trung bình theo đường. Chỗ mỏng hẹp phải đọc cùng giá trị nhỏ nhất. Hãng không công bố số độ chính xác trên trang tham khảo.
+
+QSR không phải sàng lọc dài như sóng dẫn tầm xa. Kết quả còn phụ thuộc tay nghề người kiểm tra.
+
+</Giong>
+
+## Ưu điểm và nhược điểm
+
+| Ưu điểm | Nhược điểm |
+|---|---|
+| Đo chiều dày ở chỗ khuất dưới gối đỡ, không tháo gối, không dừng vận hành | Không dùng cho gối đơn có hàn và gối yên ngựa hàn kín dọc trục vì phản xạ mối hàn |
+| Cho chiều dày còn lại trung bình từng đường và chiều dày nhỏ nhất | Giá trị trung bình có thể che chỗ mỏng hẹp, phải đọc cùng giá trị nhỏ nhất |
+| Dịch bước dọc trục dựng được biên dạng chiều dày | Hãng không công bố số độ chính xác trên trang tham khảo |
+| Có biến thể QSR Axial khi không tiếp cận được chu vi | Không phải sàng lọc dài như sóng dẫn tầm xa; kết quả phụ thuộc tay nghề người kiểm tra |
+
+## Tiêu chuẩn tham chiếu
+
+Bài này chưa nêu tiêu chuẩn riêng cho QSR: tra cứu cho bài này chưa tìm được tiêu chuẩn riêng phổ biến cho kỹ thuật, nên ghi là cần kiểm chứng. Quy trình áp dụng cụ thể do hợp đồng, quy phạm dự án hoặc khách hàng quy định, và theo hướng dẫn của hãng.
+
+## Ứng dụng
+
+- **Ăn mòn dưới gối đỡ ống (Corrosion Under Pipe Supports – CUPS):** đường ống đặt trên gối đỡ thuộc phạm vi áp dụng (gối đơn bằng kim loại, gối bê tông, gối yên ngựa không hàn, miếng vá), nơi ăn mòn khó thấy từ ngoài và không muốn tháo gối hay dừng vận hành. Ngành cụ thể dùng kỹ thuật này: cần kiểm chứng.
+
+## Minh hoạ tương tác
+
+<SongDanQsr />
