@@ -21,3 +21,4 @@ Từ 08/12/2026 anh Dũng bỏ giới hạn ngân sách và thời gian: làm m�
 | 18/12/2026 07:43–08:30 (giờ VN) | Lượt 3: 2 bài PP (DR/CR, MFL) + 3 bài nền (Từ, Sóng, Âm), 5 minh hoạ 3 thẻ, 5 Agent triển khai + QA 2 vòng | Sonnet + Opus | ~14 (ước tính, trong hạn mức tài khoản) | ~69 |
 | 18/12/2026 08:10–08:40 (giờ VN) | Lượt 4: 4 bài nền (Nguyên tử, Tia X, Vật liệu, Mao dẫn) + 4 minh hoạ, 4 Agent triển khai, QA 2 vòng, sửa lỗi RT cũ | Sonnet + Opus | ~12 (ước tính, trong hạn mức tài khoản) | ~81 |
 | 18/12/2026 09:30–09:55 (giờ VN) | Lượt 5: dòng Kiến thức nền cho 7 bài cũ + 3 minh hoạ còn nợ (UT trường gần/xa, MT bột từ, ET bobbin), 3 Agent triển khai, QA 1 vòng | Sonnet + Opus | ~8 (ước tính, trong hạn mức tài khoản) | ~89 |
+| 18/12/2026 10:55–11:20 (giờ VN) | Lượt 6: 3 bài PP nâng cao (TOFD, ECA, CT) + 3 minh hoạ 3 thẻ, 3 Agent triển khai, QA 1 vòng | Sonnet + Opus | ~10 (ước tính, trong hạn mức tài khoản) | ~99 |

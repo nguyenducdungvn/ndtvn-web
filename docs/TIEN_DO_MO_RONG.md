@@ -11,6 +11,7 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 | 3 | 2 bài PP: DR/CR (`BucXaSo.astro`), MFL (`RoTuThong.astro`) + 3 bài nền: Từ (`TuCoBan`), Sóng (`SongCoBan`), Âm (`AmCoBan`) | Xong 18/12, QA đạt vòng 2 (MFL vòng 1 vướng 1 câu chưa có nguồn) |
 | 4 | 4 bài nền: Nguyên tử (`NguyenTu`), Tia X (`TiaXCoBan`), Vật liệu (`VatLieu`), Mao dẫn (`MaoDan`) | Xong 18/12, QA đạt vòng 2. Mục Kiến thức nền đủ 8/8 bài |
 | 5 | Bổ sung 7 bài cũ: mục "Kiến thức nền cần biết" + nợ minh hoạ (UT trường gần/xa, MT bột từ, ET ống bobbin) | Xong 18/12: dòng "Kiến thức nền cần biết" ở 7 bài, đoạn AC/DC + liên quan MFL ở bài MT; minh hoạ TruongGanXa, BotTu, OngBobbin; QA vòng 1 ĐẠT |
+| 6 | 3 bài PP nâng cao: TOFD (`NhieuXaTofd`), dòng xoáy mảng ECA (`DongXoayMang`), chụp cắt lớp CT (`CatLopCT`) | Xong 18/12, QA vòng 1 ĐẠT (1 lỗi TB về nguồn ISO 15708 đã sửa) |
 
 ## Cách làm một lượt (đã chạy được)
 1. Đọc file này, STYLE_GUIDE (mục 4 cho bài PP, 4b cho bài nền), CHUAN_MINH_HOA.
@@ -44,3 +45,6 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 - Lượt 5: bổ sung bài cũ nên làm bằng một dòng "Kiến thức nền cần biết" đặt ngay trước khối giọng, mô tả trong ngoặc phải lấy đúng ý có trong bài nền (QA bắt 3 chỗ mô tả không khớp).
 - Lượt 5: chữ trên canvas ở 380 px dễ chồng nhau khi vật thể sát mép; vẽ nền trắng mờ sau nhãn và tách dòng y cho hai nhãn cạnh nhau.
 - Lượt 5: hàm hành động (ví dụ "Phun bột") phải gọi lại hàm mô tả aria-live, không chỉ đổi biến trạng thái.
+- Lượt 6: tiêu chuẩn chỉ thấy tên trong kết quả tìm kiếm (không mở được trang) thì ghi "tên theo kết quả tìm kiếm, cần kiểm chứng", không ghi "(trang iso.org)" và không ghi năm bản.
+- Lượt 6: số liệu lấy từ tài liệu hãng phải nêu tên hãng ngay trong bài/ghi chú, không viết chung "tài liệu hãng".
+- Lượt 6: kế hoạch gốc đã hết sau lượt 5; lượt 6 lấy từ P4 của KE_HOACH_GIAI_DOAN_2 (TOFD, ECA, CT). P4 đến đây đủ 8/8 bài nâng cao.

@@ -1,0 +1,171 @@
+---
+layout: ../../layouts/BaiViet.astro
+title: Dòng xoáy mảng (ECA) là gì? Nguyên lý và ứng dụng
+description: Dòng xoáy mảng (ECA) xếp nhiều cuộn dây thành hàng, quét một lượt phủ cả dải và dựng ảnh C-scan. Nguyên lý, thiết bị, ưu nhược điểm, có minh hoạ.
+nhom: Phương pháp NDT
+nhom_url: /phuong-phap/
+ngay: 2026-12-18
+cap_nhat: 2026-12-18
+faq:
+  - q: Dòng xoáy mảng khác kiểm tra dòng xoáy thường ở điểm nào?
+    a: Nguyên lý vật lý giống nhau. Khác ở chỗ đầu dò mảng có nhiều cuộn dây xếp thành hàng, được kích lần lượt, nên một lượt quét phủ cả dải rộng và cho ảnh C-scan gắn với vị trí, thay vì một đường tín hiệu của một cuộn dây.
+  - q: Ghép kênh (multiplexing) để làm gì?
+    a: Các cuộn dây đặt sát nhau sẽ nhiễu từ trường của nhau. Máy kích từng cuộn hoặc từng nhóm lần lượt, rất nhanh, để tránh cảm ứng tương hỗ giữa các cuộn mà vẫn đọc hết cả hàng.
+  - q: Vì sao vết nứt hướng khác nhau lại cho tín hiệu khác nhau?
+    a: Ở cấu hình phát–thu một hướng, dòng xoáy chạy chủ yếu theo một hướng. Vết nứt vuông góc với dòng cắt nhiều dòng nhất nên tín hiệu mạnh; vết nứt song song với dòng gần như không cắt dòng nên tín hiệu yếu. Vì vậy người ta dùng cuộn tuyệt đối hoặc phối hợp nhiều hướng, nhiều cấu hình.
+  - q: Dòng xoáy mảng có kiểm tra được vật liệu không dẫn điện không?
+    a: Không. Như kiểm tra dòng xoáy thường, phương pháp chỉ áp dụng cho vật liệu dẫn điện. Độ sâu kiểm tra vẫn bị giới hạn bởi độ sâu thấm của dòng xoáy nên khuyết tật nằm sâu không phát hiện được.
+lien_quan:
+  - ten: Dòng xoáy (ET)
+    href: /phuong-phap/dong-xoay-et/
+  - ten: Hạt từ (MT)
+    href: /phuong-phap/hat-tu-mt/
+  - ten: Thẩm thấu (PT)
+    href: /phuong-phap/tham-thau-pt/
+  - ten: Siêu âm mảng pha (PAUT)
+    href: /phuong-phap/sieu-am-mang-pha-paut/
+nguon:
+  - ten: ASTM E3052 – Thực hành kiểm tra mối hàn thép carbon bằng mảng dòng xoáy (trang giới thiệu tiêu chuẩn)
+    url: https://store.astm.org/e3052-21.html
+  - ten: Evident – Thiết bị và đầu dò mảng dòng xoáy (Eddy Current Array)
+    url: https://ims.evidentscientific.com/en/probes/eddy-current-array
+  - ten: Evident – Kiểm tra rãnh đuôi én cánh tua-bin bằng mảng dòng xoáy
+    url: https://ims.evidentscientific.com/en/applications/turbine-dovetail-inspection-eddy-current-array
+  - ten: Evident – Phát hiện nứt do ăn mòn ứng suất trên đường ống bằng mảng dòng xoáy
+    url: https://ims.evidentscientific.com/en/applications/stress-corrosion-crack-detection-pipelines-eddy-current-array
+  - ten: Evident – Máy dò khuyết tật OmniScan MX ECA
+    url: https://ims.evidentscientific.com/en/products/flaw-detectors/omniscan-mx-eca-ect
+  - ten: NDE-ED (ndt-ed.org) – tài liệu giáo dục NDT, phần Eddy Current Testing
+    url: https://www.nde-ed.org/
+---
+import Giong from '../../components/Giong.astro';
+import DongXoayMang from '../../components/interactive/DongXoayMang.astro';
+
+**Kiến thức nền cần biết:** bài [Dòng xoáy (ET)](/phuong-phap/dong-xoay-et/) cho nguyên lý cơ bản (cuộn dây, dòng xoáy, trở kháng, nhấc đầu dò, độ sâu thấm); bài [Điện](/kien-thuc-nen/dien/) (xoay chiều, cảm ứng điện từ, trở kháng, hiệu ứng bề mặt và độ sâu thấm).
+
+<Giong kieu="chuan-muc">
+
+Mảng dòng xoáy (Eddy Current Array – ECA) là kỹ thuật kiểm tra dòng xoáy dùng đầu dò gồm nhiều cuộn dây xếp thành hàng, được kích lần lượt. Một lượt quét phủ cả dải rộng và cho hình ảnh C-scan gắn với vị trí. Bài này không nhắc lại nguyên lý cơ bản của kiểm tra dòng xoáy (Eddy Current Testing – ET); xem bài ET.
+
+## Nguyên lý
+
+Mỗi cuộn dây trong đầu dò mảng hoạt động như một cuộn dây ET: cảm ứng dòng xoáy trong vật dẫn điện và đo sự thay đổi do khuyết tật gây ra. Điểm khác là số lượng và cách vận hành.
+
+Các cuộn dây xếp sát nhau sẽ nhiễu từ trường của nhau (cảm ứng tương hỗ). Vì vậy máy không kích đồng thời mà đọc lần lượt từng cuộn hoặc từng nhóm, rất nhanh. Cách này gọi là ghép kênh (multiplexing). Nhờ đó cả hàng cuộn được đọc mà các cuộn không ảnh hưởng lẫn nhau.
+
+Mỗi cuộn có thể làm việc theo hai chế độ phổ biến:
+
+- **Tuyệt đối (absolute):** một cuộn vừa phát vừa thu, dòng xoáy tạo vòng quanh cuộn; tín hiệu ít phụ thuộc hướng vết nứt.
+- **Phát–thu (transmit–receive):** một cuộn phát, cuộn khác thu. Dòng xoáy dưới cặp cuộn chạy chủ yếu theo một hướng, nên vết nứt vuông góc với dòng cho tín hiệu mạnh còn vết nứt song song với dòng cho tín hiệu yếu.
+
+Độ sâu thấm vẫn tính như trong ET: tần số cao nhạy với khuyết tật nông ở sát bề mặt, tần số thấp đi sâu hơn nhưng kém nhạy với khuyết tật rất nhỏ. Do tính định hướng của cấu hình phát–thu, đầu dò mảng thường phối hợp nhiều cấu hình hoặc nhiều hướng cuộn dây để không bỏ sót vết nứt ở hướng bất lợi.
+
+Bộ mã hoá vị trí (encoder) ghi toạ độ đầu dò dọc hướng quét. Mỗi số đo của mỗi cuộn được gắn với một điểm trên chi tiết, và máy dựng thành ảnh C-scan: hình chiếu bằng của vùng quét, trong đó khuyết tật hiện thành vệt màu. Dữ liệu từng kênh được lưu riêng, nên vẫn xem lại được tín hiệu trên mặt phẳng trở kháng khi cần.
+
+## Thiết bị
+
+- **Máy ECA:** nhiều kênh, kích ghép kênh, hiển thị mặt phẳng trở kháng, dải quét (strip chart) và ảnh C-scan.
+- **Đầu dò mảng (ECA probe):** nhiều cuộn dây trong một vỏ; có loại cứng, loại mềm hoặc được tạo hình theo biên dạng chi tiết (ví dụ rãnh đuôi én của cánh tua-bin).
+- **Bộ mã hoá vị trí (encoder)** và cơ cấu dẫn hướng hoặc xe quét: giữ đầu dò đúng vị trí, ghi toạ độ.
+- **Mẫu chuẩn (reference standard):** cùng vật liệu, có khuyết tật nhân tạo kích thước biết trước.
+
+## Quy trình cơ bản
+
+1. Xem quy trình kỹ thuật và tiêu chuẩn chấp nhận áp dụng.
+2. Chọn đầu dò (bề rộng phủ, số cuộn, cấu hình), tần số hợp với vật liệu và chiều sâu cần kiểm tra.
+3. Hiệu chuẩn trên mẫu chuẩn; kiểm tra các kênh và cân bằng độ nhạy giữa các cuộn.
+4. Đặt encoder, quét đầu dò dọc chi tiết, giữ đầu dò áp đều.
+5. Phân tích ảnh C-scan và tín hiệu từng kênh: vị trí, chiều dài, biên độ, pha.
+6. Đánh giá theo mức chấp nhận, lập báo cáo và lưu dữ liệu quét.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Phát hiện tốt:** nứt hở bề mặt và gần bề mặt, kể cả qua lớp phủ không dẫn điện mỏng, như nứt ở chân mối hàn thép carbon; mòn, ăn mòn bề mặt; chỉ thị được định vị trên ảnh C-scan nên đọc được vị trí và chiều dài.
+
+**Hạn chế:** chỉ dùng cho vật liệu dẫn điện; độ sâu kiểm tra bị giới hạn bởi độ sâu thấm; vật liệu sắt từ khó hơn (xem bài ET); vẫn cần mẫu chuẩn. Ở cấu hình phát–thu một hướng, vết nứt song song với dòng xoáy cho tín hiệu yếu. Hình dạng chi tiết, mép, nhấc đầu dò làm tín hiệu nhiễu. Đầu dò và máy đắt hơn ET thường; dữ liệu lớn hơn.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Hãy nghĩ đến việc quét sân bằng chổi nhỏ và quét bằng chổi bản rộng. Chổi nhỏ phải đi nhiều đường. Chổi rộng đi một lượt là xong. Mảng dòng xoáy (Eddy Current Array – ECA) là kiểu chổi rộng của kiểm tra dòng xoáy.
+
+Đầu dò có nhiều cuộn dây xếp thành hàng, được kích lần lượt. Một lượt quét phủ cả dải rộng, và máy vẽ ra ảnh C-scan gắn với vị trí. Nguyên lý cơ bản mình không nhắc lại. Bạn xem bài kiểm tra dòng xoáy (Eddy Current Testing – ET) nhé.
+
+## Nguyên lý
+
+Mỗi cuộn trong đầu dò mảng làm việc như một cuộn ET thường. Nó gây ra dòng xoáy trong kim loại, rồi đo xem khuyết tật làm tín hiệu đổi ra sao. Khác biệt nằm ở số lượng và cách vận hành.
+
+Các cuộn đặt sát nhau nhiễu từ trường của nhau (cảm ứng tương hỗ). Nên máy không bật cùng lúc. Nó đọc lần lượt từng cuộn hoặc từng nhóm, rất nhanh. Cách này gọi là ghép kênh (multiplexing).
+
+Giống như một lớp đông học sinh: cô gọi từng em trả lời. Nếu cả lớp nói cùng lúc thì chẳng nghe được gì.
+
+Mỗi cuộn có hai chế độ phổ biến:
+
+- **Tuyệt đối (absolute):** một cuộn vừa phát vừa thu. Dòng xoáy tạo vòng quanh cuộn, nên tín hiệu ít phụ thuộc hướng vết nứt.
+- **Phát–thu (transmit–receive):** một cuộn phát, cuộn kia thu. Dòng xoáy dưới cặp cuộn chạy chủ yếu theo một hướng.
+
+Ở chế độ phát–thu, vết nứt vuông góc với dòng cho tín hiệu mạnh. Vết nứt song song với dòng thì tín hiệu yếu. Giống như que tăm đặt dọc theo dòng nước: nước gần như không bị cản.
+
+Độ sâu thấm vẫn tính như trong ET. Tần số cao nhạy với khuyết tật nông sát mặt. Tần số thấp đi sâu hơn nhưng kém nhạy với khuyết tật rất nhỏ.
+
+Vì vậy đầu dò mảng hay phối hợp nhiều cấu hình hoặc nhiều hướng cuộn dây. Mục đích là không bỏ sót vết nứt ở hướng bất lợi.
+
+Bộ mã hoá vị trí (encoder) ghi đầu dò đang ở đâu dọc hướng quét. Mỗi số đo của mỗi cuộn gắn với một điểm trên chi tiết. Máy ghép lại thành ảnh C-scan, tức hình nhìn từ trên xuống, trong đó khuyết tật hiện thành vệt màu.
+
+Dữ liệu từng kênh được lưu riêng. Cần thì mình xem lại tín hiệu trên mặt phẳng trở kháng.
+
+## Thiết bị
+
+Bộ đồ nghề gồm:
+
+- **Máy ECA:** nhiều kênh, kích ghép kênh, hiện mặt phẳng trở kháng, dải quét (strip chart) và ảnh C-scan.
+- **Đầu dò mảng (ECA probe):** nhiều cuộn trong một vỏ. Có loại cứng, loại mềm, hoặc tạo hình theo biên dạng chi tiết. Ví dụ là rãnh đuôi én của cánh tua-bin.
+- **Encoder và cơ cấu dẫn hướng hoặc xe quét:** giữ đầu dò đúng chỗ và ghi toạ độ.
+- **Mẫu chuẩn (reference standard):** cùng vật liệu, có khuyết tật nhân tạo đã biết cỡ.
+
+## Quy trình cơ bản
+
+1. Đọc quy trình kỹ thuật và tiêu chuẩn chấp nhận của việc đó.
+2. Chọn đầu dò: bề rộng phủ, số cuộn, cấu hình. Chọn tần số hợp với vật liệu và chiều sâu cần soi.
+3. Chỉnh máy trên mẫu chuẩn. Kiểm tra các kênh và cân độ nhạy giữa các cuộn.
+4. Đặt encoder, quét đầu dò dọc chi tiết, giữ đầu dò áp đều.
+5. Đọc ảnh C-scan và tín hiệu từng kênh: ở đâu, dài bao nhiêu, mạnh cỡ nào, pha ra sao.
+6. So với mức chấp nhận, viết báo cáo, lưu dữ liệu quét.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Bắt bệnh giỏi:** vết nứt hở mặt và gần mặt, kể cả qua lớp phủ không dẫn điện mỏng. Ví dụ nứt ở chân mối hàn thép carbon. Cả chỗ mòn, ăn mòn trên bề mặt. Chỉ thị hiện đúng chỗ trên ảnh C-scan, nên đọc được vị trí và chiều dài.
+
+**Chỗ còn yếu:** chỉ dùng cho vật liệu dẫn điện. Độ sâu soi bị giới hạn bởi độ sâu thấm. Vật liệu sắt từ khó hơn, xem bài ET. Máy vẫn cần mẫu chuẩn.
+
+Ở chế độ phát–thu một hướng, vết nứt song song với dòng xoáy cho tín hiệu yếu. Hình dạng chi tiết, mép và nhấc đầu dò làm tín hiệu nhiễu. Đầu dò và máy đắt hơn ET thường. Dữ liệu cũng lớn hơn.
+
+</Giong>
+
+## Ưu điểm và nhược điểm
+
+| Ưu điểm | Nhược điểm |
+|---|---|
+| Một lượt quét phủ cả dải rộng, quét nhanh hơn ET một cuộn | Chỉ dùng cho vật liệu dẫn điện |
+| Cho ảnh C-scan gắn với vị trí, dễ đọc vị trí và chiều dài | Độ sâu kiểm tra bị giới hạn bởi độ sâu thấm |
+| Ghép kênh tránh nhiễu giữa các cuộn; lưu được dữ liệu từng kênh | Vật liệu sắt từ khó kiểm tra hơn; cần mẫu chuẩn |
+| Có thể tạo hình đầu dò theo biên dạng chi tiết | Cấu hình phát–thu một hướng có thể yếu với vết nứt song song dòng |
+| Không dùng bức xạ ion hoá | Đầu dò, máy đắt hơn ET thường; dữ liệu lớn |
+
+## Tiêu chuẩn tham chiếu
+
+- **ASTM E3052:** thực hành kiểm tra mối hàn thép carbon bằng mảng dòng xoáy (phát hiện nứt hở bề mặt, đo chiều dài và chiều sâu, qua lớp phủ không từ tính, không dẫn điện dày đến 5 mm).
+- **ISO 9712:** chứng nhận nhân sự NDT.
+
+Tiêu chuẩn áp dụng cụ thể do hợp đồng, quy phạm của dự án hoặc khách hàng quy định.
+
+## Ứng dụng
+
+- **Dầu khí:** tìm nứt ở mối hàn thép carbon, nứt do ăn mòn ứng suất trên đường ống (kiểm tra ngoài, có xe quét).
+- **Nhiệt điện:** kiểm tra cánh tua-bin và các chi tiết có biên dạng phức tạp, như rãnh đuôi én, khi bảo dưỡng.
+- **Cơ khí chế tạo:** tìm nứt bề mặt chi tiết dẫn điện, quét nhanh vùng rộng.
+
+## Minh hoạ tương tác
+
+<DongXoayMang />

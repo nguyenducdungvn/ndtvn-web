@@ -78,3 +78,19 @@ Tính từ số trên (Âm): R nước–thép 87,8 %, Plexiglas–thép 75,4 %,
 Chưa dùng vì chỉ có nguồn thứ cấp: năng lượng gamma Co-60 1,17/1,33 MeV; vạch K vonfram. Phổ quát: 1 Ci = 3,7 × 10¹⁰ Bq; ngưỡng tạo cặp 1,022 MeV; E_max (keV) = kV; hc ≈ 1,24 keV·nm; BCC/FCC/HCP 2/4/6, phối trí 8/12/12, APF 0,68/0,74/0,74; ρ nước 998 kg/m³.
 
 Lượt 5 (18/12/2026): N = D²/(4λ), áp suất trên trục p/p₀ = 2|sin(π/λ(√(z²+a²)−z))| và δ = 1/√(πfμσ) là công thức phổ quát (đã có ở nguồn UT/ET lượt trước). Hệ số độ loe K = 0,51 chưa đối chiếu nguồn sơ cấp nên ghi là hệ số minh hoạ. Độ dẫn điện đồng–niken 5 MS/m, titan 1,8 MS/m, góc pha tấm đỡ/cặn trong OngBobbin, độ dài suy giảm AC/DC trong BotTu đều là giá trị minh hoạ, cần kiểm chứng nếu dùng làm số liệu.
+
+## Lượt 6 (18/12/2026): TOFD, ECA, CT
+| Nguồn | URL | Ngày | Dùng cho | Ghi chú |
+|---|---|---|---|---|
+| ISO 10863:2020 | https://www.iso.org/standard/75443.html | 18/12/2026 | TOFD | ≥ 6 mm, mức A–D, không có mức chấp nhận; bản 2011 đã rút |
+| ISO 15626:2018 | https://www.iso.org/standard/72746.html | 18/12/2026 | TOFD | Mức chấp nhận, thép ferit 6–300 mm, tương ứng ISO 5817 |
+| ASTM E2373/E2373M-19(2024) | https://store.astm.org/e2373_e2373m-19r24.html | 18/12/2026 | TOFD | Thực hành TOFD, đang hiệu lực |
+| TWI – TOFD | https://www.twi-global.com/what-we-do/services-and-support/asset-management/non-destructive-testing/ndt-techniques/time-of-flight-diffraction | 18/12/2026 | TOFD | Định cỡ tốt hơn ±1 mm; dùng được trên 200 °C |
+| Waygate – What is TOFD | https://www.waygatetechnologies.com/blog/what-is-time-of-flight-diffraction-tofd | 18/12/2026 | TOFD | Trục chùm giao ~2/3 chiều dày; pha các tín hiệu; vùng chết PCS 50 mm: 3,9 mm (10 MHz), 5,5 mm (5 MHz); > 50 mm cần ≥ 2 vùng độ sâu (dẫn EN ISO 10863) |
+| ASTM E3052-21 | https://store.astm.org/e3052-21.html | 18/12/2026 | ECA | Mối hàn thép carbon, nứt hở bề mặt, đo dài và sâu, qua lớp phủ không từ tính, không dẫn điện đến 5 mm |
+| Evident – Eddy Current Array | https://ims.evidentscientific.com/en/probes/eddy-current-array | 18/12/2026 | ECA | Ghép kênh, phủ rộng một lượt, C-scan |
+| Evident – ứng dụng rãnh đuôi én tua-bin, SCC đường ống | https://ims.evidentscientific.com/en/applications/turbine-dovetail-inspection-eddy-current-array ; https://ims.evidentscientific.com/en/applications/stress-corrosion-crack-detection-pipelines-eddy-current-array | 18/12/2026 | ECA | Ví dụ ứng dụng; chế độ cầu (tuyệt đối) hoặc phát–thu |
+| ASTM E1441 | https://www.astm.org/Standards/E1441.htm | 18/12/2026 | CT | Hướng dẫn: cơ sở vật lý–toán, phần cứng/phần mềm, hiệu năng; không có tiêu chí chấp nhận |
+| ISO 15708-2/-3/-4 | https://www.iso.org/standard/87454.html (…455, …456) | 18/12/2026 | CT | CHỈ TÊN qua kết quả tìm kiếm, chưa mở được trang; cần kiểm chứng |
+
+Không dùng: ISO 20669 (là dòng xoáy xung đo bề dày, không phải ECA); ASME Code Case 2235 (chưa xác nhận trên asme.org). Công thức phổ quát: d = √((c·t/2)² − S²); FBP lọc Ram-Lak; M = SDD/SOD, voxel ≈ điểm ảnh/M, nhoè tiêu điểm F(M−1)/M. Giá trị minh hoạ (số cuộn ECA, SDD 800 mm, điểm ảnh 0,1 mm…) ghi ở ghi chú từng minh hoạ.
