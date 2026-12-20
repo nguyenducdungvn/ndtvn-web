@@ -197,3 +197,13 @@ Cần kiểm chứng: hệ số 0,51 (nửa góc loe −6 dB) và 1,22 (mép đi
 | Nobel 1903, 1979 | https://www.nobelprize.org/prizes/physics/1903/summary/ | 18/12/2026 | lich-su-ndt | Becquerel, Curie; Cormack, Hounsfield |
 | ISO 9712:1992; ISO 9712:2021 | https://www.iso.org/standard/75614.html | 18/12/2026 | lich-su-ndt | 5/1992 bản 1; bản 5 ngày 21/12/2021 |
 | Uniwest – History of NDT (nguồn hãng) | https://uniwest.com/resources/articles/article-history-of-ndt/ | 18/12/2026 | lich-su-ndt | Chỉ đối chiếu; Sokolov 1929, Mulhauser 1931, Hoke 1917 để mục cần kiểm chứng |
+
+## Lượt 14 – chuyên đề Siêu âm (đầu dò, tiếp xúc và nhúng)
+| Nguồn | URL | Ngày tra | Dùng cho | Ý chính |
+|---|---|---|---|---|
+| Olympus – Ultrasonic Transducers Technical Notes (bản lưu ĐH Helsinki) | https://electronics.physics.helsinki.fi/wp-content/uploads/2019/10/UT-technotes.pdf | 20/12/2026 | dau-do-va-chum-tia | Phần tử ½λ, lớp đệm (khớp trở kháng → giảm chấn, phân giải; lệch → nhạy, xung dài), lớp phối hợp ¼λ; NDT 100 kHz–50 MHz; băng thông −6 dB; ví dụ xung 1 µs (−14 dB) cần 1–1,2 MHz; loại đầu dò (kép, đường trễ, nhúng cầu/trụ, góc, sóng ngang pháp tuyến); không hội tụ xa hơn N, tiêu cự thực tế 0,6 N (FPF) / 0,8 N (PTF); vùng hội tụ −6 dB; nước–thép −9,13 dB mỗi chiều |
+| Evident – Theory and Application of Precision Ultrasonic Thickness Gaging | https://ims.evidentscientific.com/en/learn/white-papers/theory-and-application-of-precious-ultrasonic-thickness-gaging | 20/12/2026 | tiep-xuc-va-nhung, dau-do | Mode 1/2/3; Mode 1 khi kim loại ≥ ~0,5 mm; Mode 2 lợi với nhựa; Mode 3 chính xác nhất, đường trễ 0,15–12,5 mm; đáy phải đến trước bội tiếng vọng mặt tiếp giáp; mặt tiếp giáp trở kháng gần khớp → yếu; đầu dò kép: zero offset, trôi điểm không, V-path; chất tiếp âm propylene glycol, glycerin (có thể gây ăn mòn) |
+| TWI – Ultrasonic immersion testing FAQ | https://www.twi-global.com/technical-knowledge/faqs/ultrasonic-immersion-testing | 20/12/2026 | tiep-xuc-va-nhung | Ưu/nhược kỹ thuật nhúng; không dùng cho kiểm tra đang vận hành; tay robot, C/B/D-scan; tần số thấp cho dày, suy giảm (thép không gỉ, nhựa) |
+| Evident – Straight Beam Tests (tutorial) | https://ims.evidentscientific.com/en/learn/ndt-tutorials/flaw-detection/straight-beam-tests | 20/12/2026 | (chỉ xem) | Chỉ một câu về các loại đầu dò thẳng; không dùng số liệu |
+
+Suy ra trong bài (không cần nguồn riêng): quãng nước L > T·v_nước/v_vật (Mode 2), L > 2T·v_nước/v_vật (Mode 3); thép ≈ 0,25, acrylic ≈ 0,54.

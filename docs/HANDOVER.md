@@ -48,7 +48,7 @@ npm run dev     # http://localhost:4321
 npm run build   # build + chỉ mục Pagefind vào dist/
 ```
 ### Thêm bài mới
-Chép `src/pages/phuong-phap/sieu-am-ut.mdx`, sửa frontmatter, viết hai khối `<Giong>` theo STYLE_GUIDE; thêm vào `src/data/phuong-phap.ts` nếu là phương pháp; mở PR vào `dev`; chấm theo QA_CHECKLIST, ghi QA_LOG.
+Chép `src/pages/phuong-phap/sieu-am-ut/index.mdx`, sửa frontmatter, viết hai khối `<Giong>` theo STYLE_GUIDE; thêm vào `src/data/phuong-phap.ts` nếu là phương pháp; mở PR vào `dev`; chấm theo QA_CHECKLIST, ghi QA_LOG.
 ### Nối Cloudflare Pages (anh làm, ~5 phút)
 Cloudflare (nddzungx@gmail.com) → Workers & Pages → Create → Pages → Connect to Git → `ndtvn-web` → nhánh `main`, preset Astro, build `npm run build`, output `dist`, biến `NODE_VERSION=22` → Save and Deploy → Custom domains → `ndtvn.com`.
 

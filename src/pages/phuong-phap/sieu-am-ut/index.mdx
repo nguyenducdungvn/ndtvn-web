@@ -1,11 +1,11 @@
 ---
-layout: ../../layouts/BaiViet.astro
+layout: ../../../layouts/BaiViet.astro
 title: Kiểm tra siêu âm (UT) là gì? Nguyên lý, thiết bị và ứng dụng
 description: Kiểm tra siêu âm (UT) dùng sóng âm tần số cao để tìm khuyết tật bên trong và đo chiều dày vật liệu. Nguyên lý, quy trình, ưu nhược điểm, minh hoạ A-scan.
 nhom: Phương pháp NDT cơ bản
 nhom_url: /phuong-phap/
 ngay: 2026-12-07
-cap_nhat: 2026-12-07
+cap_nhat: 2026-12-20
 faq:
   - q: Siêu âm công nghiệp có nguy hiểm cho người làm không?
     a: Không. Siêu âm công nghiệp không dùng bức xạ ion hoá, không cần khoanh vùng an toàn bức xạ như chụp ảnh bức xạ (RT). Người làm chỉ cần tuân thủ an toàn lao động thông thường tại hiện trường.
@@ -49,6 +49,10 @@ on_tap:
     dung: 2
     giai: "Mục Phát hiện được gì: vật liệu hạt thô như thép không gỉ austenit, gang đúc gây tán xạ và nhiễu."
 lien_quan:
+  - ten: Đầu dò siêu âm và chùm tia
+    href: /phuong-phap/sieu-am-ut/dau-do-va-chum-tia/
+  - ten: Siêu âm tiếp xúc và siêu âm nhúng
+    href: /phuong-phap/sieu-am-ut/tiep-xuc-va-nhung/
   - ten: Tra cứu và công cụ tính
     href: /tra-cuu/
   - ten: Chụp ảnh bức xạ (RT)
@@ -71,11 +75,11 @@ nguon:
   - ten: ASME – Boiler and Pressure Vessel Code (BPVC) Section V
     url: https://www.asme.org/codes-standards/find-codes-standards/bpvc-v-bpvc-section-v-nondestructive-examination
 ---
-import Giong from '../../components/Giong.astro';
-import AScan from '../../components/interactive/AScan.astro';
-import DauDoMoiHan3D from '../../components/interactive/DauDoMoiHan3D.astro';
-import QuetPAUT3D from '../../components/interactive/QuetPAUT3D.astro';
-import TruongGanXa from '../../components/interactive/TruongGanXa.astro';
+import Giong from '../../../components/Giong.astro';
+import AScan from '../../../components/interactive/AScan.astro';
+import DauDoMoiHan3D from '../../../components/interactive/DauDoMoiHan3D.astro';
+import QuetPAUT3D from '../../../components/interactive/QuetPAUT3D.astro';
+import TruongGanXa from '../../../components/interactive/TruongGanXa.astro';
 
 **Kiến thức nền cần biết:** [Sóng](/kien-thuc-nen/song/) (tần số, bước sóng, sóng dọc và sóng ngang), [Âm](/kien-thuc-nen/am/) (trở kháng âm, phản xạ, khúc xạ, góc tới hạn, trường gần), [Vật liệu và quá trình](/kien-thuc-nen/vat-lieu-va-qua-trinh/) (khuyết tật hàn, hạt thô).
 
@@ -196,6 +200,18 @@ Tiêu chuẩn áp dụng cụ thể do hợp đồng, quy phạm của dự án 
 - **Dầu khí:** đo chiều dày và theo dõi ăn mòn đường ống, bồn bể, bình áp lực; kiểm tra mối hàn đường ống.
 - **Nhiệt điện:** kiểm tra mối hàn ống lò hơi, đường ống hơi chính; kiểm tra trục và đĩa tua-bin khi bảo dưỡng.
 - **Cơ khí chế tạo:** kiểm tra tách lớp trong thép tấm, khuyết tật trong phôi rèn, trục, mối hàn kết cấu thép.
+
+## Chuyên đề siêu âm: đọc sâu từng phần
+
+Bài này là phần tổng quan. Các trang chuyên đề dưới đây đi sâu từng khâu của siêu âm, mỗi trang có hai giọng, minh hoạ tương tác và câu ôn tập:
+
+1. [Đầu dò siêu âm: cấu tạo, loại đầu dò và chùm tia](/phuong-phap/sieu-am-ut/dau-do-va-chum-tia/)
+2. [Siêu âm tiếp xúc và siêu âm nhúng](/phuong-phap/sieu-am-ut/tiep-xuc-va-nhung/)
+3. Cách trình bày dữ liệu: A-scan, B-scan, C-scan (sắp có)
+4. Hiệu chuẩn và mẫu chuẩn (sắp có)
+5. Đánh giá kích thước khuyết tật (sắp có)
+
+Phần vật lý sóng âm (trở kháng âm, phản xạ, khúc xạ, góc tới hạn, suy giảm, trường gần) đã có ở bài nền [Âm](/kien-thuc-nen/am/) và [Sóng](/kien-thuc-nen/song/).
 
 ## Minh hoạ tương tác
 
