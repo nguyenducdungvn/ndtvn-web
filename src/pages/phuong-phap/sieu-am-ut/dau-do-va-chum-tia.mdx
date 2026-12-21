@@ -1,0 +1,220 @@
+---
+layout: ../../../layouts/BaiViet.astro
+title: "Đầu dò siêu âm: cấu tạo, loại đầu dò và chùm tia"
+description: Bên trong đầu dò siêu âm có gì, lớp đệm ảnh hưởng xung và độ phân giải ra sao, khi nào dùng đầu dò tiếp xúc, kép, đường trễ, nhúng, góc, và cách hội tụ chùm tia.
+nhom: Siêu âm (UT)
+nhom_url: /phuong-phap/sieu-am-ut/
+ngay: 2026-12-20
+cap_nhat: 2026-12-20
+faq:
+  - q: Đầu dò 5 MHz có phát đúng một tần số 5 MHz không?
+    a: Không. Xung siêu âm ngắn chứa cả một dải tần quanh tần số đỉnh. Dải đó gọi là băng thông, đo giữa hai tần số mà biên độ phổ giảm 6 dB so với đỉnh. Con số 5 MHz là tần số danh định của đầu dò.
+  - q: Vì sao đo ăn mòn rỗ hay dùng đầu dò kép?
+    a: Đầu dò kép có phần tử phát và phần tử thu riêng, đặt nghiêng trên đường trễ. Nhờ vậy nó không bị xung phát làm "mù" vùng sát bề mặt, và hai chùm cắt nhau tạo một vùng hội tụ giả hợp với mặt phản xạ không đều như vết rỗ.
+  - q: Có thể hội tụ chùm tia ở độ sâu bất kỳ không?
+    a: Không. Đầu dò không hội tụ được về mặt âm học ở khoảng cách lớn hơn chiều dài trường gần của chính nó. Theo ghi chú kỹ thuật của Olympus, tiêu cự thực tế lớn nhất khoảng 0,6 N đến 0,8 N tuỳ cách định nghĩa.
+  - q: Đầu dò đường trễ chịu nhiệt có áp lâu lên ống nóng được không?
+    a: Không nên. Theo ghi chú kỹ thuật của Olympus, đường trễ chịu nhiệt độ cao chỉ dành cho tiếp xúc ngắt quãng, tức là áp vào đo rồi nhấc ra cho nguội.
+on_tap:
+  - q: "Ba bộ phận chính bên trong một đầu dò siêu âm là gì?"
+    chon: ["Phần tử áp điện, lớp đệm, lớp bảo vệ", "Cuộn dây, lõi sắt, nam châm vĩnh cửu", "Ống phóng tia, bia, cửa sổ berili", "Thấu kính quang, gương, cảm biến ảnh"]
+    dung: 0
+    giai: "Mục Cấu tạo: phần tử hoạt động (áp điện), lớp đệm (backing) và lớp bảo vệ (wear plate)."
+  - q: "Lớp đệm có trở kháng khớp với phần tử áp điện thì xung phát ra thế nào?"
+    chon: ["Dài hơn, nhạy hơn, phân giải kém", "Ngắn hơn, phân giải tốt, biên độ thấp hơn", "Không đổi, chỉ đầu dò nặng hơn", "Đổi sang sóng ngang thay cho sóng dọc"]
+    dung: 1
+    giai: "Mục Cấu tạo: giảm chấn mạnh cho xung ngắn, phân giải tốt nhưng biên độ thấp hơn."
+  - q: "Băng thông của đầu dò được đo như thế nào?"
+    chon: ["Giữa hai tần số mà phổ giảm 6 dB so với đỉnh", "Bằng tần số danh định ghi trên vỏ đầu dò", "Bằng thời gian từ xung phát đến tiếng vọng đáy", "Bằng đường kính phần tử chia cho bước sóng"]
+    dung: 0
+    giai: "Mục Tần số và băng thông: băng thông đo giữa tần số −6 dB dưới và trên quanh tần số đỉnh."
+  - q: "Cần đo chiều dày còn lại ở thành ống bị ăn mòn rỗ. Loại đầu dò nào thường hợp nhất?"
+    chon: ["Đầu dò góc 70° sóng ngang", "Đầu dò sóng ngang pháp tuyến", "Đầu dò kép (hai phần tử)", "Đầu dò nhúng hội tụ trụ"]
+    dung: 2
+    giai: "Mục Các loại đầu dò: đầu dò kép tốt ở vùng sát bề mặt và vùng hội tụ giả hợp với vết rỗ không đều."
+  - q: "Đầu dò đường trễ giúp được việc gì?"
+    chon: ["Tăng độ xuyên sâu trong gang hạt thô", "Tạo sóng ngang khúc xạ trong mối hàn", "Bỏ hẳn nhu cầu dùng chất tiếp âm", "Cải thiện phân giải gần bề mặt"]
+    dung: 3
+    giai: "Mục Các loại đầu dò: xung phát kết thúc trong khối trễ trước khi sóng vào vật, nên vùng sát bề mặt rõ hơn."
+  - q: "Vì sao đầu dò sóng ngang pháp tuyến cần chất tiếp âm rất nhớt?"
+    chon: ["Vì sóng ngang không truyền được trong chất lỏng thường", "Vì chất nhớt làm tăng tần số của đầu dò", "Vì chất nhớt chống gỉ cho bề mặt thép", "Vì sóng ngang cần lớp tiếp âm thật dày"]
+    dung: 0
+    giai: "Mục Các loại đầu dò: sóng ngang không đi qua chất lỏng, nên cần chất tiếp âm rất nhớt."
+  - q: "Đầu dò có trường gần N = 40 mm. Tiêu cự nào KHÔNG thể đạt bằng hội tụ âm học?"
+    chon: ["20 mm", "24 mm", "30 mm", "50 mm"]
+    dung: 3
+    giai: "Mục Hội tụ chùm tia: không hội tụ được xa hơn chiều dài trường gần; 50 mm lớn hơn N."
+  - q: "Kiểm tra thanh tròn trong bể nước, muốn chùm gom thành một đường dọc thanh. Chọn kiểu hội tụ nào?"
+    chon: ["Hội tụ cầu (điểm)", "Hội tụ trụ (đường)", "Không hội tụ, tần số thấp", "Hội tụ giả của đầu dò kép"]
+    dung: 1
+    giai: "Mục Hội tụ chùm tia: hội tụ trụ gom chùm thành đường, hợp với ống và thanh."
+lien_quan:
+  - ten: Siêu âm (UT) – bài tổng quan
+    href: /phuong-phap/sieu-am-ut/
+  - ten: Siêu âm tiếp xúc và siêu âm nhúng
+    href: /phuong-phap/sieu-am-ut/tiep-xuc-va-nhung/
+  - ten: Âm – trở kháng, khúc xạ, trường gần
+    href: /kien-thuc-nen/am/
+  - ten: Siêu âm mảng pha (PAUT)
+    href: /phuong-phap/sieu-am-mang-pha-paut/
+  - ten: Tra cứu và công cụ tính
+    href: /tra-cuu/
+nguon:
+  - ten: Olympus – Ultrasonic Transducers Technical Notes (bản lưu tại ĐH Helsinki), mục cấu tạo, băng thông, trường gần, hội tụ, các loại đầu dò
+    url: https://electronics.physics.helsinki.fi/wp-content/uploads/2019/10/UT-technotes.pdf
+  - ten: Evident – Theory and Application of Precision Ultrasonic Thickness Gaging (đầu dò kép, đường trễ)
+    url: https://ims.evidentscientific.com/en/learn/white-papers/theory-and-application-of-precious-ultrasonic-thickness-gaging
+  - ten: Evident – Introduction to Flaw Detection
+    url: https://ims.evidentscientific.com/en/applications/introductory-ultrasonics/introduction-flaw-detection
+  - ten: NDE-ED (ndt-ed.org) – phần Ultrasonic Testing, tham khảo chung
+    url: https://www.nde-ed.org/
+---
+import Giong from '../../../components/Giong.astro';
+import DauDoChumTia from '../../../components/interactive/DauDoChumTia.astro';
+import TruongGanXa from '../../../components/interactive/TruongGanXa.astro';
+
+**Thuộc chuyên đề:** [Siêu âm (UT)](/phuong-phap/sieu-am-ut/). **Kiến thức nền cần biết:** [Âm](/kien-thuc-nen/am/) (trở kháng âm, khúc xạ, trường gần và độ loe chùm tia), [Sóng](/kien-thuc-nen/song/) (tần số, bước sóng, phổ tần).
+
+<Giong kieu="chuan-muc">
+
+Đầu dò (transducer) là bộ phận quyết định phần lớn chất lượng một phép kiểm tra siêu âm (Ultrasonic Testing – UT). Cùng một máy dò khuyết tật, đổi đầu dò là đổi độ nhạy, độ phân giải, vùng chết sát bề mặt và độ sâu kiểm tra được. Trang này trình bày cấu tạo đầu dò, các thông số tần số, các loại đầu dò thường gặp và cách hội tụ chùm tia.
+
+## Cấu tạo đầu dò
+
+Đầu dò biến xung điện của máy thành dao động cơ học khi phát, và biến dao động của tiếng vọng thành tín hiệu điện khi thu. Ba bộ phận chính:
+
+- **Phần tử hoạt động (active element):** vật liệu áp điện, thường là gốm đã phân cực. Bề dày danh nghĩa của phần tử bằng nửa bước sóng của tần số thiết kế.
+- **Lớp đệm (backing):** khối vật liệu đặc, suy giảm mạnh, gắn sau phần tử để hấp thụ năng lượng phát ra phía sau. Lớp đệm có trở kháng âm khớp với phần tử thì giảm chấn (damping) mạnh: xung ngắn, phân giải theo độ sâu tốt nhưng biên độ thấp. Lớp đệm lệch trở kháng thì nhiều năng lượng đi về phía trước hơn: độ nhạy cao hơn nhưng xung dài, phân giải kém.
+- **Lớp bảo vệ (wear plate):** che phần tử khỏi mài mòn. Ở đầu dò nhúng, đầu dò góc và đầu dò đường trễ, lớp này còn là lớp phối hợp trở kháng (matching layer), dày khoảng một phần tư bước sóng.
+
+Ngoài ra còn vỏ, đầu nối cáp và, với đầu dò góc, khối nêm (wedge) để tạo góc tới.
+
+## Tần số và băng thông
+
+Xung siêu âm rất ngắn nên không chỉ có một tần số mà chứa một dải tần. Phổ của xung có một **tần số đỉnh (peak frequency)**; **băng thông (bandwidth)** là khoảng giữa hai tần số mà biên độ phổ giảm 6 dB so với đỉnh. Con số in trên đầu dò (ví dụ 5 MHz) là tần số danh định.
+
+Xung càng ngắn thì băng thông càng rộng. Ghi chú kỹ thuật của Olympus nêu ví dụ: muốn độ dài xung khoảng 1 µs (đo ở mức −14 dB) cần băng thông khoảng 1–1,2 MHz. Cũng theo tài liệu này, dải tần dùng trong NDT trải từ 100 kHz đến 50 MHz; theo Evident, dò khuyết tật phần lớn dùng 0,5–10 MHz.
+
+Ba khả năng thường dùng để đánh giá đầu dò:
+
+- **Độ nhạy (sensitivity):** khả năng phát hiện mặt phản xạ nhỏ ở một độ sâu cho trước.
+- **Phân giải theo trục (axial resolution):** khả năng tách hai mặt phản xạ nằm gần nhau theo độ sâu, trên cùng đường chùm tia.
+- **Phân giải gần bề mặt (near-surface resolution):** khả năng thấy mặt phản xạ nằm sát bề mặt tiếp xúc.
+
+Giảm chấn mạnh cho phân giải tốt nhưng hy sinh độ nhạy; chọn đầu dò là chọn điểm cân bằng giữa hai yêu cầu này.
+
+## Các loại đầu dò
+
+- **Đầu dò tiếp xúc (contact):** áp trực tiếp lên vật qua lớp chất tiếp âm (couplant), phát sóng dọc thẳng góc bề mặt. Lớp bảo vệ phải chịu mài mòn và ăn mòn khi trượt trên thép.
+- **Đầu dò kép (dual element):** một phần tử phát, một phần tử thu riêng, đặt nghiêng trên hai đường trễ. Vì phần tử thu không phải chịu xung phát, vùng sát bề mặt rõ hơn. Hai chùm cắt nhau tạo vùng hội tụ giả (pseudo-focus), hợp với mặt phản xạ không đều như vết rỗ do ăn mòn. Góc mái (roof angle) nhỏ hơn hoặc phần tử lớn hơn thì vùng hội tụ giả nằm xa hơn. Evident không khuyến nghị đầu dò kép cho đo chiều dày chính xác cao, vì có thể trôi điểm không và có sai số hiệu chỉnh đường chữ V (V-path).
+- **Đầu dò đường trễ (delay line):** một phần tử gắn trên khối trễ thay được. Xung phát kết thúc trong khối trễ trước khi sóng vào vật, nên phân giải gần bề mặt tốt hơn; bù lại phải tính đến các tiếng vọng lặp ở mặt cuối khối trễ. Đường trễ chịu nhiệt độ cao chỉ dùng cho tiếp xúc ngắt quãng.
+- **Đầu dò nhúng (immersion):** dùng nước làm môi trường truyền, cho ghép âm đều, hợp với quét tự động và có thể hội tụ để tìm khuyết tật nhỏ. Kỹ thuật này trình bày ở trang [Siêu âm tiếp xúc và siêu âm nhúng](/phuong-phap/sieu-am-ut/tiep-xuc-va-nhung/).
+- **Đầu dò góc (angle beam):** phần tử gắn trên nêm, dùng khúc xạ và chuyển dạng sóng theo định luật Snell để tạo sóng ngang (hoặc sóng dọc) khúc xạ xiên trong vật. Dùng cho khuyết tật không song song bề mặt, điển hình là mối hàn; góc khúc xạ thường gặp 45°, 60°, 70°. Phép tính góc có ở bài [Âm](/kien-thuc-nen/am/).
+- **Đầu dò sóng ngang pháp tuyến (normal incidence shear wave):** phát sóng ngang thẳng góc bề mặt, dùng để đo vận tốc sóng ngang. Cần chất tiếp âm rất nhớt vì sóng ngang không truyền được trong chất lỏng thường.
+
+## Chùm tia: trường gần và độ loe
+
+Chùm tia của đầu dò phẳng gồm trường gần (near field) dài N = D² · f / (4v) và trường xa (far field) loe dần, như đã trình bày ở bài [Âm](/kien-thuc-nen/am/). Cuối trường gần là cực đại cuối cùng của áp suất trên trục; đó là điểm hội tụ tự nhiên của đầu dò. Độ loe giảm khi tăng tần số hoặc tăng đường kính phần tử.
+
+## Hội tụ chùm tia
+
+Đầu dò có thể được hội tụ bằng thấu kính âm hoặc phần tử cong để thu hẹp chùm ở một độ sâu, tăng độ nhạy với khuyết tật nhỏ.
+
+- **Hội tụ cầu (spherical, "điểm"):** chùm gom về một vùng nhỏ, hợp với khuyết tật nhỏ.
+- **Hội tụ trụ (cylindrical, "đường"):** chùm gom thành một đường, hợp với ống và thanh.
+
+Giới hạn quan trọng: đầu dò **không thể hội tụ về mặt âm học ở khoảng cách lớn hơn chiều dài trường gần N của nó**. Ghi chú kỹ thuật của Olympus đưa ra tiêu cự thực tế lớn nhất khoảng 0,6 N (theo cách định nghĩa tiêu cự trên mặt phẳng) đến 0,8 N (theo cách định nghĩa trên mục tiêu điểm). Vùng hội tụ (focal zone) tính từ chỗ biên độ trên trục tăng lên đến 6 dB dưới đỉnh tới chỗ giảm lại còn 6 dB dưới đỉnh.
+
+Khi sóng đi từ nước vào vật liệu có vận tốc cao hơn như thép, tiêu cự trong vật ngắn lại so với trong nước; người làm nhúng chỉnh quãng nước để bù.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Nếu máy siêu âm là cái đầu thì đầu dò là đôi tai kiêm cái miệng. Cùng một máy, đổi đầu dò là đổi cả cách "nghe". Có đầu dò thấy rõ lỗi sát mặt, có cái nhìn được sâu, có cái bắt được lỗi rất nhỏ. Trang này mở đầu dò ra xem bên trong, rồi điểm mặt các loại hay dùng.
+
+## Cấu tạo đầu dò
+
+Đầu dò giống một cái loa kiêm micro. Khi phát, nó biến xung điện thành rung động. Khi thu, nó biến rung động của tiếng vọng thành tín hiệu điện.
+
+Bên trong có ba thứ chính:
+
+- **Phần tử hoạt động:** một miếng gốm áp điện. Gặp điện thì nó rung, bị rung thì nó sinh điện. Miếng gốm dày khoảng nửa bước sóng của tần số thiết kế.
+- **Lớp đệm (backing):** khối đặc, "nuốt" sóng, dán sau miếng gốm. Nó như bàn tay chặn lên chuông vừa gõ.
+- **Lớp bảo vệ (wear plate):** tấm che mặt trước cho miếng gốm khỏi mòn. Ở đầu dò nhúng, đầu dò góc, đầu dò đường trễ, tấm này còn giúp sóng đi ra dễ hơn. Lúc đó nó gọi là lớp phối hợp, dày khoảng một phần tư bước sóng.
+
+Chặn chuông mạnh thì tiếng tắt nhanh, nhỏ hơn, nhưng gõ liên tiếp vẫn nghe tách bạch. Lớp đệm "khớp" trở kháng với miếng gốm cũng vậy. Xung ngắn, phân biệt rõ hai lỗi gần nhau theo độ sâu, nhưng tín hiệu yếu hơn. Lớp đệm lệch trở kháng thì ngược lại: nhạy hơn, nhưng xung dài.
+
+Khi xung dài, hai lỗi gần nhau dễ dính làm một.
+
+Ngoài ra còn vỏ, chỗ cắm cáp. Đầu dò góc có thêm cái nêm để bắn xiên.
+
+## Tần số và băng thông
+
+Xung siêu âm rất ngắn, nên nó không chỉ có một tần số mà gồm cả một dải. Dải đó có một **tần số đỉnh**. Khoảng giữa hai tần số mà độ mạnh giảm 6 dB so với đỉnh gọi là **băng thông**. Số 5 MHz in trên vỏ chỉ là tần số danh định.
+
+Xung càng ngắn thì băng thông càng rộng. Tài liệu của Olympus có ví dụ: muốn xung dài khoảng 1 µs (đo ở mức −14 dB). Khi đó cần băng thông khoảng 1–1,2 MHz.
+
+Cũng theo tài liệu đó, NDT dùng tần số từ 100 kHz đến 50 MHz. Theo Evident, dò khuyết tật phần lớn dùng 0,5–10 MHz.
+
+Người ta hay chấm đầu dò theo ba điểm:
+
+- **Độ nhạy:** thấy được lỗi nhỏ ở một độ sâu nhất định.
+- **Phân giải theo trục:** tách được hai lỗi nằm gần nhau theo độ sâu, trên cùng đường đi của sóng.
+- **Phân giải gần bề mặt:** thấy được lỗi nằm sát mặt đặt đầu dò.
+
+Giảm chấn mạnh thì phân giải tốt, nhưng độ nhạy giảm. Chọn đầu dò là tìm điểm vừa phải giữa hai thứ đó.
+
+## Các loại đầu dò
+
+- **Đầu dò tiếp xúc:** áp thẳng lên vật qua lớp gel, bắn sóng dọc vuông góc mặt. Mặt đầu dò phải chịu mòn, chịu gỉ khi kéo trên thép.
+- **Đầu dò kép:** hai miếng gốm riêng, một miếng phát, một miếng thu, đặt nghiêng trên hai khối trễ. Miếng thu không phải "nghe" tiếng phát, nên sát mặt thấy rõ hơn. Hai chùm cắt nhau tạo vùng hội tụ giả, hợp với vết rỗ ăn mòn lồi lõm.
+- Góc mái là góc nghiêng của hai miếng. Góc mái nhỏ hơn, hoặc miếng gốm to hơn, thì vùng hội tụ giả nằm xa hơn. Evident không khuyên dùng đầu dò kép để đo dày thật chính xác. Lý do là điểm không có thể trôi và có sai số do sóng đi đường chữ V.
+- **Đầu dò đường trễ:** một miếng gốm gắn trên khối trễ tháo được. Tiếng phát kết thúc trong khối trễ, trước khi sóng vào vật. Nhờ vậy vùng sát mặt rõ hơn. Bù lại, màn hình có thêm các tiếng vọng lặp ở đầu khối trễ phải tính đến.
+- Khối trễ chịu nhiệt chỉ dùng kiểu chạm vào đo rồi nhấc ra, không áp lâu.
+- **Đầu dò nhúng:** dùng nước để truyền sóng, nên ghép âm đều, hợp với quét tự động. Có thể hội tụ để bắt lỗi nhỏ. Cách làm có ở trang [Siêu âm tiếp xúc và siêu âm nhúng](/phuong-phap/sieu-am-ut/tiep-xuc-va-nhung/).
+- **Đầu dò góc:** miếng gốm gắn trên nêm. Sóng bẻ hướng khi vào thép (khúc xạ theo định luật Snell) và đổi dạng. Kết quả thường là sóng ngang đi xiên 45°, 60° hoặc 70°.
+- Đầu dò góc dùng cho lỗi không nằm song song mặt vật, điển hình là mối hàn. Cách tính góc có ở bài [Âm](/kien-thuc-nen/am/).
+- **Đầu dò sóng ngang pháp tuyến:** bắn sóng ngang thẳng xuống, dùng đo vận tốc sóng ngang. Phải dùng chất tiếp âm rất đặc, rất nhớt. Lý do là sóng ngang không đi qua được chất lỏng thường.
+
+## Chùm tia: trường gần và độ loe
+
+Bài [Âm](/kien-thuc-nen/am/) đã nói: chùm sóng có trường gần, rồi đến trường xa loe dần. Trường gần dài N = D² · f / (4v).
+
+Cuối trường gần là chỗ sóng trên trục mạnh lần cuối. Đó là điểm "tự hội tụ" của đầu dò. Tần số cao hơn hoặc miếng gốm to hơn thì chùm ít loe hơn.
+
+## Hội tụ chùm tia
+
+Bạn nhớ cái kính lúp gom nắng chứ? Người ta cũng gắn thấu kính âm, hoặc làm miếng gốm cong, để gom chùm sóng ở một độ sâu. Chùm hẹp lại thì bắt được lỗi nhỏ tốt hơn.
+
+Ví von này chỉ đúng phần "gom". Khác với ánh nắng, sóng âm không gom được ở xa tuỳ ý.
+
+- **Hội tụ cầu ("điểm"):** gom về một chấm nhỏ, hợp để bắt lỗi nhỏ.
+- **Hội tụ trụ ("đường"):** gom thành một vạch, hợp với ống và thanh.
+
+Điều cần nhớ: đầu dò **không gom được ở khoảng cách xa hơn trường gần N của chính nó**. Tài liệu của Olympus cho tiêu cự thực tế lớn nhất khoảng 0,6 N đến 0,8 N. Con số khác nhau tuỳ cách định nghĩa: đo trên mặt phẳng hay trên mục tiêu điểm.
+
+Vùng hội tụ là đoạn trên trục mà sóng mạnh không kém đỉnh quá 6 dB. Khi sóng đi từ nước vào thép (thép nhanh hơn nước), điểm hội tụ trong thép bị kéo gần lại. Người làm nhúng chỉnh quãng nước để bù.
+
+</Giong>
+
+## Chọn đầu dò theo việc
+
+| Việc cần làm | Loại đầu dò thường dùng | Lý do |
+|---|---|---|
+| Tìm tách lớp, đo chiều dày tấm thép | Tiếp xúc thẳng 0° | Sóng dọc vuông góc bề mặt, đơn giản |
+| Đo chiều dày còn lại ở thành ống ăn mòn rỗ | Đầu dò kép | Phân giải gần bề mặt tốt, vùng hội tụ giả hợp mặt phản xạ không đều |
+| Đo vật mỏng, cần thấy vùng sát bề mặt | Đầu dò đường trễ | Xung phát kết thúc trong khối trễ |
+| Kiểm tra mối hàn | Đầu dò góc (45°, 60°, 70°) | Sóng ngang xiên gặp khuyết tật không song song bề mặt |
+| Quét tự động trong bể, tìm khuyết tật nhỏ | Đầu dò nhúng, có thể hội tụ cầu hoặc trụ | Ghép âm đều, chùm hẹp ở độ sâu cần xem |
+| Đo vận tốc sóng ngang của vật liệu | Sóng ngang pháp tuyến | Phát sóng ngang thẳng góc, cần chất tiếp âm rất nhớt |
+
+Bảng chỉ là gợi ý chung; loại đầu dò, tần số và kích thước cụ thể do quy trình kỹ thuật và tiêu chuẩn của từng việc quy định.
+
+## Minh hoạ tương tác
+
+<DauDoChumTia />
+
+### Nhắc lại: trường gần, trường xa và độ loe chùm tia
+
+<TruongGanXa />

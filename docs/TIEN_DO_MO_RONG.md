@@ -19,11 +19,12 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 | 11 | Dòng xoáy xung PEC (`DongXoayXung`), sóng dẫn tầm ngắn định lượng QSR (`SongDanQsr`), có ôn tập; nút cam "về ảnh bìa trang chủ" (/#ban-do-ndt) cạnh nút lên đầu trang | Xong 18/12, QA vòng 1 ĐẠT (2 TB đã sửa) |
 | 12 | Mục /tra-cuu/ (menu "Tra cứu"): bảng tính chất vật liệu (UT 19 vật liệu, hệ số phản xạ, %IACS và δ, nguồn gamma) + 6 máy tính (λ, trường gần/độ loe, Snell, dB, δ dòng xoáy, phân rã và bình phương nghịch đảo) | Xong 18/12, QA vòng 1: 1 TB (số chì) đã sửa |
 | 13 | Vi ba – sóng milimét (`ViBa`, nhóm mới "Vi ba" ở /phuong-phap/), Lịch sử NDT (/tong-quan/lich-su-ndt/, dòng thời gian `DongThoiGian`) | Xong 18/12, QA vòng 1 ĐẠT (1 TB đã sửa). Đủ mọi mục nde-ed có |
+| 14 | Chuyên đề Siêu âm phần 1: bài UT chuyển thành `phuong-phap/sieu-am-ut/index.mdx` (URL giữ nguyên) làm trang mục lục chuyên đề; 2 trang con /phuong-phap/sieu-am-ut/dau-do-va-chum-tia/ (`DauDoChumTia`) và /tiep-xuc-va-nhung/ (`TiepXucNhung`) | Xong 20/12, QA vòng 1 ĐẠT (1 TB câu Dân dã dài đã sửa) |
 
 ## Cách làm một lượt (đã chạy được)
 1. Đọc file này, STYLE_GUIDE (mục 4 cho bài PP, 4b cho bài nền), CHUAN_MINH_HOA.
 2. Xem mục lục trang tương ứng trên nde-ed.org bằng trình duyệt tích hợp trên máy anh (máy chủ không vào được) để đủ ý; ghi URL vào SOURCES.md.
-3. Bài mới: chép khuôn (`phuong-phap/sieu-am-ut.mdx` hoặc `kien-thuc-nen/dien.mdx`), thêm `href`/`co: true` trong `src/data/phuong-phap.ts`.
+3. Bài mới: chép khuôn (`phuong-phap/sieu-am-ut/index.mdx` hoặc `kien-thuc-nen/dien.mdx`), thêm `href`/`co: true` trong `src/data/phuong-phap.ts`.
 4. Minh hoạ: chép khung 3 thẻ của `DienCoBan.astro` (thẻ, canvas, IntersectionObserver, `khung()`, `bac()` viết số kiểu Việt).
 5. `npm run build`, chụp màn hình 1200 px và 380 px bằng Playwright (máy chủ `python3 -m http.server -d dist`), soi bằng mắt.
 6. Agent kiểm tra (subagent Sonnet) chấm theo QA_CHECKLIST, tối đa 3 vòng; ghi QA_LOG, COST_LOG; PR vào main, anh duyệt gộp; cập nhật bản xem trước local.
@@ -62,3 +63,6 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 - Lượt 9: build song song có thể lỗi "Cannot find module .astro/.prerender" do chung thư mục .astro; chờ ~60 giây build lại. Playwright đôi khi cần NODE_PATH=$(npm root -g).
 - Lượt 10: câu hỏi trắc nghiệm do agent viết hay để đáp án đúng dài nhất → brief ôn tập sau nên yêu cầu các lựa chọn dài tương đương và nhiễu hợp lý. SVG có link bên trong không được dùng role="img" (dùng role="group"). Viết câu năng lực công nghệ ("phát hiện tốt") phải cùng mức với phần Nguyên lý ("thường").
 - Lượt 11: kiểm độ dài đáp án ôn tập bằng script (đáp án đúng / lựa chọn dài kế tiếp < 1,5) trước khi chấm. Công cụ /chon-phuong-phap/ CHƯA có PEC, QSR (cần bổ sung luật theo nội dung bài).
+- Lượt 14: trang con của một phương pháp đặt trong thư mục cùng tên (`sieu-am-ut/index.mdx` + `sieu-am-ut/<trang-con>.mdx`), frontmatter `nhom: Siêu âm (UT)`, `nhom_url: /phuong-phap/sieu-am-ut/`; nhớ sửa đường dẫn import thành `../../../`. Mục "vật lý sóng âm" của kế hoạch không viết trang riêng vì trùng bài nền Âm/Sóng; trang mục lục chuyên đề trỏ sang đó. WebFetch (công cụ phía máy chủ) đọc được PDF/trang Evident, TWI dù Bash bị proxy chặn.
+- Lượt 14: Agent chủ tự viết (2 trang + 2 minh hoạ) rồi 1 Agent kiểm tra Sonnet chấm là đủ cho lượt 2 trang; brief kiểm tra kèm file tóm tắt nguồn (/tmp/brief/nguon-l14.md) để Agent kiểm tra khỏi tra lại.
+- Lượt 14: A-scan nhiều tiếng vọng nên cộng các xung đã chỉnh lưu (|cos|) thay vì cộng sóng rồi chỉnh lưu, để hình khớp với tiêu chí "tách được" tính theo bao.
