@@ -1,0 +1,96 @@
+---
+// Bài LT: thử giảm áp (ảnh hưởng nhiệt độ) và thang độ nhạy các kỹ thuật.
+---
+<figure class="minh-hoa" data-doro data-pagefind-ignore>
+  <h3>Thử nghiệm: đo tốc độ rò và chọn kỹ thuật đủ nhạy</h3>
+  <div class="mh-nut" data-nhom="the" role="group" aria-label="Chọn thử nghiệm">
+    <button type="button" data-v="ap" aria-pressed="true">1. Thử giảm áp</button>
+    <button type="button" data-v="nhay" aria-pressed="false">2. Thang độ nhạy</button>
+  </div>
+  <p class="dr-huong"></p>
+  <canvas class="cv-dr" role="img" aria-label="Đồ thị thử rò rỉ"></canvas>
+  <div data-khoi="ap">
+    <label>Tốc độ rò thật: <output data-o="q"></output> mbar·L/s
+      <input type="range" data-i="q" min="-4" max="0" step="0.25" value="-2" /></label>
+    <label>Thể tích kín: <output data-o="v"></output> L
+      <input type="range" data-i="v" min="0" max="3" step="0.1" value="0.5" /></label>
+    <label>Khí nguội đi (−) hoặc ấm lên (+) trong lúc đo: <output data-o="dt"></output> °C
+      <input type="range" data-i="dt" min="-1" max="1" step="0.1" value="0" /></label>
+  </div>
+  <div data-khoi="nhay" hidden>
+    <label>Tốc độ rò cần tìm: <output data-o="m"></output> mbar·L/s
+      <input type="range" data-i="m" min="-12" max="0" step="0.5" value="-3" /></label>
+  </div>
+  <p class="mh-loi" aria-live="polite"></p>
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: tốc độ rò = thể tích × độ giảm áp / thời gian. Khí chỉ cần nguội đi một chút là áp cũng giảm, dễ tưởng nhầm là rò. Rò càng nhỏ càng phải dùng kỹ thuật nhạy hơn như heli.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Thử giảm áp: áp suất tuyệt đối 2.500 mbar, 20 °C, đo 10 phút, coi tốc độ rò không đổi. Thang độ nhạy lấy theo sách điện tử của hãng INFICON; giá trị thực tế tuỳ thiết bị, hình dạng chi tiết và người thao tác.</p>
+</figure>
+<style>[data-khoi][hidden] { display: none; } .cv-dr { background: #F5F7FA; border-radius: 6px; } .dr-huong { margin: .3rem 0 .5rem; }</style>
+<script>
+  import { khiSapThay, nhomNut } from './khung-3d';
+  import { canvas2D, PHONG } from './ve-2d';
+  import { so } from './three-chung';
+  const P0 = 2500, TG = 600, TK = 293;
+  const mu = (n: number) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[n];
+  const luy = (e: number) => { let k = Math.floor(e + 1e-9), h = Math.round(10 ** (e - k) * 10) / 10; if (h >= 10) { h = 1; k++; } if (k >= -2) return String(+(h * 10 ** k).toPrecision(2)).replace('.', ','); return (h === 1 ? '' : String(h).replace('.', ',') + ' × ') + '10⁻' + String(-k).split('').map((c) => mu(+c)).join(''); };
+  const tron = (x: number) => (x >= 100 ? String(Math.round(x)) : String(+x.toPrecision(3)).replace('.', ','));
+  const KY: [string, number, number][] = [ // tên, mức thực tế (1 = nguồn không nêu), mức tốt nhất (log10 mbar·L/s)
+    ['Bọt: nhúng nước', Math.log10(5e-2), -4], ['Bọt: quét xà phòng', 1, -3], ['Giảm áp', -2, Math.log10(5e-4)], ['Heli, đầu hút', -7, -7], ['Heli, chân không', -12, -12]];
+  khiSapThay('[data-doro]', (goc) => {
+    const i = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!, loi = goc.querySelector('.mh-loi')!, cv = goc.querySelector('canvas')!;
+    const o = (k: string, v: string) => { goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!.value = v; i(k).setAttribute('aria-valuetext', v); };
+    const the = nhomNut(goc, 'the', () => doi());
+    const ap = () => { const q = 10 ** +i('q').value, V = 10 ** +i('v').value, dT = +i('dt').value; const ro = (q * TG) / V, nh = (P0 * dT) / TK; return { q, V, dT, ro, nh, tong: ro - nh, bieu: ((ro - nh) * V) / TG }; };
+    const ve = canvas2D(cv, (W) => (W < 520 ? 270 : 320), (g, W, H) => {
+      g.font = `13px ${PHONG}`; g.lineWidth = 1;
+      if (the() === 'ap') {
+        const d = ap(), x0 = 62, x1 = W - 14, y0 = 40, y1 = H - 38;
+        const lon = Math.max(Math.abs(d.ro), Math.abs(d.tong), 2) * 1.15, tren = Math.max(0, -d.tong) * 1.2 + lon * .08;
+        const X = (t: number) => x0 + ((x1 - x0) * t) / TG, Y = (gi: number) => y0 + ((gi + tren) / (lon + tren)) * (y1 - y0);
+        g.strokeStyle = '#8C97A8'; g.beginPath(); g.moveTo(x0, y0 - 6); g.lineTo(x0, y1); g.lineTo(x1, y1); g.stroke();
+        g.fillStyle = '#4A5468'; g.textAlign = 'center'; for (const p of [0, 2, 4, 6, 8, 10]) g.fillText(String(p), X(p * 60), y1 + 16); g.fillText('Thời gian (phút)', (x0 + x1) / 2, H - 6);
+        g.textAlign = 'right'; g.fillText('2.500', x0 - 5, Y(0) + 4); const vach = lon * .8; g.fillText((P0 - vach).toLocaleString('vi-VN', { maximumFractionDigits: vach < 10 ? 1 : 0 }), x0 - 5, Y(vach) + 4);
+        g.textAlign = 'left'; g.fillText('Áp suất (mbar)', 6, 18);
+        g.setLineDash([4, 4]); g.beginPath(); g.moveTo(x0, Y(0)); g.lineTo(x1, Y(0)); g.stroke(); g.setLineDash([]);
+        const duong = (gi: (t: number) => number, m: string, r: number, dut = false) => { g.strokeStyle = m; g.lineWidth = r; g.setLineDash(dut ? [7, 5] : []); g.beginPath(); for (let k = 0; k <= 60; k++) { const t = k * 10; k ? g.lineTo(X(t), Y(gi(t))) : g.moveTo(X(t), Y(gi(t))); } g.stroke(); g.setLineDash([]); };
+        duong((t) => (d.ro * t) / TG, '#1E4E8C', 2.5, true);
+        duong((t) => (d.ro * t) / TG - d.nh * (1 - Math.exp(-t / 150)) / (1 - Math.exp(-4)), '#E8541E', 3);
+        g.fillStyle = '#1E4E8C'; g.fillRect(W - 206, 10, 14, 3); g.fillText('chỉ do rò', W - 188, 16); g.fillStyle = '#C2410C'; g.fillRect(W - 116, 10, 14, 3); g.fillText('đồng hồ chỉ', W - 98, 16);
+      } else {
+        const m = +i('m').value, x0 = 12, x1 = W - 12, X = (e: number) => x0 + ((x1 - x0) * -e) / 12.5, hh = (H - 50) / KY.length;
+        KY.forEach(([ten, tt, lt], k) => {
+          const y = 10 + k * hh, duoc = m >= tt - 1e-9, co = m >= lt - 1e-9;
+          g.fillStyle = '#1A1F2B'; g.font = `600 13px ${PHONG}`; g.fillText(`${duoc ? '✓' : co ? '?' : '✗'} ${ten}${tt > 0 ? ' (chỉ có mức lý thuyết)' : ''}`, x0, y + 13);
+          const b = hh - 26; g.fillStyle = '#E3E8EF'; g.fillRect(x0, y + 19, x1 - x0, b);
+          if (lt < tt) { g.fillStyle = '#F7D9BF'; g.fillRect(x0, y + 19, X(lt) - x0, b); }
+          g.fillStyle = duoc ? '#1E4E8C' : '#9FB2CC'; if (tt <= 0) g.fillRect(x0, y + 19, X(tt) - x0, b);
+        });
+        g.font = `13px ${PHONG}`; g.strokeStyle = '#E8541E'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(X(m), 6); g.lineTo(X(m), H - 34); g.stroke();
+        g.fillStyle = '#4A5468'; for (const e of [0, -3, -6, -9, -12]) { g.textAlign = e ? 'center' : 'left'; g.fillText(e ? luy(e) : '1', X(e) - (e ? 0 : 2), H - 20); } g.textAlign = 'center'; g.fillText('mbar·L/s (sang phải là rò nhỏ dần)', W / 2, H - 4); g.textAlign = 'left';
+      }
+    });
+    function doi() {
+      goc.querySelectorAll<HTMLElement>('[data-khoi]').forEach((d) => { d.hidden = d.dataset.khoi !== the(); });
+      const huong = goc.querySelector('.dr-huong')!;
+      if (the() === 'ap') {
+        huong.textContent = 'Bơm khí vào thể tích kín rồi canh đồng hồ 10 phút. Thử cho khí nguội đi một chút xem chuyện gì xảy ra.';
+        const d = ap(); o('q', luy(+i('q').value)); o('v', tron(d.V)); o('dt', (d.dT > 0 ? '+' : '') + so(d.dT).replace('-', '−'));
+        const g1 = Math.abs(d.tong);
+        loi.textContent = `Sau 10 phút đồng hồ ${d.tong >= 0 ? 'giảm' : 'tăng'} ${tron(g1)} mbar. Tính ra: ${tron(d.V)} L × ${tron(g1)} mbar / 600 s = ${tron(Math.abs(d.bieu))} mbar·L/s${d.tong < 0 ? ' theo chiều ngược lại' : ''}. `
+          + (d.dT === 0 ? (g1 < 1 ? 'Độ giảm quá nhỏ, đồng hồ thường khó đọc được. Phải đo lâu hơn hoặc giảm thể tích.' : 'Nhiệt độ ổn định nên kết quả đúng bằng tốc độ rò thật.')
+            : Math.abs(d.nh) < d.ro * .1 ? `Nhiệt độ làm lệch ${tron(Math.abs(d.nh))} mbar, còn nhỏ so với phần do rò.`
+            : `Trong đó riêng nhiệt độ làm lệch ${tron(Math.abs(d.nh))} mbar, ` + (d.dT < 0 ? 'nên tưởng rò nhiều hơn thật.' : 'che bớt phần giảm do rò, dễ kết luận nhầm là kín.'));
+      } else {
+        huong.textContent = 'Kéo vạch cam tới tốc độ rò cần tìm. Thanh xanh: tầm đo nguồn nêu cho kỹ thuật đó. Phần cam nhạt: mới chỉ có con số lý thuyết. Đầu mút bên phải của mỗi thanh là giới hạn, chỉ đạt khi điều kiện rất tốt.';
+        const e = +i('m').value, s = 10 ** -e; o('m', luy(e));
+        const tg = s < 60 ? `${tron(s)} giây` : s < 3600 ? `${tron(s / 60)} phút` : s < 86400 ? `${tron(s / 3600)} giờ` : s < 31557600 ? `${tron(s / 86400)} ngày` : `${Math.round(s / 31557600).toLocaleString('vi-VN')} năm`;
+        const ds = KY.filter((k) => e >= k[1] - 1e-9).map((k) => k[0].toLowerCase());
+        loi.textContent = `Với mức rò này, phải mất khoảng ${tg} mới lọt ra 1 cm³ khí (ở 1 bar). Kỹ thuật có tầm đo tới mức này: ${ds.join('; ')}.` + (e <= -11.5 ? ' Đây là giới hạn tốt nhất của máy, ngoài hiện trường khó đạt.' : '') + (KY.some((k) => e < k[1] - 1e-9 && e >= k[2] - 1e-9) ? ' Dấu ? là kỹ thuật mà nguồn chỉ nêu khả năng theo lý thuyết ở mức này, nên phải thử trên mẫu rò chuẩn trước khi tin.' : '');
+      }
+      cv.setAttribute('aria-label', 'Đồ thị thử rò rỉ. ' + loi.textContent);
+      ve();
+    }
+    goc.querySelectorAll('input').forEach((x) => x.addEventListener('input', doi));
+    doi();
+  });
+</script>

@@ -1,0 +1,30 @@
+---
+// Khung dùng chung cho cảnh 3D: canvas, nút xoay/phóng, hình dự phòng khi không có WebGL.
+// Script của minh hoạ gọi ganKhung3D(goc, cauHinh) trong ./khung-3d.ts.
+const { nhan } = Astro.props;
+---
+<div class="khung-3d">
+  <canvas class="cv-3d" tabindex="0" role="img" aria-label={nhan}></canvas>
+  <div class="du-phong" hidden>
+    <p><strong>Thiết bị này không chạy được cảnh 3D (WebGL).</strong> Phần chữ và các nút bên dưới vẫn dùng được.</p>
+    <slot />
+  </div>
+</div>
+<div class="dk-xoay">
+  <button type="button" data-n="trai" aria-label="Xoay cảnh sang trái">⟲ Xoay</button>
+  <button type="button" data-n="phai" aria-label="Xoay cảnh sang phải">Xoay ⟳</button>
+  <button type="button" data-n="vao" aria-label="Phóng to cảnh">＋</button>
+  <button type="button" data-n="ra" aria-label="Thu nhỏ cảnh">－</button>
+  <button type="button" data-n="lai" aria-label="Đặt lại góc nhìn">Đặt lại</button>
+</div>
+<style>
+  .khung-3d { position: relative; aspect-ratio: 1 / 1; background: #F5F7FA; border-radius: 6px; overflow: hidden; margin-top: .6rem; }
+  @media (min-width: 560px) { .khung-3d { aspect-ratio: 16 / 10; } }
+  .khung-3d.khong-webgl { aspect-ratio: auto; padding: .6rem; }
+  .khung-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+  .khung-3d canvas:focus-visible { outline: 3px solid #1E4E8C; outline-offset: -3px; }
+  .khung-3d.khong-webgl canvas { display: none; }
+  .dk-xoay { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+  .dk-xoay[hidden] { display: none; }
+  .dk-xoay button { min-height: 44px; min-width: 44px; padding: .3rem .8rem; font: inherit; font-size: .88rem; border: 1px solid var(--xanh); background: #fff; color: var(--xanh); border-radius: 8px; cursor: pointer; }
+</style>

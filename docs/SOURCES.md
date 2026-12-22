@@ -91,7 +91,7 @@ Lượt 5 (18/12/2026): N = D²/(4λ), áp suất trên trục p/p₀ = 2|sin(π
 | Evident – Eddy Current Array | https://ims.evidentscientific.com/en/probes/eddy-current-array | 18/12/2026 | ECA | Ghép kênh, phủ rộng một lượt, C-scan |
 | Evident – ứng dụng rãnh đuôi én tua-bin, SCC đường ống | https://ims.evidentscientific.com/en/applications/turbine-dovetail-inspection-eddy-current-array ; https://ims.evidentscientific.com/en/applications/stress-corrosion-crack-detection-pipelines-eddy-current-array | 18/12/2026 | ECA | Ví dụ ứng dụng; chế độ cầu (tuyệt đối) hoặc phát–thu |
 | ASTM E1441 | https://www.astm.org/Standards/E1441.htm | 18/12/2026 | CT | Hướng dẫn: cơ sở vật lý–toán, phần cứng/phần mềm, hiệu năng; không có tiêu chí chấp nhận |
-| ISO 15708-2/-3/-4 | https://www.iso.org/standard/87454.html (…455, …456) | 18/12/2026 | CT | CHỈ TÊN qua kết quả tìm kiếm, chưa mở được trang; cần kiểm chứng |
+| ISO 15708-2/-3/-4 | https://www.iso.org/standard/87454.html (…455, …456) | 18/12/2026 | CT | Đã mở 22/12/2026: ISO 15708-2:2025 (Principles, equipment and samples; đọc qua committee.iso.org), -3:2025, -4:2025 |
 
 Không dùng: ISO 20669 (là dòng xoáy xung đo bề dày, không phải ECA); ASME Code Case 2235 (chưa xác nhận trên asme.org). Công thức phổ quát: d = √((c·t/2)² − S²); FBP lọc Ram-Lak; M = SDD/SOD, voxel ≈ điểm ảnh/M, nhoè tiêu điểm F(M−1)/M. Giá trị minh hoạ (số cuộn ECA, SDD 800 mm, điểm ảnh 0,1 mm…) ghi ở ghi chú từng minh hoạ.
 
@@ -106,8 +106,8 @@ Không dùng: ISO 20669 (là dòng xoáy xung đo bề dày, không phải ECA);
 | PMC3987368 – A short history of sonography | https://pmc.ncbi.nlm.nih.gov/articles/PMC3987368 | 18/12/2026 | Lịch sử siêu âm | 1842, 1880, 1949, 1952, 1958 (nguồn ghi "Read"; bài dùng tên phổ biến John Reid) |
 | NIBIB – X-rays | https://www.nibib.nih.gov/science-education/science-topics/x-rays | 18/12/2026 | X-quang/CT | Xương hấp thụ tốt; CT cho lát cắt; rủi ro tích luỹ, trẻ em nhạy hơn |
 | WHO – Justification of medical exposure | https://www.who.int/teams/environment-climate-change-and-health/radiation-and-health/medical-exposure/justification | 18/12/2026 | An toàn bức xạ y tế | Biện minh và tối ưu hoá |
-| IAEA – Justification and optimization | https://www.iaea.org/resources/rpop/resources/international-safety-standards/justification-and-optimization | 18/12/2026 | An toàn | CHỈ thấy qua tìm kiếm, cần kiểm chứng |
-| Radiopaedia – Hounsfield unit | https://radiopaedia.org/articles/hounsfield-unit | 18/12/2026 | Thang HU | CHỈ thấy qua tìm kiếm, cần kiểm chứng; HU nước 0, khí −1000 là phổ quát |
+| IAEA – Justification and optimization | https://www.iaea.org/resources/rpop/resources/international-safety-standards/justification-and-optimization | 18/12/2026 | An toàn | Đã mở trang 22/12/2026 |
+| Radiopaedia – Hounsfield unit | https://radiopaedia.org/articles/hounsfield-unit | 18/12/2026 | Thang HU | Đã mở trang 22/12/2026; HU nước 0, khí −1000 là phổ quát |
 | Nobel – Y học 1979 | https://www.nobelprize.org/prizes/medicine/1979/summary/ | 18/12/2026 | Lịch sử CT | Cormack, Hounsfield |
 | FDA – MRI Benefits and Risks | https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks | 18/12/2026 | An toàn MRI | Vật bay, RF làm nóng, ồn, MR Safe/Conditional, gadolinium |
 | NIBIB – MRI | https://www.nibib.nih.gov/science-education/science-topics/magnetic-resonance-imaging-mri | 18/12/2026 | Nguyên lý MRI | Proton của nước, xung RF, gadolinium |
@@ -159,7 +159,7 @@ Phổ quát: Wien λmax = 2.898 µm·K / T; Stefan–Boltzmann σT⁴; θc = arc
 | ASTM D6431 – hướng dẫn dùng phương pháp điện trở suất dòng một chiều | https://www.astm.org/Standards/D6431.htm | 18/12/2026 | tim-ho-rong-trong-dat | Nguồn trong mục nguon |
 | ASTM D5777 – hướng dẫn dùng phương pháp địa chấn khúc xạ | https://www.astm.org/Standards/D5777.htm | 18/12/2026 | tim-ho-rong-trong-dat | Nguồn trong mục nguon |
 
-Ghi chú: ASTM C805/C597, POF, TCVN, ngưỡng 75 mm của C876, năm bản AMPP SP0102 ghi "cần kiểm chứng". Phổ quát: GPR d = v·t/2, v = c/√εr.
+Ghi chú: 22/12/2026 đã đối chiếu tên ASTM C805, C597 và ASTM C876 (4.2: lớp bảo vệ > 75 mm làm lấy trung bình điện thế các thanh kề nhau; 1.2: bê tông khô, bề mặt phủ hoặc trám). POF, TCVN, năm bản AMPP SP0102: chưa đối chiếu. Phổ quát: GPR d = v·t/2, v = c/√εr.
 
 ## Lượt 11 – Dòng xoáy xung (PEC), sóng dẫn tầm ngắn định lượng (QSR)
 | Nguồn | URL | Ngày xem | Bài | Ghi chú |
@@ -207,3 +207,21 @@ Cần kiểm chứng: hệ số 0,51 (nửa góc loe −6 dB) và 1,22 (mép đi
 | Evident – Straight Beam Tests (tutorial) | https://ims.evidentscientific.com/en/learn/ndt-tutorials/flaw-detection/straight-beam-tests | 20/12/2026 | (chỉ xem) | Chỉ một câu về các loại đầu dò thẳng; không dùng số liệu |
 
 Suy ra trong bài (không cần nguồn riêng): quãng nước L > T·v_nước/v_vật (Mode 2), L > 2T·v_nước/v_vật (Mode 3); thép ≈ 0,25, acrylic ≈ 0,54.
+
+## Lượt 15 – nâng cấp NDT là gì, VT, RT, PT, MT, LT và sửa lỗi
+
+| Nguồn | URL | Ngày xem | Dùng cho | Ý đã lấy |
+|---|---|---|---|---|
+| ISO 17637:2016 (bản xem trước) | https://cdn.standards.iteh.ai/samples/67259/66d3da29ffc047608796f203b3240cb3/ISO-17637-2016.pdf | 22/12/2026 | VT | Tối thiểu 350 lx, khuyến nghị 500 lx; mắt trong 600 mm, góc ≥ 30° |
+| HII – Welders Visual Inspection Handbook 2013 | https://hii.com/wp-content/uploads/2025/06/Welders_Visual_Inspection_Handbook-2013_WEB.pdf | 22/12/2026 | VT | Khuyết tật bề mặt mối hàn |
+| Waygate – Geometric unsharpness | https://www.waygatetechnologies.com/blog/what-determining-geometric-unsharpness-radiographs | 22/12/2026 | RT | Ug = F·b/a |
+| NCPWB – Radiograph Interpretation | https://mcaa.org/ncpwb/wp-content/uploads/sites/4/2016/07/NCPWB-TR-RadiographInterpretation.pdf | 22/12/2026 | RT | Hình dạng khuyết tật mối hàn trên phim |
+| ASTM E1417-99 (bản xem trước) | https://cdn.standards.iteh.ai/samples/8127/dfbde862be6c4979a6f4d835ebfa4b4d/ASTM-E1417-99.pdf | 22/12/2026 | PT | Loại I/II, phương pháp A–D, mức nhạy, thấm ≥ 10 phút, bột khô 10 phút–4 giờ (bản cũ, trong bài ghi rõ là ví dụ) |
+| PCC – Penetrant Testing | https://spot.pcc.edu/welding/NDTWEB/pt_section.pdf | 22/12/2026 | PT | Dài > 3 lần rộng là chỉ thị dài; hiện 7–30 phút (dẫn ASME) |
+| TWI – Defects of all orientations (MPI) | https://www.twi-global.com/technical-knowledge/faqs/faq-in-magnetic-particle-inspection-how-do-we-ensure-that-defects-of-all-orientations-are-detected | 22/12/2026 | MT | Hai hướng từ hoá vuông góc |
+| NRC – đào tạo hạt từ ML12146A182 | https://www.nrc.gov/docs/ml1214/ml12146a182.pdf | 22/12/2026 | MT | Từ trường vòng, dọc; góc cắt |
+| Spectro-UV – Magnetic Particle Examination | https://spectro-uv.com/pages/magnetic-particle-examination | 22/12/2026 | MT | Lực nâng gông: AC 10 lb, DC 40 lb |
+| INFICON – Leak Testing in the Automotive Industry | https://www.inficon.com/media/7992/download/-Portals-0-PDF-ebooks-INFICON_E-Book_LeakTestingInTheAutomotiveIndustry_mika00en-b_1604.pdf?latest=1 | 22/12/2026 | LT | Q = V·Δp/Δt; bảng độ nhạy; ví dụ ảnh hưởng nhiệt độ |
+| Leybold – Basics of leak detection | https://www.leybold.com/en/knowledge/vacuum-fundamentals/leak-detection/basics-of-leak-detection | 22/12/2026 | LT | Đơn vị, khái niệm tốc độ rò |
+| NIST – NBS Technical Note 1177 (J. Cohen, 1983) | https://www.nist.gov/node/1756301 | 22/12/2026 | anh-nhiet-y-te | Tên, tác giả, năm |
+| Wikipedia – Eddy current | https://en.wikipedia.org/wiki/Eddy_current | 22/12/2026 | lich-su-ndt | Foucault, tháng 9/1855 |

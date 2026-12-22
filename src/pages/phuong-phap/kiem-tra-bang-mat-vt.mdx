@@ -5,14 +5,14 @@ description: Kiểm tra bằng mắt (VT) là phương pháp NDT đầu tiên v�
 nhom: Phương pháp NDT cơ bản
 nhom_url: /phuong-phap/
 ngay: 2026-12-07
-cap_nhat: 2026-12-07
+cap_nhat: 2026-12-22
 faq:
   - q: Vì sao kiểm tra bằng mắt thường được làm trước các phương pháp khác?
     a: VT nhanh, rẻ và cho biết ngay tình trạng bề mặt. Khuyết tật lớn, bề mặt bẩn hoặc mối hàn sai kích thước được phát hiện sớm, tránh tốn công thẩm thấu, hạt từ hay siêu âm trên chi tiết vốn đã không đạt.
   - q: Kiểm tra bằng mắt có thấy được vết nứt nằm bên trong không?
     a: Không. VT chỉ đánh giá được những gì nhìn thấy trên bề mặt tiếp cận được. Khuyết tật nằm kín bên trong cần phương pháp khác như siêu âm (UT) hoặc chụp ảnh bức xạ (RT).
   - q: Ánh sáng và khoảng cách quan sát cần bao nhiêu?
-    a: Giá trị cụ thể về độ rọi, khoảng cách và góc nhìn do tiêu chuẩn áp dụng và quy trình kỹ thuật của dự án quy định. Không có một con số chung cho mọi trường hợp.
+    a: Theo ISO 17637 (kiểm tra bằng mắt mối hàn nóng chảy), bề mặt phải được chiếu sáng tối thiểu 350 lx, khuyến nghị 500 lx; mắt đặt trong vòng 600 mm và góc nhìn không nhỏ hơn 30° so với bề mặt. Tiêu chuẩn khác có thể quy định khác, nên luôn theo quy trình của dự án.
   - q: Kỹ thuật viên VT có cần kiểm tra thị lực không?
     a: Có. Thị lực của người kiểm tra được thử định kỳ theo quy định của hệ thống chứng nhận hoặc của chủ sử dụng lao động, vì chất lượng kiểm tra phụ thuộc trực tiếp vào khả năng quan sát.
 on_tap:
@@ -44,6 +44,14 @@ on_tap:
     chon: ["Đèn UV-A", "Dưỡng đo mối hàn (weld gauge)", "Rò chuẩn", "Đầu dò bobbin"]
     dung: 1
     giai: "Mục Thiết bị: thước và dưỡng đo mối hàn đo chiều cao phần đắp, cạnh mối hàn, độ lẹm."
+  - q: "Bạn nghi có rãnh lẹm chạy dọc mép mối hàn. Nên cầm đèn thế nào?"
+    chon: ["Chiếu thẳng góc từ trên xuống cho sáng đều", "Chiếu xiên thấp, ánh sáng đi ngang qua mối hàn", "Chiếu xiên thấp, ánh sáng đi dọc theo mối hàn", "Tắt đèn, chỉ dùng ánh sáng trong xưởng"]
+    dung: 1
+    giai: "Mục Ánh sáng, khoảng cách và góc nhìn: rãnh đổ bóng rõ nhất khi ánh sáng đi ngang qua nó."
+  - q: "Theo ISO 17637, độ rọi tối thiểu trên bề mặt khi kiểm tra bằng mắt mối hàn là bao nhiêu?"
+    chon: ["100 lx", "200 lx", "350 lx", "1.000 lx"]
+    dung: 2
+    giai: "Mục Ánh sáng, khoảng cách và góc nhìn: tối thiểu 350 lx, khuyến nghị 500 lx."
 lien_quan:
   - ten: Thẩm thấu (PT)
     href: /phuong-phap/tham-thau-pt/
@@ -62,8 +70,13 @@ nguon:
     url: https://www.iso.org/search.html?q=ISO%205817
   - ten: ASME – Boiler and Pressure Vessel Code (BPVC) Section V
     url: https://www.asme.org/codes-standards/find-codes-standards/bpvc-v-bpvc-section-v-nondestructive-examination
+  - ten: "ISO 17637:2016 – bản xem trước (độ rọi, khoảng cách, góc nhìn)"
+    url: https://cdn.standards.iteh.ai/samples/67259/66d3da29ffc047608796f203b3240cb3/ISO-17637-2016.pdf
+  - ten: "HII – Welders Visual Inspection Handbook 2013 (PDF)"
+    url: https://hii.com/wp-content/uploads/2025/06/Welders_Visual_Inspection_Handbook-2013_WEB.pdf
 ---
 import Giong from '../../components/Giong.astro';
+import AnhSangVT3D from '../../components/interactive/AnhSangVT3D.astro';
 
 **Kiến thức nền cần biết:** [Vật liệu và quá trình](/kien-thuc-nen/vat-lieu-va-qua-trinh/) (khuyết tật hàn, ăn mòn, nứt mỏi), [Mao dẫn](/kien-thuc-nen/mao-dan/) (khi VT kết hợp thẩm thấu).
 
@@ -80,7 +93,60 @@ VT có hai hình thức:
 - **VT trực tiếp (direct visual testing):** mắt người kiểm tra ở gần bề mặt, có thể dùng thêm kính lúp, thước hoặc dưỡng đo.
 - **VT gián tiếp hay từ xa (remote visual testing):** quan sát qua thiết bị như ống soi hoặc camera, dùng khi không tiếp cận trực tiếp được, ví dụ bên trong ống, bình hoặc ở vị trí trên cao.
 
-Điều kiện chiếu sáng, khoảng cách và góc nhìn tối thiểu được quy định theo tiêu chuẩn áp dụng và quy trình kỹ thuật, nên bài này không nêu con số chung. Thị lực của kỹ thuật viên được kiểm tra định kỳ để bảo đảm khả năng quan sát đạt yêu cầu của hệ thống chứng nhận hoặc chủ sử dụng lao động.
+Thị lực của kỹ thuật viên được kiểm tra định kỳ để bảo đảm khả năng quan sát đạt yêu cầu của hệ thống chứng nhận hoặc chủ sử dụng lao động.
+
+### Ánh sáng, khoảng cách và góc nhìn
+
+Với mối hàn nóng chảy, ISO 17637 nêu điều kiện cho VT trực tiếp:
+
+- Độ rọi trên bề mặt tối thiểu 350 lx; khuyến nghị 500 lx.
+- Đủ chỗ để đặt mắt trong vòng 600 mm tính từ bề mặt.
+- Góc nhìn không nhỏ hơn 30° so với bề mặt.
+
+Nếu không đạt được các điều kiện này thì chuyển sang gương, ống soi hoặc camera. Tiêu chuẩn khác có thể đặt giá trị khác, nên quy trình của dự án luôn là căn cứ cuối cùng.
+
+Đủ sáng chưa phải là đủ. Hướng chiếu cũng quyết định độ tương phản. Đèn chiếu thẳng góc làm bề mặt sáng đều và xoá bóng; đèn chiếu xiên (oblique lighting) làm rãnh, lỗ, gờ đổ bóng nên dễ nhận ra hơn. Rãnh hoặc vết nứt đổ bóng rõ nhất khi ánh sáng đi ngang qua nó, vì vậy nên đổi hướng đèn ít nhất hai lần tại cùng một vị trí.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Trước khi mua xe cũ, bạn làm gì đầu tiên? Chắc chắn là đi quanh xe, nhìn xem có móp, gỉ hay vết sơn lạ không. Kiểm tra bằng mắt (Visual Testing – VT) cũng giống vậy. Nó là phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) đầu tiên và cơ bản nhất.
+
+Thường mình làm VT trước các phương pháp khác. Đó là thẩm thấu (Penetrant Testing – PT), hạt từ (Magnetic Particle Testing – MT) và siêu âm (Ultrasonic Testing – UT). Lỗi lớn mà thấy sớm thì đỡ tốn công làm tiếp.
+
+## Nguyên lý
+
+Ánh sáng chiếu lên bề mặt rồi phản xạ vào mắt. Mình thấy lỗi khi nó khác nền về hình dạng, bóng đổ hoặc màu. Sự khác biệt đó gọi là độ tương phản (contrast).
+
+Nên kết quả phụ thuộc bốn việc: ánh sáng, khoảng cách, góc nhìn và đôi mắt của người kiểm tra.
+
+Có hai cách làm:
+
+- **VT trực tiếp (direct visual testing):** mắt ở gần bề mặt. Có thể thêm kính lúp, thước hoặc dưỡng đo.
+- **VT gián tiếp hay từ xa (remote visual testing):** nhìn qua ống soi hoặc camera. Dùng khi không với tới, như trong lòng ống, trong bình hay chỗ trên cao.
+
+Mắt kỹ thuật viên cũng được thử thị lực định kỳ, như bác tài phải khám mắt khi đổi bằng.
+
+### Ánh sáng, khoảng cách và góc nhìn
+
+Với mối hàn nóng chảy, ISO 17637 nêu ba điều kiện khi nhìn trực tiếp:
+
+- Mặt được chiếu sáng ít nhất 350 lx, nên có 500 lx.
+- Mắt đặt được trong vòng 600 mm tính từ bề mặt.
+- Góc nhìn không nhỏ hơn 30° so với bề mặt.
+
+Không làm được thì dùng gương, ống soi hoặc camera. Tiêu chuẩn khác có thể đặt số khác. Vì vậy cứ theo quy trình của dự án.
+
+Đủ sáng chưa phải là đủ, hướng chiếu cũng quan trọng. Bạn thử soi đèn pin sát mặt tường xem. Mọi vết lồi lõm hiện ra hết, còn chiếu thẳng thì tường trông phẳng lì.
+
+Mối hàn cũng vậy. Rãnh hay vết nứt đổ bóng rõ nhất khi ánh sáng đi ngang qua nó. Nên ở mỗi chỗ, hãy đổi hướng đèn ít nhất hai lần.
+
+</Giong>
+
+<AnhSangVT3D />
+
+<Giong kieu="chuan-muc">
 
 ## Thiết bị
 
@@ -102,6 +168,16 @@ Với VT từ xa, ảnh hoặc video thu được có thể đưa vào hồ sơ 
 6. Ghi nhận vị trí, loại và kích thước chỉ thị, kèm ảnh nếu có thể.
 7. Đánh giá theo tiêu chuẩn chấp nhận và lập báo cáo.
 
+## Kiểm tra trước, trong và sau khi hàn
+
+VT hiệu quả nhất khi làm ở cả ba giai đoạn, vì nhiều khuyết tật bên trong bắt nguồn từ lỗi nhìn thấy được trước đó:
+
+- **Trước khi hàn:** góc vát, khe hở chân, độ lệch mép, độ sạch và độ khô của mép hàn, đúng vật liệu hàn.
+- **Trong khi hàn:** lớp lót (root pass) có ngấu đều không, xỉ có được làm sạch giữa các lớp không, có nứt hoặc rỗ ở từng lớp không.
+- **Sau khi hàn:** hình dạng, kích thước mối hàn, lẹm, rỗ bề mặt, chảy tràn, nứt, bắn toé, biến dạng.
+
+Ví dụ, khe hở chân quá hẹp là lỗi thấy được bằng mắt trước khi hàn; bỏ qua nó thì sau này dễ thành thiếu thấu chân, lúc đó phải dùng UT hoặc RT mới tìm ra.
+
 ## Phát hiện được gì, không phát hiện được gì
 
 **Phát hiện tốt:** các khuyết tật và bất thường nhìn thấy được trên bề mặt: nứt hở lớn, cháy thủng (burn-through), rỗ bề mặt (surface porosity), lẹm (undercut), chảy tràn (overlap), sai kích thước mối hàn, ăn mòn (corrosion) và biến dạng (distortion). VT cũng đánh giá hình dạng, độ đồng đều và độ sạch của bề mặt.
@@ -117,23 +193,6 @@ Với VT từ xa, ảnh hoặc video thu được có thể đưa vào hồ sơ 
 </Giong>
 
 <Giong kieu="dan-da">
-
-Trước khi mua xe cũ, bạn làm gì đầu tiên? Chắc chắn là đi quanh xe, nhìn xem có móp, gỉ hay vết sơn lạ không. Kiểm tra bằng mắt (Visual Testing – VT) cũng giống vậy. Nó là phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT) đầu tiên và cơ bản nhất.
-
-Thường mình làm VT trước các phương pháp khác. Đó là thẩm thấu (Penetrant Testing – PT), hạt từ (Magnetic Particle Testing – MT) và siêu âm (Ultrasonic Testing – UT). Lỗi lớn mà thấy sớm thì đỡ tốn công làm tiếp.
-
-## Nguyên lý
-
-Ánh sáng chiếu lên bề mặt rồi phản xạ vào mắt. Mình thấy lỗi khi nó khác nền về hình dạng, bóng đổ hoặc màu. Sự khác biệt đó gọi là độ tương phản (contrast).
-
-Nên kết quả phụ thuộc bốn việc: ánh sáng, khoảng cách, góc nhìn và đôi mắt của người kiểm tra.
-
-Có hai cách làm:
-
-- **VT trực tiếp (direct visual testing):** mắt ở gần bề mặt. Có thể thêm kính lúp, thước hoặc dưỡng đo.
-- **VT gián tiếp hay từ xa (remote visual testing):** nhìn qua ống soi hoặc camera. Dùng khi không với tới, như trong lòng ống, trong bình hay chỗ trên cao.
-
-Ánh sáng, khoảng cách và góc nhìn cụ thể phải theo tiêu chuẩn áp dụng và quy trình kỹ thuật. Mình không tự đoán con số. Mắt kỹ thuật viên cũng được thử thị lực định kỳ, như bác tài phải khám mắt khi đổi bằng.
 
 ## Thiết bị
 
@@ -156,6 +215,16 @@ Với VT từ xa, ảnh hoặc video thu được có thể đưa vào hồ sơ.
 5. Đo những thông số cần, như kích thước mối hàn, độ lẹm, độ biến dạng.
 6. Ghi lại vị trí, loại và kích thước chỉ thị. Chụp ảnh nếu được.
 7. So với tiêu chuẩn chấp nhận để kết luận, rồi viết báo cáo.
+
+## Kiểm tra trước, trong và sau khi hàn
+
+Đừng đợi hàn xong mới nhìn. Nhiều lỗi bên trong bắt đầu từ một lỗi thấy được bằng mắt.
+
+- **Trước khi hàn:** xem góc vát, khe hở chân, độ lệch mép. Mép hàn có sạch và khô không, que hay dây hàn có đúng loại không.
+- **Trong khi hàn:** lớp lót (root pass) ngấu đều chưa. Xỉ giữa các lớp đã gõ sạch chưa. Từng lớp có nứt hay rỗ không.
+- **Sau khi hàn:** xem hình dạng, kích thước, lẹm, rỗ, chảy tràn, nứt, bắn toé, cong vênh.
+
+Ví dụ, khe hở chân quá hẹp thì nhìn là thấy. Bỏ qua nó, sau này dễ thành thiếu thấu chân. Lúc đó phải dùng UT hoặc RT mới tìm ra.
 
 ## Phát hiện được gì, không phát hiện được gì
 

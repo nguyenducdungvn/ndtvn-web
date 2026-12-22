@@ -1,0 +1,109 @@
+---
+// Bài MT: hướng từ trường của từng cách từ hoá so với hướng vết nứt trên trục / ống.
+import Khung3D from './Khung3D.astro';
+---
+<figure class="minh-hoa" data-tuhoa3d data-pagefind-ignore>
+  <h3>Thử nghiệm: chọn cách từ hoá cho đúng hướng vết nứt (3D)</h3>
+  <p>Trục thép có một vết nứt ở mặt trên. Chọn cách từ hoá, xoay vết nứt rồi xem hạt từ có tụ lại không. Vòng và đường màu xanh là đường sức từ của lần từ hoá đầu.</p>
+  <div class="mh-nut" data-nhom="cach" role="group" aria-label="Cách từ hoá">
+    <button type="button" data-v="dong" aria-pressed="true">Dòng điện qua trục</button>
+    <button type="button" data-v="thanh" aria-pressed="false">Thanh dẫn trong ống</button>
+    <button type="button" data-v="cuon" aria-pressed="false">Cuộn dây</button>
+    <button type="button" data-v="gong" aria-pressed="false">Gông từ dọc trục</button>
+  </div>
+  <Khung3D nhan="Trục thép có vết nứt, đường sức từ và hạt từ" />
+  <label>Góc vết nứt so với trục: <output data-o="goc"></output>° (0° = dọc trục, 90° = ngang trục)
+    <input type="range" data-i="goc" min="0" max="90" step="5" value="90" /></label>
+  <label class="th-hai"><input type="checkbox" data-i="hai" /> Từ hoá thêm lần hai theo hướng vuông góc</label>
+  <p class="mh-loi" aria-live="polite"></p>
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: dòng điện chạy dọc trục tạo từ trường vòng quanh trục, bắt nứt dọc; cuộn dây và gông đặt dọc trục tạo từ trường dọc, bắt nứt ngang. Từ hoá hai hướng vuông góc thì không sót hướng nào.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Lượng hạt từ vẽ theo thành phần từ trường vuông góc với vết nứt; thực tế còn tuỳ cường độ từ hoá, độ sâu nứt và loại hạt.</p>
+</figure>
+<style>
+  .th-hai { display: flex !important; align-items: center; gap: .6rem; min-height: 44px; }
+  .th-hai input { width: 22px; height: 22px; accent-color: var(--xanh); }
+</style>
+<script>
+  import { ganKhung3D, khiSapThay, nhomNut, thanhNoi, itDong } from './khung-3d';
+  import { huyNhom, rad } from './three-chung';
+  import type { Canh } from './three-chung';
+  const R = 16, N = 900;
+  const TEN: Record<string, [string, boolean]> = { // [mô tả, từ trường vòng?]
+    dong: ['Dòng điện chạy dọc trục nên từ trường chạy vòng quanh trục', true],
+    thanh: ['Dòng điện chạy trong thanh dẫn xuyên lòng ống nên từ trường chạy vòng theo thành ống', true],
+    cuon: ['Cuộn dây quấn quanh trục nên từ trường chạy dọc theo trục', false],
+    gong: ['Hai chân gông đặt dọc trục nên từ trường chạy dọc từ chân này sang chân kia', false],
+  };
+  khiSapThay('[data-tuhoa3d]', (goc) => {
+    const iG = goc.querySelector<HTMLInputElement>('[data-i=goc]')!, iH = goc.querySelector<HTMLInputElement>('[data-i=hai]')!;
+    const oG = goc.querySelector<HTMLOutputElement>('[data-o=goc]')!, loi = goc.querySelector('.mh-loi')!;
+    let canh: Canh | null = null, nhom: any = null;
+    const cach = nhomNut(goc, 'cach', doi);
+    iG.addEventListener('input', doi); iH.addEventListener('change', doi);
+    function doi() {
+      const a = +iG.value; oG.value = String(a);
+      const [mt, vong] = TEN[cach()];
+      const cat = vong ? 90 - a : a; // góc giữa nứt và đường sức
+      let kq = cat >= 45 ? 'Hạt từ tụ thành đường rõ.' : cat >= 20 ? 'Chỉ thị yếu dần, dễ bỏ sót.' : 'Nứt gần song song với đường sức nên hầu như không có chỉ thị.';
+      if (iH.checked) kq = `Lần từ hoá thứ hai vuông góc với lần đầu, góc cắt là ${90 - cat}°. ` + (cat < 45 ? 'Nhờ lần hai mà vết nứt hiện rõ.' : 'Lần đầu đã thấy rõ, lần hai giúp không sót vết nứt hướng khác.');
+      loi.textContent = `${mt}. Vết nứt cắt đường sức một góc ${cat}°. ${kq}`;
+      ve3D(vong, a);
+    }
+    function ve3D(vong: boolean, a: number) {
+      if (!canh) return;
+      const T = canh.THREE, c = cach();
+      if (nhom) huyNhom(nhom);
+      nhom = new T.Group(); canh.scene.add(nhom);
+      const L = (m: string, o = 1) => new T.MeshLambertMaterial({ color: m, transparent: o < 1, opacity: o, depthWrite: o >= 1, side: o < 1 ? 2 : 0 });
+      const them = (g: any, m: any, x = 0, y = 0, z = 0) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); nhom.add(o); return o; };
+      // trục hoặc ống
+      if (c === 'thanh') {
+        them(new T.CylinderGeometry(R, R, 120, 48, 1, true), L('#AEBACB', .8)).rotation.z = Math.PI / 2;
+        them(new T.CylinderGeometry(11, 11, 120, 48, 1, true), L('#8E9BB0', .55)).rotation.z = Math.PI / 2;
+        for (const x of [-60, 60]) { const v = them(new T.RingGeometry(11, R, 48), new T.MeshLambertMaterial({ color: '#8E9BB0', side: 2 }), x); v.rotation.y = Math.PI / 2; }
+        them(new T.CylinderGeometry(3.5, 3.5, 160, 24), L('#C77B30')).rotation.z = Math.PI / 2;
+      } else them(new T.CylinderGeometry(R, R, 120, 48), L('#AEBACB')).rotation.z = Math.PI / 2;
+      const xanh = new T.MeshBasicMaterial({ color: '#1E4E8C' }), cam = new T.MeshBasicMaterial({ color: '#E8541E' });
+      const mui = (p: number[], h: number[], m: any, r = 1.6) => { const k = them(new T.ConeGeometry(r, r * 2.6, 12), m, p[0], p[1], p[2]); k.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(...(h as [number, number, number])).normalize()); };
+      if (vong) {
+        for (const x of [-45, -28, 28, 45]) { const t = them(new T.TorusGeometry(R + 3, .5, 8, 64), xanh, x); t.rotation.y = Math.PI / 2; mui([x, R + 3, 0], [0, 0, 1], xanh); mui([x, 0, R + 3], [0, -1, 0], xanh); }
+        if (c === 'dong') for (const s of [-1, 1]) them(new T.CylinderGeometry(20, 20, 6, 32), L('#C77B30'), s * 64).rotation.z = Math.PI / 2;
+        const xa = c === 'dong' ? 68 : 80;
+        nhom.add(thanhNoi(T, [-xa - 24, 0, 0], [-xa - 6, 0, 0], 1.3, cam)); mui([-xa - 4, 0, 0], [1, 0, 0], cam, 3);
+        nhom.add(thanhNoi(T, [xa + 2, 0, 0], [xa + 14, 0, 0], 1.3, cam)); mui([xa + 16, 0, 0], [1, 0, 0], cam, 3);
+      } else if (c === 'cuon') {
+        for (let i = 0; i < 6; i++) for (const s of [-1, 1]) { const t = them(new T.TorusGeometry(R + 7, 1.3, 10, 48), L('#C77B30'), s * (28 + i * 3)); t.rotation.y = Math.PI / 2; }
+        for (let k = 0; k < 8; k++) { const g = (k + .5) * Math.PI / 4, y = (R + 2.4) * Math.sin(g), z = (R + 2.4) * Math.cos(g); nhom.add(thanhNoi(T, [-66, y, z], [66, y, z], .45, xanh)); mui([20, y, z], [1, 0, 0], xanh); mui([66, y, z], [1, 0, 0], xanh); }
+      } else {
+        const m = L('#2B3445');
+        for (const x of [-38, 38]) them(new T.BoxGeometry(11, 30, 14), m, x, R + 14);
+        them(new T.BoxGeometry(88, 11, 16), L('#1E4E8C'), 0, R + 34);
+        for (const z of [-9, -4.5, 4.5, 9]) { const y = Math.sqrt(R * R - z * z) + .7; nhom.add(thanhNoi(T, [-32, y, z], [32, y, z], .45, xanh)); mui([14, y, z], [1, 0, 0], xanh); mui([-20, y, z], [1, 0, 0], xanh); }
+      }
+      // vết nứt trên mặt trụ: s chạy dọc vết nứt
+      const ca = Math.cos(rad(a)), sa = Math.sin(rad(a)), D = 11;
+      const tren = (s: number, n: number, r: number) => { const x = s * ca - n * sa, cung = (s * sa + n * ca) / R; return [x, r * Math.cos(cung), r * Math.sin(cung)] as [number, number, number]; };
+      const lech = (s: number) => .7 * Math.sin(s * .9) + .4 * Math.sin(s * 2.1);
+      const ds = Array.from({ length: 24 }, (_, i) => { const s = -D + (2 * D * i) / 23; return new T.Vector3(...tren(s, lech(s), R + .05)); });
+      them(new T.TubeGeometry(new T.CatmullRomCurve3(ds), 60, .35, 6), new T.MeshBasicMaterial({ color: '#14181F' }));
+      // hạt từ
+      const m1 = vong ? ca : sa, m2 = iH.checked ? (vong ? sa : ca) : 0, manh = Math.max(m1, m2);
+      const nTu = Math.round(N * Math.pow(manh, 2.2) * (manh < .26 ? .15 : 1)), nRai = 160;
+      const hat = new T.InstancedMesh(new T.SphereGeometry(.42, 6, 5), new T.MeshLambertMaterial({ color: '#C2281C' }), nTu + nRai);
+      const mt = new T.Matrix4(); let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+      const cuoi: [number, number][] = [], dau: [number, number][] = [];
+      for (let i = 0; i < nTu + nRai; i++) {
+        const s0 = (rnd() - .5) * 40, n0 = (rnd() - .5) * 26;
+        const x0 = [s0 * ca + n0 * sa, n0 * ca - s0 * sa] as [number, number]; // rải đều trên mặt, không phụ thuộc góc nứt
+        dau.push(x0);
+        if (i < nTu) { const s = (rnd() * 2 - 1) * D; cuoi.push([s, lech(s) + (rnd() + rnd() - 1) * 1.5]); } else cuoi.push(x0);
+      }
+      const dat = (u: number) => { for (let i = 0; i < cuoi.length; i++) { mt.setPosition(...tren(dau[i][0] + (cuoi[i][0] - dau[i][0]) * u, dau[i][1] + (cuoi[i][1] - dau[i][1]) * u, R + .4)); hat.setMatrixAt(i, mt); } hat.instanceMatrix.needsUpdate = true; };
+      nhom.add(hat); const nh = nhom;
+      if (itDong()) { dat(1); canh.ve(); return; }
+      let t = 0; dat(0); canh.chay((dt) => { t = Math.min(1, t + dt / 900); dat(t * (2 - t)); return t < 1 && nh === nhom; });
+    }
+    doi();
+    ganKhung3D(goc, { tam: [0, 6, 0], khoangCach: 300, rongNhin: 170, phuongVi: 0.45, nangGoc: 0.75 }).then((c) => { canh = c; doi(); });
+  });
+</script>

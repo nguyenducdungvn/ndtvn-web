@@ -1,0 +1,152 @@
+---
+// Bài "NDT là gì": một khối kim loại có 7 khuyết tật, chọn từng phương pháp để xem thấy được gì.
+import Khung3D from './Khung3D.astro';
+---
+<figure class="minh-hoa" data-bay3d data-pagefind-ignore>
+  <h3>Thử nghiệm: một khối kim loại, bảy cách nhìn (3D)</h3>
+  <p>Khối dưới đây có sẵn 7 khuyết tật đánh số. Chọn một phương pháp để xem nó tìm được khuyết tật nào. Kéo ngang để xoay khối.</p>
+  <div class="mh-nut" data-nhom="pp" role="group" aria-label="Chọn phương pháp">
+    <button type="button" data-v="VT" aria-pressed="true">Mắt (VT)</button>
+    <button type="button" data-v="PT" aria-pressed="false">Thẩm thấu (PT)</button>
+    <button type="button" data-v="MT" aria-pressed="false">Hạt từ (MT)</button>
+    <button type="button" data-v="ET" aria-pressed="false">Dòng xoáy (ET)</button>
+    <button type="button" data-v="UT" aria-pressed="false">Siêu âm (UT)</button>
+    <button type="button" data-v="RT" aria-pressed="false">Bức xạ (RT)</button>
+    <button type="button" data-v="LT" aria-pressed="false">Rò rỉ (LT)</button>
+  </div>
+  <div class="mh-nut" data-nhom="vl" role="group" aria-label="Chọn vật liệu">
+    <button type="button" data-v="thep" aria-pressed="true">Thép cacbon</button>
+    <button type="button" data-v="nhom" aria-pressed="false">Nhôm</button>
+  </div>
+  <Khung3D nhan="Khối kim loại trong suốt có bảy khuyết tật đánh số" />
+  <p class="mh-loi" aria-live="polite"></p>
+  <ol class="bay-ds"></ol>
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: VT, PT, MT, ET tìm khuyết tật ở bề mặt hoặc sát bề mặt; UT và RT nhìn được vào bên trong nhưng nhạy với hướng khuyết tật khác nhau; LT chỉ thấy lối rò xuyên thành.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Giả định kiểm tra từ mặt trên, vật dày, bề mặt sạch; RT chiếu thẳng từ trên xuống. "Hạn chế" nghĩa là có thể thấy nhưng còn tuỳ kích thước, hướng, kỹ thuật và thiết bị.</p>
+</figure>
+<style>
+  .bay-ds { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .35rem; font-size: .92rem; line-height: 1.5; }
+  @media (min-width: 640px) { .bay-ds { grid-template-columns: 1fr 1fr; } }
+  .bay-ds :global(li) { border: 1px solid var(--vien); border-left-width: 6px; border-radius: 8px; padding: .4rem .6rem; }
+  .bay-ds :global(li[data-m="2"]) { border-left-color: #E8772E; }
+  .bay-ds :global(li[data-m="1"]) { border-left-color: #F2C14E; }
+  .bay-ds :global(li[data-m="0"]) { border-left-color: #A9B4C4; color: var(--chu-phu); }
+</style>
+<script>
+  import { ganKhung3D, khiSapThay, nhomNut, nhanChu, itDong, thanhNoi } from './khung-3d';
+  import { huyNhom } from './three-chung';
+  import type { Canh } from './three-chung';
+
+  const KT = ['Nứt hở ra mặt trên', 'Nứt nằm sát dưới mặt', 'Rỗ khí bên trong', 'Tách lớp nằm ngang', 'Nứt đứng bên trong', 'Ăn mòn ở mặt đáy', 'Lỗ rò xuyên thành'];
+  type O = [number, string];
+  const PP: Record<string, { loi: string; kq: O[] }> = {
+    VT: { loi: 'Mắt chỉ thấy những gì lộ ra trên bề mặt nhìn tới được.', kq: [
+      [1, 'Thấy nếu vết nứt đủ rộng, đủ sáng'], [0, 'Không lộ ra ngoài'], [0, 'Nằm bên trong'], [0, 'Nằm bên trong'], [0, 'Nằm bên trong'], [0, 'Ở mặt đáy; phải nhìn từ phía dưới'], [1, 'Thấy nếu miệng lỗ đủ to']] },
+    PT: { loi: 'Chất thẩm thấu chui vào mọi khe hở ra mặt được phủ, rồi bị chất hiện hút ngược ra.', kq: [
+      [2, 'Có miệng hở nên chất lỏng vào được'], [0, 'Không có miệng hở'], [0, 'Nằm bên trong'], [0, 'Nằm bên trong'], [0, 'Nằm bên trong'], [0, 'Ở mặt đáy, không được phủ'], [2, 'Miệng lỗ hở ra mặt trên']] },
+    MT: { loi: 'Từ thông rò ra ở khuyết tật hở mặt hoặc sát mặt, hút hạt từ tụ lại.', kq: [
+      [2, 'Từ thông rò mạnh khi nứt cắt ngang đường sức'], [1, 'Gần mặt vẫn có thể thấy, càng sâu càng mờ'], [0, 'Quá sâu'], [0, 'Quá sâu'], [0, 'Quá sâu'], [0, 'Quá sâu so với mặt từ hoá'], [1, 'Miệng lỗ có thể cho chỉ thị']] },
+    ET: { loi: 'Dòng xoáy tập trung ở lớp mặt, nên chỉ nhạy với khuyết tật gần đầu dò.', kq: [
+      [2, 'Nứt cắt ngang dòng xoáy'], [1, 'Thấy được nếu còn trong tầm thấm của dòng xoáy'], [0, 'Quá sâu'], [0, 'Quá sâu'], [0, 'Quá sâu'], [0, 'Vật dày nên dòng xoáy không tới đáy'], [1, 'Miệng lỗ làm đổi tín hiệu']] },
+    UT: { loi: 'Sóng siêu âm đi vào trong và dội lại. Mặt khuyết tật vuông góc với chùm tia thì dội mạnh nhất.', kq: [
+      [1, 'Cần đầu dò góc, tốt nhất từ phía đối diện'], [1, 'Dễ lẫn trong vùng chết sát đầu dò thẳng'], [1, 'Mặt cầu làm sóng tản ra nên tín hiệu yếu'], [2, 'Nằm ngang, vuông góc chùm tia nên dội mạnh'], [1, 'Đứng song song chùm thẳng; cần đầu dò góc hoặc TOFD'], [2, 'Đo được thành còn lại'], [1, 'Lỗ nhỏ, khó phân biệt']] },
+    RT: { loi: 'Tia đi xuyên từ trên xuống. Chỗ nào mất nhiều kim loại dọc theo tia thì ảnh tối hơn.', kq: [
+      [1, 'Thấy nếu nứt đủ sâu và dọc theo tia'], [1, 'Mất ít kim loại nên mờ'], [2, 'Khuyết tật dạng khối, tạo vệt tối rõ'], [0, 'Dẹt và vuông góc với tia nên gần như không đổi chiều dày'], [1, 'Thấy được khi mặt nứt gần dọc theo tia và nứt đủ mở; lệch đi là dễ mất'], [2, 'Thành mỏng đi, ảnh tối hơn'], [1, 'Chấm tối nhỏ nếu lỗ đủ rộng']] },
+    LT: { loi: 'Tạo chênh áp hai phía rồi tìm chỗ khí lọt qua. Không lọt thì không thấy.', kq: [
+      [0, 'Chưa xuyên thành'], [0, 'Chưa xuyên thành'], [0, 'Không thông ra ngoài'], [0, 'Không thông ra ngoài'], [0, 'Chưa xuyên thành'], [0, 'Thành mỏng đi nhưng vẫn kín'], [2, 'Khí lọt qua, nổi bọt']] },
+  };
+  const MAU = ['#8C97A8', '#F2B632', '#E8541E'];
+  const TEN = ['Không thấy', 'Hạn chế', 'Thấy tốt'];
+
+  khiSapThay('[data-bay3d]', (goc) => {
+    const loi = goc.querySelector('.mh-loi')!, ds = goc.querySelector('.bay-ds')!;
+    let canh: Canh | null = null, kt: any[][] = [], dung: any = null, khoi: any = null;
+    const pp = nhomNut(goc, 'pp', doi), vl = nhomNut(goc, 'vl', doi);
+
+    function ketQua(): O[] {
+      if (pp() === 'MT' && vl() === 'nhom') return KT.map(() => [0, 'Nhôm không nhiễm từ'] as O);
+      return PP[pp()].kq;
+    }
+    function doi() {
+      const kq = ketQua();
+      const tot = kq.map((k, i) => (k[0] === 2 ? i + 1 : 0)).filter(Boolean), hc = kq.map((k, i) => (k[0] === 1 ? i + 1 : 0)).filter(Boolean);
+      loi.textContent = (pp() === 'MT' && vl() === 'nhom' ? 'Nhôm không nhiễm từ nên không dùng được hạt từ. Hãy thử PT hoặc ET.' : PP[pp()].loi)
+        + ` Thấy tốt: ${tot.length ? 'số ' + tot.join(', ') : 'không có'}. Hạn chế: ${hc.length ? 'số ' + hc.join(', ') : 'không có'}.`;
+      ds.innerHTML = kq.map((k, i) => `<li data-m="${k[0]}"><strong>${i + 1}. ${KT[i]}</strong>: ${TEN[k[0]].toLowerCase()}. ${k[1]}.</li>`).join('');
+      ve3D(kq);
+    }
+    function ve3D(kq: O[]) {
+      if (!canh) return;
+      const T = canh.THREE;
+      khoi.color.set(vl() === 'nhom' ? '#DDE4EC' : '#B4C2D6');
+      kt.forEach((ms, i) => ms.forEach((m) => { m.color.set(MAU[kq[i][0]]); m.emissive.set(kq[i][0] === 2 ? '#B33A08' : '#000'); }));
+      if (dung) huyNhom(dung);
+      dung = new T.Group(); canh.scene.add(dung);
+      const L = (c: string, o = 1) => new T.MeshLambertMaterial({ color: c, transparent: o < 1, opacity: o, depthWrite: o >= 1 });
+      const hop = (w: number, h: number, d: number, x: number, y: number, z: number, m: any, cha = dung) => { const b = new T.Mesh(new T.BoxGeometry(w, h, d), m); b.position.set(x, y, z); cha.add(b); return b; };
+      let chay: any = null; // nhóm chạy dọc theo khối
+      const p = pp();
+      if (p === 'VT') {
+        chay = new T.Group();
+        const non = new T.Mesh(new T.ConeGeometry(16, 34, 32, 1, true), new T.MeshBasicMaterial({ color: '#FFE28A', transparent: true, opacity: .4, side: 2, depthWrite: false })); non.position.y = 17.2; chay.add(non);
+        const den = new T.Mesh(new T.CylinderGeometry(5, 3.4, 14, 20), L('#2B3445')); den.position.y = 40; chay.add(den);
+      } else if (p === 'PT') {
+        hop(118, .8, 58, 0, .6, 0, L('#F6F3EE', .75));
+        hop(3, .9, 25, -48, 1.1, 0, new T.MeshBasicMaterial({ color: '#D3202E' }));
+        const c = new T.Mesh(new T.CylinderGeometry(3, 3, .9, 24), new T.MeshBasicMaterial({ color: '#D3202E' })); c.position.set(54, 1.1, 0); dung.add(c);
+      } else if (p === 'MT') {
+        chay = new T.Group(); const m = L('#2B3445');
+        hop(6, 26, 10, -17, 13.5, 0, m, chay); hop(6, 26, 10, 17, 13.5, 0, m, chay); hop(40, 8, 12, 0, 29, 0, L('#1E4E8C'), chay);
+        for (const z of [-9, 0, 9]) for (const d of [4, 9]) {
+          const cg = new T.QuadraticBezierCurve3(new T.Vector3(-17, -.5, z), new T.Vector3(0, -d * 1.6, z), new T.Vector3(17, -.5, z));
+          chay.add(new T.Mesh(new T.TubeGeometry(cg, 20, .35, 6), new T.MeshBasicMaterial({ color: vl() === 'nhom' ? '#A9B4C4' : '#1E4E8C' })));
+        }
+      } else if (p === 'ET') {
+        chay = new T.Group();
+        for (const y of [2, 3.6, 5.2]) { const t = new T.Mesh(new T.TorusGeometry(6, .7, 8, 32), L('#C77B30')); t.rotation.x = Math.PI / 2; t.position.y = y; chay.add(t); }
+        const t = new T.Mesh(new T.CylinderGeometry(4, 4, 22, 20), L('#2B3445')); t.position.y = 14; chay.add(t);
+        for (const [r, y] of [[8, -.8], [6.5, -2.4], [5, -4]]) { const v = new T.Mesh(new T.TorusGeometry(r, .35, 6, 36), new T.MeshBasicMaterial({ color: '#1E4E8C' })); v.rotation.x = Math.PI / 2; v.position.y = y; chay.add(v); }
+      } else if (p === 'UT') {
+        chay = new T.Group();
+        const d = new T.Mesh(new T.CylinderGeometry(6, 6, 12, 24), L('#2B3445')); d.position.y = 7; chay.add(d);
+        const c = new T.Mesh(new T.CylinderGeometry(5, 7.5, 39, 24, 1, true), new T.MeshBasicMaterial({ color: '#E8772E', transparent: true, opacity: .28, side: 2, depthWrite: false })); c.position.y = -19.6; chay.add(c);
+      } else if (p === 'RT') {
+        const n = new T.Mesh(new T.SphereGeometry(4, 20, 14), L('#E8772E')); n.position.set(0, 70, 0); dung.add(n);
+        const g = new T.BufferGeometry().setFromPoints([[-80, -46, -42], [80, -46, -42], [80, -46, 42], [-80, -46, 42]].flatMap((q) => [new T.Vector3(0, 70, 0), new T.Vector3(...(q as [number, number, number]))]));
+        dung.add(new T.LineSegments(g, new T.LineBasicMaterial({ color: '#C98A12' })));
+        hop(160, 1.6, 84, 0, -47, 0, L('#4A5468'));
+        // bóng đổ theo đường thẳng từ nguồn (y = 70) qua khuyết tật ở độ sâu y xuống phim (y = -46)
+        const v = (w: number, d2: number, x: number, y: number, o = 1) => hop(w, .3, d2, (x * 116) / (70 - y), -46, 0, new T.MeshBasicMaterial({ color: '#0B0E14', transparent: true, opacity: o }));
+        v(12, 12, -12, -20); v(1.8, 30, 26, -20, .55); v(19, 19, 40, -38, .8); v(1.8, 36, -48, -4.4, .5); v(1.8, 32, -30, -6.5, .3); v(2.4, 2.4, 54, -20, .7);
+      } else {
+        for (const x of [-40, -15, 10, 35, 54]) { const m = new T.MeshBasicMaterial({ color: '#2F7FC1' }); dung.add(thanhNoi(T, [x, -62, 0], [x, -50, 0], .7, m)); const k = new T.Mesh(new T.ConeGeometry(2.2, 5, 12), m); k.position.set(x, -47, 0); dung.add(k); }
+        for (const [x, y, z, r] of [[54, 3, 0, 3], [51, 6, 2, 2], [57, 7, -2, 2.3], [54, 10, 1, 1.6]]) { const b = new T.Mesh(new T.SphereGeometry(r, 18, 12), new T.MeshLambertMaterial({ color: '#8CC8F0', transparent: true, opacity: .7 })); b.position.set(x, y, z); dung.add(b); }
+      }
+      if (chay) {
+        dung.add(chay);
+        const [a, b] = p === 'MT' ? [-60, -39] : [-60, 8];
+        chay.position.x = b; const nh = dung;
+        if (!itDong()) { let t = 0; canh.chay((dt) => { t += dt / 2600; const u = Math.min(1, t); chay.position.x = a + (b - a) * u * (2 - u); return u < 1 && nh === dung; }); return; }
+      }
+      canh.ve();
+    }
+    doi();
+    ganKhung3D(goc, { tam: [0, 4, 0], khoangCach: 330, rongNhin: goc.clientWidth < 560 ? 195 : 245, phuongVi: 0.42, nangGoc: 0.35 }).then((c) => {
+      if (!c) return;
+      const T = c.THREE;
+      khoi = new T.MeshLambertMaterial({ color: '#B4C2D6', transparent: true, opacity: .3, depthWrite: false });
+      const g = new T.BoxGeometry(120, 40, 60); const hop = new T.Mesh(g, khoi); hop.position.y = -20; c.scene.add(hop);
+      const vien = new T.LineSegments(new T.EdgesGeometry(g), new T.LineBasicMaterial({ color: '#3E4A5E' })); vien.position.y = -20; c.scene.add(vien);
+      const them = (i: number, geo: any, x: number, y: number, z = 0) => { const m = new T.MeshLambertMaterial({ color: MAU[0] }); const o = new T.Mesh(geo, m); o.position.set(x, y, z); c.scene.add(o); (kt[i] ??= []).push(m); };
+      them(0, new T.BoxGeometry(1.2, 9, 24), -48, -4.4);
+      them(1, new T.BoxGeometry(1.2, 6, 20), -30, -6.5);
+      them(2, new T.SphereGeometry(4.5, 20, 14), -12, -20); them(2, new T.SphereGeometry(2.4, 16, 10), -17, -24, 7); them(2, new T.SphereGeometry(2, 16, 10), -8, -16, -8);
+      them(3, new T.CylinderGeometry(10, 10, 1, 32), 8, -24);
+      them(4, new T.BoxGeometry(1.2, 15, 22), 26, -20);
+      them(5, new T.SphereGeometry(9, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), 40, -40);
+      them(6, new T.CylinderGeometry(.9, .9, 40.4, 12), 54, -20);
+      [[-48, -14], [-30, -15], [-12, -30], [8, -30], [26, -33], [40, -26], [54, -34]].forEach(([x, y], i) => { const s = nhanChu(T, String(i + 1), 8); s.position.set(x, y, 0); c.scene.add(s); });
+      canh = c; ve3D(ketQua());
+    });
+  });
+</script>

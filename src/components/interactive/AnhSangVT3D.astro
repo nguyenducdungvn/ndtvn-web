@@ -1,0 +1,94 @@
+---
+// Bài VT: chiếu xiên làm lộ khuyết tật bề mặt; người đọc tự tìm 5 khuyết tật trên mối hàn.
+import Khung3D from './Khung3D.astro';
+---
+<figure class="minh-hoa" data-vt3d data-pagefind-ignore>
+  <h3>Thử nghiệm: cầm đèn tìm khuyết tật trên mối hàn (3D)</h3>
+  <p>Mối hàn này có 5 chỗ bất thường. Hạ thấp đèn và đổi hướng chiếu để bóng đổ lộ ra, rồi chạm vào chỗ bạn nghi ngờ. Kéo ngang để xoay, nút ＋ để nhìn gần.</p>
+  <Khung3D nhan="Bề mặt mối hàn có năm khuyết tật, chiếu sáng bằng một đèn" />
+  <label>Góc đèn so với bề mặt: <output data-o="cao"></output>°
+    <input type="range" data-i="cao" min="8" max="90" step="1" value="90" /></label>
+  <div class="mh-nut" data-nhom="huong" role="group" aria-label="Hướng chiếu">
+    <button type="button" data-v="ngang" aria-pressed="true">Chiếu ngang mối hàn</button>
+    <button type="button" data-v="doc" aria-pressed="false">Chiếu dọc mối hàn</button>
+  </div>
+  <p class="mh-loi" aria-live="polite"></p>
+  <p class="mh-nhan">Chưa thấy? Bấm để xem vị trí:</p>
+  <div class="mh-nut vt-goi"></div>
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: chiếu thẳng từ trên xuống thì bề mặt gần như phẳng lì; hạ đèn xuống chiếu xiên thì rãnh lẹm, rỗ, nứt và chỗ chảy tràn đổ bóng, dễ thấy hơn nhiều.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Độ cao thấp của bề mặt được phóng đại; độ sáng nền giữ gần như không đổi khi hạ đèn để dễ so sánh.</p>
+</figure>
+<script>
+  import { ganKhung3D, khiSapThay, nhomNut } from './khung-3d';
+  import { rad } from './three-chung';
+  import type { Canh } from './three-chung';
+  const KT = [
+    { ten: 'Lẹm mép', x: -36, z: 10, r: 13, t: 'Lẹm mép (undercut): rãnh khoét dọc mép mối hàn. Đèn chiếu ngang mối hàn làm rãnh đổ bóng rõ nhất.' },
+    { ten: 'Rỗ bề mặt', x: -8, z: 0, r: 7, t: 'Rỗ bề mặt (surface porosity): các lỗ nhỏ do khí thoát ra khi kim loại đông đặc.' },
+    { ten: 'Chảy tràn', x: 20, z: -12, r: 10, t: 'Chảy tràn (overlap): kim loại hàn phủ lên kim loại cơ bản mà không ngấu, tạo gờ ở mép.' },
+    { ten: 'Nứt', x: 44, z: 1, r: 9, t: 'Nứt (crack): đường mảnh, ngoằn ngoèo. Chiếu xiên mới thấy, và thường phải xác nhận thêm bằng PT hoặc MT.' },
+    { ten: 'Bắn toé', x: 2, z: 22, r: 8, t: 'Bắn toé (spatter): hạt kim loại dính quanh mối hàn. Phải làm sạch vì nó che khuyết tật khác và cản đầu dò.' },
+  ];
+  const ho = (x: number, z: number, cx: number, cz: number, r: number) => Math.exp(-(((x - cx) ** 2 + (z - cz) ** 2) / (r * r)));
+  const trong = (x: number, a: number, b: number) => Math.min(1, Math.max(0, Math.min(x - a, b - x) / 3));
+  function cao(x: number, z: number) {
+    const bien = 9 + .5 * Math.sin(x * .35);
+    let h = Math.abs(z) < bien ? 2.6 * (1 - (z / bien) ** 2) + .09 * Math.sin(x * 1.5 + z * z * .05) : 0;
+    h -= 1.1 * trong(x, -48, -24) * Math.exp(-(((z - bien - .6) / 1) ** 2)) * (.8 + .2 * Math.sin(x));
+    for (const [px, pz, r] of [[-11, -2, .9], [-8, 2, 1.1], [-5, -1, .8], [-7.5, -4, .7]]) h -= 1.9 * ho(x, z, px, pz, r);
+    h += 1.5 * Math.exp(-(((x - 20) / 8) ** 4)) * Math.exp(-(((z + 10.6 + .5 * Math.sin(x * .8)) / 2) ** 2));
+    h -= 1.2 * trong(x, 36, 53) * Math.exp(-(((z - 1 - .8 * Math.sin(x * .7) - .4 * Math.sin(x * 1.9)) / .42) ** 2));
+    for (const [px, pz, r] of [[0, 21, 1.1], [4, 24, .8], [5, 19.5, .7], [-2, 25, .6], [1, 17, .6]]) h += 1.5 * ho(x, z, px, pz, r);
+    return h * .6;
+  }
+  khiSapThay('[data-vt3d]', (goc) => {
+    const iC = goc.querySelector<HTMLInputElement>('[data-i=cao]')!, oC = goc.querySelector<HTMLOutputElement>('[data-o=cao]')!, loi = goc.querySelector('.mh-loi')!, goi = goc.querySelector('.vt-goi')!;
+    let canh: Canh | null = null, den: any = null; const thay = new Set<number>();
+    const huong = nhomNut(goc, 'huong', () => doi());
+    iC.addEventListener('input', () => doi());
+    const nut = KT.map((k, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `Chỗ ${i + 1}`; b.addEventListener('click', () => danh(i, false)); goi.append(b); return b; });
+    function doi() {
+      const c = +iC.value; oC.value = String(c);
+      loi.textContent = (c > 60 ? 'Đèn gần như chiếu thẳng: bề mặt sáng đều, ít bóng, khuyết tật nông rất khó nhận ra.' : c > 30 ? 'Đèn chiếu chếch: bắt đầu có bóng ở các mép và rãnh.' : 'Đèn chiếu xiên thấp: rãnh, lỗ và gờ đổ bóng dài nên nổi hẳn lên.')
+        + (c > 60 ? '' : huong() === 'doc' ? ' Chiếu dọc mối hàn hợp với gờ, rãnh nằm ngang; rãnh chạy dọc sẽ mờ đi.' : ' Chiếu ngang mối hàn làm rãnh chạy dọc hiện rõ.') + ` Đã tìm thấy ${thay.size}/5.`;
+      if (!canh) return;
+      const e = rad(Math.min(c, 88)), n = huong() === 'ngang';
+      den.position.set(n ? 0 : -150 * Math.cos(e), 150 * Math.sin(e), n ? 150 * Math.cos(e) : 0);
+      den.intensity = 2.3 / Math.max(.2, Math.sin(e)) ** .85;
+      canh.ve();
+    }
+    function danh(i: number, tuTim: boolean) {
+      const moi = !thay.has(i); thay.add(i);
+      nut[i].textContent = `✓ ${KT[i].ten}`;
+      if (canh && moi) { const T = canh.THREE; const v = new T.Mesh(new T.TorusGeometry(KT[i].r, .45, 8, 48), new T.MeshBasicMaterial({ color: '#E8541E' })); v.rotation.x = Math.PI / 2; v.position.set(KT[i].x, 2.4, KT[i].z); canh.scene.add(v); canh.ve(); }
+      loi.textContent = (tuTim ? 'Đúng rồi! ' : '') + KT[i].t + ` Đã tìm thấy ${thay.size}/5.`;
+    }
+    doi();
+    ganKhung3D(goc, { tam: [0, 0, 2], khoangCach: 260, rongNhin: 128, phuongVi: 0.12, nangGoc: 0.95 }).then((c) => {
+      if (!c) return;
+      const T = c.THREE; canh = c;
+      c.scene.children.filter((o: any) => o.isLight).forEach((o) => c.scene.remove(o));
+      c.scene.add(new T.AmbientLight('#dfe8f5', .55));
+      den = new T.DirectionalLight('#fff6e4', 2); den.castShadow = true; den.shadow.mapSize.set(2048, 2048); den.shadow.bias = -.0008; den.shadow.normalBias = .12;
+      Object.assign(den.shadow.camera, { left: -66, right: 66, top: 66, bottom: -66, near: 10, far: 320 });
+      c.scene.add(den); c.renderer.shadowMap.enabled = true;
+      const g = new T.PlaneGeometry(120, 64, 330, 200); g.rotateX(-Math.PI / 2);
+      const p = g.attributes.position, mau = new Float32Array(p.count * 3); let sd = 5;
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, cao(x, z)); sd = (sd * 16807) % 2147483647; const m = .56 + .05 * (sd / 2147483647) + (Math.abs(z) < 9 ? .04 : 0); mau.set([m, m * 1.01, m * 1.04], i * 3); }
+      g.setAttribute('color', new T.BufferAttribute(mau, 3)); g.computeVertexNormals();
+      const mat = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: .15 })); mat.castShadow = mat.receiveShadow = true; c.scene.add(mat);
+      const de = new T.Mesh(new T.BoxGeometry(120, 8, 64), new T.MeshLambertMaterial({ color: '#7E8794' })); de.position.y = -5.6; c.scene.add(de);
+      const cv = goc.querySelector('canvas')!; let bd = [0, 0];
+      cv.addEventListener('pointerdown', (e) => { bd = [e.clientX, e.clientY]; });
+      cv.addEventListener('pointerup', (e) => {
+        if (Math.hypot(e.clientX - bd[0], e.clientY - bd[1]) > 6) return;
+        const r = cv.getBoundingClientRect(), rc = new T.Raycaster();
+        rc.setFromCamera(new T.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), c.camera);
+        const d = rc.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), -.6), new T.Vector3()); if (!d) return;
+        const i = KT.findIndex((k) => Math.hypot(d.x - k.x, d.z - k.z) < k.r);
+        if (i >= 0) danh(i, true); else loi.textContent = `Chỗ này bình thường. Thử hạ đèn thấp hơn hoặc đổi hướng chiếu. Đã tìm thấy ${thay.size}/5.`;
+      });
+      doi();
+    });
+  });
+</script>

@@ -5,7 +5,7 @@ description: Kiểm tra không phá huỷ (NDT) là gì, vì sao cần, khác ND
 nhom: Tổng quan
 nhom_url: /tong-quan/ndt-la-gi/
 ngay: 2026-12-07
-cap_nhat: 2026-12-07
+cap_nhat: 2026-12-22
 faq:
   - q: NDT, NDE và NDI có phải là một không?
     a: Trong thực tế, ba thuật ngữ thường được dùng thay cho nhau. Nếu phân biệt, NDT nhấn vào việc thực hiện phép kiểm tra, NDI nhấn vào việc tìm và ghi nhận chỉ thị, còn NDE nhấn vào việc đánh giá ý nghĩa của chỉ thị đối với khả năng làm việc của chi tiết.
@@ -50,6 +50,10 @@ on_tap:
     chon: ["Hai cấp", "Bốn cấp", "Năm cấp", "Ba cấp"]
     dung: 3
     giai: "Mục Ai làm NDT: chứng nhận theo ba cấp, cấp 1, cấp 2 và cấp 3."
+  - q: "Tấm thép có tách lớp nằm ngang, song song với mặt tấm. Phương pháp nào thấy tốt nhất?"
+    chon: ["Chụp ảnh bức xạ (RT) chiếu vuông góc mặt tấm", "Siêu âm (UT) bằng đầu dò thẳng đặt trên mặt tấm", "Thẩm thấu (PT) phủ lên mặt tấm", "Kiểm tra bằng mắt (VT) dưới đèn sáng"]
+    dung: 1
+    giai: "Minh hoạ 3D: tách lớp vuông góc với chùm siêu âm nên dội mạnh, còn với tia bức xạ thì gần như không làm đổi chiều dày."
 lien_quan:
   - ten: Lịch sử NDT
     href: /tong-quan/lich-su-ndt/
@@ -78,6 +82,7 @@ nguon:
     url: https://www.nobelprize.org/prizes/physics/1901/rontgen/facts/
 ---
 import Giong from '../../components/Giong.astro';
+import BayPhuongPhap3D from '../../components/interactive/BayPhuongPhap3D.astro';
 
 <Giong kieu="chuan-muc">
 
@@ -87,6 +92,48 @@ Kiểm tra không phá huỷ (Nondestructive Testing – NDT) là nhóm kỹ thu
 
 Các kỹ thuật này khai thác một hiện tượng vật lý như sóng âm, tia bức xạ, từ trường, dòng điện cảm ứng, chất lỏng thẩm thấu, ánh sáng hay sự chênh lệch áp suất. Hiện tượng đó tương tác khác nhau với vùng lành và vùng có khuyết tật, và sự khác biệt được ghi lại thành chỉ thị (indication). Kỹ thuật viên diễn giải chỉ thị rồi so với tiêu chuẩn chấp nhận (acceptance criteria) để kết luận đạt hoặc không đạt. Chỉ thị chưa phải là khuyết tật: có chỉ thị giả (non-relevant indication) do hình dạng hoặc bề mặt, nên bước đánh giá của người có chuyên môn là bắt buộc.
 
+### Từ chỉ thị đến kết luận
+
+Ba khái niệm dưới đây hay bị dùng lẫn, trong khi khác nhau về ý nghĩa:
+
+- **Chỉ thị (indication):** dấu hiệu mà phương pháp cho thấy, ví dụ một xung trên màn hình siêu âm, một vệt đỏ trên chất hiện, một vệt tối trên phim.
+- **Khuyết tật (flaw, discontinuity):** chỗ không liên tục có thật trong vật liệu đã gây ra chỉ thị đó.
+- **Khuyết tật không chấp nhận được (defect):** khuyết tật vượt quá giới hạn mà tiêu chuẩn chấp nhận cho phép, phải sửa hoặc loại bỏ.
+
+Như vậy một khuyết tật được tìm thấy chưa chắc làm chi tiết bị loại. Kết luận phụ thuộc loại, kích thước, vị trí của khuyết tật và tiêu chuẩn chấp nhận được chỉ định.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+## NDT là gì
+
+Bạn hay nghe người ta nói "khám sức khoẻ" cho máy móc. Kiểm tra không phá huỷ (Nondestructive Testing – NDT) chính là việc đó. Mình xem mối hàn, đường ống, bồn bể có lỗi không mà không cần cắt hay làm hỏng chúng. Xong việc, vật vẫn dùng tiếp được, khác với kiểm tra phá huỷ, nơi mẫu bị hỏng để lấy số đo.
+
+Có một điểm khác. Cơ thể người tự lành vết xước, còn vết nứt trong thép thì không tự lành. Nó thường lớn dần khi vật chịu tải.
+
+Mỗi phương pháp NDT dùng một "đầu dò" riêng. Đó là âm thanh, tia, từ trường, dòng điện, chất lỏng, ánh sáng hoặc áp suất. Chỗ lành và chỗ lỗi phản ứng khác nhau, sự khác nhau đó hiện thành một dấu, gọi là chỉ thị (indication). Người kiểm tra đọc dấu, so với tiêu chuẩn chấp nhận (acceptance criteria) rồi kết luận đạt hay không.
+
+Lưu ý: dấu chưa chắc là lỗi. Có chỉ thị giả (non-relevant indication) do hình dạng hoặc bề mặt, nên cần người có chuyên môn đánh giá.
+
+### Từ dấu hiệu đến kết luận
+
+Có ba từ hay bị dùng lẫn. Mình tách ra cho rõ:
+
+- **Chỉ thị (indication):** dấu mà phương pháp cho thấy. Ví dụ một xung trên màn hình, một vệt đỏ, một vệt tối trên phim.
+- **Khuyết tật (flaw, discontinuity):** chỗ không liền có thật trong vật liệu, là thứ gây ra dấu đó.
+- **Khuyết tật không chấp nhận được (defect):** khuyết tật vượt mức tiêu chuẩn cho phép. Loại này phải sửa hoặc bỏ.
+
+Giống khám sức khoẻ: có nốt ruồi chưa phải là có bệnh. Tìm thấy khuyết tật chưa chắc chi tiết bị loại. Còn phải xem nó thuộc loại nào, to bao nhiêu, nằm ở đâu. Rồi so với tiêu chuẩn chấp nhận được chỉ định.
+
+</Giong>
+
+<BayPhuongPhap3D />
+
+Ba điều rút ra từ khối trên. Thứ nhất, không phương pháp nào thấy tốt cả bảy khuyết tật. Thứ hai, hướng của khuyết tật quyết định rất nhiều: tách lớp nằm ngang thì UT thấy tốt mà RT gần như bỏ qua; vết nứt đứng thì RT có cơ hội thấy khi tia đi dọc mặt nứt, còn UT phải đổi sang đầu dò góc. Thứ ba, vì vậy quy trình thường ghép một phương pháp bề mặt (VT, PT, MT, ET) với một phương pháp nhìn vào bên trong (UT, RT). Muốn chọn theo việc của mình, dùng [công cụ chọn phương pháp](/chon-phuong-phap/).
+
+<Giong kieu="chuan-muc">
+
 ## Vì sao cần NDT
 
 - **An toàn:** phát hiện nứt, ăn mòn trong bình áp lực, đường ống, nồi hơi trước khi chúng gây hư hỏng nghiêm trọng.
@@ -94,6 +141,19 @@ Các kỹ thuật này khai thác một hiện tượng vật lý như sóng âm
 - **Chất lượng:** kiểm soát chất lượng mối hàn, vật đúc, vật rèn ngay trong khi chế tạo, để sửa khi còn rẻ.
 - **Kéo dài tuổi thọ:** theo dõi định kỳ cho biết thiết bị còn dùng tiếp được không, cần sửa ở đâu, thay khi nào, thay vì thay theo lịch cố định.
 - **Tiết kiệm:** thiết bị được kiểm tra mà không phải cắt mẫu hay tháo bỏ, và hạn chế chi phí do dừng máy ngoài kế hoạch.
+
+## Một cuộc kiểm tra diễn ra thế nào
+
+Phương pháp nào cũng đi theo cùng một khung:
+
+1. **Xác định yêu cầu:** kiểm tra cái gì, theo tiêu chuẩn nào, mức chấp nhận ra sao.
+2. **Chọn phương pháp:** dựa vào vật liệu, chiều dày, loại và hướng khuyết tật cần tìm, khả năng tiếp cận.
+3. **Chuẩn bị:** quy trình được duyệt, người có chứng nhận phù hợp, thiết bị đã hiệu chuẩn, bề mặt sạch.
+4. **Thực hiện:** quét hoặc quan sát hết vùng cần kiểm tra, ghi nhận mọi chỉ thị.
+5. **Đánh giá:** phân biệt chỉ thị thật với chỉ thị giả, xác định loại, vị trí, kích thước, so với mức chấp nhận.
+6. **Báo cáo:** ghi đủ thông tin để người khác lặp lại được phép kiểm tra và truy được kết quả.
+
+NDT có mặt suốt vòng đời thiết bị: kiểm tra vật liệu đầu vào, kiểm tra trong khi chế tạo, kiểm tra nghiệm thu trước khi vận hành, rồi kiểm tra định kỳ khi đang sử dụng. Khuyết tật tìm thấy càng sớm thì sửa càng ít tốn kém.
 
 ## NDT, NDE, NDI khác gì nhau
 
@@ -134,16 +194,6 @@ Sau đó các phương pháp lần lượt hoàn thiện; quy trình và tiêu c
 
 <Giong kieu="dan-da">
 
-## NDT là gì
-
-Bạn hay nghe người ta nói "khám sức khoẻ" cho máy móc. Kiểm tra không phá huỷ (Nondestructive Testing – NDT) chính là việc đó. Mình xem mối hàn, đường ống, bồn bể có lỗi không mà không cần cắt hay làm hỏng chúng. Xong việc, vật vẫn dùng tiếp được, khác với kiểm tra phá huỷ, nơi mẫu bị hỏng để lấy số đo.
-
-Có một điểm khác. Cơ thể người tự lành vết xước, còn vết nứt trong thép thì không tự lành. Nó thường lớn dần khi vật chịu tải.
-
-Mỗi phương pháp NDT dùng một "đầu dò" riêng. Đó là âm thanh, tia, từ trường, dòng điện, chất lỏng, ánh sáng hoặc áp suất. Chỗ lành và chỗ lỗi phản ứng khác nhau, sự khác nhau đó hiện thành một dấu, gọi là chỉ thị (indication). Người kiểm tra đọc dấu, so với tiêu chuẩn chấp nhận (acceptance criteria) rồi kết luận đạt hay không.
-
-Lưu ý: dấu chưa chắc là lỗi. Có chỉ thị giả (non-relevant indication) do hình dạng hoặc bề mặt, nên cần người có chuyên môn đánh giá.
-
 ## Vì sao cần NDT
 
 Có năm lý do chính:
@@ -153,6 +203,19 @@ Có năm lý do chính:
 - **Chất lượng:** kiểm mối hàn, vật đúc, vật rèn ngay khi chế tạo, sửa lúc còn rẻ.
 - **Kéo dài tuổi thọ:** kiểm định kỳ để biết thiết bị còn dùng được không. Chỗ nào cần sửa, khi nào nên thay, thay vì thay theo lịch cố định.
 - **Tiết kiệm:** không phải cắt mẫu hay tháo bỏ thiết bị, và bớt chi phí do dừng máy ngoài kế hoạch.
+
+## Một cuộc kiểm tra diễn ra thế nào
+
+Phương pháp nào cũng đi theo cùng một khung:
+
+1. **Hỏi rõ yêu cầu:** kiểm cái gì, theo tiêu chuẩn nào, mức nào thì đạt.
+2. **Chọn phương pháp:** nhìn vào vật liệu, chiều dày, loại và hướng khuyết tật cần tìm. Xem cả chỗ mình với tới được.
+3. **Chuẩn bị:** quy trình đã duyệt, người có chứng nhận, máy đã hiệu chuẩn, bề mặt sạch.
+4. **Làm:** quét hoặc nhìn hết vùng cần kiểm, ghi lại mọi dấu hiệu.
+5. **Đánh giá:** dấu nào thật, dấu nào giả. Loại gì, ở đâu, to bao nhiêu, có vượt mức cho phép không.
+6. **Báo cáo:** ghi đủ để người khác làm lại được và tra lại được kết quả.
+
+NDT đi theo thiết bị suốt đời, như khám sức khoẻ định kỳ. Có kiểm vật liệu đầu vào, kiểm khi chế tạo, kiểm nghiệm thu trước khi chạy. Lúc đang dùng thì kiểm định kỳ. Tìm ra lỗi càng sớm thì sửa càng rẻ.
 
 ## NDT, NDE, NDI khác gì nhau
 
@@ -202,7 +265,7 @@ Bảy phương pháp cơ bản dưới đây là điểm khởi đầu. Không p
 | Phương pháp | Phát hiện | Vật liệu | Ưu điểm nổi bật | Hạn chế chính |
 |---|---|---|---|---|
 | [Siêu âm (UT)](/phuong-phap/sieu-am-ut/) | Nứt, thiếu ngấu, tách lớp bên trong; đo chiều dày, ăn mòn; rỗ khí, xỉ với độ tin cậy thấp hơn | Chủ yếu kim loại; vật liệu hạt thô gây nhiễu | Chỉ cần tiếp cận một phía, cho biết độ sâu, không dùng bức xạ | Cần kỹ thuật viên có kinh nghiệm; khó với hạt thô, chi tiết mỏng, hình dạng phức tạp |
-| [Chụp ảnh bức xạ (RT)](/phuong-phap/chup-anh-buc-xa-rt/) | Rỗ khí, ngậm xỉ, khuyết tật dạng khối | Kim loại; chi tiết rất dày cần nguồn năng lượng cao | Ảnh là hồ sơ lưu trữ trực quan | Khó thấy nứt phẳng song song chùm tia; cần tiếp cận hai phía; không cho độ sâu; phải khoanh vùng bức xạ |
+| [Chụp ảnh bức xạ (RT)](/phuong-phap/chup-anh-buc-xa-rt/) | Rỗ khí, ngậm xỉ, khuyết tật dạng khối | Kim loại; chi tiết rất dày cần nguồn năng lượng cao | Ảnh là hồ sơ lưu trữ trực quan | Khó thấy nứt phẳng nằm lệch nhiều so với chùm tia; cần tiếp cận hai phía; không cho độ sâu; phải khoanh vùng bức xạ |
 | [Hạt từ (MT)](/phuong-phap/hat-tu-mt/) | Nứt, thiếu ngấu thành bên hở bề mặt hoặc sát dưới bề mặt | Vật liệu sắt từ | Nhạy với khuyết tật mảnh, kể cả vết nứt rất hẹp | Không dùng cho vật liệu không nhiễm từ; không thấy khuyết tật nằm sâu |
 | [Thẩm thấu (PT)](/phuong-phap/tham-thau-pt/) | Khuyết tật hở ra bề mặt như nứt, nếp gấp, rỗ khí hở | Bề mặt không xốp | Hợp với hình dạng phức tạp | Không thấy khuyết tật kín bên trong, không cho độ sâu; cần bề mặt sạch |
 | [Kiểm tra bằng mắt (VT)](/phuong-phap/kiem-tra-bang-mat-vt/) | Bất thường nhìn thấy trên bề mặt: lẹm, chảy tràn, rỗ bề mặt, ăn mòn, biến dạng | Mọi vật liệu có bề mặt tiếp cận được | Phương pháp đầu tiên, đơn giản | Không thấy khuyết tật bên trong; phụ thuộc người kiểm tra |
@@ -211,4 +274,4 @@ Bảy phương pháp cơ bản dưới đây là điểm khởi đầu. Không p
 
 ## Ai làm NDT?
 
-Kỹ thuật viên NDT được đào tạo và chứng nhận theo ba cấp: cấp 1, cấp 2 và cấp 3. Chứng nhận phổ biến theo ISO 9712, hoặc theo chương trình của chủ sử dụng lao động dựa trên khuyến cáo ASNT SNT-TC-1A. Chi tiết về nghề này sẽ có ở bài riêng.
+Kỹ thuật viên NDT được đào tạo và chứng nhận theo ba cấp: cấp 1, cấp 2 và cấp 3. Chứng nhận phổ biến theo ISO 9712, hoặc theo chương trình của chủ sử dụng lao động dựa trên khuyến cáo ASNT SNT-TC-1A. Chi tiết xem bài [Chứng chỉ và lộ trình nghề NDT](/nghe-ndt/chung-chi-va-lo-trinh/).
