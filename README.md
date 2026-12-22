@@ -14,6 +14,7 @@ npm run build    # build + tạo chỉ mục tìm kiếm Pagefind vào dist/
 - `src/layouts/BaiViet.astro` – khung bài: nút chuyển giọng, mục lục, hỏi đáp, gợi ý, nguồn, dữ liệu có cấu trúc
 - `src/components/Giong.astro` – khối giọng văn `<Giong kieu="chuan-muc">` / `<Giong kieu="dan-da">`
 - `src/components/interactive/` – minh hoạ tương tác (khuôn: `AScan.astro`)
+- `public/tro-choi/invisible-flaw/` – game The Invisible Flaw (HTML/JS thuần, không build); kiểm tra bằng `node tools/invisible-flaw/check.cjs`, bàn giao ở `docs/invisible-flaw/HANDOFF.md`
 - `data/partners.json` – đơn vị gợi ý (chỉ thông tin chính thức đã duyệt)
 - `docs/` – kế hoạch, KPI, văn phong, checklist kiểm tra, nguồn, sổ chi phí, bàn giao
 
