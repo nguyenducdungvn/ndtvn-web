@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+const duongDan = '/tro-choi/invisible-flaw/';
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'VideoGame', name: 'The Invisible Flaw · Bác Sĩ Vật Liệu', url: new URL(duongDan, Astro.site).href,
+  inLanguage: 'vi', genre: 'Mô phỏng giáo dục', gamePlatform: 'Trình duyệt web', isAccessibleForFree: true,
+}];
+---
+<Base title="Trò chơi NDT: The Invisible Flaw" description="The Invisible Flaw: trò chơi mô phỏng kiểm tra không phá huỷ (NDT) bằng tiếng Việt. Chọn phương pháp, làm đúng quy trình, đọc tín hiệu, ký Đạt hay Loại." jsonLd={jsonLd}>
+  <nav class="duong-dan" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › Trò chơi</nav>
+  <h1>The Invisible Flaw · Bác Sĩ Vật Liệu</h1>
+  <p class="mo-ta">Bạn là kỹ sư tập sự ở một trung tâm giám định. Mỗi hợp đồng là một "ca bệnh vật liệu": chọn phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT), làm đúng quy trình, đọc tín hiệu, đối chiếu tiêu chí rồi ký Đạt hoặc Loại bỏ.</p>
+  <p><a class="nut" href={duongDan}>Chơi ngay</a></p>
+  <h2>Trong trò chơi có gì?</h2>
+  <ul>
+    <li><strong>9 hợp đồng hiện trường:</strong> thẩm thấu (PT), hạt từ (MT), siêu âm (UT), chụp ảnh bức xạ (RT), kiểm tra bằng mắt (VT), dòng xoáy (ET), phát xạ âm (AE), nhiệt ảnh và vi ba.</li>
+    <li><strong>Học viện 19 chương:</strong> vật lý nền tảng, từng phương pháp và an toàn bức xạ, kèm mô phỏng, mô hình 3D và câu hỏi.</li>
+    <li><strong>Phòng Bậc III:</strong> soát xét quy trình, phiếu kỹ thuật và hồ sơ nhân sự có lỗi cài sẵn.</li>
+  </ul>
+  <h2>Trước khi chơi</h2>
+  <ul>
+    <li>Miễn phí, chạy trên trình duyệt máy tính và điện thoại, không cần tài khoản.</li>
+    <li>Tiến trình chỉ lưu trên trình duyệt của bạn. Xoá dữ liệu trình duyệt là mất tiến trình.</li>
+    <li>Số thập phân trong trò chơi viết bằng dấu chấm, ví dụ 0.5.</li>
+    <li>Công ty, công trình và nhân vật đều hư cấu. Điểm và chứng chỉ trong trò chơi không thay thế chứng nhận nhân sự NDT.</li>
+  </ul>
+  <p>Muốn đọc trước khi chơi: <a href="/phuong-phap/">các phương pháp NDT</a> · <a href="/kien-thuc-nen/">kiến thức nền</a> · <a href="/nghe-ndt/chung-chi-va-lo-trinh/">chứng chỉ và lộ trình nghề NDT</a>.</p>
+</Base>
