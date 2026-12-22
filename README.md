@@ -15,6 +15,7 @@ npm run build    # build + tạo chỉ mục tìm kiếm Pagefind vào dist/
 - `src/components/Giong.astro` – khối giọng văn `<Giong kieu="chuan-muc">` / `<Giong kieu="dan-da">`
 - `src/components/interactive/` – minh hoạ tương tác (khuôn: `AScan.astro`)
 - `public/tro-choi/invisible-flaw/` – game The Invisible Flaw (HTML/JS thuần, không build); kiểm tra bằng `node tools/invisible-flaw/check.cjs`, bàn giao ở `docs/invisible-flaw/HANDOFF.md`
+- `public/tro-choi/phu-thuy-phan-kim/` – game Phù thủy Phân kim (HTML/JS thuần, cài được, chạy offline); sửa tệp nào cũng phải chạy lại `python3 tools/phu-thuy-phan-kim/build-sw.py`, bàn giao ở `docs/phu-thuy-phan-kim/HANDOFF.md`
 - `data/partners.json` – đơn vị gợi ý (chỉ thông tin chính thức đã duyệt)
 - `docs/` – kế hoạch, KPI, văn phong, checklist kiểm tra, nguồn, sổ chi phí, bàn giao
 

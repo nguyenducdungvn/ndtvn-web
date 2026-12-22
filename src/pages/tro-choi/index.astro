@@ -1,28 +1,52 @@
 ---
 import Base from '../../layouts/Base.astro';
 const duongDan = '/tro-choi/invisible-flaw/';
+const phanKim = '/tro-choi/phu-thuy-phan-kim/';
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'VideoGame', name: 'The Invisible Flaw · Bác Sĩ Vật Liệu', url: new URL(duongDan, Astro.site).href,
   inLanguage: 'vi', genre: 'Mô phỏng giáo dục', gamePlatform: 'Trình duyệt web', isAccessibleForFree: true,
+}, {
+  '@context': 'https://schema.org', '@type': 'VideoGame', name: 'Phù thủy Phân kim — Học viện Giả kim', url: new URL(phanKim, Astro.site).href,
+  inLanguage: 'vi', genre: 'Giáo dục nhập vai', gamePlatform: 'Trình duyệt web', isAccessibleForFree: true,
 }];
 ---
-<Base title="Trò chơi NDT: The Invisible Flaw" description="The Invisible Flaw: trò chơi mô phỏng kiểm tra không phá huỷ (NDT) bằng tiếng Việt. Chọn phương pháp, làm đúng quy trình, đọc tín hiệu, ký Đạt hay Loại." jsonLd={jsonLd}>
+<Base title="Trò chơi: The Invisible Flaw và Phù thủy Phân kim" description="Hai trò chơi giáo dục tiếng Việt, miễn phí: The Invisible Flaw mô phỏng kiểm tra không phá huỷ (NDT), Phù thủy Phân kim dạy hoá học nghề tinh luyện vàng bạc." jsonLd={jsonLd}>
   <nav class="duong-dan" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › Trò chơi</nav>
-  <h1>The Invisible Flaw · Bác Sĩ Vật Liệu</h1>
-  <p class="mo-ta">Bạn là kỹ sư tập sự ở một trung tâm giám định. Mỗi hợp đồng là một "ca bệnh vật liệu": chọn phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT), làm đúng quy trình, đọc tín hiệu, đối chiếu tiêu chí rồi ký Đạt hoặc Loại bỏ.</p>
+  <h1>Trò chơi</h1>
+  <p class="mo-ta">Hai trò chơi giáo dục bằng tiếng Việt, miễn phí, chơi ngay trên trình duyệt máy tính và điện thoại, không cần tài khoản.</p>
+  <div class="the">
+    <a href="#invisible-flaw"><strong>The Invisible Flaw</strong>Mô phỏng nghề kiểm tra không phá huỷ (NDT): chọn phương pháp, đọc tín hiệu, ký Đạt hay Loại.</a>
+    <a href="#phu-thuy-phan-kim"><strong>Phù thủy Phân kim</strong>Hoá học nghề tinh luyện vàng bạc: 7 nhiệm vụ nhập vai, phòng thí nghiệm 3D.</a>
+  </div>
+  <h2 id="invisible-flaw">The Invisible Flaw · Bác Sĩ Vật Liệu</h2>
+  <p>Bạn là kỹ sư tập sự ở một trung tâm giám định. Mỗi hợp đồng là một "ca bệnh vật liệu": chọn phương pháp kiểm tra không phá huỷ (Nondestructive Testing – NDT), làm đúng quy trình, đọc tín hiệu, đối chiếu tiêu chí rồi ký Đạt hoặc Loại bỏ.</p>
   <p><a class="nut" href={duongDan}>Chơi ngay</a></p>
-  <h2>Trong trò chơi có gì?</h2>
+  <h3>Trong trò chơi có gì?</h3>
   <ul>
     <li><strong>9 hợp đồng hiện trường:</strong> thẩm thấu (PT), hạt từ (MT), siêu âm (UT), chụp ảnh bức xạ (RT), kiểm tra bằng mắt (VT), dòng xoáy (ET), phát xạ âm (AE), nhiệt ảnh và vi ba.</li>
     <li><strong>Học viện 19 chương:</strong> vật lý nền tảng, từng phương pháp và an toàn bức xạ, kèm mô phỏng, mô hình 3D và câu hỏi.</li>
     <li><strong>Phòng Bậc III:</strong> soát xét quy trình, phiếu kỹ thuật và hồ sơ nhân sự có lỗi cài sẵn.</li>
   </ul>
-  <h2>Trước khi chơi</h2>
+  <h3>Trước khi chơi</h3>
   <ul>
-    <li>Miễn phí, chạy trên trình duyệt máy tính và điện thoại, không cần tài khoản.</li>
     <li>Tiến trình chỉ lưu trên trình duyệt của bạn. Xoá dữ liệu trình duyệt là mất tiến trình.</li>
     <li>Số thập phân trong trò chơi viết bằng dấu chấm, ví dụ 0.5.</li>
     <li>Công ty, công trình và nhân vật đều hư cấu. Điểm và chứng chỉ trong trò chơi không thay thế chứng nhận nhân sự NDT.</li>
   </ul>
   <p>Muốn đọc trước khi chơi: <a href="/phuong-phap/">các phương pháp NDT</a> · <a href="/kien-thuc-nen/">kiến thức nền</a> · <a href="/nghe-ndt/chung-chi-va-lo-trinh/">chứng chỉ và lộ trình nghề NDT</a>.</p>
+  <h2 id="phu-thuy-phan-kim">Phù thủy Phân kim · Học viện Giả kim</h2>
+  <p>Bạn vào vai phù thủy học việc, đi từ Level 0 lên Đại pháp sư 9999. Mỗi nhiệm vụ là một mẻ phân kim: chọn đúng hoá chất và thao tác thì vàng, bạc ra càng tinh khiết. Mỗi bước có phản ứng thật và lời giải thích.</p>
+  <p><a class="nut" href={phanKim}>Chơi ngay</a></p>
+  <h3>Trong trò chơi có gì?</h3>
+  <ul>
+    <li><strong>7 nhiệm vụ nhập vai:</strong> chấm điểm độ tinh khiết, tỉ lệ thu hồi và an toàn.</li>
+    <li><strong>Sách phép 20 chương:</strong> lý thuyết có ảnh thực tế, kèm 12 câu trắc nghiệm.</li>
+    <li><strong>Phòng thí nghiệm 3D:</strong> xem dung dịch đổi màu, khí thoát ra, kết tủa rơi và kim loại nấu chảy.</li>
+  </ul>
+  <h3>Trước khi chơi</h3>
+  <ul>
+    <li><strong>Không phải hướng dẫn tự làm tại nhà.</strong> Hoá chất phân kim có thể gây thương tích nặng hoặc tử vong. Người dưới 18 tuổi chỉ học lý thuyết, có người lớn hoặc giáo viên giám sát.</li>
+    <li>Cài được ra màn hình điện thoại và chơi khi không có mạng.</li>
+    <li>Tiến trình chỉ lưu trên trình duyệt của bạn. Xoá dữ liệu trình duyệt là mất tiến trình.</li>
+  </ul>
 </Base>
