@@ -522,7 +522,7 @@ H1('Lời cảm ơn và giới thiệu')
 P('<b>Bà giáo phù thủy Hài Lê</b> (Facebook: <link href="https://www.facebook.com/haile1980" color="#5a3fa0"><u>facebook.com/haile1980</u></link>) — nguồn hình ảnh, kiến thức thực tế và cảm hứng. Hơn 20 năm làm nghề, cô chia sẻ rằng lúc mới bắt đầu "không hỏi được ai, cứ đọc sách và thử nghiệm", nên nay muốn truyền lại cho những người như mình ngày xưa. Những mẹo nghề quý trong tài liệu này đến từ những chia sẻ đó.')
 P('<b>Nguyễn Đức Dũng</b> — ý tưởng, thiết kế trò chơi, biên soạn nội dung và phát triển ứng dụng <i>Phù thủy Phân kim — Học viện Giả kim Vàng & Bạc</i>.')
 BOX('🎓 Muốn học trực tiếp?', ['Nếu muốn học nghề phân kim bài bản, có người hướng dẫn tận tay, hãy liên hệ Cô giáo phù thủy Hài Lê qua Facebook: <link href="https://www.facebook.com/haile1980" color="#5a3fa0"><u>https://www.facebook.com/haile1980</u></link>. Nhắn rằng bạn biết cô qua game Phù thủy Phân kim nhé!'], 'vio')
-BOX('☕ Mời một ly cà phê?', ['Nếu thấy trò chơi và Bí kíp hữu ích, "ly cà phê" tác giả thích nhất là bạn <b>chia sẻ trò chơi cho một người cùng sở thích</b>. Và nếu bạn làm thử, hãy gửi lại kết quả cùng những khó khăn gặp phải trong thực tế (qua mục Giới thiệu trong ứng dụng) để phiên bản sau tốt hơn.'], 'ok')
+BOX('Rủ một người bạn cùng chơi?', ['Nếu thấy trò chơi và Bí kíp hữu ích, hãy <b>chia sẻ trò chơi cho một người bạn quan tâm</b>. Và nếu bạn làm thử, hãy gửi lại kết quả cùng những khó khăn gặp phải trong thực tế (qua mục Giới thiệu trong ứng dụng) để phiên bản sau tốt hơn.'], 'ok')
 P('<i>Phiên bản tài liệu: 1.0 — biên soạn ' + TODAY + ', đi kèm ứng dụng Phù thủy Phân kim v2.0.</i>', 'small')
 
 # =========================== DỰNG TRANG ===========================

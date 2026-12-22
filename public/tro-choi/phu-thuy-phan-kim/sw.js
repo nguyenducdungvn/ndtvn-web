@@ -1,12 +1,11 @@
 /* Service worker — TỰ SINH bởi tools/phu-thuy-phan-kim/build-sw.py, đừng sửa tay */
-const CACHE = 'hocvien-2.1.3-202612221510';
+const CACHE = 'hocvien-2.2.0-202612221535';
 const FILES = [
  "./",
  "LICENSE",
  "app.config.js",
  "index.html",
  "manifest.webmanifest",
- "assets/donate/qr.jpg",
  "assets/icons/apple-touch-icon.png",
  "assets/icons/favicon-32.png",
  "assets/icons/icon-192.png",
@@ -21,7 +20,6 @@ const FILES = [
  "core/lab3d.js",
  "core/nhan_tien_trinh.js",
  "core/style.css",
- "core/vietqr.js",
  "packs/_template/pack.js",
  "packs/ma-dien/pack.js",
  "packs/phan-kim/calc.js",

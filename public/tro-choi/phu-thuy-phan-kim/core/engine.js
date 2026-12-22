@@ -57,7 +57,7 @@
     ['home', '🏰 Học viện'], ['quests', '🧪 Nhiệm vụ'], ['book', '📖 Sách phép'], ['lab3d', '🧊 Phòng 3D'],
     ...Object.entries(P.views || {}).map(([k, v]) => [k, v.nav]),
     ['quiz', '❓ Thử thách'], GALLERY.length ? ['gallery', '🖼️ Ảnh thực tế'] : null,
-    ['secret', '📜 Bí kíp'], ['coffee', '☕ Cà phê'], ['safety', '⚠️ An toàn'], ['guide', '🧭 Hướng dẫn'],
+    ['secret', '📜 Bí kíp'], ['share', '📤 Chia sẻ'], ['safety', '⚠️ An toàn'], ['guide', '🧭 Hướng dẫn'],
     ['install', '📲 Cài đặt'], ['about', 'ℹ️ Giới thiệu'], ['disclaimer', '⚖️ Miễn trừ']
   ].filter(Boolean);
   function buildNav() {
@@ -71,13 +71,13 @@
     if (html !== undefined) v.innerHTML = html;
     return v;
   }
-  $('#foot').innerHTML = `${M.title} · v${CFG.version} · <a href="#about">Giới thiệu</a> · <a href="#safety">An toàn</a> · <a href="#disclaimer">Miễn trừ trách nhiệm</a> · <a href="#coffee">☕ Mời một ly cà phê</a>`;
+  $('#foot').innerHTML = `${M.title} · v${CFG.version} · <a href="#about">Giới thiệu</a> · <a href="#safety">An toàn</a> · <a href="#disclaimer">Miễn trừ trách nhiệm</a> · <a href="#share">📤 Chia sẻ cho bạn bè</a>`;
 
   /* ---------- ĐIỀU HƯỚNG ---------- */
   const views = {}; let curView = 'home';
   function markNav() { $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === curView || (curView === 'play' && a.dataset.r === 'quests'))); }
   function route() {
-    const h = (location.hash || '#home').slice(1);
+    const h = (location.hash || '#home').slice(1).replace(/^coffee$/, 'share'); // #coffee: địa chỉ cũ của trang Chia sẻ
     let [name, arg] = h.split(/-(.+)/);
     if (!views[name]) { name = 'home'; arg = null; }
     curView = name;
@@ -368,9 +368,9 @@
       <img src="${M.logo}" class="fin-logo" alt=""><h2>🎓 Chúc mừng ${S.name ? esc(S.name) : 'bạn'}!</h2>
       <p class="lead">Bạn đã đạt cấp độ <b>${F.title}</b> — hoàn thành ${QUESTS.length}/${QUESTS.length} nhiệm vụ của ${M.title}.</p>
       ${certBlock()}${adultBlock()}${P.id === 'phan-kim' ? teacherHTML(true) : ''}
-      <div class="row gap center-row"><a class="btn" href="#coffee" id="finCoffee">☕ Chia sẻ cho bạn bè</a><button class="btn" id="finClose">Đóng</button></div></div>`, 'wide');
+      <div class="row gap center-row"><a class="btn" href="#share" id="finShare">📤 Chia sẻ cho bạn bè</a><button class="btn" id="finClose">Đóng</button></div></div>`, 'wide');
     wireCert(b); wireAdult(b);
-    b.querySelector('#finClose').onclick = closeModal; b.querySelector('#finCoffee').onclick = closeModal;
+    b.querySelector('#finClose').onclick = closeModal; b.querySelector('#finShare').onclick = closeModal;
   }
   function certBlock() {
     return `<div class="certbox"><label class="small">Tên in trên chứng nhận: <input id="certName" maxlength="40" value="${esc(S.name || '')}" placeholder="Nhập tên của bạn"></label>
@@ -410,24 +410,10 @@
     if (ok) { wireCert(view('secret')); wireAdult(view('secret')); }
   };
 
-  /* ---------- CÀ PHÊ / CHIA SẺ / HỌC VỚI CÔ GIÁO ---------- */
-  const DN = CFG.donate || {}, TC = CFG.teacher || {};
-  const hasDonate = () => !!(DN.qrImage || (DN.bankBin && DN.accountNo));
+  /* ---------- CHIA SẺ / HỌC VỚI CÔ GIÁO ---------- */
+  const TC = CFG.teacher || {};
   const qrSvg = (text, cell = 6) => { try { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: cell, margin: 2, scalable: true }); } catch (e) { return ''; } };
   async function copyText(t, ok) { try { await navigator.clipboard.writeText(t); toast(ok || '✅ Đã sao chép'); } catch (e) { toast('Không sao chép được, hãy chép tay: ' + esc(t)); } }
-  function donateHTML() {
-    if (!hasDonate()) return '';
-    let qr = '';
-    if (DN.qrImage) qr = `<img src="${DN.qrImage}" alt="Mã QR chuyển khoản" class="qrimg">`;
-    else if (window.VietQR && window.qrcode) qr = qrSvg(VietQR.payload({ bin: DN.bankBin, account: DN.accountNo, amount: DN.amount, note: DN.note }), 6);
-    const bank = DN.bankName || (window.VietQR && VietQR.BANKS[DN.bankBin]) || '';
-    const row = (k, v, copy) => v ? `<div class="dn-row"><span>${k}</span><b>${esc(v)}</b>${copy ? `<button class="btnlight sm" data-copy="${esc(v)}">Sao chép</button>` : ''}</div>` : '';
-    return `<div class="card donate"><h3>☕ Mời cà phê bằng chuyển khoản</h3>
-      <p class="small muted">Mở app ngân hàng bất kỳ → <b>Quét mã QR</b>. ${DN.amount > 0 ? `Số tiền gợi ý: <b>${Number(DN.amount).toLocaleString('vi-VN')} đ</b>.` : 'Bạn tự chọn số tiền — bao nhiêu cũng quý!'}</p>
-      <div class="qr dn-qr">${qr}</div>
-      <div class="dn-info">${row('Ngân hàng', bank)}${row('Số tài khoản', DN.accountNo, true)}${row('Chủ tài khoản', DN.accountName)}${row('Nội dung', DN.note, true)}</div>
-      <p class="small muted">Cảm ơn bạn rất nhiều! Mỗi ly cà phê giúp mình có thêm động lực làm các bài học mới.</p></div>`;
-  }
   function teacherHTML(compact) {
     const fb = TC.facebookUrl, other = TC.otherUrl;
     return `<div class="card teacher"><div class="tc-head"><div class="tc-ic">🧙‍♀️</div><div><small>Muốn học thật, làm thật?</small><h3>Học trực tiếp với ${esc(TC.name || 'Cô giáo phù thủy Hài Lê')}</h3></div></div>
@@ -437,17 +423,14 @@
       ${other ? `<a class="btn" href="${other}" target="_blank" rel="noopener">▶ ${esc(TC.otherLabel || 'Kênh của cô')}</a>` : ''}</div>
       ${fb ? `<p class="small muted">Facebook: <code>${esc(fb)}</code></p>` : ''}</div>`;
   }
-  function wireCopy(root) { root.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copyText(b.dataset.copy)); }
-  views.coffee = () => {
+  views.share = () => {
     const url = siteUrl();
     const enc = encodeURIComponent(url), txt = encodeURIComponent(M.shareText);
     const qr = url && window.qrcode ? qrSvg(url, 6) : '';
-    const v = view('coffee', `<div class="wrap narrow"><div class="coffee card">
-      <div class="cup">☕</div>
-      <h2 class="sec">Mời mình một ly cà phê nhé?</h2>
-      <p class="lead">Bạn thấy game hữu ích và muốn cảm ơn mình một ly cà phê? ${hasDonate() ? 'Bạn có thể <b>chuyển khoản qua mã QR</b> bên dưới, hoặc' : ''} <b>chia sẻ game cho một người cùng sở thích</b> — với mình, đó cũng là ly cà phê ngon nhất!</p></div>
-      ${donateHTML()}
-      <div class="card coffee"><h3>📤 Chia sẻ cho bạn bè</h3>
+    view('share', `<div class="wrap narrow"><div class="invite card">
+      <div class="cup">🎁</div>
+      <h2 class="sec">Rủ một người bạn cùng chơi nhé?</h2>
+      <p class="lead">Bạn thấy trò chơi hữu ích? Hãy <b>chia sẻ cho một người bạn quan tâm</b> tới hoá học, nghề kim hoàn hay chuyện tinh luyện vàng bạc.</p>
       <div class="share">
         <button class="btn gold" id="shNative">📤 Chia sẻ ngay</button>
         ${url ? `<a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=${enc}" target="_blank" rel="noopener">📘 Facebook</a>
@@ -458,7 +441,6 @@
       ${url ? `<div class="qr">${qr}<p class="small muted">Đưa mã QR cho bạn bè quét bằng camera điện thoại<br><code>${esc(url)}</code></p></div>` : `<p class="small muted">Mở app qua đường link (GitHub Pages) để có mã QR chia sẻ. Tác giả có thể khai báo link chính thức trong <code>app.config.js → siteUrl</code>.</p>`}
       <p class="small muted">Nếu Zalo không mở đúng, hãy bấm "Sao chép link" rồi dán vào tin nhắn Zalo.</p></div>
       ${teacherHTML(false)}</div>`);
-    wireCopy(v);
     $('#shCopy').onclick = () => copyText(url ? `${M.shareText} ${url}` : M.shareText, '✅ Đã sao chép. Dán vào tin nhắn để gửi nhé!');
     $('#shNative').onclick = async () => { if (navigator.share) { try { await navigator.share({ title: M.title, text: M.shareText, url: url || undefined }); } catch (e) { } } else $('#shCopy').click(); };
   };
