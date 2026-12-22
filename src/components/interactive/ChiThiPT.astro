@@ -1,0 +1,88 @@
+---
+// Bài PT: chỉ thị lớn dần trên lớp chất hiện; ảnh hưởng của khâu lau và thời gian hiện.
+---
+<figure class="minh-hoa" data-chithi data-pagefind-ignore>
+  <h3>Thử nghiệm: đọc chỉ thị trên lớp chất hiện</h3>
+  <p>Bạn đang nhìn từ trên xuống một tấm thép đã phủ chất hiện. Đổi mức lau rửa và thời gian chờ hiện, rồi bật "Đo chỉ thị" để phân loại.</p>
+  <div class="mh-nut" data-nhom="loai" role="group" aria-label="Loại chất thẩm thấu">
+    <button type="button" data-v="do" aria-pressed="true">Màu đỏ, đèn trắng</button>
+    <button type="button" data-v="hq" aria-pressed="false">Huỳnh quang, đèn UV-A</button>
+  </div>
+  <canvas class="cv-ct" role="img" aria-label="Bề mặt đã phủ chất hiện với các chỉ thị thẩm thấu"></canvas>
+  <label>Mức lau rửa phần thừa: <output data-o="lau"></output>
+    <input type="range" data-i="lau" min="0" max="10" step="1" value="5" /></label>
+  <label>Thời gian chờ hiện: <output data-o="tg"></output> phút
+    <input type="range" data-i="tg" min="0" max="60" step="1" value="10" /></label>
+  <label class="ct-do"><input type="checkbox" data-i="do" /> Đo chỉ thị và phân loại dài / tròn</label>
+  <p class="mh-loi" aria-live="polite"></p>
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: lau chưa sạch thì nền đỏ khắp nơi; lau quá tay thì rút mất chất thẩm thấu trong khuyết tật nông; chờ hiện càng lâu chỉ thị càng loang rộng.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Tốc độ loang chỉ mang tính tương đối; mốc 10 và 30 phút chỉ là ví dụ, thời gian thật tuỳ loại chất hiện, quy trình và tiêu chuẩn áp dụng.</p>
+</figure>
+<style>
+  .cv-ct { border-radius: 6px; }
+  .ct-do { display: flex !important; align-items: center; gap: .6rem; min-height: 44px; }
+  .ct-do input { width: 22px; height: 22px; accent-color: var(--xanh); }
+</style>
+<script>
+  import { khiSapThay, nhomNut } from './khung-3d';
+  import { canvas2D, PHONG } from './ve-2d';
+  import { so } from './three-chung';
+  // Toạ độ theo mm trên tấm 100 × 56. nong: mức dễ bị rửa mất; tich: lượng chất thẩm thấu giữ được
+  const KT = [
+    { ten: 'Nứt sâu', d: [[12, 14], [17, 16], [21, 14.5], [27, 17], [33, 16], [38, 18.5]], nong: .12, tich: 1 },
+    { ten: 'Nứt nông', d: [[60, 10], [66, 12], [71, 11], [78, 13.5]], nong: .55, tich: .4 },
+    { ten: 'Rỗ khí hở', d: [[24, 40], [24, 40]], nong: .2, tich: 1.25 },
+    { ten: 'Vết xước rộng, nông', d: [[60, 36], [84, 45]], nong: 1.15, tich: .5 },
+  ];
+  // chia nhỏ đường nứt cho ngoằn ngoèo tự nhiên; chiều dài đo vẫn theo đường gốc
+  const net = (d: number[][], nut: boolean) => d.flatMap(([x, y], n) => (n ? Array.from({ length: 6 }, (_, m) => { const u = (m + 1) / 6, [a, b] = d[n - 1]; const l = nut ? .45 * Math.sin((n * 6 + m) * 2.4) * (m < 5 ? 1 : 0) : 0; return [a + (x - a) * u, b + (y - b) * u + l]; }) : [[x, y]]));
+  khiSapThay('[data-chithi]', (goc) => {
+    const i = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!, loi = goc.querySelector('.mh-loi')!;
+    const o = (k: string) => goc.querySelector<HTMLOutputElement>(`[data-o="${k}"]`)!;
+    const loai = nhomNut(goc, 'loai', () => doi());
+    let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    const dom = Array.from({ length: 340 }, () => [rnd() * 100, rnd() * 56, .4 + rnd() * 2.4, rnd()]);
+    const tinh = () => {
+      const lau = +i('lau').value, tg = +i('tg').value, qua = Math.max(0, lau - 5) / 5;
+      return KT.map((k) => {
+        const con = k.tich * Math.exp(-qua * k.nong * 4), rong = con < .06 || !tg ? 0 : (.5 + 1.15 * Math.sqrt(tg / 10)) * Math.sqrt(con);
+        let dai = 0; for (let n = 1; n < k.d.length; n++) dai += Math.hypot(k.d[n][0] - k.d[n - 1][0], k.d[n][1] - k.d[n - 1][1]);
+        const w = rong * (k.ten[0] === 'R' ? 2 : 1), L = dai + w;
+        return { ...k, con, w, L, tron: L <= 3 * w };
+      });
+    };
+    const ve = canvas2D(goc.querySelector('canvas')!, (W) => W * .56, (g, W, H) => {
+      const s = W / 100, hq = loai() === 'hq', tg = +i('tg').value, thieu = Math.max(0, 5 - +i('lau').value) / 5;
+      const mau = (a: number) => (hq ? `rgba(190,255,70,${a})` : `rgba(205,24,44,${a})`);
+      g.fillStyle = hq ? '#140E33' : '#F7F5F0'; g.fillRect(0, 0, W, H);
+      g.save(); g.scale(s, s);
+      if (thieu && tg) { g.fillStyle = mau(.32 * thieu); g.fillRect(0, 0, 100, 56); for (const [x, y, r, a] of dom) { if (a > thieu) continue; g.fillStyle = mau(.28); g.beginPath(); g.arc(x, y, r * (1 + tg / 40), 0, 7); g.fill(); } }
+      g.lineCap = g.lineJoin = 'round';
+      for (const k of tinh()) {
+        if (!k.w) continue;
+        for (const [m, a] of [[1.5, .16], [1.2, .3], [.9, .55], [.5, .75]]) { g.strokeStyle = mau(a * Math.min(1, .35 + k.con)); g.lineWidth = k.w * m; g.beginPath(); net(k.d, k.ten[0] === 'N').forEach(([x, y], n) => (n ? g.lineTo(x + .001, y) : g.moveTo(x, y))); g.stroke(); }
+      }
+      g.restore();
+      const co = Math.max(12, Math.min(15, W / 46)); g.font = `600 ${co}px ${PHONG}`;
+      for (const k of tinh()) {
+        const xs = k.d.map((q) => q[0]), ys = k.d.map((q) => q[1]); const p = k.w * .75 + 1.5;
+        const x = (Math.min(...xs) - p) * s, y = (Math.min(...ys) - p) * s, w = (Math.max(...xs) - Math.min(...xs) + 2 * p) * s, h = (Math.max(...ys) - Math.min(...ys) + 2 * p) * s;
+        const viet = (t: string, ty: number) => { const r = g.measureText(t).width, tx = Math.max(4, Math.min(W - r - 4, x)); g.fillStyle = hq ? 'rgba(20,14,51,.8)' : 'rgba(255,255,255,.85)'; g.fillRect(tx - 3, ty - co, r + 6, co * 1.35); g.fillStyle = hq ? '#fff' : '#1A1F2B'; g.fillText(t, tx, ty); };
+        if (i('do').checked && k.w) { g.strokeStyle = hq ? '#fff' : '#1E4E8C'; g.lineWidth = 1.5; g.setLineDash([5, 4]); g.strokeRect(x, y, w, h); g.setLineDash([]); viet(`${so(k.L)} × ${so(k.w)} mm: ${k.tron ? 'tròn' : 'dài'}`, y + h + co * 1.35); }
+        else viet(k.ten + (k.w ? '' : ' (không hiện)'), y + h + co * 1.35);
+      }
+    });
+    function doi() {
+      const lau = +i('lau').value, tg = +i('tg').value; o('tg').value = String(tg);
+      const muc = lau < 4 ? 'chưa sạch' : lau <= 6 ? 'vừa đủ' : lau < 9 ? 'hơi quá tay' : 'quá tay'; o('lau').value = muc; i('lau').setAttribute('aria-valuetext', muc);
+      const mat = tinh().filter((k) => !k.w).map((k) => k.ten.toLowerCase());
+      loi.textContent = !tg ? 'Chưa có chất hiện hút ra nên chưa thấy gì. Kéo thời gian chờ hiện lên.'
+        : (lau < 4 ? 'Phần thừa còn sót làm nền đổi màu, chỉ thị thật bị chìm trong nền nhiễu. ' : lau > 6 ? `Lau quá tay rút chất thẩm thấu khỏi khuyết tật nông${mat.length ? `, làm mất: ${mat.join(', ')}` : ''}. ` : 'Nền sạch, chỉ thị nổi rõ. ')
+        + (tg < 10 ? 'Chờ còn ngắn nên chỉ thị nhỏ và nhạt.' : tg <= 30 ? 'Thời gian chờ hiện hợp lý trong ví dụ này.' : 'Chờ quá lâu, chỉ thị loang rộng nên khó đánh giá hình dạng và kích thước.')
+        + (i('do').checked ? ' Quy ước hay dùng: chiều dài lớn hơn 3 lần chiều rộng là chỉ thị dài, còn lại là chỉ thị tròn. Kết quả: ' + (tinh().filter((k) => k.w).map((k) => `${k.ten.toLowerCase()} ${so(k.L)} × ${so(k.w)} mm, ${k.tron ? 'tròn' : 'dài'}`).join('; ') || 'chưa có chỉ thị nào để đo') + '.' : '');
+      ve();
+    }
+    goc.querySelectorAll('input').forEach((x) => x.addEventListener('input', doi));
+    doi();
+  });
+</script>

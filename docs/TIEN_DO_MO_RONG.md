@@ -20,6 +20,7 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 | 12 | Mục /tra-cuu/ (menu "Tra cứu"): bảng tính chất vật liệu (UT 19 vật liệu, hệ số phản xạ, %IACS và δ, nguồn gamma) + 6 máy tính (λ, trường gần/độ loe, Snell, dB, δ dòng xoáy, phân rã và bình phương nghịch đảo) | Xong 18/12, QA vòng 1: 1 TB (số chì) đã sửa |
 | 13 | Vi ba – sóng milimét (`ViBa`, nhóm mới "Vi ba" ở /phuong-phap/), Lịch sử NDT (/tong-quan/lich-su-ndt/, dòng thời gian `DongThoiGian`) | Xong 18/12, QA vòng 1 ĐẠT (1 TB đã sửa). Đủ mọi mục nde-ed có |
 | 14 | Chuyên đề Siêu âm phần 1: bài UT chuyển thành `phuong-phap/sieu-am-ut/index.mdx` (URL giữ nguyên) làm trang mục lục chuyên đề; 2 trang con /phuong-phap/sieu-am-ut/dau-do-va-chum-tia/ (`DauDoChumTia`) và /tiep-xuc-va-nhung/ (`TiepXucNhung`) | Xong 20/12, QA vòng 1 ĐẠT (1 TB câu Dân dã dài đã sửa) |
+| 15 | Rà soát 41 bài đã đăng, sửa lỗi ở khoảng 20 bài; nâng cấp 6 bài nền tảng: NDT là gì (`BayPhuongPhap3D`), VT (`AnhSangVT3D`), RT (`ChupAnhBucXa3D`), PT (`ChiThiPT`), MT (`TuHoa3D`), LT (`DoRoRi`); khung chung `Khung3D`, `khung-3d.ts`, `ve-2d.ts`; kế hoạch các lượt sau ở KE_HOACH_NANG_CAP_BAI.md | Xong 22/12, QA vòng 1 và 2 KHÔNG ĐẠT, đã sửa hết lỗi được nêu |
 
 ## Cách làm một lượt (đã chạy được)
 1. Đọc file này, STYLE_GUIDE (mục 4 cho bài PP, 4b cho bài nền), CHUAN_MINH_HOA.
@@ -66,3 +67,7 @@ Kế hoạch gốc: `docs/KE_HOACH_MO_RONG_NOI_DUNG.md` (anh Dũng duyệt 08/12
 - Lượt 14: trang con của một phương pháp đặt trong thư mục cùng tên (`sieu-am-ut/index.mdx` + `sieu-am-ut/<trang-con>.mdx`), frontmatter `nhom: Siêu âm (UT)`, `nhom_url: /phuong-phap/sieu-am-ut/`; nhớ sửa đường dẫn import thành `../../../`. Mục "vật lý sóng âm" của kế hoạch không viết trang riêng vì trùng bài nền Âm/Sóng; trang mục lục chuyên đề trỏ sang đó. WebFetch (công cụ phía máy chủ) đọc được PDF/trang Evident, TWI dù Bash bị proxy chặn.
 - Lượt 14: Agent chủ tự viết (2 trang + 2 minh hoạ) rồi 1 Agent kiểm tra Sonnet chấm là đủ cho lượt 2 trang; brief kiểm tra kèm file tóm tắt nguồn (/tmp/brief/nguon-l14.md) để Agent kiểm tra khỏi tra lại.
 - Lượt 14: A-scan nhiều tiếng vọng nên cộng các xung đã chỉnh lưu (|cos|) thay vì cộng sóng rồi chỉnh lưu, để hình khớp với tiêu chí "tách được" tính theo bao.
+- Lượt 15: khi bỏ nhãn "cần kiểm chứng" phải mở được nguồn trước và ghi vào SOURCES.md cùng lúc. Trang iso.org bị lỗi thì thử bản gương committee.iso.org.
+- Lượt 15: bóng trên phim phải tính theo tia từ nguồn; phim và chùm tia phải đủ rộng để chứa mọi bóng. Vật mỏng (vết nứt) cần lấy mẫu con trong mỗi điểm ảnh, nếu không sẽ biến mất ở góc 0°.
+- Lượt 15: lời giải thích động phải đúng ở cả hai đầu thanh kéo; thử giá trị nhỏ nhất, lớn nhất và mặc định. Ngưỡng trong mã phải trùng số trong bài.
+- Lượt 15: khung 3D chỉnh theo bề rộng, nên trên máy tính (khung ngang) dễ cắt mất phần trên, dưới; luôn chụp cả hai cỡ màn hình.

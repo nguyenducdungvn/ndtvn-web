@@ -5,7 +5,7 @@ description: Kiểm tra hạt từ (MT) dùng từ trường và hạt từ đ�
 nhom: Phương pháp NDT cơ bản
 nhom_url: /phuong-phap/
 ngay: 2026-12-07
-cap_nhat: 2026-12-07
+cap_nhat: 2026-12-22
 faq:
   - q: Kiểm tra hạt từ dùng được cho thép không gỉ không?
     a: Phụ thuộc loại thép. Thép không gỉ austenit (ví dụ họ 304, 316) không nhiễm từ nên không dùng MT được. Một số thép không gỉ họ ferit hoặc martensit có từ tính thì kiểm tra được. Nhôm và đồng cũng không dùng được.
@@ -48,6 +48,14 @@ on_tap:
     chon: ["Phủ thêm hạt từ", "Từ hoá thêm lần nữa", "Khử từ", "Nung nóng chi tiết"]
     dung: 2
     giai: "Mục Quy trình bước 7: khử từ nếu yêu cầu, vì từ dư có thể gây phiền toái."
+  - q: "Cần tìm vết nứt dọc ở mặt trong một đoạn ống thép. Cách từ hoá nào phù hợp?"
+    chon: ["Đặt ống trong cuộn dây", "Đặt gông từ dọc theo trục ống", "Luồn thanh dẫn điện xuyên lòng ống", "Rắc hạt từ, không cần từ hoá"]
+    dung: 2
+    giai: "Mục Từ trường vòng và từ trường dọc: thanh dẫn xuyên lòng tạo từ trường vòng, bắt nứt dọc cả ở mặt trong."
+  - q: "Trục thép đặt trong cuộn dây. Vết nứt nào hiện rõ nhất?"
+    chon: ["Vết nứt ngang trục", "Vết nứt dọc trục", "Vết nứt nằm ở tâm trục", "Mọi vết nứt như nhau"]
+    dung: 0
+    giai: "Cuộn dây tạo từ trường dọc trục, cắt vuông góc với vết nứt ngang."
 lien_quan:
   - ten: Thẩm thấu (PT)
     href: /phuong-phap/tham-thau-pt/
@@ -74,8 +82,15 @@ nguon:
     url: https://www.astm.org/
   - ten: ASME – Boiler and Pressure Vessel Code (BPVC) Section V
     url: https://www.asme.org/codes-standards/find-codes-standards/bpvc-v-bpvc-section-v-nondestructive-examination
+  - ten: "TWI – How do we ensure that defects of all orientations are detected"
+    url: https://www.twi-global.com/technical-knowledge/faqs/faq-in-magnetic-particle-inspection-how-do-we-ensure-that-defects-of-all-orientations-are-detected
+  - ten: "NRC (Hoa Kỳ) – tài liệu đào tạo kiểm tra hạt từ (ML12146A182, PDF)"
+    url: https://www.nrc.gov/docs/ml1214/ml12146a182.pdf
+  - ten: "Spectro-UV – Magnetic Particle Examination (lực nâng gông)"
+    url: https://spectro-uv.com/pages/magnetic-particle-examination
 ---
 import Giong from '../../components/Giong.astro';
+import TuHoa3D from '../../components/interactive/TuHoa3D.astro';
 import TuThongRo from '../../components/interactive/TuThongRo.astro';
 import BotTu from '../../components/interactive/BotTu.astro';
 
@@ -94,41 +109,6 @@ Hạt từ rắc hoặc phun lên bề mặt bị hút vào vùng từ thông r�
 Khuyết tật cho từ thông rò rõ nhất khi nằm vuông góc với đường sức. Khi lệch nhiều khỏi hướng vuông góc, chỉ thị yếu đi; khi nằm gần song song với đường sức, hầu như không có chỉ thị. Vì vậy thường phải từ hoá chi tiết theo hai hướng vuông góc nhau để không bỏ sót khuyết tật ở hướng bất kỳ. Cường độ từ hoá đủ lớn và khuyết tật đủ sâu cũng làm chỉ thị rõ hơn; có thể quan sát trong phần minh hoạ bên dưới.
 
 MT không dùng được cho vật liệu không nhiễm từ như thép không gỉ austenit (austenitic stainless steel), nhôm, đồng.
-
-## Thiết bị
-
-**Phương pháp từ hoá:**
-
-- **Gông từ (yoke):** nam châm điện có hai chân đặt lên bề mặt; từ trường chạy giữa hai chân. Gọn, di động, phổ biến khi kiểm tra mối hàn tại hiện trường.
-- **Dòng điện chạy qua chi tiết:** dùng hai đầu tiếp điện (prod) áp lên bề mặt hoặc kẹp hai đầu chi tiết; dòng điện sinh từ trường vòng quanh đường dòng. Cần tiếp xúc điện tốt để tránh cháy xước bề mặt.
-- **Cuộn dây (coil):** chi tiết đặt trong hoặc quấn cuộn dây; từ trường dọc theo trục cuộn.
-
-Dòng từ hoá có thể là xoay chiều (AC) hoặc một chiều, chỉnh lưu (DC, rectified current). Từ trường xoay chiều dồn ở lớp bề mặt nên hợp tìm vết nứt hở bề mặt; dòng một chiều hoặc chỉnh lưu từ hoá sâu hơn, giúp phát hiện khuyết tật nằm gần bề mặt (xem bài [Điện](/kien-thuc-nen/dien/)).
-
-**Hạt từ:**
-
-- **Hạt khô (dry):** rắc trực tiếp lên bề mặt, hợp với bề mặt thô và kiểm tra tại hiện trường.
-- **Hạt ướt (wet):** hạt lơ lửng trong chất lỏng mang (nước hoặc dầu), cho độ nhạy tốt với khuyết tật mảnh trên bề mặt nhẵn.
-- **Nhìn thường (visible):** hạt có màu, thường quan sát trên lớp nền sơn trắng tương phản (contrast paint).
-- **Huỳnh quang (fluorescent):** hạt phát sáng dưới đèn UV-A trong môi trường tối, độ tương phản và độ nhạy thường cao hơn.
-
-Ngoài ra cần đèn chiếu sáng hoặc đèn UV-A phù hợp, dụng cụ hoặc mẫu kiểm tra để xác nhận hiệu quả từ hoá và hạt từ, và thiết bị khử từ khi cần.
-
-## Quy trình cơ bản
-
-1. Xem quy trình kỹ thuật và tiêu chuẩn chấp nhận áp dụng.
-2. Làm sạch bề mặt: loại bỏ dầu mỡ, gỉ, vảy, sơn bong.
-3. Chọn phương pháp từ hoá, bố trí để đường sức cắt ngang hướng khuyết tật cần tìm.
-4. Từ hoá và phủ hạt từ; quan sát chỉ thị trong khi hoặc ngay sau khi từ hoá, theo quy trình.
-5. Lặp lại với hướng từ hoá thứ hai, vuông góc hướng thứ nhất.
-6. Đánh giá chỉ thị theo tiêu chuẩn chấp nhận, ghi nhận vị trí, kích thước, loại chỉ thị.
-7. Khử từ (demagnetization) nếu yêu cầu, làm sạch chi tiết và lập báo cáo.
-
-## Phát hiện được gì, không phát hiện được gì
-
-**Phát hiện tốt:** nứt, thiếu ngấu thành bên và các khuyết tật dạng vết hở bề mặt hoặc nằm sát dưới bề mặt, trên mối hàn, chi tiết rèn, đúc, trục, bu lông. Độ nhạy cao với khuyết tật mảnh, kể cả vết nứt rất hẹp mà mắt thường khó thấy.
-
-**Hạn chế:** không dùng cho vật liệu không nhiễm từ; không phát hiện khuyết tật nằm sâu; khuyết tật gần song song với đường sức dễ bị bỏ sót nếu chỉ từ hoá một hướng; lớp phủ dày làm giảm độ nhạy; bề mặt bẩn hoặc quá thô gây chỉ thị giả (non-relevant indication). Từ dư sau kiểm tra có thể gây phiền toái nên đôi khi phải khử từ. Đánh giá chỉ thị đòi hỏi kỹ thuật viên có kinh nghiệm.
 
 </Giong>
 
@@ -152,6 +132,46 @@ Hãy nghĩ đến con đập. Đập chắn ngang dòng suối thì nước trà
 
 Thép không gỉ austenit, nhôm và đồng không hút nam châm. Với chúng, MT không dùng được.
 
+</Giong>
+
+<TuThongRo />
+
+<Giong kieu="chuan-muc">
+
+## Thiết bị
+
+**Phương pháp từ hoá:**
+
+- **Gông từ (yoke):** nam châm điện có hai chân đặt lên bề mặt; từ trường chạy giữa hai chân. Gọn, di động, phổ biến khi kiểm tra mối hàn tại hiện trường.
+- **Dòng điện chạy qua chi tiết:** dùng hai đầu tiếp điện (prod) áp lên bề mặt hoặc kẹp hai đầu chi tiết; dòng điện sinh từ trường vòng quanh đường dòng. Cần tiếp xúc điện tốt để tránh cháy xước bề mặt.
+- **Cuộn dây (coil):** chi tiết đặt trong hoặc quấn cuộn dây; từ trường dọc theo trục cuộn.
+
+Dòng từ hoá có thể là xoay chiều (AC) hoặc một chiều, chỉnh lưu (DC, rectified current). Từ trường xoay chiều dồn ở lớp bề mặt nên hợp tìm vết nứt hở bề mặt; dòng một chiều hoặc chỉnh lưu từ hoá sâu hơn, giúp phát hiện khuyết tật nằm gần bề mặt (xem bài [Điện](/kien-thuc-nen/dien/)).
+
+**Hạt từ:**
+
+- **Hạt khô (dry):** rắc trực tiếp lên bề mặt, hợp với bề mặt thô và kiểm tra tại hiện trường.
+- **Hạt ướt (wet):** hạt lơ lửng trong chất lỏng mang (nước hoặc dầu), cho độ nhạy tốt với khuyết tật mảnh trên bề mặt nhẵn.
+- **Nhìn thường (visible):** hạt có màu, thường quan sát trên lớp nền sơn trắng tương phản (contrast paint).
+- **Huỳnh quang (fluorescent):** hạt phát sáng dưới đèn UV-A trong môi trường tối, độ tương phản và độ nhạy thường cao hơn.
+
+Ngoài ra cần đèn chiếu sáng hoặc đèn UV-A phù hợp, dụng cụ hoặc mẫu kiểm tra để xác nhận hiệu quả từ hoá và hạt từ, và thiết bị khử từ khi cần.
+
+### Từ trường vòng và từ trường dọc
+
+Cách đưa dòng điện vào quyết định hướng đường sức theo quy tắc bàn tay phải (ngón cái chỉ chiều dòng điện, bốn ngón còn lại chỉ chiều đường sức). Hướng đường sức lại quyết định vết nứt nào hiện ra:
+
+- **Từ trường vòng (circular magnetization):** dòng điện chạy dọc chi tiết, hoặc chạy trong thanh dẫn xuyên lòng ống (central conductor). Đường sức chạy vòng quanh trục, bắt vết nứt **dọc**. Muốn tìm nứt dọc ở mặt trong của ống thì phải dùng thanh dẫn xuyên lòng.
+- **Từ trường dọc (longitudinal magnetization):** chi tiết đặt trong cuộn dây, hoặc gông từ đặt dọc trục. Đường sức chạy dọc trục, bắt vết nứt **ngang**.
+
+Lý tưởng là đường sức vuông góc với vết nứt; lệch tới khoảng 45° vẫn thường cho chỉ thị. Vì vậy hai lần từ hoá vuông góc nhau phủ được mọi hướng. Với gông từ trên mối hàn, điều này nghĩa là đặt gông một lần cắt ngang và một lần dọc theo mối hàn, rồi dịch từng bước có chồng lấn.
+
+**Kiểm tra gông trước khi dùng.** Cách thường làm là thử lực nâng: gông xoay chiều phải nhấc được khối thép khoảng 4,5 kg (10 lb), gông một chiều khoảng 18 kg (40 lb). Mức áp dụng cụ thể theo tiêu chuẩn của công việc.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
 ## Thiết bị
 
 Có ba cách tạo từ trường:
@@ -170,6 +190,50 @@ Về hạt từ, bạn chọn theo bốn kiểu:
 - **Huỳnh quang:** hạt phát sáng dưới đèn UV-A, trong phòng tối. Chỉ thị nổi như vạch đèn trong đêm, thường nhạy hơn.
 
 Khi cần, còn có máy khử từ để xoá từ dư trong chi tiết.
+
+### Từ trường vòng và từ trường dọc
+
+Dòng điện chạy hướng nào thì từ trường quấn quanh hướng đó. Nắm bàn tay phải, ngón cái chỉ theo dòng điện, bốn ngón còn lại là chiều từ trường.
+
+- **Từ trường vòng (circular magnetization):** cho dòng điện chạy dọc chi tiết. Hoặc luồn một thanh dẫn qua lòng ống (central conductor). Từ trường quấn quanh trục nên bắt vết nứt **dọc**. Nứt dọc ở mặt trong ống thì phải dùng thanh dẫn.
+- **Từ trường dọc (longitudinal magnetization):** đặt chi tiết trong cuộn dây, hoặc đặt gông dọc trục. Từ trường chạy dọc nên bắt vết nứt **ngang**.
+
+Tốt nhất là đường sức vuông góc với vết nứt. Lệch tới khoảng 45° vẫn thường thấy. Vì vậy từ hoá hai lần vuông góc nhau là phủ được mọi hướng. Với gông trên mối hàn, bạn đặt một lần cắt ngang, một lần dọc theo. Rồi dịch từng bước, bước sau chồng lên bước trước.
+
+**Thử gông trước khi làm.** Cho nó nhấc một khối thép. Gông xoay chiều phải nhấc được khoảng 4,5 kg (10 lb). Gông một chiều khoảng 18 kg (40 lb). Mức cụ thể theo tiêu chuẩn của công việc.
+
+</Giong>
+
+<TuHoa3D />
+
+| Cách từ hoá | Hướng đường sức | Bắt tốt vết nứt | Hay dùng cho |
+|---|---|---|---|
+| Dòng điện chạy dọc chi tiết | Vòng quanh trục | Dọc trục | Trục, thanh, bu lông |
+| Thanh dẫn xuyên lòng | Vòng quanh thành ống | Dọc trục, cả mặt trong | Ống, vòng, đai ốc |
+| Cuộn dây | Dọc trục | Ngang trục | Trục, chi tiết dài |
+| Gông từ | Từ chân này sang chân kia | Cắt ngang đường nối hai chân | Mối hàn, tấm, hiện trường |
+
+<Giong kieu="chuan-muc">
+
+## Quy trình cơ bản
+
+1. Xem quy trình kỹ thuật và tiêu chuẩn chấp nhận áp dụng.
+2. Làm sạch bề mặt: loại bỏ dầu mỡ, gỉ, vảy, sơn bong.
+3. Chọn phương pháp từ hoá, bố trí để đường sức cắt ngang hướng khuyết tật cần tìm.
+4. Từ hoá và phủ hạt từ; quan sát chỉ thị trong khi hoặc ngay sau khi từ hoá, theo quy trình.
+5. Lặp lại với hướng từ hoá thứ hai, vuông góc hướng thứ nhất.
+6. Đánh giá chỉ thị theo tiêu chuẩn chấp nhận, ghi nhận vị trí, kích thước, loại chỉ thị.
+7. Khử từ (demagnetization) nếu yêu cầu, làm sạch chi tiết và lập báo cáo.
+
+## Phát hiện được gì, không phát hiện được gì
+
+**Phát hiện tốt:** nứt, thiếu ngấu thành bên và các khuyết tật dạng vết hở bề mặt hoặc nằm sát dưới bề mặt, trên mối hàn, chi tiết rèn, đúc, trục, bu lông. Độ nhạy cao với khuyết tật mảnh, kể cả vết nứt rất hẹp mà mắt thường khó thấy.
+
+**Hạn chế:** không dùng cho vật liệu không nhiễm từ; không phát hiện khuyết tật nằm sâu; khuyết tật gần song song với đường sức dễ bị bỏ sót nếu chỉ từ hoá một hướng; lớp phủ dày làm giảm độ nhạy; bề mặt bẩn hoặc quá thô gây chỉ thị giả (non-relevant indication). Từ dư sau kiểm tra có thể gây phiền toái nên đôi khi phải khử từ. Đánh giá chỉ thị đòi hỏi kỹ thuật viên có kinh nghiệm.
+
+</Giong>
+
+<Giong kieu="dan-da">
 
 ## Quy trình cơ bản
 
@@ -219,8 +283,6 @@ Tiêu chuẩn áp dụng cụ thể do hợp đồng, quy phạm của dự án 
 - **Cơ khí chế tạo:** kiểm tra nứt mỏi, nứt mài, nứt nhiệt luyện trên bánh răng, trục, chi tiết rèn, đúc và mối hàn kết cấu thép.
 
 ## Minh hoạ tương tác
-
-<TuThongRo />
 
 ### Bột từ tụ lại ở vết nứt
 

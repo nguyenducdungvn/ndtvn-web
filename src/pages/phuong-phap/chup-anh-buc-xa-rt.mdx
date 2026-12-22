@@ -5,7 +5,7 @@ description: Chụp ảnh bức xạ (RT) dùng tia X hoặc tia gamma xuyên qu
 nhom: Phương pháp NDT cơ bản
 nhom_url: /phuong-phap/
 ngay: 2026-12-07
-cap_nhat: 2026-12-07
+cap_nhat: 2026-12-22
 faq:
   - q: Chụp ảnh bức xạ phát hiện được những khuyết tật nào tốt nhất?
     a: Khuyết tật có thể tích, làm tấm mỏng đi cục bộ theo hướng chùm tia, như rỗ khí, ngậm xỉ và các khuyết tật dạng khối. Vết nứt hoặc thiếu ngấu dạng phẳng chỉ thấy rõ khi mặt phẳng của chúng gần song song với chùm tia.
@@ -48,6 +48,14 @@ on_tap:
     chon: ["Chỉ cần tiếp cận một phía của chi tiết", "Ảnh không cho biết độ sâu khuyết tật", "Không lưu được hồ sơ", "Không phát hiện được rỗ khí"]
     dung: 1
     giai: "Mục Phát hiện được gì: ảnh không cho biết độ sâu, cần tiếp cận cả hai phía."
+  - q: "Muốn giảm độ nhoè hình học, cách nào đúng?"
+    chon: ["Dùng nguồn to hơn và đặt gần vật hơn", "Kê phim cách xa vật để ảnh được phóng to", "Dùng nguồn nhỏ, đặt xa và áp phim sát vật", "Tăng thời gian chụp, giữ nguyên bố trí"]
+    dung: 2
+    giai: "Mục Vì sao ảnh bị nhoè: Ug = F × b / a, nên giảm F, giảm b và tăng a."
+  - q: "Trên phim mối hàn TIG có một đốm sáng, viền rõ. Khả năng cao là gì?"
+    chon: ["Ngậm vonfram", "Rỗ khí", "Ngậm xỉ", "Cháy thủng"]
+    dung: 0
+    giai: "Bảng Đọc ảnh: vonfram đặc hơn thép nên cản tia mạnh hơn, cho đốm sáng."
 lien_quan:
   - ten: Tra cứu và công cụ tính
     href: /tra-cuu/
@@ -72,8 +80,13 @@ nguon:
     url: https://www.iso.org/search.html?q=ISO%2010675-1
   - ten: ASME – Boiler and Pressure Vessel Code (BPVC) Section V
     url: https://www.asme.org/codes-standards/find-codes-standards/bpvc-v-bpvc-section-v-nondestructive-examination
+  - ten: "Waygate Technologies – What is determining geometric unsharpness in radiographs"
+    url: https://www.waygatetechnologies.com/blog/what-determining-geometric-unsharpness-radiographs
+  - ten: "NCPWB – Radiograph Interpretation (hình dạng khuyết tật mối hàn trên phim, PDF)"
+    url: https://mcaa.org/ncpwb/wp-content/uploads/sites/4/2016/07/NCPWB-TR-RadiographInterpretation.pdf
 ---
 import Giong from '../../components/Giong.astro';
+import ChupAnhBucXa3D from '../../components/interactive/ChupAnhBucXa3D.astro';
 import SuyGiamTiaX from '../../components/interactive/SuyGiamTiaX.astro';
 
 **Kiến thức nền cần biết:** [Nguyên tử và nguyên tố](/kien-thuc-nen/nguyen-tu-va-nguyen-to/) (đồng vị, chu kỳ bán rã Ir-192, Co-60, Se-75), [Tia X và bức xạ](/kien-thuc-nen/tia-x-va-buc-xa/) (ống tia X, suy giảm, an toàn bức xạ), [Vật liệu và quá trình](/kien-thuc-nen/vat-lieu-va-qua-trinh/) (khuyết tật hàn, đúc).
@@ -92,6 +105,57 @@ Có hai loại nguồn:
 
 - **Máy phát tia X:** tạo tia bằng điện, tắt được khi không dùng, điều chỉnh được năng lượng.
 - **Nguồn đồng vị phóng xạ (tia gamma):** thường dùng Ir-192, Co-60 và Se-75. Nguồn luôn phát xạ, được cất trong thiết bị che chắn chuyên dụng; Co-60 thường dành cho chi tiết dày hơn, Se-75 cho chi tiết mỏng hơn.
+
+### Vì sao ảnh bị nhoè
+
+Nguồn tia không phải một điểm mà có kích thước, gọi là tiêu điểm (focal spot). Mỗi điểm trên nguồn tạo một bóng hơi lệch nhau, nên mép ảnh có dải mờ gọi là độ nhoè hình học (geometric unsharpness):
+
+*Ug = F × b / a*
+
+trong đó *F* là kích thước nguồn, *b* là khoảng cách từ vật tới phim (tính từ mặt vật phía nguồn, nên gồm cả chiều dày), *a* là khoảng cách từ nguồn tới vật. Ví dụ nguồn 2 mm, tấm dày 20 mm đặt sát phim, nguồn cách mặt tấm 600 mm: *Ug* = 2 × 20 / 600 ≈ 0,07 mm.
+
+Muốn ảnh sắc: dùng nguồn nhỏ, đặt nguồn xa, áp phim sát vật. Cái giá phải trả là thời gian: cường độ tia giảm theo bình phương khoảng cách, nên lùi nguồn xa gấp đôi thì phải chụp lâu khoảng gấp bốn. Mức nhoè cho phép do tiêu chuẩn áp dụng quy định.
+
+</Giong>
+
+<Giong kieu="dan-da">
+
+Bạn từng thấy ảnh chụp X-quang bàn tay chưa? Xương hiện trắng, thịt mờ hơn. Chụp ảnh bức xạ (Radiographic Testing – RT) trong công nghiệp cũng vậy. Mình cho tia X hoặc tia gamma xuyên qua chi tiết, rồi xem bóng của khuyết tật trên phim.
+
+Khác một điểm: thay vì xương, mình tìm rỗ khí hay xỉ kẹt trong mối hàn.
+
+## Nguyên lý
+
+Thử nghĩ đến đèn pin chiếu qua bàn tay. Tay mỏng thì sáng hơn, tay dày thì tối hơn. Tia X cũng bị "nuốt" dần khi đi qua vật liệu. Khác chỗ này: tia X vô hình, và thép nuốt tia mạnh hơn nhôm, dù cùng chiều dày.
+
+Càng dày thì tia tới phim càng ít. Có công thức khái niệm *I = I0·e^(−μx)*. *I0* là tia lúc vào, *x* là chiều dày. *μ* là mức "nuốt tia" của vật liệu, gọi là hệ số suy giảm (attenuation coefficient). Tia năng lượng cao thường bị nuốt ít hơn.
+
+Giờ nhìn rỗ khí trong mối hàn. Đó là bọt rỗng, nên chỗ ấy kim loại mỏng đi. Tia lọt qua nhiều hơn. Phim chỗ đó nhận nhiều tia hơn nên tối hơn.
+
+Năng lượng cao như mũi khoan mạnh: xuyên được tấm dày. Nhưng ảnh nhạt tương phản hơn, vệt tối khó nhìn hơn. Năng lượng thấp cho ảnh tương phản tốt hơn, nhưng chỉ hợp chi tiết mỏng.
+
+Nguồn tia có hai loại:
+
+- **Máy phát tia X:** chạy bằng điện, rút phích là tắt.
+- **Nguồn gamma:** chất phóng xạ như Ir-192, Co-60, Se-75. Nó không tắt được, nên luôn nằm trong thùng che chắn. Co-60 hay dùng cho chi tiết dày, Se-75 cho chi tiết mỏng.
+
+### Vì sao ảnh bị nhoè
+
+Bạn giơ tay trước bóng đèn tròn to, bóng tay trên tường có viền mờ. Đổi sang đèn nhỏ xíu thì viền sắc lại. Nguồn tia cũng thế: nó có kích thước, gọi là tiêu điểm (focal spot).
+
+Dải mờ ở mép ảnh gọi là độ nhoè hình học (geometric unsharpness). Công thức:
+
+*Ug = F × b / a*
+
+*F* là cỡ nguồn. *a* là khoảng cách từ nguồn tới vật. *b* là khoảng cách từ mặt trên của vật tới phim, nên gồm cả chiều dày. Ví dụ nguồn 2 mm, tấm 20 mm áp sát phim, nguồn cách mặt tấm 600 mm. Khi đó *Ug* = 2 × 20 / 600 ≈ 0,07 mm.
+
+Muốn ảnh sắc thì dùng nguồn nhỏ, đặt xa, áp phim sát vật. Nhưng đặt xa thì tia yếu đi theo bình phương khoảng cách. Lùi xa gấp đôi, phải chụp lâu khoảng gấp bốn. Nhoè bao nhiêu là được thì theo tiêu chuẩn áp dụng.
+
+</Giong>
+
+<ChupAnhBucXa3D />
+
+<Giong kieu="chuan-muc">
 
 ## Thiết bị
 
@@ -122,25 +186,6 @@ Do là bức xạ ion hoá, RT đòi hỏi quản lý chặt. Nguyên tắc chun
 </Giong>
 
 <Giong kieu="dan-da">
-
-Bạn từng thấy ảnh chụp X-quang bàn tay chưa? Xương hiện trắng, thịt mờ hơn. Chụp ảnh bức xạ (Radiographic Testing – RT) trong công nghiệp cũng vậy. Mình cho tia X hoặc tia gamma xuyên qua chi tiết, rồi xem bóng của khuyết tật trên phim.
-
-Khác một điểm: thay vì xương, mình tìm rỗ khí hay xỉ kẹt trong mối hàn.
-
-## Nguyên lý
-
-Thử nghĩ đến đèn pin chiếu qua bàn tay. Tay mỏng thì sáng hơn, tay dày thì tối hơn. Tia X cũng bị "nuốt" dần khi đi qua vật liệu. Khác chỗ này: tia X vô hình, và thép nuốt tia mạnh hơn nhôm, dù cùng chiều dày.
-
-Càng dày thì tia tới phim càng ít. Có công thức khái niệm *I = I0·e^(−μx)*. *I0* là tia lúc vào, *x* là chiều dày. *μ* là mức "nuốt tia" của vật liệu, gọi là hệ số suy giảm (attenuation coefficient). Tia năng lượng cao thường bị nuốt ít hơn.
-
-Giờ nhìn rỗ khí trong mối hàn. Đó là bọt rỗng, nên chỗ ấy kim loại mỏng đi. Tia lọt qua nhiều hơn. Phim chỗ đó nhận nhiều tia hơn nên tối hơn.
-
-Năng lượng cao như mũi khoan mạnh: xuyên được tấm dày. Nhưng ảnh nhạt tương phản hơn, vệt tối khó nhìn hơn. Năng lượng thấp cho ảnh tương phản tốt hơn, nhưng chỉ hợp chi tiết mỏng.
-
-Nguồn tia có hai loại:
-
-- **Máy phát tia X:** chạy bằng điện, rút phích là tắt.
-- **Nguồn gamma:** chất phóng xạ như Ir-192, Co-60, Se-75. Nó không tắt được, nên luôn nằm trong thùng che chắn. Co-60 hay dùng cho chi tiết dày, Se-75 cho chi tiết mỏng.
 
 ## Thiết bị
 
@@ -175,6 +220,23 @@ Ba điều cần nhớ: ở ngắn thôi, đứng xa ra, có vật che chắn. N
 Phải đứng được cả hai phía chi tiết. Một tấm ảnh không cho biết lỗi nằm sâu bao nhiêu. Tấm rất dày thì chụp lâu và cần nguồn mạnh.
 
 </Giong>
+
+## Đọc ảnh: khuyết tật mối hàn trông thế nào
+
+Thẻ 3 của minh hoạ 3D phía trên có ảnh mẫu của sáu loại: rỗ khí, ngậm xỉ, thiếu thấu chân, nứt dọc, lẹm mép và ngậm vonfram.
+
+| Khuyết tật | Trên phim | Dễ nhầm với |
+|---|---|---|
+| Rỗ khí (porosity) | Chấm tối tròn hoặc hơi méo, đứng riêng, thành cụm hoặc thành hàng | Vết bẩn, bọt khi xử lý phim |
+| Ngậm xỉ (slag inclusion) | Vệt tối hình không đều, mép gồ ghề, trong mối hàn hoặc dọc mép vát | Rỗ khí kéo dài |
+| Thiếu ngấu (incomplete fusion) | Một hoặc nhiều đường tối chạy dọc theo mép vát | Ngậm xỉ dạng đường |
+| Thiếu thấu chân (incomplete penetration) | Dải tối thẳng, mép rõ, ở giữa mối hàn | Lõm chân: mép không đều, thường rộng hơn ở giữa |
+| Nứt (crack) | Đường mảnh, ngoằn ngoèo, thường rất nhạt | Vết xước phim |
+| Lẹm (undercut) | Vệt tối không đều chạy dọc mép ngoài mối hàn | Bóng của mép phần đắp |
+| Cháy thủng (burn-through) | Đốm tối, hay có viền sáng do kim loại chảy đọng lại | Rỗ khí lớn |
+| Ngậm vonfram (tungsten inclusion) | Đốm **sáng**, viền rõ, gặp khi hàn TIG | Bắn toé trên bề mặt |
+
+Bề mặt cũng in bóng lên phim: bắn toé, vết mài, gờ phần đắp. Vì vậy phải kiểm tra bằng mắt trước khi chụp và đối chiếu lại khi đọc phim.
 
 ## Ưu điểm và nhược điểm
 

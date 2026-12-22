@@ -1,0 +1,163 @@
+---
+// Bài RT: nguồn – tấm hàn – phim trong không gian; ảnh trên phim tính bằng cách dò từng tia.
+import Khung3D from './Khung3D.astro';
+---
+<figure class="minh-hoa" data-rt3d data-pagefind-ignore>
+  <h3>Thử nghiệm: đặt nguồn, xem ảnh hiện trên phim (3D)</h3>
+  <p>Nguồn ở trên, tấm thép có mối hàn ở giữa, phim ở dưới. Ảnh phim được tính theo đường đi của từng tia: tia nào gặp ít thép hơn thì phim đen hơn.</p>
+  <div class="mh-nut" data-nhom="che" role="group" aria-label="Chọn thử nghiệm">
+    <button type="button" data-v="huong" aria-pressed="true">1. Hướng vết nứt</button>
+    <button type="button" data-v="nhoe" aria-pressed="false">2. Độ nhoè</button>
+    <button type="button" data-v="doc" aria-pressed="false">3. Tập đọc ảnh</button>
+  </div>
+  <Khung3D nhan="Nguồn tia, tấm thép có mối hàn và phim bên dưới" />
+  <p class="mh-nhan">Ảnh trên phim (nhìn thẳng)</p>
+  <canvas class="cv-phim" width="280" height="120" role="img" aria-label="Ảnh chụp bức xạ mô phỏng của đoạn mối hàn"></canvas>
+  <div data-khoi="huong">
+    <label>Góc nghiêng của vết nứt so với phương thẳng đứng: <output data-o="nghieng"></output>°
+      <input type="range" data-i="nghieng" min="0" max="40" step="1" value="0" /></label>
+    <label>Dịch nguồn sang ngang: <output data-o="dich"></output> mm
+      <input type="range" data-i="dich" min="-94" max="94" step="2" value="0" /></label>
+  </div>
+  <div data-khoi="nhoe" hidden>
+    <label>Kích thước nguồn (tiêu điểm) F: <output data-o="F"></output> mm
+      <input type="range" data-i="F" min="0.5" max="6" step="0.5" value="4" /></label>
+    <label>Khoảng cách nguồn – mặt vật a: <output data-o="a"></output> mm
+      <input type="range" data-i="a" min="60" max="200" step="5" value="80" /></label>
+    <label>Khe hở giữa vật và phim: <output data-o="khe"></output> mm
+      <input type="range" data-i="khe" min="0" max="40" step="2" value="20" /></label>
+  </div>
+  <div data-khoi="doc" hidden>
+    <div class="mh-nut" data-nhom="kt" role="group" aria-label="Chọn khuyết tật">
+      <button type="button" data-v="ro" aria-pressed="true">Rỗ khí</button>
+      <button type="button" data-v="xi" aria-pressed="false">Ngậm xỉ</button>
+      <button type="button" data-v="thau" aria-pressed="false">Thiếu thấu chân</button>
+      <button type="button" data-v="nut" aria-pressed="false">Nứt dọc</button>
+      <button type="button" data-v="lem" aria-pressed="false">Lẹm mép</button>
+      <button type="button" data-v="w" aria-pressed="false">Ngậm vonfram</button>
+    </div>
+  </div>
+  <p class="mh-loi" aria-live="polite"></p>
+  <noscript><p>Trình duyệt đang tắt JavaScript nên minh hoạ không chạy. Tóm tắt: vết nứt chỉ hiện rõ khi tia đi dọc theo mặt nứt; nguồn càng to, càng gần và phim càng xa vật thì ảnh càng nhoè.</p></noscript>
+  <p class="ghi-chu">Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật. Tấm dày 20 mm. Khoảng cách nguồn được thu ngắn và nguồn vẽ to hơn thực tế để dễ thấy độ nhoè; độ tương phản được tăng, bỏ qua tán xạ và hạt phim.</p>
+</figure>
+<style>
+  .cv-phim { width: 100%; aspect-ratio: 280 / 120; border-radius: 6px; background: #999; image-rendering: auto; }
+  [data-khoi][hidden] { display: none; }
+</style>
+<script>
+  import { ganKhung3D, khiSapThay, nhomNut } from './khung-3d';
+  import { huyNhom, rad, so } from './three-chung';
+  import type { Canh } from './three-chung';
+
+  const T = 20, W = 280, H = 120, PX = .5; // phim 140 × 60 mm
+  // Vật: cau (tâm, r) hoặc hop (tâm, nửa cạnh, góc quay quanh trục x). k: phần thép mất đi (âm = vật nặng hơn thép)
+  type Vat = { x: number; y: number; z: number; r?: number; h?: [number, number, number]; g?: number; k: number };
+  const KT: Record<string, { v: Vat[]; t: string }> = {
+    ro: { t: 'Rỗ khí (porosity): các chấm tối tròn, viền êm, đứng riêng hoặc thành cụm. Bọt khí hình cầu nên hướng chiếu nào cũng thấy.', v: [[-40, -9, 1, 1.8], [-36, -12, -2, 1.3], [-33, -7, 2, 1], [5, -10, 0, 2.3], [9, -6, -3, 1.1], [38, -13, 2, 1.6]].map(([x, y, z, r]) => ({ x, y, z, r, k: 1 })) },
+    xi: { t: 'Ngậm xỉ (slag inclusion): vệt tối hình dạng không đều, mép gồ ghề, hay kéo dài dọc mối hàn. Xỉ nhẹ hơn thép nên cho qua nhiều tia hơn.', v: Array.from({ length: 34 }, (_, i) => { const p = i < 22, u = p ? i : i - 22; return { x: (p ? -34 : 20) + u * .85, y: p ? -9 : -12, z: (p ? 3.4 : -2.2) + .7 * Math.sin(u * .5) + .35 * Math.sin(i * 3.7), r: .75 + .5 * Math.abs(Math.sin(i * 2.3)), k: .3 }; }) },
+    thau: { t: 'Thiếu thấu chân (incomplete penetration): đường tối thẳng, mép rõ, chạy giữa mối hàn, vì hai mép chân còn nguyên cạnh gia công.', v: [{ x: 0, y: -18.4, z: 0, h: [48, 1.6, .8], g: 0, k: 1 }] },
+    nut: { t: 'Nứt (crack): đường mảnh, ngoằn ngoèo, thường rất nhạt. Chỉ thấy khi mặt nứt gần song song với tia. Đây là khuyết tật dễ bị bỏ sót nhất trên phim.', v: Array.from({ length: 64 }, (_, i) => ({ x: -26 + i * .8, y: -10, z: .9 * Math.sin(i * .42) + .5 * Math.sin(i * .15) + .2 * Math.sin(i * 1.1), h: [.4, 2.2 + 1.4 * Math.sin(i * .13), .12] as [number, number, number], g: 0, k: 1 })) },
+    lem: { t: 'Lẹm mép (undercut): vệt tối không đều chạy sát mép mối hàn, vì kim loại cơ bản ở đó bị khoét mỏng đi.', v: Array.from({ length: 14 }, (_, i) => ({ x: -34 + i * 3.4, y: -.8, z: 9 + .3 * Math.sin(i * 2), h: [2, .8 + .35 * Math.sin(i * 1.3), .8] as [number, number, number], g: 0, k: 1 })) },
+    w: { t: 'Ngậm vonfram (tungsten inclusion): đốm SÁNG viền sắc. Vonfram đặc hơn thép nên cản tia mạnh hơn, ngược với các khuyết tật khác. Gặp khi hàn TIG.', v: [[-20, -8, 1, .9], [6, -12, -1, 1.2], [30, -9, 2, .7]].map(([x, y, z, r]) => ({ x, y, z, r, k: -3 })) },
+  };
+  const mu = (z: number) => (Math.abs(z) < 9 ? 2.6 * (1 - (z / 9) ** 2) : 0) ;
+
+  khiSapThay('[data-rt3d]', (goc) => {
+    const phim = goc.querySelector<HTMLCanvasElement>('.cv-phim')!, g2 = phim.getContext('2d')!, anh = g2.createImageData(W, H);
+    const loi = goc.querySelector('.mh-loi')!;
+    const i = (k: string) => goc.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+    let canh: Canh | null = null, nhom: any = null, tam: any = null, cho = 0;
+    const che = nhomNut(goc, 'che', hen), kt = nhomNut(goc, 'kt', hen);
+    goc.querySelectorAll('input').forEach((x) => x.addEventListener('input', hen));
+    let sd = 3; const nhieu = Float32Array.from({ length: W * H }, () => { sd = (sd * 16807) % 2147483647; return (sd / 2147483647 - .5) * 9; });
+    function hen() { if (!cho) cho = requestAnimationFrame(() => { cho = 0; doi(); }); }
+
+    function canhHuong() {
+      const c = che();
+      const p = { F: .5, a: 100, khe: 2, dich: 0 }; let v: Vat[];
+      if (c === 'huong') { p.dich = +i('dich').value; v = [{ x: 0, y: -10, z: 0, h: [28, 6, .1], g: +i('nghieng').value, k: 1 }]; }
+      else if (c === 'nhoe') { p.F = +i('F').value; p.a = +i('a').value; p.khe = +i('khe').value; v = [{ x: -30, y: -6, z: 0, r: 2.6, k: 1 }, { x: -12, y: -6, z: 3, r: 1.5, k: 1 }, { x: 0, y: -6, z: -3, r: 1, k: 1 }, { x: 28, y: -6, z: 0, h: [14, 4, .3], g: 0, k: 1 }]; }
+      else v = KT[kt()].v;
+      return { ...p, v, c };
+    }
+    function chup(p: ReturnType<typeof canhHuong>) {
+      const mat = new Float32Array(W * H), yF = -T - p.khe;
+      const ng: [number, number][] = [[0, 0]];
+      const LE = p.F > .6 ? [.5] : [.1, .3, .5, .7, .9]; // lấy mẫu nhỏ hơn điểm ảnh để không sót vết nứt mảnh
+      if (p.F > .6) for (const [r, n] of [[.25, 6], [.45, 10]]) for (let k = 0; k < n; k++) ng.push([p.F * r * Math.cos(k * 2 * Math.PI / n), p.F * r * Math.sin(k * 2 * Math.PI / n)]);
+      for (const v of p.v) {
+        const cg = Math.cos(rad(v.g ?? 0)), sg = Math.sin(rad(v.g ?? 0));
+        const bk = v.r ?? Math.hypot(...v.h!);
+        for (const [sx, dz] of ng) {
+          const sz = p.dich + dz, sy = p.a, f = (sy - yF) / (sy - v.y);
+          const cx = sx + (v.x - sx) * f, cz = sz + (v.z - sz) * f, b = bk * f * 1.15 + 1;
+          const x0 = Math.max(0, Math.floor((cx - b) / PX + W / 2)), x1 = Math.min(W - 1, Math.ceil((cx + b) / PX + W / 2));
+          const y0 = Math.max(0, Math.floor((cz - b) / PX + H / 2)), y1 = Math.min(H - 1, Math.ceil((cz + b) / PX + H / 2));
+          for (let q = y0; q <= y1; q++) for (let u = x0; u <= x1; u++) {
+            for (const le of LE) {
+            let dx = (u + .5 - W / 2) * PX - sx, dy = yF - sy, dzz = (q + le - H / 2) * PX - sz;
+            const l = Math.hypot(dx, dy, dzz); dx /= l; dy /= l; dzz /= l;
+            const ox = sx - v.x, oy = sy - v.y, oz = sz - v.z; let day = 0;
+            if (v.r) { const bb = ox * dx + oy * dy + oz * dzz, cc = ox * ox + oy * oy + oz * oz - v.r * v.r, de = bb * bb - cc; if (de > 0) day = 2 * Math.sqrt(de); }
+            else {
+              const o = [ox, oy * cg + oz * sg, oz * cg - oy * sg], d = [dx, dy * cg + dzz * sg, dzz * cg - dy * sg];
+              let t0 = -1e9, t1 = 1e9;
+              for (let m = 0; m < 3; m++) { const di = Math.abs(d[m]) < 1e-9 ? 1e-9 : d[m]; const a = (-v.h![m] - o[m]) / di, e = (v.h![m] - o[m]) / di; t0 = Math.max(t0, Math.min(a, e)); t1 = Math.min(t1, Math.max(a, e)); }
+              if (t1 > t0) day = t1 - t0;
+            }
+            mat[q * W + u] += (day * v.k) / (ng.length * LE.length);
+            }
+          }
+        }
+      }
+      const f0 = (p.a - yF) / p.a;
+      for (let q = 0; q < H; q++) {
+        const z = p.dich + ((q + .5 - H / 2) * PX - p.dich) / f0, m = mu(z);
+        for (let u = 0; u < W; u++) { const n = q * W + u, s = 118 + 17 * m - 26 * mat[n] + nhieu[n]; const c = Math.max(10, Math.min(245, s)); anh.data.set([c, c, c * 1.03, 255], n * 4); }
+      }
+      g2.putImageData(anh, 0, 0);
+    }
+    function doi() {
+      const p = canhHuong();
+      goc.querySelectorAll<HTMLElement>('[data-khoi]').forEach((d) => { d.hidden = d.dataset.khoi !== p.c; });
+      goc.querySelectorAll<HTMLOutputElement>('[data-o]').forEach((o) => { o.value = i(o.dataset.o!).value.replace('.', ','); });
+      chup(p);
+      if (p.c === 'huong') {
+        const v = p.v[0], tia = Math.atan2(p.dich, p.a + 10) * 180 / Math.PI, lech = Math.abs(tia - v.g!);
+        loi.textContent = `Tia tới vết nứt nghiêng ${so(tia, 0)}°, mặt nứt nghiêng ${v.g}°: lệch nhau ${so(lech, 0)}°. ` + (lech < 3 ? 'Tia đi gần dọc theo mặt nứt, bớt được nhiều thép nên vết nứt hiện thành đường đen rõ.' : lech < 10 ? 'Vết nứt nhạt đi và bè ra.' : 'Tia cắt ngang bề dày rất mỏng của vết nứt nên ảnh gần như không đổi. Thử dịch nguồn để tia trùng với mặt nứt.');
+      } else if (p.c === 'nhoe') {
+        const b = T + p.khe, ug = p.F * b / p.a;
+        loi.textContent = `Độ nhoè hình học Ug = F × b / a = ${so(p.F)} × ${b} / ${p.a} = ${so(ug, 2)} mm (b = chiều dày tấm + khe hở). ` + (ug < .5 ? 'Mép ảnh sắc, thấy được cả chấm nhỏ.' : ug < 1.5 ? 'Mép ảnh bắt đầu mờ, khuyết tật nhỏ nhạt đi.' : 'Ảnh nhoè nhiều, khuyết tật nhỏ và vết nứt mảnh dễ biến mất.');
+      } else loi.textContent = KT[kt()].t;
+      phim.setAttribute('aria-label', 'Ảnh chụp bức xạ mô phỏng. ' + loi.textContent);
+      ve3D(p);
+    }
+    function ve3D(p: ReturnType<typeof canhHuong>) {
+      if (!canh) return;
+      const T3 = canh.THREE;
+      if (nhom) huyNhom(nhom);
+      nhom = new T3.Group(); canh.scene.add(nhom);
+      const L = (c: string, o = 1) => new T3.MeshLambertMaterial({ color: c, transparent: o < 1, opacity: o, depthWrite: o >= 1 });
+      const hinh = new T3.Shape(); hinh.moveTo(-30, -T); hinh.lineTo(-30, 0); hinh.lineTo(-9, 0);
+      for (let z = -9; z <= 9; z += 1.5) hinh.lineTo(z, mu(z)); hinh.lineTo(30, 0); hinh.lineTo(30, -T); hinh.closePath();
+      const g = new T3.ExtrudeGeometry(hinh, { depth: 130, bevelEnabled: false }); g.translate(0, 0, -65); g.rotateY(-Math.PI / 2); // trục hàn dọc x
+      nhom.add(new T3.Mesh(g, L('#B4C2D6', .34)), new T3.LineSegments(new T3.EdgesGeometry(g, 30), new T3.LineBasicMaterial({ color: '#3E4A5E' })));
+      for (const v of p.v) {
+        const m = new T3.Mesh(v.r ? new T3.SphereGeometry(v.r, 16, 12) : new T3.BoxGeometry(v.h![0] * 2, v.h![1] * 2, Math.max(.6, v.h![2] * 2)), L(v.k < 0 ? '#FFE9A8' : '#8A2B0B'));
+        m.position.set(v.x, v.y, v.z); if (v.g) m.rotation.x = rad(v.g); nhom.add(m);
+      }
+      const y = -T - p.khe;
+      tam ??= new T3.CanvasTexture(phim); tam.colorSpace = T3.SRGBColorSpace; tam.needsUpdate = true;
+      const f = new T3.Mesh(new T3.PlaneGeometry(140, 60), new T3.MeshBasicMaterial({ map: tam })); f.rotation.x = -Math.PI / 2; f.position.y = y - .3; nhom.add(f);
+      const n = new T3.Mesh(new T3.SphereGeometry(Math.max(2.4, p.F * .9), 20, 14), L('#E8772E')); n.position.set(0, p.a, p.dich); nhom.add(n);
+      const ds: any[] = []; for (const [x, z] of [[-70, -30], [70, -30], [70, 30], [-70, 30]]) ds.push(new T3.Vector3(0, p.a, p.dich), new T3.Vector3(x, y, z));
+      nhom.add(new T3.LineSegments(new T3.BufferGeometry().setFromPoints(ds), new T3.LineBasicMaterial({ color: '#D8A021' })));
+      const k = p.v[0], ff = (p.a - y) / (p.a - k.y); // tia qua khuyết tật đầu tiên
+      nhom.add(new T3.Line(new T3.BufferGeometry().setFromPoints([new T3.Vector3(0, p.a, p.dich), new T3.Vector3(k.x * ff, y, p.dich + (k.z - p.dich) * ff)]), new T3.LineBasicMaterial({ color: '#D3202E' })));
+      canh.ve();
+    }
+    doi();
+    ganKhung3D(goc, { tam: [0, 34, 0], khoangCach: 480, rongNhin: 300, phuongVi: 0.75, nangGoc: 0.34 }).then((c) => { canh = c; doi(); });
+  });
+</script>
