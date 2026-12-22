@@ -8,7 +8,7 @@ export default defineConfig({
   integrations: [mdx(), sitemap({
     filter: (u) => !u.includes('/thong-ke/'),
     // Game tĩnh trong public/ nên Astro không tự thấy
-    customPages: ['https://ndtvn.com/tro-choi/invisible-flaw/'],
+    customPages: ['https://ndtvn.com/tro-choi/invisible-flaw/', 'https://ndtvn.com/tro-choi/phu-thuy-phan-kim/'],
   })],
   build: { inlineStylesheets: 'always' },
 });
