@@ -56,3 +56,6 @@
 | Lượt 14 – Chuyên đề UT: đầu dò và chùm tia; tiếp xúc và nhúng | 1 | ĐẠT | 0/1/6 | TB: 7 câu Dân dã > 20 chữ, 1 đoạn 5 câu → đã tách. Nhẹ đã sửa: dải 0,5–10 MHz gán đúng Evident (không phải Olympus), "kim loại mỏng nhất" khớp hai giọng, bỏ chữ "nhanh" không có nguồn, thêm (couplant), (far field), ẩn nhãn 0,6N/0,8N khi chùm ngắn, bề rộng tiêu điểm "dưới 0,1 mm". Giữ: dải Mode 3 0,15–12,5 mm là dải chiều dày (Evident ghi rõ) |
 | Lượt 15 – rà soát, sửa lỗi, nâng cấp 6 bài + 6 minh hoạ | 1 | KHÔNG ĐẠT | 1/4/9 | NT: bỏ nhãn "cần kiểm chứng" khi SOURCES chưa ghi nguồn đã mở (đã mở và ghi đủ). TB: ngưỡng hiện 7 phút lệch bài; thang độ nhạy xà phòng, heli; RT với nứt đứng quá lạc quan. Agent chủ đã sửa cả 14 |
 | Lượt 15 | 2 | KHÔNG ĐẠT | 1/0/0 | Bóng số 1 và 7 rơi ngoài phim ở BayPhuongPhap3D. Agent chủ nâng nguồn, mở rộng phim, chụp lại hai cỡ màn hình: đạt |
+| Phù Thuỷ Hợp Kim (trò chơi luyện thép) | 1 | KHÔNG ĐẠT | 17 lỗi | Gợi ý 6 đơn không đủ thắng; 304 ra mactenxit; "quên ram" vô lý; khuyết tật không cảnh báo; kẹt khi xoay màn hình; bản lưu hỏng. Đã sửa hết |
+| Phù Thuỷ Hợp Kim | 2 | KHÔNG ĐẠT | 1/2/6 | Nặng: thép dao inox 13Cr, 440 bị xếp austenit ở Lò tự do; TB: silic ngược chiều, chữ đè ở 390 px. Đã sửa hết |
+| Phù Thuỷ Hợp Kim | 3 | ĐẠT | 0/1/2 | Đường ram thép dao inox, quá nhiệt, ngưỡng carbon: Agent chủ đã sửa, kiểm bằng bộ thử 252/252 |

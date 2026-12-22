@@ -225,3 +225,25 @@ Suy ra trong bài (không cần nguồn riêng): quãng nước L > T·v_nước
 | Leybold – Basics of leak detection | https://www.leybold.com/en/knowledge/vacuum-fundamentals/leak-detection/basics-of-leak-detection | 22/12/2026 | LT | Đơn vị, khái niệm tốc độ rò |
 | NIST – NBS Technical Note 1177 (J. Cohen, 1983) | https://www.nist.gov/node/1756301 | 22/12/2026 | anh-nhiet-y-te | Tên, tác giả, năm |
 | Wikipedia – Eddy current | https://en.wikipedia.org/wiki/Eddy_current | 22/12/2026 | lich-su-ndt | Foucault, tháng 9/1855 |
+
+## Trò chơi Phù Thuỷ Hợp Kim (tra 22/12/2026)
+| Nguồn | Liên kết | Dùng cho |
+|---|---|---|
+| Gorni – Steel Forming and Heat Treating Handbook | https://www.gorni.eng.br/e/Gorni_SFHTHandbook.pdf | Tốc độ nguội tới hạn, độ cứng mactenxit, bainit, ferit – peclit theo thành phần (Blondeau; còn gọi Maynier). Phạm vi: 0,10–0,50 % C, Mn < 2, Si < 1, Ni ≤ 4, Cr < 3, Mo < 1, tổng Mn + Ni + Cr + Mo < 5 |
+| Đại học Cambridge – MAP, Ms empirical | https://www.msm.cam.ac.uk/map/steel/programs/ms-empirical.html | Ms (Andrews 1965) |
+| Luận văn ram thép 4140 (core.ac.uk) | https://core.ac.uk/download/212996412.pdf | Độ cứng 4140 sau ram 4 h: 300 °C 51,2; 400 °C 44; 500 °C 38; 600 °C 32,3 HRC |
+| Knife Steel Nerds – 5160 | https://knifesteelnerds.com/2019/04/01/how-to-heat-treat-5160/ | 5160 ram 2 × 1 h: 177 °C khoảng 60 HRC; 232 °C 57,3 HRC |
+| Bảng quy đổi độ cứng | https://www.oocities.org/ferritec_eng/appendix_2.htm | HV – HRC – độ bền kéo |
+| NIST IR 3992 | https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir3992.pdf | Ảnh hưởng cỡ hạt: 17,4·d^(−1/2) (Gladman – Pickering); hạt mịn vừa tăng bền vừa tăng dai |
+| worldsteel SteelFacts 06/2026 | https://worldsteel.org/wp-content/uploads/SteelFacts_update-June-2026.pdf | Nguyên liệu mỗi tấn thép thô |
+| worldsteel World Steel in Figures 2026 | https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf | Năm 2025: lò thổi oxy 69,4 %, lò điện 30,3 % |
+| TCVN 1651-2:2018 (trích trên thuvienphapluat.vn) | https://thuvienphapluat.vn/TCVN/xay-dung/tcvn-1651-2-2018-thep-cot-be-tong-phan-2-thep-thanh-van-917774.aspx | CB400-V: ReH ≥ 400, Rm ≥ 570 MPa, A ≥ 14 %, C ≤ 0,29, CEV ≤ 0,56 |
+| voestalpine 4140 | https://www.voestalpine.com/highperformancemetals/australia/app/uploads/sites/265/2024/08/Datasheet-4140-2026-v2.pdf | Cơ tính 10–100 mm: Rm 930–1.080, Rp0,2 ≥ 740 MPa, A ≥ 12 %, 42 J |
+| ArcelorMittal B10 (EN 10130) | https://industry.arcelormittal.com/catalogue/B10/EN | DC04: C ≤ 0,08, Re 140–210, Rm 270–350 MPa, A ≥ 38 % |
+| Mannesmann L450M/X65M | https://www.mannesmann.com/en/knowledge/standards-materials/hfi-welded-steel-pipes/api-5l-psl-2-h2-mod/l450m-x65m.html | X65: C ≤ 0,12, Re 450–600, Rm 535–760 MPa. Mức S ≤ 0,003 % và KV ≥ 100 J là yêu cầu riêng của đơn hàng trong trò chơi |
+| Atlas Steels 304 | https://atlassteels.com.au/stainless-steel-304-304l-304h-grade-data-sheet-23-04-21 | Thành phần, cơ tính, ủ 1.010–1.120 °C, nhạy cảm hoá 425–860 °C, không hoá bền bằng nhiệt |
+| SB Specialty Metals M2 | https://sb-specialty-metals.com/wp-content/uploads/2022/06/Data-Sheet-M2-SBSM.pdf | Thành phần M2, đường ram 524–649 °C, ram 2–3 lần |
+| Industeel SA-387 Gr 91 | https://industeel.arcelormittal.com/products/pressure-vessel-pipe-construction-steels/steel-for-pressure-equipment-for-high-temperature-service/sa-387-gr-91-class-2-cromelso-91/attachment/ds-pressure-cromelso91v8-nov-2019/ | P91: thường hoá 1.040–1.080 °C, ram 730–800 °C, Rm 585–730, Rp0,2 ≥ 445 MPa, 205–250 HV |
+| Wikipedia – AOD | https://en.wikipedia.org/wiki/Argon_oxygen_decarburization | Vai trò của argon, giữ khoảng 97 % Cr |
+
+Chỉ định tính, chưa có nguồn số (trong mã ghi [QT]): nhiệt lò cao theo tỉ lệ cốc, đường carbon khi thổi, tốc độ khử lưu huỳnh, ngưỡng nứt khi tôi, độ dai va đập, điểm chống gỉ, điểm bền nóng, điểm cứng nóng, giá tiền, cơ tính gang và thép Hadfield, Ac1/Ac3 (dạng Andrews, hệ số nhớ lại, cần kiểm chứng).
