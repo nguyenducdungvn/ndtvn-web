@@ -24,6 +24,25 @@ for (const d of DL.DON) {
   ktra(`${d.id}: mẫu dùng mục chưa mở`, d.mo.tuyen.includes(d.mau.nau.tuyen) && d.mo.duc.includes(d.mau.duc.kieu) && d.mo.chinh.includes(d.mau.gc.chinh) && d.mo.nguoi.includes(d.mau.gc.nguoi) && d.mo.nl.includes(d.mau.nl.kieu)
     && Object.entries(d.mau.hk).every(([e, v]) => !v || d.mo.hk.includes(e)) && Object.entries(d.mau.tinh).every(([e, v]) => !v || d.mo.tinh.includes(e)));
 }
+/* Thợ cả: làm theo từng lời mách từ trạng thái đầu (và từ mẻ ngẫu nhiên) phải tới 3 sao */
+const theoThoCa = (d, m) => {
+  for (let i = 0; i < 45; i++) {
+    const v = MH.thoCa(d, m, DL.NT); if (!v) return i;
+    if (!DL.THO_CA[v.cho === 'duc' && v.khoa === 'kieu' ? 'kieu_duc' : v.khoa] && v.cho !== 'hk') return -1;
+    const x = m[v.cho][v.khoa] ?? 0;
+    m[v.cho][v.khoa] = 'chon' in v ? v.chon : v.tu === v.den ? v.tu : x < v.tu ? v.tu : x > v.den ? v.den : (v.tu + v.den) / 2;   // người chơi chỉ nhích vừa vào khoảng
+  }
+  return -1;
+};
+const tronBay = (d) => d.bay.map((b) => structuredClone(b.me));
+for (const d of DL.DON) {
+  const n = theoThoCa(d, structuredClone(d.batDau)); if (xem) console.log(`thợ cả ${d.id}: ${n} bước`);
+  ktra(`${d.id}: nghe thợ cả từ đầu không tới 3 sao`, n > 0);
+  tronBay(d).forEach((m, i) => ktra(`${d.id}: nghe thợ cả từ bẫy ${i + 1} không tới 3 sao`, theoThoCa(d, m) > 0));
+  const q = DL.CAU_HOI[d.id]; ktra(`${d.id}: câu hỏi`, q && q[1].length === 3 && q[2] < 3 && q[3]);
+}
+/* Thành phần 304 trong lời gợi ý phải ra austenit */
+{ const d = DL.DON.find((x) => x.id === 'bon-inox'); for (const Cr of [18, 18.5, 19, 20]) for (const Ni of [8, 9, 10]) for (const Mn of [0, 1]) { const m = structuredClone(d.mau); Object.assign(m.hk, { Cr, Ni, Mn, Si: 0 }); const k = MH.tinh(m, d.sanPham); ktra(`304 Cr ${Cr} Ni ${Ni} Mn ${Mn} → ${k.loai}`, k.loai === 'inox-austenit'); } }
 /* Đối chiếu số đo thật */
 const tp4140 = { C: 0.41, Si: 0.25, Mn: 0.8, Cr: 1.05, Ni: 0, Mo: 0.2, V: 0, W: 0 };
 for (const [T, that] of [[300, 51.2], [400, 44], [500, 38], [600, 32.3]]) {

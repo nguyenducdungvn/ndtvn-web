@@ -103,7 +103,7 @@
     if (tp.Mn >= 9 && tp.C >= 0.8) return 'hadfield';
     if (tp.W + 2 * tp.Mo >= 10 && tp.C >= 0.65 && tp.Cr >= 3) return 'thep-gio';
     if (tp.Cr >= 10.5) {
-      if (Nieq >= 24.5 - 0.82 * Creq && Nieq >= 1.1 * Creq - 13) return 'inox-austenit';
+      if (Nieq >= 22.8 - 0.82 * Creq && Nieq >= 1.1 * Creq - 13) return 'inox-austenit';
       return Nieq > 0.55 * Creq - 4.5 ? 'inox-mactenxit' : 'inox-ferit';
     }
     if (tp.Cr >= 6) return 'crom-chiu-nhiet';
@@ -185,6 +185,7 @@
     const n = nau(me.nau, ghi);
     const tl = tinhLuyen(n, me.tinh, me.hk, ghi), tp = tl.tp;
     const loai = phanLoai(tp);
+    if (tp.Cr + tp.Ni + tp.Mo + tp.W + tp.Mn + tp.V + tp.Si > 45) ghi('qua-hop-kim');
     const gc = me.gc, nl = me.nl;
     const k = { nau: n, tp, H: tl.H, N: tl.N, loai, loi, Ms: Math.round(Ms(tp)), Ac3: Math.round(nung(tp)), Ac1: Math.round(Ac1(tp)) };
 
@@ -242,7 +243,7 @@
     if (nl.moiTruong === 'dau' && nl.kieu === 'toi-ram') gia += 3;
 
     Object.assign(k, {
-      pha: c.pha, HV: Math.round(c.HV), HRC: Math.round(hrc(c.HV) * 10) / 10, Rm: Math.round(c.Rm), Re: Math.round(c.Re), A: Math.round(Math.max(0, c.A) * 10) / 10,
+      pha: c.pha, HV: Math.round(c.HV), HRC: Math.round(hrc(c.HV) * 10) / 10, Rm: Math.round(Math.min(3000, c.Rm)), Re: Math.round(Math.min(2800, c.Re)), A: Math.round(Math.max(0, c.A) * 10) / 10,
       KV: Math.round(Math.max(1, c.KV)), chongGi: Math.round(kep(c.chongGi, 0, 100)), benNong: Math.round(kep(c.benNong, 0, 100)),
       CEV: Math.round(c.CEV * 100) / 100, Ni: Math.round(tp.Ni * 100) / 100, gia: Math.round(gia), hat: Math.round(hat), khuyetTat: kt, C: Math.round(tp.C * 1000) / 1000, S: Math.round(tp.S * 10000) / 10000, vNguoi: c.v || null,
       cungNong: Math.round(kep(c.cungNong || 0, 0, 100)),
@@ -254,7 +255,7 @@
       const Sc = tp.C / (4.26 - (tp.Si + tp.P) / 3);
       const nhanh = me.duc.kieu !== 'khuon-cat';
       if (tp.Si < 1.1 || nhanh || loai === 'gang-trang') {          // nguội nhanh hoặc ít silic: carbon thành xementit
-        c.pha = { Xe: 0.6, P: 0.4 }; c.HV = 520; c.Rm = 220; c.Re = 220; c.A = 0; c.KV = 2; ghi('gang-trang'); return;
+        c.pha = { Xe: 0.6, P: 0.4 }; c.HV = 520; c.Rm = 180; c.Re = 180; c.A = 0; c.KV = 2; ghi('gang-trang'); return;
       }
       if (tp.Mg >= 0.03 && tp.Mg <= 0.07 && tp.S <= 0.02) {         // graphit cầu
         c.pha = { GrC: 0.12, F: 0.45, P: 0.43 }; c.HV = 190; c.Rm = 520; c.Re = 340; c.A = 8; c.KV = 14; k.gangCau = true; return;
@@ -322,7 +323,7 @@
       let Re = Rm * tiRe + tangHat + tietPha; Rm += 0.55 * tangHat + 0.8 * tietPha;
       let A = p.FP * Math.max(6, 48 - 0.046 * Rm) + p.B * 14 + p.M * (coRam ? 15 * Math.pow(1000 / Math.max(500, Rm), 0.8) : 3);
       let KV = p.FP * 180 * Math.exp(-3.9 * tp.C) * Math.pow(20 / hat, 0.45) + p.B * 45 + p.M * (coRam ? kep(70 * Math.pow(1000 / Rm, 2), 6, 190) : 12 * Math.min(1.5, 0.4 / Math.max(0.1, tp.C)));
-      if (coRam && p.M > 0.4 && nl.Tram >= 250 && nl.Tram <= 390 && tp.Si < 1.2) { KV *= 0.55; ghi('gion-ram'); }
+      if (coRam && p.M > 0.4 && nl.Tram >= 250 && nl.Tram <= 400 && tp.Si < 1.2) { KV *= 0.55; ghi('gion-ram'); }
       if (nl.kieu === 'patent' && p.FP === 1) { A = 12; KV = 15; Re = Rm * 0.7; }
       if (tp.Mn > 2.2) KV *= 0.6;
 
@@ -395,6 +396,8 @@
       const nungDu = nl.kieu === 'thuong-hoa' || nl.kieu === 'toi-ram' || nl.kieu === 'hoa-tan';
       const HV0 = kep(330 + 750 * tp.C, 330, 640);
       c.chongGi = noiSuy([[6, 12], [9, 25], [10.5, 42], [13, 60], [17, 72]], tp.Cr);
+      const hut = loai === 'inox-mactenxit' && (nl.kieu === 'hoa-tan' || tp.Ni > 2);   // định làm inox austenit mà thiếu niken
+      if (hut) ghi('chua-ra-austenit');
       let HV = HV0, coRam = nungDu && nl.ram;
       if (!nungDu) { HV = HV0 * 0.9; ghi('chua-thuong-hoa'); }
       else {
@@ -404,7 +407,7 @@
       if (coRam) {
         if (nl.Tram > 815) { HV = HV0 * 0.95; coRam = false; ghi('ram-qua-ac1'); }
         else HV = noiSuy([[200, HV0], [500, HV0 - 15], [600, HV0 - 60], [700, 272], [730, 248], [760, 224], [800, 200]], nl.Tram + 12 * lg(Math.max(0.5, nl.tRam)));
-      } else if (nungDu) ghi('quen-ram');
+      } else if (nungDu && !hut) ghi('quen-ram');
       if (coRam && nl.Tram < 730) ghi('ram-non');
       c.HV = HV; c.Rm = rm(HV) * 0.97; c.Re = c.Rm * (coRam ? 0.78 : 0.68); c.A = coRam ? 22 - 0.012 * Math.max(0, c.Rm - 600) : 7; c.KV = coRam ? noiSuy([[200, 170], [250, 110], [300, 45], [450, 12]], HV) : 9;
       c.pha = coRam ? { Mr: 0.98, Cb: 0.02 } : { M: 0.98, Cb: 0.02 };
@@ -486,7 +489,64 @@
     return { k, kPhu, tieuChi, soDat, du, reHon, coKT, ndtDung, traHang, sao };
   }
 
-  const MH = { tinh, cham, nau, duongCarbon, tocDoNguoi, pha, doCung, sauRam, Ms, Ac1, Ac3: nung, rm, hrc, HJ, noiSuy, phanLoai, TUYEN, GIA_HK, NDT, coTu, H_NGUOI };
+  /* ---------- 10. THỢ CẢ MÁCH NƯỚC ----------
+     So mẻ đang làm với khoảng giá trị còn thắng được quanh công thức mẫu, trả về việc nên sửa đầu tiên theo thứ tự trạm.
+     Trả {tram, cho, khoa, huong, tu, den, chon} hoặc null khi mẻ đã đủ 3 sao (chưa tính bước NDT). */
+  const NUM = [
+    [0, 'nau', 'coc', 40, 160, 5], [0, 'nau', 'voi', 40, 180, 5], [0, 'nau', 'pheNoi', 0, 40, 1], [0, 'nau', 'phe', 5, 35, 1], [0, 'nau', 'thoiOxy', 0, 100, 1], [0, 'nau', 'dri', 0, 70, 5],
+    [1, 'tinh', 'lf', 0, 60, 5], [2, 'hk'], [3, 'duc', 'tocDo', 1, 5, 0.5], [3, 'gc', 'giam', 10, 90, 5], [3, 'gc', 'Tkt', 700, 1200, 10], [3, 'gc', 'giamNguoi', 0, 97, 1],
+    [4, 'nl', 'T', 400, 1300, 10], [4, 'nl', 'giu', 5, 120, 5], [4, 'nl', 'phun', 0, 100, 5], [4, 'nl', 'Tbe', 400, 700, 10], [4, 'nl', 'Tram', 100, 850, 10], [4, 'nl', 'Tram2', 100, 850, 10], [4, 'nl', 'tRam', 0.5, 6, 0.5],
+  ];
+  const CHON = [[0, 'nau', 'tuyen'], [0, 'nau', 'loaiPhe'], [1, 'tinh', 'vd'], [1, 'tinh', 'aod'], [1, 'tinh', 'esr'], [3, 'duc', 'kieu'], [3, 'gc', 'chinh'], [3, 'gc', 'nguoi'], [4, 'nl', 'kieu'], [4, 'nl', 'truocNguoi'], [4, 'nl', 'moiTruong'], [4, 'nl', 'ram'], [4, 'nl', 'soRam']];
+  const lienQuan = (m, a, b) => {
+    const t = m.nau.tuyen, k = m.nl.kieu;
+    if (a === 'nau') return b === 'tuyen' || (b === 'coc' || b === 'voi' ? t.startsWith('bf') : b === 'pheNoi' ? t === 'bf' : b === 'phe' ? t === 'bf-bof' : b === 'thoiOxy' ? t === 'bf-bof' || t === 'eaf' : t === 'eaf' || t === 'if');
+    if (a === 'duc') return b === 'kieu' || m.duc.kieu === 'lien-tuc';
+    if (a === 'gc') return b === 'chinh' || b === 'nguoi' || (b === 'giamNguoi' ? m.gc.nguoi !== 'khong' : m.gc.chinh !== 'khong');
+    if (a === 'nl') {
+      if (b === 'kieu') return true;
+      if (b === 'truocNguoi') return m.gc.nguoi !== 'khong' && k !== 'khong';
+      if (b === 'phun') return k === 'qtb'; if (b === 'Tbe') return k === 'patent';
+      if (b === 'T') return k !== 'khong' && k !== 'qtb'; if (b === 'giu') return ['u', 'thuong-hoa', 'toi-ram', 'patent', 'hoa-tan'].includes(k);
+      if (b === 'moiTruong') return k === 'toi-ram' || k === 'hoa-tan'; if (b === 'ram') return k === 'toi-ram' || k === 'thuong-hoa';
+      return (k === 'toi-ram' || k === 'thuong-hoa') && m.nl.ram;
+    }
+    return true;
+  };
+  const kho = {};
+  const xong = (don, me) => { const r = cham(don, me, don.mauNdt || null); return r.du && r.reHon && !r.coKT && !r.k.loi.length; };
+  function cuaSo(don, a, b, lo, hi, buoc) {                         // khoảng còn thắng khi mọi thứ khác theo công thức mẫu
+    const khoa = don.id + a + b; if (kho[khoa]) return kho[khoa];
+    const x0 = don.mau[a][b], dat = (x) => { const m = { ...don.mau, [a]: { ...don.mau[a], [b]: x } }; return xong(don, m); };
+    let tu = x0, den = x0;
+    while (tu - buoc >= lo - 1e-9 && dat(tu - buoc)) tu -= buoc; while (den + buoc <= hi + 1e-9 && dat(den + buoc)) den += buoc;
+    return (kho[khoa] = [Math.max(lo, tu), Math.min(hi, den)]);
+  }
+  function thoCa(don, me, nguyenTo) {
+    if (!don.mau || xong(don, me)) return null;
+    const dung = don.mau;
+    const viec = [];
+    for (const [tram, a, b] of CHON) if (lienQuan(dung, a, b) && me[a][b] !== dung[a][b]) {
+      const thu = { ...dung, [a]: { ...dung[a], [b]: me[a][b] } };
+      viec.push({ tram, cho: a, khoa: b, chon: dung[a][b], nang: xong(don, thu) ? 0 : 1 });
+    }
+    const them = (tram, a, b, lo, hi, buoc) => {
+      const [tu, den] = cuaSo(don, a, b, lo, hi, buoc), x = me[a][b] == null ? (b === 'Tram2' ? don.phu.macDinh : 0) : me[a][b], x0 = dung[a][b];
+      const ngoai = x < tu - 1e-9 || x > den + 1e-9;
+      if (ngoai || Math.abs(x - x0) > buoc * 0.6) viec.push({ tram, cho: a, khoa: b, huong: x < x0 ? 1 : -1, tu, den, nen: x0, nang: ngoai ? 1 : 0, lech: Math.abs(x - x0) / (hi - lo) });
+    };
+    for (const n of NUM) {
+      if (n[1] === 'hk') { for (const e of nguyenTo) if (don.mo.hk.includes(e.id)) them(2, 'hk', e.id, 0, e.max, e.buoc); }
+      else if (lienQuan(dung, n[1], n[2]) && dung[n[1]][n[2]] != null) them(...n);
+    }
+    // Chỗ chắc chắn sai trước, theo thứ tự trạm; hết chỗ sai thì chỉnh núm lệch xa mẫu nhất
+    const nang = viec.filter((v) => v.nang).sort((x, y) => x.tram - y.tram);
+    if (nang.length) return nang[0];
+    const con = viec.filter((v) => v.lech != null).sort((x, y) => y.lech - x.lech);
+    return con[0] ? { ...con[0], tu: con[0].nen, den: con[0].nen } : viec[0] || null;
+  }
+
+  const MH = { thoCa, lienQuan, tinh, cham, nau, duongCarbon, tocDoNguoi, pha, doCung, sauRam, Ms, Ac1, Ac3: nung, rm, hrc, HJ, noiSuy, phanLoai, TUYEN, GIA_HK, NDT, coTu, H_NGUOI };
   goc.MH = MH;
   if (typeof module !== 'undefined') module.exports = MH;
 })(typeof window !== 'undefined' ? window : globalThis);

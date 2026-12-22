@@ -21,7 +21,7 @@
       mucTieu: 'Vận hành lò cao, rồi chỉnh carbon và silic để ra gang xám.',
       sanPham: { d: 30, hinh: 'nap', moTa: 'Đúc dày 30 mm' }, nganSach: 88,
       mo: { tuyen: ['bf'], hk: ['Si', 'Mn', 'Mg'], tinh: [], duc: ['khuon-cat', 'lien-tuc'], chinh: ['khong', 'can-nong'], nguoi: ['khong'], nl: ['khong'] },
-      batDau: me0({ nau: { coc: 80, voi: 60 }, duc: { kieu: 'lien-tuc' } }),
+      batDau: me0({ nau: { coc: 70, voi: 60 }, duc: { kieu: 'lien-tuc' } }),
       tieuChi: [
         { khoa: 'loai', ten: 'Loại vật liệu', loai: ['gang'], chu: 'Gang' },
         { khoa: 'Rm', ten: 'Độ bền kéo', min: 200, dv: 'MPa' },
@@ -90,7 +90,8 @@
       goiY: [
         'Thép này cần khoảng 0,4 % C, 1 % Cr và 0,2 % Mo. Crom, molypden làm thép “chịu khó tôi”: nguội chậm hơn vẫn cứng tới lõi.',
         'Nước nguội quá gắt, thép nhiều carbon và hợp kim dễ nứt. Thử dầu.',
-        'Vừa tôi xong thép cứng nhưng giòn như kính. Ram khoảng 550 đến 650 °C để đổi bớt cứng lấy dai.',
+        'Thêm mangan khoảng 0,65 % cho tôi thấu lõi. Dùng thép phế sạch và khuấy lò thùng chừng nửa giờ để thép đủ dai.',
+        'Vừa tôi xong thép cứng nhưng giòn như kính. Ram khoảng 550 đến 620 °C trong 2 giờ để đổi bớt cứng lấy dai.',
       ],
       ketBai: {
         dan: 'Tôi là làm nguội nhanh để “nhốt” carbon, thép cứng ngắc mà giòn. Ram là hâm nóng lại cho nó dịu tính. Crom và molypden không trực tiếp làm trục cứng hơn nhiều, chúng giúp cái cứng ấy ăn sâu vào tận lõi.',
@@ -120,7 +121,7 @@
       ],
       yeuCauCongDoan: { nguoi: 'can-nguoi', giamMin: 40, chu: 'Tôn mỏng 1 mm mặt nhẵn phải qua cán nguội, giảm dày ít nhất 40 %.' },
       goiY: [
-        'Carbon càng ít thép càng mềm. Khử khí chân không kéo carbon xuống rất thấp.',
+        'Carbon càng ít thép càng mềm. Thổi oxy tới khoảng 93 %, rồi khử khí chân không để kéo carbon xuống rất thấp.',
         'Cán nguội xong thép cứng và giòn đi nhiều. Đó là biến cứng.',
         'Ủ khoảng 650 đến 720 °C để hạt bị bẹp tái sinh thành hạt tròn mới. Nóng quá thì hạt to, dập lên sần như vỏ cam.',
       ],
@@ -141,20 +142,20 @@
       mucTieu: 'Dùng thép carbon cao, tôi chì cho peclit mịn, rồi kéo dây.',
       sanPham: { d: 5.5, hinh: 'day', moTa: 'Phôi dây 5,5 mm, kéo nhỏ dần' }, nganSach: 160,
       mo: { tuyen: ['bf-bof', 'eaf', 'if'], hk: ['C', 'Si', 'Mn', 'Cr'], tinh: ['lf', 'vd'], duc: ['lien-tuc', 'thoi'], chinh: ['khong', 'can-nong'], nguoi: ['khong', 'keo'], nl: ['khong', 'patent', 'toi-ram', 'u-ktl'] },
-      batDau: me0({ nau: { tuyen: 'eaf', thoiOxy: 50, loaiPhe: 'lan' }, gc: { chinh: 'can-nong', giam: 85, Tkt: 950 } }),
+      batDau: me0({ nau: { tuyen: 'eaf', thoiOxy: 50, loaiPhe: 'lan' }, gc: { chinh: 'can-nong', giam: 85, Tkt: 950 }, nl: { truocNguoi: true } }),
       tieuChi: [
         { khoa: 'Rm', ten: 'Độ bền kéo', min: 1770, max: 2150, dv: 'MPa' },
         { khoa: 'A', ten: 'Độ giãn dài', min: 3, dv: '%' },
         { khoa: 'S', ten: 'Lưu huỳnh', max: 0.015, dv: '%' },
       ],
       goiY: [
-        'Muốn dây siêu bền thì cần nhiều carbon, khoảng 0,8 %: cả hạt thép là peclit.',
-        'Trước khi kéo phải tôi chì ở khoảng 520 đến 580 °C để peclit thật mịn, dây mới chịu kéo dài.',
-        'Kéo càng nhiều càng bền, nhưng quá tay là đứt. Thử giảm tiết diện khoảng 80 %.',
+        'Muốn dây siêu bền thì cần nhiều carbon, khoảng 0,8 %: cả hạt thép là peclit. Dùng thép phế sạch và khuấy kỹ để bớt lưu huỳnh.',
+        'Chọn tôi chì trước rồi mới kéo. Bể khoảng 520 đến 570 °C cho peclit thật mịn, dây mới chịu kéo dài.',
+        'Kéo càng nhiều càng bền, nhưng quá tay là đứt. Thử giảm tiết diện khoảng 85 %.',
       ],
       ketBai: {
         dan: 'Peclit giống bánh nghìn lớp: lớp mềm xen lớp cứng. Kéo dây làm các lớp mỏng dần và xếp thẳng hàng, nên sợi dây nhỏ xíu lại bền gấp mấy lần thép xây dựng.',
-        chuan: 'Tôi chì (patenting) là chuyển biến gần đẳng nhiệt ra peclit phiến mịn. Khi kéo nguội, khoảng cách phiến giảm, độ bền tăng gần theo hàm mũ của độ biến dạng thật ε = ln(A₀/A). Tăng độ hạt tạp chất hoặc ε quá lớn gây đứt, tách lớp.',
+        chuan: 'Tôi chì (patenting) là chuyển biến gần đẳng nhiệt ra peclit phiến mịn. Khi kéo nguội, khoảng cách phiến giảm, độ bền tăng gần theo hàm mũ của độ biến dạng thật ε = ln(A₀/A). Tạp chất nhiều, hạt tạp to hoặc ε quá lớn dễ gây đứt, tách lớp.',
       },
       mau: me0({ nau: { tuyen: 'eaf', thoiOxy: 70, loaiPhe: 'sach' }, tinh: { lf: 30 }, hk: { C: 0.7, Si: 0.2, Mn: 0.6 }, gc: { chinh: 'can-nong', giam: 85, Tkt: 950, nguoi: 'keo', giamNguoi: 84 }, nl: { kieu: 'patent', T: 930, Tbe: 540, truocNguoi: true } }),
       bay: [
@@ -175,18 +176,18 @@
       ],
       phu: {
         ten: 'Lò xo', truong: 'Tram2', macDinh: 200, tieuChi: [
-          { khoa: 'HRC', ten: 'Lò xo: độ cứng', min: 42, max: 48, dv: 'HRC' },
+          { khoa: 'HRC', ten: 'Lò xo: độ cứng', min: 42, max: 49, dv: 'HRC' },
           { khoa: 'KV', ten: 'Lò xo: độ dai va đập', min: 18, dv: 'J' },
         ],
       },
       goiY: [
         'Khoảng 0,6 % carbon và gần 1 % crom: tôi dầu là cứng.',
         'Dao cần cứng để giữ lưỡi bén: ram thấp, khoảng 200 °C.',
-        'Lò xo cần đàn hồi: ram trung bình, khoảng 450 đến 520 °C. Đừng dừng ở 250 đến 390 °C, thép dễ bị giòn ram.',
+        'Lò xo cần đàn hồi: ram trung bình, khoảng 450 đến 500 °C. Đừng dừng ở 250 đến 400 °C, thép dễ bị giòn ram.',
       ],
       ketBai: {
         dan: 'Cùng cha cùng mẹ mà khác tính, là nhờ ram. Hâm nhẹ thì còn cứng để làm dao, hâm nóng hơn thì dẻo dai để làm lò xo. Bởi vậy nhìn thành phần thôi chưa đủ, phải biết nó được nhiệt luyện ra sao.',
-        chuan: 'Ram thấp (khoảng 150–250 °C) giữ độ cứng cao và giảm ứng suất. Ram trung bình (khoảng 350–500 °C) cho giới hạn đàn hồi cao. Ram cao (khoảng 500–650 °C) cho độ dai tốt nhất. Nên tránh khoảng giòn ram khi chọn chế độ.',
+        chuan: 'Ram thấp (khoảng 150–250 °C) giữ độ cứng cao và giảm ứng suất. Ram trung bình (khoảng 400–500 °C) cho giới hạn đàn hồi cao. Ram cao (khoảng 500–650 °C) cho độ dai tốt nhất. Nên tránh vùng giòn ram khoảng 250–400 °C.',
       },
       mau: me0({ nau: { tuyen: 'eaf', thoiOxy: 70, loaiPhe: 'sach' }, tinh: { lf: 30 }, hk: { C: 0.48, Si: 0.2, Mn: 0.75, Cr: 0.8 }, gc: { chinh: 'ren', giam: 65, Tkt: 950 }, nl: { kieu: 'toi-ram', T: 840, giu: 20, moiTruong: 'dau', ram: true, Tram: 210, tRam: 2, Tram2: 450 } }),
       bay: [
@@ -212,7 +213,9 @@
       ],
       ndt: { hop: ['UT'], hoi: 'Hydro và đúc quá nhanh để lại nứt nằm sâu bên trong tấm. Phương pháp nào nhìn thấu được?' },
       goiY: [
-        'Lò thùng khử lưu huỳnh, càng lâu càng sạch. Khử khí chân không đuổi hydro, thứ gây nứt bên trong.',
+        'Thổi oxy tới khoảng 91 % cho carbon còn dưới 0,1 %. Lấy độ bền bằng khoảng 1,4 % mangan, đừng lấy bằng carbon.',
+        'Lò thùng khử lưu huỳnh, càng lâu càng sạch, cần ít nhất 40 phút. Khử khí chân không đuổi hydro, thứ gây nứt bên trong.',
+        'Đúc chậm thôi, khoảng 2 m mỗi phút. Kéo phôi nhanh quá thì ruột nứt mà mắt thường không thấy.',
         'Niobi chỉ cần vài phần trăm của một phần trăm: 0,04 % đã giữ cho hạt không lớn lên.',
         'Cán có kiểm soát, kết thúc khoảng 780 đến 860 °C và ép mạnh trên 60 %, hạt sẽ rất mịn.',
       ],
@@ -247,7 +250,7 @@
       goiY: [
         'Dưới khoảng 10,5 % crom thì vẫn gỉ. Loại 304 cần 17,5 đến 19,5 % crom và 8 đến 10,5 % niken.',
         'Thổi oxy bình thường thì crom cháy mất trước carbon. Lò AOD pha thêm argon để carbon cháy mà crom ở lại.',
-        'Ủ hoà tan ở 1.010 đến 1.120 °C rồi làm nguội nhanh bằng nước, carbide crom tan hết.',
+        'Khoảng 18,5 % crom, 9 % niken và 1 % mangan là vừa. Ủ hoà tan ở 1.010 đến 1.120 °C rồi làm nguội nhanh bằng nước, carbide crom tan hết.',
       ],
       ketBai: {
         dan: 'Crom tự dệt cho thép một lớp áo mỏng vô hình, trầy thì tự vá. Niken đổi cách xếp nguyên tử nên inox 304 dẻo và gần như không hút nam châm. Thế nên hạt từ bó tay, phải dùng thẩm thấu. Mà loại này tôi cũng không cứng lên đâu!',
@@ -276,6 +279,7 @@
       ],
       goiY: [
         'Công thức kinh điển loại M2: khoảng 0,85 % C, 4 % Cr, 5 % Mo, 6 % W, 2 % V.',
+        'Chọn thép phế sạch, khuấy lò thùng rồi tinh luyện điện xỉ. Carbide phân bố đều thì mũi khoan không mẻ.',
         'Phải nung tới khoảng 1.200 °C thì carbide cứng mới chịu tan vào thép.',
         'Ram khoảng 540 đến 560 °C, ba lần. Lạ chưa: hâm lại mà còn cứng hơn!',
       ],
@@ -306,9 +310,10 @@
       ],
       ndt: { hop: ['UT'], hoi: 'Ống dày 40 mm, lo nhất là nứt nằm trong thành ống. Chọn phương pháp nào?' },
       goiY: [
-        'P91 cần khoảng 0,1 % C, 9 % Cr, 1 % Mo, 0,2 % V và 0,08 % Nb.',
+        'P91 cần khoảng 0,1 % C, 9 % Cr, 1 % Mo, 0,2 % V và 0,08 % Nb. Thổi oxy tới khoảng 88 % cho carbon xuống thật thấp rồi mới thêm lại từng chút.',
+        'Dùng phế sạch. Khử khí chân không để đuổi hydro, đúc chậm hoặc đúc thỏi để ruột ống không nứt.',
         'Thường hoá 1.040 đến 1.080 °C, để nguội trong không khí là đã ra mactenxit rồi, không cần nước hay dầu.',
-        'Ram 740 đến 780 °C. Non quá thì cứng giòn, quá 815 °C là hỏng hết công thường hoá.',
+        'Ram 750 đến 780 °C. Non quá thì cứng giòn, quá 815 °C là hỏng hết công thường hoá.',
       ],
       ketBai: {
         dan: 'Ở nhiệt độ cao, thép bị kéo lâu sẽ “bò” dài ra dù lực không lớn. Những hạt siêu mịn của vanadi và niobi như đinh ghim giữ thép lại. Ram sai vài chục độ là đinh rơi mất. Vậy nên thợ nhà máy hay đo độ cứng ống P91 để bắt lỗi nhiệt luyện.',
@@ -364,6 +369,8 @@
     'u-ktl-thua': ['Ủ kết tinh lại mà chưa cán nguội', 'Không có hạt bị bẹp thì không có gì để kết tinh lại.', 'Cán nguội trước.'],
     'nhay-cam-hoa': ['Inox bị nhạy cảm hoá', 'Carbide crom mọc ở biên hạt, chỗ bên cạnh thiếu crom nên gỉ.', 'Ủ hoà tan 1.010 đến 1.120 °C rồi làm nguội bằng nước.'],
     'toi-inox': ['Tôi inox 304 không làm cứng', 'Loại inox này luôn là austenit, làm nguội nhanh không ra mactenxit.', 'Muốn cứng hơn thì cán nguội. Muốn chống gỉ thì ủ hoà tan.'],
+    'chua-ra-austenit': ['Chưa ra austenit', 'Niken và crom chưa đủ để giữ cấu trúc austenit khi nguội, thép hoá mactenxit cứng và kém dẻo.', 'Thêm niken, mangan ở trạm Pha hợp kim.'],
+    'qua-hop-kim': ['Hết chỗ cho sắt', 'Hợp kim chiếm gần nửa nồi thì không còn là thép nữa, công thức của trò chơi cũng không còn đúng.', 'Bớt nguyên tố lại.'],
     'thieu-niken': ['Thiếu niken', 'Không đủ niken thì inox không giữ được cấu trúc austenit, kém dẻo.', 'Thêm niken lên khoảng 8 đến 10 %.'],
     'chua-thuong-hoa': ['Chưa thường hoá', 'Thép chịu nhiệt chưa có tổ chức mactenxit đồng đều.', 'Thường hoá 1.040 đến 1.080 °C.'],
     'hadfield-carbide': ['Carbide làm giòn thép mangan', 'Nguội chậm, carbide mọc đầy biên hạt.', 'Nung trên 1.000 °C rồi làm nguội bằng nước.'],
@@ -384,7 +391,7 @@
 
   /* ===== SỔ PHÉP: dan = lời Dân dã, chuan = Góc kỹ thuật ===== */
   const LO = [
-    ['lo-cao', 'Lò cao', 'Blast Furnace – BF', 'Cái tháp khổng lồ ăn quặng, than cốc, đá vôi từ trên đỉnh, thổi gió nóng từ dưới chân. Ra lò là gang lỏng và xỉ.', 'CO sinh từ than cốc khử oxit sắt; đá vôi tạo xỉ và giữ bớt lưu huỳnh. Gang lỏng thường chứa trên 4 % C. Tuyến lò cao – lò thổi cần khoảng 1.370 kg quặng, 780 kg than, 270 kg đá vôi và 125 kg thép phế cho mỗi tấn thép thô (worldsteel, 2026).'],
+    ['lo-cao', 'Lò cao', 'Blast Furnace – BF', 'Cái tháp khổng lồ ăn quặng, than cốc, đá vôi từ trên đỉnh, thổi gió nóng từ dưới chân. Ra lò là gang lỏng và xỉ.', 'CO sinh từ than cốc khử oxit sắt; đá vôi tạo xỉ và giữ bớt lưu huỳnh. Gang lỏng thường chứa trên 4 % C. Tuyến lò cao – lò thổi cần khoảng 1.370 kg quặng, 780 kg than (phần lớn để luyện cốc), 270 kg đá vôi và 125 kg thép phế cho mỗi tấn thép thô (worldsteel, 2026).'],
     ['dri', 'Hoàn nguyên trực tiếp', 'Direct Reduced Iron – DRI', 'Lấy oxy khỏi quặng mà không cần nấu chảy, ra những viên sắt xốp lỗ chỗ.', 'Khử quặng ở trạng thái rắn bằng khí tự nhiên, hydro hoặc than. Sản phẩm sạch đồng và thiếc, dùng pha loãng tạp chất của thép phế trong lò điện.'],
     ['bof', 'Lò thổi oxy', 'Basic Oxygen Furnace – BOF', 'Thổi oxy như thổi bếp vào nồi gang lỏng. Carbon cháy bay đi, gang hoá thành thép, chẳng cần thêm lửa.', 'Phản ứng oxy hoá C, Si, Mn, P toả nhiệt; thép phế điều chỉnh nhiệt độ. Năm 2025 lò thổi oxy làm ra 69,4 % sản lượng thép thô thế giới (worldsteel, 2026).'],
     ['eaf', 'Lò điện hồ quang', 'Electric Arc Furnace – EAF', 'Ba cột điện cực phóng tia sét xuống đống thép phế cho tới khi chảy lỏng. Đồ cũ sống lại lần nữa.', 'Dùng điện năng nấu thép phế và sắt xốp. Năm 2025 chiếm 30,3 % sản lượng thép thô thế giới. Hạn chế: đồng và thiếc trong thép phế không khử được bằng oxy hoá.'],
@@ -451,7 +458,40 @@
   ];
   const CAP = [[0, 'Học việc lò rèn'], [5, 'Thợ nấu gang'], [10, 'Thợ luyện thép'], [16, 'Pháp sư hợp kim'], [22, 'Đại pháp sư nhiệt luyện'], [28, 'Phù thuỷ hợp kim']];
 
-  const DL = { DON, LOI, KHUYET_TAT, LO, NT, CONG_DOAN, PHA, LOAI, AN, CAP, me0, GHI_CHU: 'Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật.' };
+  /* Cảnh báo sớm ở mức Tập sự: [trạm, câu nhắc] */
+  const NHAC_KT = {
+    'nut-tam': [3, 'Kéo phôi nhanh quá, ruột còn lỏng dễ nứt. Vết nứt này nằm trong lòng thép, nhìn ngoài không thấy.'],
+    'dom-hydro': [1, 'Thép còn nhiều hydro. Sản phẩm dày thì hydro không thoát kịp, dễ xé thép từ bên trong.'],
+    'tap-chat': [1, 'Thép còn nhiều oxit do thổi quá lửa. Khuấy ở lò thùng cho oxit nổi lên xỉ.'],
+  };
+
+  /* Thợ cả mách nước: [núm, vì sao]. Giao diện ghép với kết quả MH.thoCa. */
+  const THO_CA = {
+    coc: ['Than luyện cốc', 'Than cốc giữ lửa và lấy oxy khỏi quặng.'], voi: ['Đá vôi', 'Đá vôi gom tạp chất và lưu huỳnh vào xỉ.'], pheNoi: ['Thép phế thả nồi', 'Gang lò cao thừa carbon, thép phế pha loãng bớt.'],
+    phe: ['Thép phế làm nguội mẻ', 'Thép phế chỉnh nhiệt độ của lò thổi.'], thoiOxy: ['Lượng oxy', 'Oxy đốt carbon. Hãy lấy đúng nền carbon trước, thiếu thì thêm sau.'], dri: ['Sắt xốp', 'Sắt xốp sạch, pha loãng đồng và tạp chất của phế.'],
+    tuyen: ['Loại lò', 'Mỗi tuyến lò cho một nền thép khác nhau.'], loaiPhe: ['Loại thép phế', 'Phế lẫn mang theo đồng, lưu huỳnh, phốt pho.'], lf: ['Thời gian khuấy lò thùng', 'Khuấy càng lâu lưu huỳnh càng ít, nhưng cũng tốn tiền.'],
+    vd: ['Khử khí chân không', 'Chân không hút hydro ra, thép carbon thấp còn được hạ carbon thêm.'], aod: ['Lò AOD', 'Argon giúp carbon cháy mà crom ở lại.'], esr: ['Tinh luyện điện xỉ', 'Thỏi thép sạch hơn, carbide phân bố đều hơn.'],
+    kieu_duc: ['Cách đúc', 'Khuôn quyết định kim loại nguội nhanh hay chậm.'], tocDo: ['Tốc độ đúc', 'Đúc nhanh quá thì ruột phôi nứt.'], chinh: ['Cách gia công nóng', 'Ép nóng làm chắc ruột và mịn hạt. Riêng gang thì đừng ép.'], giam: ['Mức ép', 'Ép đủ mạnh thì tổ chức đúc thô mới tan.'], Tkt: ['Nhiệt độ lúc ép xong', 'Nóng quá hạt to, nguội quá dễ rách.'],
+    nguoi: ['Gia công nguội', 'Ép lúc nguội làm thép bền lên và mặt nhẵn.'], giamNguoi: ['Mức ép nguội', 'Ít thì chưa đủ bền, nhiều quá thì đứt.'], kieu: ['Cách nhiệt luyện', 'Cách làm nguội quyết định tổ chức của thép.'], truocNguoi: ['Thứ tự nhiệt luyện và ép nguội', 'Làm trước để thép dẻo mà ép, làm sau để trả lại độ mềm.'],
+    T: ['Nhiệt độ nung', 'Phải đủ nóng để tổ chức cũ tan hết, mà đừng nóng tới mức hạt phình to.'], giu: ['Thời gian giữ nhiệt', 'Giữ đủ lâu cho nóng đều vào lõi.'], moiTruong: ['Môi trường nguội', 'Nguội nhanh thì cứng, nhanh quá thì nứt.'], phun: ['Lượng nước phun', 'Nước tạo lớp vỏ cứng ôm lõi dẻo.'], Tbe: ['Nhiệt độ bể chì', 'Bể đúng nhiệt cho peclit thật mịn.'],
+    ram: ['Ram', 'Vừa tôi xong thép rất giòn, phải hâm lại.'], Tram: ['Nhiệt độ ram', 'Ram nóng hơn thì mềm và dai hơn.'], Tram2: ['Nhiệt độ ram lò xo', 'Lò xo cần đàn hồi, ram nóng hơn dao.'], tRam: ['Thời gian ram', 'Ram lâu hơn thì mềm thêm một chút.'], soRam: ['Số lần ram', 'Mỗi lần ram lại làm dịu phần mactenxit mới sinh.'],
+  };
+
+  /* Câu hỏi "vì sao" sau mỗi đơn: hoi, chon (3), dung (vị trí), giai */
+  const CAU_HOI = {
+    'nap-ho-ga': ['Vì sao phải thả thêm thép phế vào gang lỏng trước khi đúc?', ['Để hạ bớt carbon', 'Để gang nóng hơn', 'Để gang dẻo như thép'], 0, 'Gang lò cao có hơn 4 % carbon, graphit nhiều quá làm gang yếu. Thép phế ít carbon nên pha loãng bớt.'],
+    'thep-cay': ['Phun nước xong, ai hâm nóng lại lớp vỏ cứng của thanh thép?', ['Chính cái lõi còn nóng', 'Một lò ram đặt riêng', 'Không ai, vỏ vẫn giòn'], 0, 'Lõi còn đỏ truyền nhiệt ra ngoài, vỏ tự được ram. Không tốn thêm lò, cũng không tốn hợp kim.'],
+    'truc-may': ['Crom và molypden giúp trục máy ở điểm nào là chính?', ['Tôi cứng được sâu vào lõi', 'Làm trục nhẹ hơn', 'Thay cho việc ram'], 0, 'Độ cứng mactenxit chủ yếu do carbon. Crom và molypden giúp lõi nguội chậm mà vẫn ra mactenxit.'],
+    'ton-xe': ['Bẻ cọng kẽm qua lại vài lần thấy nó cứng lên. Làm sao cho mềm lại?', ['Nung vừa phải rồi giữ một lúc', 'Nhúng nước đá', 'Bẻ tiếp cho quen'], 0, 'Đó là biến cứng. Nung đủ nóng thì hạt mới mọc lên, gọi là kết tinh lại, kim loại mềm trở lại.'],
+    'day-cap': ['Vì sao phải tôi chì trước khi kéo dây?', ['Để có peclit mịn, vừa bền vừa chịu kéo', 'Để dây bớt nặng', 'Để dây không gỉ'], 0, 'Peclit mịn gồm các lớp rất mỏng. Khi kéo, các lớp xếp dọc theo dây và mỏng thêm nên dây bền vọt lên.'],
+    'dao-lo-xo': ['Dao và lò xo ở đơn này khác nhau vì đâu?', ['Nhiệt độ ram', 'Thành phần thép', 'Loại lò nấu'], 0, 'Cùng một mẻ thép, cùng tôi dầu. Dao ram thấp nên cứng, lò xo ram nóng hơn nên đàn hồi và dai.'],
+    'ong-dau': ['Cách nào làm thép vừa bền hơn vừa dai hơn?', ['Làm hạt thép mịn đi', 'Thêm thật nhiều carbon', 'Tôi rồi không ram'], 0, 'Carbon và tôi làm thép bền lên nhưng giòn đi. Hạt mịn chặn vết nứt lan, nên được cả hai.'],
+    'bon-inox': ['Vì sao không dùng hạt từ để tìm nứt trên inox 304?', ['Inox 304 gần như không nhiễm từ', 'Bột từ làm gỉ inox', 'Inox không bao giờ nứt'], 0, 'Hạt từ cần vật liệu sắt từ. Inox 304 là austenit nên dùng thẩm thấu cho nứt hở bề mặt.'],
+    'mui-khoan': ['Thép gió ram ở khoảng 550 °C lại cứng thêm. Vì sao?', ['Carbide rất mịn mọc ra khắp nơi', 'Thép bị cháy một lớp', 'Carbon bay mất'], 0, 'Đó là cứng thứ cấp: carbide của vanadi, molypden, vonfram tiết ra, và austenit dư cũng chuyển biến khi nguội.'],
+    'ong-hoi': ['Đo độ cứng ống P91 ngoài nhà máy thấy cao hẳn so với 250 HV. Nên nghĩ tới điều gì trước?', ['Có thể ram chưa tới', 'Ống càng cứng càng tốt', 'Ống bị mòn'], 0, 'Cứng quá thường là dấu hiệu ram thiếu, ống dễ nứt. Mềm quá lại đáng lo về bền nóng. Cả hai đều cần xem lại hồ sơ nhiệt luyện.'],
+  };
+
+  const DL = { NHAC_KT, THO_CA, CAU_HOI, DON, LOI, KHUYET_TAT, LO, NT, CONG_DOAN, PHA, LOAI, AN, CAP, me0, GHI_CHU: 'Minh hoạ khái niệm, không phải mô hình tính toán kỹ thuật.' };
   goc.DL = DL;
   if (typeof module !== 'undefined') module.exports = DL;
 })(typeof window !== 'undefined' ? window : globalThis);
