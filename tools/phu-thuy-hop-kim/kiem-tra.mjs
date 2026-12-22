@@ -60,6 +60,14 @@ ktra('Kéo càng nhiều càng kém dẻo', day([40, 60, 75, 85].map((x) => t(ca
 ktra('Hạt mịn vừa bền vừa dai', (() => { const a = t(ong, () => {}), b = t(ong, (m) => { m.gc.Tkt = 1050; m.hk.Nb = 0; m.hk.Ti = 0; }); return a.Re > b.Re && a.KV > b.KV; })());
 ktra('Lò thùng càng lâu lưu huỳnh càng thấp', day([0, 10, 20, 40].map((x) => t(ong, (m) => { m.tinh.lf = x; }).S), -1));
 ktra('Thổi oxy: carbon giảm dần', day([0, 20, 40, 60, 80, 90, 98].map((x) => MH.duongCarbon(4.3, x)), -1));
+/* Lỗi đã gặp ở QA vòng 2: thép dao inox, silic, quá nhiệt */
+const thuMe = (hk, nl, tinh = {}) => MH.tinh(DL.me0({ nau: { tuyen: 'eaf', thoiOxy: 90, loaiPhe: 'sach' }, tinh: { lf: 30, ...tinh }, hk: { Mn: 0.5, ...hk }, gc: { chinh: 'can-nong', giam: 75, Tkt: 950 }, nl }), { d: 12 });
+const dao = { kieu: 'toi-ram', T: 1050, moiTruong: 'dau', ram: true, Tram: 200, tRam: 2 };
+for (const [C, Cr] of [[0.45, 13], [1, 17.5], [0.3, 17.5]]) { const k = thuMe({ C, Cr, Si: 0.4 }, dao, { aod: true }); ktra(`Inox ${Cr}Cr ${C}C tôi ra mactenxit cứng`, k.loai === 'inox-mactenxit' && k.HRC > 48); }
+ktra('Silic không làm thép mềm đi', thuMe({ C: 0.1, Si: 2 }, { kieu: 'khong' }).Rm > thuMe({ C: 0.1, Si: 0 }, { kieu: 'khong' }).Rm);
+const toiRam = (T) => thuMe({ C: 0.4, Cr: 1, Mo: 0.2, Si: 0.3 }, { ...dao, T, Tram: 600 }).KV;
+ktra('Tôi quá nhiệt thì kém dai', toiRam(1200) < 0.7 * toiRam(860));
+
 /* Mọi mã lỗi đều có lời giải thích; không có mã thừa */
 const maNguon = readFileSync(new URL('../../public/tro-choi/phu-thuy-hop-kim/js/mo-hinh.js', import.meta.url), 'utf8');
 const ma = new Set([...maNguon.matchAll(/ghi\(([^;]*?)\);/g)].flatMap((x) => [...x[1].matchAll(/'([a-z0-9-]+)'/g)].map((y) => y[1])));

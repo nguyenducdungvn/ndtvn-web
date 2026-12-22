@@ -330,7 +330,7 @@
 
   /* ===== LỖI: [tên, vì sao, cách sửa] ===== */
   const LOI = {
-    'lo-cao-lanh': ['Lò cao bị lạnh', 'Thiếu than cốc nên lò không đủ nhiệt và khí CO để lấy oxy khỏi quặng.', 'Tăng than cốc lên gần 100 %.'],
+    'lo-cao-lanh': ['Lò cao bị lạnh', 'Thiếu than cốc nên lò không đủ nhiệt và khí CO để lấy oxy khỏi quặng.', 'Tăng than cốc lên khoảng 780 kg.'],
     'xi-dac': ['Xỉ đặc quánh', 'Thiếu đá vôi, tạp chất trong quặng không chảy thành xỉ lỏng, lưu huỳnh ở lại trong gang.', 'Thêm đá vôi.'],
     'xi-nhieu': ['Quá nhiều xỉ', 'Đá vôi dư chỉ tốn nhiệt và tiền.', 'Bớt đá vôi.'],
     'ton-coc': ['Phí than cốc', 'Dư cốc làm gang nhiều silic hơn và đắt hơn.', 'Bớt than cốc.'],
@@ -475,7 +475,7 @@
     kieu_duc: ['Cách đúc', 'Khuôn quyết định kim loại nguội nhanh hay chậm.'], tocDo: ['Tốc độ đúc', 'Đúc nhanh quá thì ruột phôi nứt.'], chinh: ['Cách gia công nóng', 'Ép nóng làm chắc ruột và mịn hạt. Riêng gang thì đừng ép.'], giam: ['Mức ép', 'Ép đủ mạnh thì tổ chức đúc thô mới tan.'], Tkt: ['Nhiệt độ lúc ép xong', 'Nóng quá hạt to, nguội quá dễ rách.'],
     nguoi: ['Gia công nguội', 'Ép lúc nguội làm thép bền lên và mặt nhẵn.'], giamNguoi: ['Mức ép nguội', 'Ít thì chưa đủ bền, nhiều quá thì đứt.'], kieu: ['Cách nhiệt luyện', 'Cách làm nguội quyết định tổ chức của thép.'], truocNguoi: ['Thứ tự nhiệt luyện và ép nguội', 'Làm trước để thép dẻo mà ép, làm sau để trả lại độ mềm.'],
     T: ['Nhiệt độ nung', 'Phải đủ nóng để tổ chức cũ tan hết, mà đừng nóng tới mức hạt phình to.'], giu: ['Thời gian giữ nhiệt', 'Giữ đủ lâu cho nóng đều vào lõi.'], moiTruong: ['Môi trường nguội', 'Nguội nhanh thì cứng, nhanh quá thì nứt.'], phun: ['Lượng nước phun', 'Nước tạo lớp vỏ cứng ôm lõi dẻo.'], Tbe: ['Nhiệt độ bể chì', 'Bể đúng nhiệt cho peclit thật mịn.'],
-    ram: ['Ram', 'Vừa tôi xong thép rất giòn, phải hâm lại.'], Tram: ['Nhiệt độ ram', 'Ram nóng hơn thì mềm và dai hơn.'], Tram2: ['Nhiệt độ ram lò xo', 'Lò xo cần đàn hồi, ram nóng hơn dao.'], tRam: ['Thời gian ram', 'Ram lâu hơn thì mềm thêm một chút.'], soRam: ['Số lần ram', 'Mỗi lần ram lại làm dịu phần mactenxit mới sinh.'],
+    ram: ['Ram', 'Vừa tôi xong thép rất giòn, phải hâm lại.'], Tram: ['Nhiệt độ ram', 'Nói chung, ram nóng hơn thì mềm và dai hơn.'], Tram2: ['Nhiệt độ ram lò xo', 'Lò xo cần đàn hồi, ram nóng hơn dao.'], tRam: ['Thời gian ram', 'Ram lâu hơn thì mềm thêm một chút.'], soRam: ['Số lần ram', 'Mỗi lần ram lại làm dịu phần mactenxit mới sinh.'],
   };
 
   /* Câu hỏi "vì sao" sau mỗi đơn: hoi, chon (3), dung (vị trí), giai */
