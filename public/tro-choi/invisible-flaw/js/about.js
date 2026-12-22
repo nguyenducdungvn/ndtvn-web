@@ -1,9 +1,8 @@
-/* about.js — Giới thiệu, miễn trừ trách nhiệm, lời cảm ơn, mời cà phê và chia sẻ. */
+/* about.js — Giới thiệu, miễn trừ trách nhiệm, lời cảm ơn, mời chia sẻ. */
 (function (root) {
   'use strict';
   const G = root.Game, { h, toast, page, hud } = G;
   const REPO = 'https://github.com/nguyenducdungvn/ndtvn-web';
-  const ACC = { name: 'NGUYEN DUC DUNG', no: '0983041223', bank: 'Ngân hàng TMCP Sài Gòn – Hà Nội (SHB)' };
   const SITE = 'https://ndtvn.com/tro-choi/invisible-flaw/';
   const shareURL = () => SITE;
   async function copy(text, what) {
@@ -23,18 +22,12 @@
           h('p', null, 'Game được làm với mong muốn để người học NDT ở Việt Nam có thêm một cách vừa chơi vừa luyện: chọn phương pháp, làm đúng quy trình, hiểu vật lý đằng sau, đọc tín hiệu và dám ký kết luận.'),
           h('p', { class: 'dim' }, 'Ý tưởng và chuyên môn NDT: Nguyễn Đức Dũng (NDT Level III). Thiết kế và lập trình cùng Claude (Anthropic).'),
           h('p', null, 'Mã nguồn: ', h('a', { href: REPO, target: '_blank', rel: 'noopener' }, 'github.com/nguyenducdungvn/ndtvn-web'), '. Đọc thêm kiến thức NDT tại ', h('a', { href: '/' }, 'ndtvn.com'), '.')),
-        h('div', { class: 'card', style: 'text-align:center' }, h('h2', null, 'Thấy hay? Mời tác giả một ly cà phê'),
-          h('p', { class: 'dim' }, 'Game miễn phí. Nếu bạn thấy hữu ích, một ly cà phê sẽ tiếp thêm động lực làm thêm màn chơi mới. Hoàn toàn tự nguyện.'),
-          h('img', { class: 'qr', src: 'assets/qr-shb.jpg', alt: `Mã VietQR SHB: ${ACC.name}, số tài khoản ${ACC.no}` }),
-          h('div', { style: 'margin-top:8px' }, h('b', null, ACC.name), h('div', { class: 'mono big', style: 'font-size:1.4rem' }, ACC.no), h('div', { class: 'dim' }, ACC.bank)),
-          h('div', { class: 'row', style: 'justify-content:center;margin-top:8px' }, h('button', { class: 'btn sm', onclick: () => copy(ACC.no, 'số tài khoản') }, 'Sao chép số tài khoản')),
-          h('p', { class: 'dim', style: 'font-size:.85rem' }, 'Mở ứng dụng ngân hàng, chọn quét mã QR. Gợi ý nội dung chuyển khoản: “Cafe Invisible Flaw”.'))),
-      h('div', { class: 'card' }, h('h2', null, 'Chia sẻ cho bạn bè, đồng nghiệp'),
-        h('p', null, 'Nếu bạn biết ai đang học NDT, đang ôn thi Bậc I, Bậc II, hay chỉ tò mò vì sao người ta “nhìn” được vết nứt bên trong thép, hãy gửi game cho họ.'),
-        h('div', { class: 'row' },
-          h('button', { class: 'btn', onclick: async () => { const u = shareURL(); if (navigator.share) { try { await navigator.share({ title: 'The Invisible Flaw', text: msg, url: u }); return; } catch (e) { /* người dùng hủy hoặc bị chặn */ } } copy(`${msg} ${u}`, 'lời mời và đường dẫn'); } }, 'Chia sẻ'),
-          h('button', { class: 'btn ghost', onclick: () => copy(shareURL(), 'đường dẫn') }, 'Sao chép đường dẫn'),
-          h('a', { class: 'btn ghost', href: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareURL()), target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, 'Chia sẻ lên Facebook'))),
+        h('div', { class: 'card' }, h('h2', null, 'Thấy hay? Rủ một người bạn cùng chơi'),
+          h('p', null, 'Nếu bạn biết ai đang học NDT, đang ôn thi Bậc I, Bậc II, hay chỉ tò mò vì sao người ta “nhìn” được vết nứt bên trong thép, hãy chia sẻ trò chơi cho một người bạn quan tâm.'),
+          h('div', { class: 'row' },
+            h('button', { class: 'btn', onclick: async () => { const u = shareURL(); if (navigator.share) { try { await navigator.share({ title: 'The Invisible Flaw', text: msg, url: u }); return; } catch (e) { /* người dùng hủy hoặc bị chặn */ } } copy(`${msg} ${u}`, 'lời mời và đường dẫn'); } }, 'Chia sẻ'),
+            h('button', { class: 'btn ghost', onclick: () => copy(shareURL(), 'đường dẫn') }, 'Sao chép đường dẫn'),
+            h('a', { class: 'btn ghost', href: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareURL()), target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, 'Chia sẻ lên Facebook')))),
       h('div', { class: 'card' }, h('h2', null, 'Muốn làm NDT thật?'),
         h('p', null, 'Nếu bạn thấy yêu thích công việc kiểm tra không phá hủy: muốn áp dụng một phương pháp cho nhà máy, công trình của mình, hãy tìm tới các công ty làm dịch vụ NDT ở Việt Nam, ví dụ ', h('a', { href: 'https://phateco.com/', target: '_blank', rel: 'noopener' }, 'Công ty Cổ phần Dịch vụ Kỹ thuật PHATECO'), '. Muốn học bài bản và có chứng chỉ thực sự, hãy tìm tới ', h('a', { href: 'https://www.pnic.vn/', target: '_blank', rel: 'noopener' }, 'PNIC – Trung tâm chứng nhận NDT và kiểm định công nghiệp'), ' (chứng nhận theo ISO 9712) hoặc các đơn vị đào tạo khác ở Việt Nam.'),
         h('p', { class: 'dim', style: 'font-size:.88rem' }, 'Chứng chỉ trong game chỉ là mô phỏng, không có giá trị pháp lý.')),
@@ -52,5 +45,5 @@
   }
   G.about = about;
   // chân trang nhỏ dùng ở nhiều nơi
-  G.coffeeLine = () => h('p', { class: 'dim', style: 'font-size:.88rem;margin-top:14px' }, 'Thấy game hữu ích? ', h('a', { href: '#', onclick: e => { e.preventDefault(); about(); } }, 'Mời tác giả ly cà phê và chia sẻ cho bạn bè'), '.');
+  G.shareLine = () => h('p', { class: 'dim', style: 'font-size:.88rem;margin-top:14px' }, 'Thấy game hữu ích? ', h('a', { href: '#', onclick: e => { e.preventDefault(); about(); } }, 'Chia sẻ cho một người bạn quan tâm'), '.');
 })(this);

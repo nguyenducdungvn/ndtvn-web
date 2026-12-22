@@ -218,7 +218,7 @@
         return h('div', { class: 'card contract' + (open ? '' : ' locked'), onclick: () => open ? Game.level3() : toast('Cần ít nhất một chứng chỉ Bậc II (3 sao ở một hợp đồng)'), style: 'border-color:#5c4a2d' }, h('div', { class: 'row' }, h('span', { class: 'meth', style: 'color:var(--hi)' }, 'III'),
           h('div', null, h('h3', { style: 'margin:0' }, 'Phòng Bậc III · Soát xét quy trình'), h('div', { class: 'dim', style: 'font-size:.88rem' }, open ? `Tìm lỗi cài sẵn trong quy trình UT, RT, MT, PT và hồ sơ nhân sự · đã có ${n3} chứng chỉ Bậc III` : 'Mở khi bạn có Bậc II ở ít nhất một phương pháp')),
           h('span', { class: 'spacer' }), h('span', { class: 'btn sm' + (open ? '' : ' ghost') }, open ? 'Vào phòng' : 'Khóa'))); })() : null,
-      allDone ? h('div', { class: 'callout ok' }, `Bạn đã hoàn thành cả ${L.length} hợp đồng. Cảm ơn bạn đã chơi!`+' Chơi lại để lấy 3 sao: vị trí khuyết tật thay đổi mỗi lần. ', h('a', { href: '#', onclick: e => { e.preventDefault(); Game.about(); } }, 'Thấy hay thì mời tác giả ly cà phê và chia sẻ cho bạn bè.')) : null,
+      allDone ? h('div', { class: 'callout ok' }, `Bạn đã hoàn thành cả ${L.length} hợp đồng. Cảm ơn bạn đã chơi!`+' Chơi lại để lấy 3 sao: vị trí khuyết tật thay đổi mỗi lần. ', h('a', { href: '#', onclick: e => { e.preventDefault(); Game.about(); } }, 'Thấy hay thì chia sẻ cho một người bạn quan tâm.')) : null,
       h('div', { class: 'grid g2' }, L.map(l => {
         const ok = unlocked(l), d = S.done[l.id];
         return h('div', { class: 'card contract' + (ok ? '' : ' locked'), onclick: () => ok ? startMission(l.id) : toast('Hoàn thành hợp đồng trước để mở khóa') },
@@ -328,7 +328,7 @@
             r.why && r.why.length ? h('ul', null, r.why.map(x => h('li', null, x))) : h('p', { class: 'dim' }, 'Không có chỉ thị vượt tiêu chí.'),
             r.notes && r.notes.length ? h('div', { class: 'callout' }, h('b', null, 'Nhận xét của Bậc III: '), h('ul', { style: 'margin:4px 0' }, r.notes.map(n => h('li', null, n)))) : null),
           h('div', { class: 'after' }, after))),
-      h('div', { class: 'row' }, h('button', { class: 'btn', onclick: hub }, 'Về trung tâm'), h('button', { class: 'btn ghost', onclick: () => startMission(l.id) }, 'Chơi lại (khuyết tật đổi vị trí)')), Game.coffeeLine ? Game.coffeeLine() : null);
+      h('div', { class: 'row' }, h('button', { class: 'btn', onclick: hub }, 'Về trung tâm'), h('button', { class: 'btn ghost', onclick: () => startMission(l.id) }, 'Chơi lại (khuyết tật đổi vị trí)')), Game.shareLine ? Game.shareLine() : null);
     if (starsN >= 1 && Game.careerLine) { const rows = w.querySelectorAll(':scope > .row'); const actRow = rows[rows.length - 1]; w.insertBefore(Game.careerLine(l.method), actRow || null); } page(w); Game.M = null; hud();
   }
 

@@ -233,7 +233,7 @@ body{overflow-x:hidden}
 @media (max-width:640px){.teaser{grid-template-columns:auto 1fr}.tz-prog{grid-column:1/-1}}
 .fin-logo{width:110px;display:block;margin:0 auto 6px}.fin-logo.sm{width:76px}
 .finale{text-align:center;position:relative;overflow:hidden}
-.finale .lead,.coffee .lead{font-size:17px}
+.finale .lead,.invite .lead{font-size:17px}
 .confetti{position:absolute;inset:0;pointer-events:none}
 .confetti i{position:absolute;top:-30px;font-style:normal;font-size:22px;animation:fall 3.6s linear infinite}
 @keyframes fall{to{transform:translateY(680px) rotate(360deg);opacity:0}}
@@ -247,7 +247,7 @@ body{overflow-x:hidden}
 .prog2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;text-align:left}
 .prog2 div{background:#faf7f0;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.prog2 span{display:block;font-size:12px;color:var(--muted)}
 .prog2 .bar{background:#eee}
-.coffee{text-align:center;padding:26px}.cup{font-size:70px;animation:bob 3s ease-in-out infinite}
+.invite{text-align:center;padding:26px}.cup{font-size:70px;animation:bob 3s ease-in-out infinite}
 .share{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
 .qr{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}.qr svg{width:210px;height:210px;background:#fff;border-radius:10px;border:1px solid var(--line)}
 .qr code{word-break:break-all}
@@ -260,15 +260,9 @@ body{overflow-x:hidden}
 .callout.warn{background:var(--mehsoft);border:1px solid #ecd28c}
 .legal-in{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 .modal-box ul{padding-left:20px}
-/* chuyển khoản & cô giáo */
-.donate{text-align:center;margin-top:14px}
-.dn-qr img.qrimg,.dn-qr svg{width:320px;height:auto;max-width:80vw;background:#fff;border-radius:12px;border:1px solid var(--line);padding:6px}
-.dn-info{max-width:420px;margin:10px auto;text-align:left}
-.dn-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
-.dn-row span{color:var(--muted);font-size:13px;min-width:105px}.dn-row b{flex:1;word-break:break-all}
-.btnlight.sm{padding:3px 8px;font-size:12px}
+/* cô giáo */
 .teacher{margin-top:14px;background:linear-gradient(135deg,#fff,#f4effc);border-color:#d8cdef}
 .tc-head{display:flex;gap:12px;align-items:center}.tc-ic{font-size:46px}.tc-head small{color:var(--violet);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:12px}.tc-head h3{margin:2px 0;font-size:19px}
 .finale .teacher{text-align:left}
-.coffee h3{margin-top:0}
+.invite h3{margin-top:0}
 #main a, #main code { overflow-wrap: anywhere; }

@@ -2,7 +2,7 @@
    CẤU HÌNH ỨNG DỤNG — sửa file này khi triển khai
    ============================================================ */
 window.APP_CONFIG = {
-  version: '2.1.3',
+  version: '2.2.0',
 
   /* Gói nội dung đang dùng (thư mục trong packs/).
      Đổi thành 'ma-dien' để chạy gói mẫu Mạ điện & Điện phân.
@@ -24,20 +24,6 @@ window.APP_CONFIG = {
      Để trống thì dùng repoUrl + '/issues'. */
   feedbackUrl: '',
   feedbackLabel: 'Gửi kết quả & khó khăn cho tác giả',
-
-  /* ☕ MỜI CÀ PHÊ BẰNG CHUYỂN KHOẢN — chọn MỘT trong hai cách:
-     Cách 1 (chắc chắn nhất): lưu ảnh mã QR từ app ngân hàng của bạn vào assets/donate/qr.png rồi điền qrImage.
-     Cách 2: điền bankBin + accountNo + accountName, app tự tạo mã VietQR (quét được bằng mọi app ngân hàng VN).
-     Để trống tất cả thì mục chuyển khoản tự ẩn. */
-  donate: {
-    qrImage: 'assets/donate/qr.jpg',
-    bankBin: '970443',            // mã BIN ngân hàng, vd: '970436' (Vietcombank) — xem danh sách trong core/vietqr.js
-    bankName: 'SHB',            // vd: 'Vietcombank'
-    accountNo: '0983041223',          // số tài khoản
-    accountName: 'NGUYEN DUC DUNG',        // tên chủ tài khoản (IN HOA, không dấu)
-    amount: 0,              // số tiền gợi ý (0 = người chuyển tự nhập)
-    note: 'Cafe Phu thuy Phan kim'   // nội dung chuyển khoản (không dấu, ≤ 25 ký tự)
-  },
 
   /* 🎓 HỌC TRỰC TIẾP VỚI CÔ GIÁO PHÙ THỦY HÀI LÊ */
   teacher: {
