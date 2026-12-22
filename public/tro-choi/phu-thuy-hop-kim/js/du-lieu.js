@@ -467,6 +467,7 @@
 
   /* Thợ cả mách nước: [núm, vì sao]. Giao diện ghép với kết quả MH.thoCa. */
   const THO_CA = {
+    quang: ['Quặng sắt', 'Quặng phải cân với than cốc và đá vôi thì lò mới chạy êm.'],
     coc: ['Than luyện cốc', 'Than cốc giữ lửa và lấy oxy khỏi quặng.'], voi: ['Đá vôi', 'Đá vôi gom tạp chất và lưu huỳnh vào xỉ.'], pheNoi: ['Thép phế thả nồi', 'Gang lò cao thừa carbon, thép phế pha loãng bớt.'],
     phe: ['Thép phế làm nguội mẻ', 'Thép phế chỉnh nhiệt độ của lò thổi.'], thoiOxy: ['Lượng oxy', 'Oxy đốt carbon. Hãy lấy đúng nền carbon trước, thiếu thì thêm sau.'], dri: ['Sắt xốp', 'Sắt xốp sạch, pha loãng đồng và tạp chất của phế.'],
     tuyen: ['Loại lò', 'Mỗi tuyến lò cho một nền thép khác nhau.'], loaiPhe: ['Loại thép phế', 'Phế lẫn mang theo đồng, lưu huỳnh, phốt pho.'], lf: ['Thời gian khuấy lò thùng', 'Khuấy càng lâu lưu huỳnh càng ít, nhưng cũng tốn tiền.'],

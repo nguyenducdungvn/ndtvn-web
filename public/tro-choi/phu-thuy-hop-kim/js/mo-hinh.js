@@ -493,14 +493,14 @@
      So mẻ đang làm với khoảng giá trị còn thắng được quanh công thức mẫu, trả về việc nên sửa đầu tiên theo thứ tự trạm.
      Trả {tram, cho, khoa, huong, tu, den, chon} hoặc null khi mẻ đã đủ 3 sao (chưa tính bước NDT). */
   const NUM = [
-    [0, 'nau', 'coc', 40, 160, 5], [0, 'nau', 'voi', 40, 180, 5], [0, 'nau', 'pheNoi', 0, 40, 1], [0, 'nau', 'phe', 5, 35, 1], [0, 'nau', 'thoiOxy', 0, 100, 1], [0, 'nau', 'dri', 0, 70, 5],
+    [0, 'nau', 'quang', 60, 140, 5], [0, 'nau', 'coc', 40, 140, 5], [0, 'nau', 'voi', 40, 160, 5], [0, 'nau', 'pheNoi', 0, 40, 1], [0, 'nau', 'phe', 5, 35, 1], [0, 'nau', 'thoiOxy', 0, 100, 1], [0, 'nau', 'dri', 0, 70, 5],
     [1, 'tinh', 'lf', 0, 60, 5], [2, 'hk'], [3, 'duc', 'tocDo', 1, 5, 0.5], [3, 'gc', 'giam', 10, 90, 5], [3, 'gc', 'Tkt', 700, 1200, 10], [3, 'gc', 'giamNguoi', 0, 97, 1],
     [4, 'nl', 'T', 400, 1300, 10], [4, 'nl', 'giu', 5, 120, 5], [4, 'nl', 'phun', 0, 100, 5], [4, 'nl', 'Tbe', 400, 700, 10], [4, 'nl', 'Tram', 100, 850, 10], [4, 'nl', 'Tram2', 100, 850, 10], [4, 'nl', 'tRam', 0.5, 6, 0.5],
   ];
   const CHON = [[0, 'nau', 'tuyen'], [0, 'nau', 'loaiPhe'], [1, 'tinh', 'vd'], [1, 'tinh', 'aod'], [1, 'tinh', 'esr'], [3, 'duc', 'kieu'], [3, 'gc', 'chinh'], [3, 'gc', 'nguoi'], [4, 'nl', 'kieu'], [4, 'nl', 'truocNguoi'], [4, 'nl', 'moiTruong'], [4, 'nl', 'ram'], [4, 'nl', 'soRam']];
   const lienQuan = (m, a, b) => {
     const t = m.nau.tuyen, k = m.nl.kieu;
-    if (a === 'nau') return b === 'tuyen' || (b === 'coc' || b === 'voi' ? t.startsWith('bf') : b === 'pheNoi' ? t === 'bf' : b === 'phe' ? t === 'bf-bof' : b === 'thoiOxy' ? t === 'bf-bof' || t === 'eaf' : t === 'eaf' || t === 'if');
+    if (a === 'nau') return b === 'tuyen' || (b === 'quang' || b === 'coc' || b === 'voi' ? t.startsWith('bf') : b === 'pheNoi' ? t === 'bf' : b === 'phe' ? t === 'bf-bof' : b === 'thoiOxy' ? t === 'bf-bof' || t === 'eaf' : t === 'eaf' || t === 'if');
     if (a === 'duc') return b === 'kieu' || m.duc.kieu === 'lien-tuc';
     if (a === 'gc') return b === 'chinh' || b === 'nguoi' || (b === 'giamNguoi' ? m.gc.nguoi !== 'khong' : m.gc.chinh !== 'khong');
     if (a === 'nl') {
@@ -540,10 +540,17 @@
       else if (lienQuan(dung, n[1], n[2]) && dung[n[1]][n[2]] != null) them(...n);
     }
     // Chỗ chắc chắn sai trước, theo thứ tự trạm; hết chỗ sai thì chỉnh núm lệch xa mẫu nhất
+    const thay = (v) => v.cho === 'hk' || v.chon !== undefined || lienQuan(me, v.cho, v.khoa);   // núm đang hiện trên màn hình
     const nang = viec.filter((v) => v.nang).sort((x, y) => x.tram - y.tram);
-    if (nang.length) return nang[0];
-    const con = viec.filter((v) => v.lech != null).sort((x, y) => y.lech - x.lech);
-    return con[0] ? { ...con[0], tu: con[0].nen, den: con[0].nen } : viec[0] || null;
+    if (nang.length) return nang.find(thay) || nang[0];
+    // Không còn chỗ sai rõ: thử từng núm, chọn núm gỡ được nhiều tiêu chí và lỗi nhất
+    const diem = (v) => {
+      const r = cham(don, { ...me, [v.cho]: { ...me[v.cho], [v.khoa]: v.chon !== undefined ? v.chon : v.nen } }, don.mauNdt || null);
+      return 10 * r.soDat - 4 * r.k.loi.length - 10 * r.k.khuyetTat.length + (r.reHon ? 5 : 0) + (v.lech || 0) + r.tieuChi.reduce((t, c) => t - (c.dat || typeof c.giaTri !== 'number' ? 0 : Math.min(3, 3 * Math.abs(c.giaTri - (c.min != null && c.giaTri < c.min ? c.min : c.max)) / Math.max(1e-6, Math.abs(c.min != null ? c.min : c.max)))), 0);
+    };
+    const con = viec.filter(thay).map((v) => [diem(v), v]).sort((x, y) => y[0] - x[0]).map((x) => x[1]);
+    const v = con[0] || viec[0];
+    return !v ? null : v.chon !== undefined ? v : { ...v, tu: v.nen, den: v.nen };
   }
 
   const MH = { thoCa, lienQuan, tinh, cham, nau, duongCarbon, tocDoNguoi, pha, doCung, sauRam, Ms, Ac1, Ac3: nung, rm, hrc, HJ, noiSuy, phanLoai, TUYEN, GIA_HK, NDT, coTu, H_NGUOI };
