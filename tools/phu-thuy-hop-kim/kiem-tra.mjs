@@ -64,6 +64,8 @@ ktra('Thổi oxy: carbon giảm dần', day([0, 20, 40, 60, 80, 90, 98].map((x) 
 const thuMe = (hk, nl, tinh = {}) => MH.tinh(DL.me0({ nau: { tuyen: 'eaf', thoiOxy: 90, loaiPhe: 'sach' }, tinh: { lf: 30, ...tinh }, hk: { Mn: 0.5, ...hk }, gc: { chinh: 'can-nong', giam: 75, Tkt: 950 }, nl }), { d: 12 });
 const dao = { kieu: 'toi-ram', T: 1050, moiTruong: 'dau', ram: true, Tram: 200, tRam: 2 };
 for (const [C, Cr] of [[0.45, 13], [1, 17.5], [0.3, 17.5]]) { const k = thuMe({ C, Cr, Si: 0.4 }, dao, { aod: true }); ktra(`Inox ${Cr}Cr ${C}C tôi ra mactenxit cứng`, k.loai === 'inox-mactenxit' && k.HRC > 48); }
+const ramDao = [200, 450, 540, 650].map((Tram) => thuMe({ C: 0.45, Cr: 13, Si: 0.4 }, { ...dao, Tram }, { aod: true }).HRC);
+ktra('Inox dao ram càng nóng càng mềm', ramDao.every((x, i) => !i || x < ramDao[i - 1]));
 ktra('Silic không làm thép mềm đi', thuMe({ C: 0.1, Si: 2 }, { kieu: 'khong' }).Rm > thuMe({ C: 0.1, Si: 0 }, { kieu: 'khong' }).Rm);
 const toiRam = (T) => thuMe({ C: 0.4, Cr: 1, Mo: 0.2, Si: 0.3 }, { ...dao, T, Tram: 600 }).KV;
 ktra('Tôi quá nhiệt thì kém dai', toiRam(1200) < 0.7 * toiRam(860));

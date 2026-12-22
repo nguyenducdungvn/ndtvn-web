@@ -396,7 +396,7 @@
     // Thép 9–12 % Cr: nguội trong không khí đã ra mactenxit; bắt buộc ram cao
     function crom() {
       const nungDu = nl.kieu === 'thuong-hoa' || nl.kieu === 'toi-ram' || nl.kieu === 'hoa-tan';
-      const inoxDao = loai === 'inox-mactenxit' && tp.C >= 0.15;       // thép dao không gỉ: dùng ở trạng thái cứng, ram thấp
+      const inoxDao = loai === 'inox-mactenxit' && tp.C >= 0.25;       // thép dao không gỉ: dùng ở trạng thái cứng, ram thấp
       const HV0 = kep(330 + 750 * tp.C, 330, inoxDao ? 700 : 640);
       c.chongGi = noiSuy([[6, 12], [9, 25], [10.5, 42], [13, 60], [17, 72]], tp.Cr) - (inoxDao ? 12 * tp.C : 0);   // [QT] carbon giữ bớt crom trong carbide
       const hut = loai === 'inox-mactenxit' && (nl.kieu === 'hoa-tan' || tp.Ni > 2);   // định làm inox austenit mà thiếu niken
@@ -409,10 +409,12 @@
       }
       if (coRam) {
         if (nl.Tram > 815) { HV = HV0 * 0.95; coRam = false; ghi('ram-qua-ac1'); }
+        else if (inoxDao) HV = HV0 * noiSuy([[100, 1], [200, 0.92], [450, 0.86], [540, 0.65], [600, 0.52], [650, 0.45], [750, 0.38]], nl.Tram);   // [QT] ram trên 450 °C thì mềm nhanh
         else HV = noiSuy([[200, HV0], [500, HV0 - 15], [600, HV0 - 60], [700, 272], [730, 248], [760, 224], [800, 200]], nl.Tram + 12 * lg(Math.max(0.5, nl.tRam)));
       } else if (nungDu && !hut) ghi('quen-ram');
       if (coRam && !inoxDao && nl.Tram < 730) ghi('ram-non');
       c.HV = HV; c.Rm = rm(HV) * 0.97; c.Re = c.Rm * (coRam ? 0.78 : 0.68); c.A = coRam ? 22 - 0.012 * Math.max(0, c.Rm - 600) : 7; c.KV = coRam ? noiSuy([[200, 170], [250, 110], [300, 45], [450, 12]], HV) : 9;
+      if (hat === 60 && nungDu) c.KV *= 0.6;                         // [QT] quá nhiệt: hạt thô, kém dai
       c.pha = coRam ? { Mr: 0.98, Cb: 0.02 } : { M: 0.98, Cb: 0.02 };
       const congThuc = 0.32 * kep(tp.Mo / 0.9, 0, 1) + 0.24 * kep(tp.V / 0.2, 0, 1) + 0.24 * kep(tp.Nb / 0.07, 0, 1) + 0.2 * kep(tp.Cr / 8.5, 0, 1); // [QT]
       c.benNong = (30 + 65 * congThuc) * (coRam && nl.T >= 1040 && nl.Tram >= 720 ? 1 : 0.55);
