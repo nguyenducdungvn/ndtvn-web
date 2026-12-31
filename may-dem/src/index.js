@@ -5,6 +5,13 @@ const NGUON = ['https://ndtvn.com', 'https://www.ndtvn.com', 'http://localhost:4
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|curl|wget|python|monitor/i;
 const PHUT_DANG_XEM = 5;
 
+// Kho D1: có liên kết DEM thì dùng kho chung my-webs-traffic-db, bảng mang tiền tố ndtvn_;
+// chưa có thì dùng kho riêng cũ (DB). Gỡ liên kết DEM là quay về kho cũ.
+const kho = (env) => !env.DEM ? env.DB : {
+  prepare: (s) => env.DEM.prepare(s.replace(/\b(FROM|INTO|UPDATE|EXISTS)\s+(luot_trang|luot_ngay|dang_xem|khach_ngay)\b/g, '$1 ndtvn_$2')),
+  batch: (x) => env.DEM.batch(x),
+};
+
 const ngayVN = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
 
 function cors(req) {
@@ -39,7 +46,7 @@ async function dem(req, env) {
   if (!/^\/(?!\/)[a-z0-9\-\/]*$/.test(p)) p = '/khac/';
   const s = String(body.s || '').slice(0, 40).replace(/[^\w-]/g, '');
   if (!s) return json(req, { loi: 'phien' }, 400);
-  const db = env.DB, nay = Date.now(), ngay = ngayVN();
+  const db = kho(env), nay = Date.now(), ngay = ngayVN();
   const laBot = BOT.test(req.headers.get('User-Agent') || '');
   const lenh = [db.prepare('INSERT INTO dang_xem (phien, luc) VALUES (?, ?) ON CONFLICT(phien) DO UPDATE SET luc = excluded.luc').bind(s, nay)];
   if (!body.n && !laBot) {
@@ -61,7 +68,7 @@ async function dem(req, env) {
 }
 
 async function thongKe(req, env) {
-  const db = env.DB;
+  const db = kho(env);
   const [ngay, trang] = await db.batch([
     db.prepare('SELECT ngay, so, khach FROM luot_ngay ORDER BY ngay DESC LIMIT 30'),
     db.prepare("SELECT duong_dan, so FROM luot_trang WHERE duong_dan != '*' ORDER BY so DESC LIMIT 20"),

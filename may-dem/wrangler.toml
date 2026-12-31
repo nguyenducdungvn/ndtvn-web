@@ -8,3 +8,9 @@ routes = [{ pattern = "dem.ndtvn.com", custom_domain = true }]
 binding = "DB"
 database_name = "ndtvn-dem"
 database_id = "DIEN_SAU_KHI_TAO"
+
+# Kho chung: bảng mang tiền tố ndtvn_
+[[d1_databases]]
+binding = "DEM"
+database_name = "my-webs-traffic-db"
+database_id = "DIEN_KHO_CHUNG"
