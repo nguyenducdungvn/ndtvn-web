@@ -22,21 +22,12 @@ jobs:
       - name: Kiểm tra token
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::warning::Chưa có secret CLOUDFLARE_API_TOKEN, bỏ qua triển khai."; echo "BO_QUA=1" >> "$GITHUB_ENV"; fi
-      - name: Tạo cơ sở dữ liệu D1 nếu chưa có
+      - name: Lấy mã kho D1 chung
         if: env.BO_QUA != '1'
         run: |
-          tim() { npx -y wrangler@4 d1 list --json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const d=JSON.parse(s).find(x=>x.name==='ndtvn-dem');console.log(d?d.uuid:'')})"; }
-          ID=$(tim)
-          if [ -z "$ID" ]; then npx -y wrangler@4 d1 create ndtvn-dem >/dev/null; ID=$(tim); fi
-          test -n "$ID"
-          echo "Mã D1: $ID"
-          sed -i "s/DIEN_SAU_KHI_TAO/$ID/" wrangler.toml
           CHUNG=$(npx -y wrangler@4 d1 list --json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const d=JSON.parse(s).find(x=>x.name==='my-webs-traffic-db');console.log(d?d.uuid:'')})")
           test -n "$CHUNG"
           sed -i "s/DIEN_KHO_CHUNG/$CHUNG/" wrangler.toml
-      - name: Tạo bảng (an toàn khi chạy lại)
-        if: env.BO_QUA != '1'
-        run: npx -y wrangler@4 d1 execute ndtvn-dem --remote --file schema.sql
       - name: Triển khai Worker
         if: env.BO_QUA != '1'
         run: npx -y wrangler@4 deploy
